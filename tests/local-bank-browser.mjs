@@ -83,12 +83,13 @@ try {
     path: "artifacts/local-question-desktop.png",
     fullPage: true,
   });
+  const sectionQuestionCount = bank.sections[0].questionCount;
   await page.getByRole("button", { name: "第 21 题", exact: true }).click();
-  await page.getByText("1.1 函数 · 第 21 题", { exact: true }).waitFor();
+  await page.getByRole("button", { name: `第 21 / ${sectionQuestionCount} 题`, exact: true }).waitFor();
   await page.getByRole("button", { name: "下一组", exact: true }).click();
-  await page.getByText("1.1 函数 · 第 41 题", { exact: true }).waitFor();
+  await page.getByRole("button", { name: `第 41 / ${sectionQuestionCount} 题`, exact: true }).waitFor();
   await page.getByRole("button", { name: "上一组", exact: true }).click();
-  await page.getByText("1.1 函数 · 第 1 题", { exact: true }).waitFor();
+  await page.getByRole("button", { name: `第 1 / ${sectionQuestionCount} 题`, exact: true }).waitFor();
   scenarios.push(
     "parent chapter and section filters; full session navigation beyond question 20 and 40",
   );
