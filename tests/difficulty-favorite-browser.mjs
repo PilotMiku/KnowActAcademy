@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {chromium,browserOptions,baseURL,revealPracticeOptions} from './browser-helpers.mjs';
+import {chromium,browserOptions,baseURL,revealPracticeOptions,revealQuestionTools} from './browser-helpers.mjs';
 const browser=await chromium.launch(browserOptions),errors=[];
 const ids=['s-6b82188494c1-q0001','u-linear-c8eeb147cdfd7f6f'];
 try {
@@ -28,6 +28,7 @@ try {
   await page.locator('.index-btn[data-index="1"]').click();
   await page.locator(`.question-main[data-question-id="${ids[1]}"] .readable-formula .katex`).first().waitFor();
   await page.waitForFunction(()=>[...document.querySelectorAll('.question-main img')].every(img=>!img.dataset.figureLoading && img.complete && img.naturalWidth>0));
+  await revealQuestionTools(page);
   assert.match(await page.locator('.difficulty-badge').getAttribute('aria-label'),/自动初评/);
   assert.equal(await page.locator('.question-main .katex-error').count(),0);
   for(const width of [1360,390,320]){

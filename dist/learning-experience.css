@@ -124,6 +124,42 @@ dialog:has([data-practice-subject], [data-action="choose-practice-again"]) .dial
   .chapter-grid,.knowledge-grid { grid-template-columns:minmax(0,1fr); }
 }
 
+/* Put the statement and options ahead of the supporting tools. */
+.practice-session-heading { align-items:center; margin-bottom:16px; }
+.practice-session-heading .subtitle { overflow-wrap:anywhere; }
+.practice-session-links,.practice-question-meta,.practice-question-tools { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; }
+.practice-question-meta { min-width:0; }
+.practice-question .question-top { gap:8px; margin-bottom:8px; }
+.practice-question-position { font-size:13px; font-variant-numeric:tabular-nums; font-weight:600; }
+.practice-question-position svg { flex:none; transform:rotate(90deg); }
+.practice-question .favorite-button { flex:none; }
+.practice-question .question-title { margin-bottom:12px; }
+.practice-question .result-box { margin-top:16px; }
+.practice-question .result-label { margin-bottom:4px; }
+.practice-question .preparation-question-status { margin:14px 0 0; }
+.practice-question-aids { margin-top:14px; }
+.practice-question-tools .text-btn { padding-inline:4px; font-size:13px; }
+.practice-question-more { margin-top:8px; border-top:1px solid var(--line); }
+.practice-question-more > summary { width:fit-content; min-height:44px; padding-block:12px; color:var(--blue); cursor:pointer; font-size:13px; }
+.practice-question-aids .method-hint { margin:6px 0; padding-block:0; }
+.practice-question-aids .method-hint > summary { min-height:44px; padding-block:11px; }
+.practice-question-aids .method-hint[open] { padding-bottom:12px; }
+.question-nav .return-to-question { display:none; }
+.practice-question .question-title,.practice-question .result-summary,.question-nav h3 { scroll-margin-top:4px; }
+@media(max-width:940px) {
+  .practice-question-layout .return-to-question { display:inline-flex; margin-bottom:4px; font-size:13px; }
+}
+@media(max-width:600px) {
+  body[data-study-activity="question"] .practice-session-heading { align-items:center; }
+  .practice-session-heading > div:first-child { flex:1 1 130px; }
+  .practice-session-links .btn { padding:8px 10px; font-size:13px; }
+  .practice-question .question-title { padding-block:2px 4px; }
+  .practice-question .options { gap:8px; }
+  .practice-question .option { min-height:44px; padding-block:8px; }
+  .practice-question .question-actions .btn { gap:4px; padding-inline:6px; white-space:nowrap; }
+  .practice-question .question-actions .primary { flex:1.6; }
+}
+
 /* A single action area stays reachable while a long question is read. */
 @media(min-width:601px) {
   .question-actions.glass-surface {

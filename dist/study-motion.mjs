@@ -102,6 +102,11 @@ export function renderStudyLayout(root, html, scene = null) {
     const previousDashboard = root.querySelector('.session-preparation');
     const nextDashboard = template.content.querySelector('.session-preparation');
     if (previousDashboard && nextDashboard) nextDashboard.open = previousDashboard.open;
+    if (scene.questionId && scene.questionId === previousScene.questionId) {
+      const previousTools = root.querySelector('.practice-question-more');
+      const nextTools = template.content.querySelector('.practice-question-more');
+      if (previousTools && nextTools) nextTools.open = previousTools.open;
+    }
     for (const selector of ['.local-header', '.question-nav', '.save-indicator', '.footer']) {
       const existing = root.querySelector(selector), fresh = template.content.querySelector(selector);
       if (!existing || !fresh) continue;

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
-import { chromium, browserOptions, baseURL, revealPracticeOptions } from './browser-helpers.mjs';
+import { chromium, browserOptions, baseURL, revealPracticeOptions, revealQuestionTools } from './browser-helpers.mjs';
 
 const browser=await chromium.launch(browserOptions), errors=[], report={};
 const stateOf=page=>page.evaluate(async()=> (await import('./storage.mjs')).readSavedState());
@@ -29,6 +29,7 @@ try {
   await page.goto(baseURL+'/#/practice?subject=calculus&chapter=s-6b82188494c1');
   await page.locator('[data-action="practice-one"]').first().click();
   await page.locator('.question-main[data-practice-id]').waitFor();
+  await revealQuestionTools(page);
   assert.match(await page.locator('.question-editorial').innerText(),/编辑标注/);
   await page.locator('[data-action="question-feedback"]').click();
   await page.locator('#feedback-kind').selectOption('formula');

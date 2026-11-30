@@ -30,3 +30,9 @@ export async function revealPreparationOptions(page) {
   await options.waitFor({ state: 'attached' });
   if (!await options.evaluate(el => el.open)) await options.locator(':scope > summary').click();
 }
+
+export async function revealQuestionTools(page) {
+  const tools = page.locator('.practice-question-more');
+  await tools.waitFor({ state: 'attached' });
+  if (!await tools.evaluate(el => el.open)) await tools.locator(':scope > summary').click();
+}

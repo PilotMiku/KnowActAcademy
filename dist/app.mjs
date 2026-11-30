@@ -11,7 +11,7 @@ import { createQualityPages } from './quality-pages.mjs';
 import { printableCollection } from './collection-export.mjs';
 import { normalizeRevisionPlan, revisionSchedule, dateNumber } from './revision-planner.mjs';
 import { revisionCalendarPage, revisionScopeHTML } from './revision-planner-view.mjs';
-import { learningCardsHTML, questionHintsHTML } from './question-learning.mjs';
+import { learningCardsHTML, questionHintsHTML, questionLearningCards } from './question-learning.mjs';
 import { METHOD_MIX_MODE, METHOD_MIX_TITLE, METHOD_MIX_TOPIC, methodMixCount, methodMixRound, methodMixFeedback, chapterMethodMixes, chapterMethodMixRound } from './method-mix.mjs';
 import { renderStudyLayout, reducedMotion, animateFeedback } from './study-motion.mjs';
 import { installQuestionGestures } from './question-gestures.mjs';
@@ -156,7 +156,6 @@ const names = {
   fill: "填空题",
   solution: "解答题",
 };
-const difficultyNames = { easy: "基础", medium: "进阶", hard: "挑战" };
 const DEFAULT_QUESTION_COUNT = 25;
 const sessionTransitions = new Set([
   "start-practice", "start-method-mix", "next-practice-section", "start-collection", "practice-one", "begin-preparation",
@@ -342,12 +341,18 @@ function practiceControls() {
   const query = route().query;
   return `<div class="practice-extra-controls"><div class="field"><label for="practice-status">练习范围</label><select id="practice-status" data-filter="status"><option value="">全部题目</option><option value="unseen" ${query.get("status") === "unseen" ? "selected" : ""}>只练未做题</option><option value="unmastered" ${query.get("status") === "unmastered" ? "selected" : ""}>只练未掌握题</option></select></div><div class="field"><label for="random-distribution">随机刷题顺序</label><select id="random-distribution" data-filter="distribution"><option value="random">全部题目打乱</option><option value="balanced" ${query.get("distribution") === "balanced" ? "selected" : ""}>按大章节交替刷题</option></select></div><div class="field"><label for="practice-difficulty">五星难度</label><select id="practice-difficulty" data-filter="difficulty"><option value="">全部难度</option>${Object.entries(starLabels).map(([id,label])=>`<option value="${id}" ${query.get('difficulty')===id?'selected':''}>${'★'.repeat(Number(id))}${'☆'.repeat(5-Number(id))} · ${label}</option>`).join('')}<option value="unrated" ${query.get('difficulty')==='unrated'?'selected':''}>待标注</option></select></div><div class="field"><label for="practice-concept">逐题知识点</label><input class="input" id="practice-concept" data-filter="concept" value="${attr(query.get('concept') || '')}" placeholder="例如：函数奇偶性"></div><p class="format-note">难度采用 1～5 星建议，个人标注优先于编辑标注与自动初评。自动初评按知识点、题型及可识别解题要点估计，尚未经实测校准，可在学习标注中调整。备考范围的题答对即掌握，可选择“其实不会做”改记错题，后续保留少量间隔抽测；其他范围按连续两次确定答对筛选。</p></div>`;
 }
+function questionDisplayControls() {
+  return button(`${icon("target", 15)} ${state.studySettings.focus ? "退出专注" : "专注模式"}`, "toggle-focus", `aria-pressed="${state.studySettings.focus}"`, "btn small") +
+    button("快捷键", "shortcut-help", "", "btn small") +
+    button(`${icon("settings", 15)} 学习显示设置`, "display-settings", "", "btn small");
+}
+function questionUncertainty(uncertain, locked) {
+  return button(uncertain ? "? 已标记拿不准" : "? 这题拿不准", "toggle-uncertain", `aria-pressed="${!!uncertain}" ${locked ? "disabled" : ""}`, "btn small uncertain-control");
+}
 function questionToolbar() {
-  const q = currentQuestion(), exam = currentExam(), p = state.practice;
+  const q = currentQuestion(), exam = currentExam();
   if (!q) return "";
-  const uncertain = exam ? exam.uncertainIds?.includes(q.id) : p?.responses[q.id]?.uncertain;
-  const locked = !isScorable(q) || !exam && p?.responses[q.id]?.graded;
-  return `<div class="question-toolbar">${button(`${icon("target", 15)} ${state.studySettings.focus ? "退出专注" : "专注模式"}`, "toggle-focus", `aria-pressed="${state.studySettings.focus}"`, "btn small")}${button("快捷键", "shortcut-help", "", "btn small")}${button(`${icon("settings", 15)} 学习显示设置`, "display-settings", "", "btn small")}${button(uncertain ? "? 已标记拿不准" : "? 这题拿不准", "toggle-uncertain", `aria-pressed="${!!uncertain}" ${locked ? "disabled" : ""}`, "btn small uncertain-control")}</div>`;
+  return `<div class="question-toolbar">${questionDisplayControls()}${questionUncertainty(exam?.uncertainIds?.includes(q.id), !isScorable(q))}</div>`;
 }
 let practiceOptionsOpen = false, practiceProgressOpen = false;
 function practicePage() {
@@ -606,16 +611,21 @@ function questionImageTools(q) {
   return /<img\b/i.test(q.stem + q.options.map(option => option.text).join(''))
     ? button(`${icon('search', 14)} 放大题图`, 'view-question-images', '', 'text-btn') : '';
 }
-function sourceInfo(q) {
-  const notice = isScorable(q) ? "" : '<p class="notice" role="note">此题原件缺损或答案待核实，仅供查阅，不计分、不计掌握度，也不安排复习。</p>';
+function questionNotice(q) {
+  return isScorable(q) ? "" : '<p class="notice" role="note">此题原件缺损或答案待核实，仅供查阅，不计分、不计掌握度，也不安排复习。</p>';
+}
+function questionKnowledgeButton(q) {
+  return questionLearningCards(q, bank, state).length ? button('知识卡片', 'question-learning', `data-id="${attr(q.id)}"`, 'text-btn') : '';
+}
+function questionDetails(q, extraTools = '') {
   const guide = questionGuidance(q, state.questionAnnotations);
   const supplement = supplementalAnalysis(q);
   const analysisNote = supplement?.status === 'verified' ? '原资料未附解析，已补充解题说明。'
     : supplement?.status === 'review' ? '已补充推导；原题或选项有疑点，本题仅供查阅。'
       : supplement?.status === 'partial' ? '已补充现存题干的推导；选项缺损，仍待核对。'
         : '原资料未提供可用解析，已列入题目质量清单。';
-  const extras = `${q.analysisMissing ? `<p class="format-note">${analysisNote}</p>` : ''}<div class="question-editorial">${difficultyBadge(q, state.questionAnnotations)}${guide.concepts.map(name => `<a class="pill" href="#/practice?concept=${encodeURIComponent(name)}">${esc(name)}</a>`).join('')}${currentExam()?.status !== 'active' && learningCardsHTML(q, bank, state) ? button('知识卡片', 'question-learning', `data-id="${attr(q.id)}"`, 'text-btn') : ''}${button('学习标注', 'question-annotation', `data-id="${attr(q.id)}"`, 'text-btn')}${questionImageTools(q)}${button(state.questionFeedback[q.id] ? '纠错记录' : '题目纠错', 'question-feedback', `data-id="${attr(q.id)}"`, 'text-btn')}</div>${currentExam()?.status !== "active" ? questionHintsHTML(q, state) : ""}`;
-  if (!q.source?.documentId) return notice + extras;
+  const extras = `${q.analysisMissing ? `<p class="format-note">${analysisNote}</p>` : ''}<div class="question-editorial">${difficultyBadge(q, state.questionAnnotations)}${guide.concepts.map(name => `<a class="pill" href="#/practice?concept=${encodeURIComponent(name)}">${esc(name)}</a>`).join('')}${extraTools}${button('学习标注', 'question-annotation', `data-id="${attr(q.id)}"`, 'text-btn')}${button(state.questionFeedback[q.id] ? '纠错记录' : '题目纠错', 'question-feedback', `data-id="${attr(q.id)}"`, 'text-btn')}</div>`;
+  if (!q.source?.documentId) return extras;
   let href = `./source-pdf/${encodeURIComponent(q.source.documentId)}.pdf#page=${Number(q.source.page) || 1}`;
   if (q.source.url) {
     try {
@@ -624,7 +634,21 @@ function sourceInfo(q) {
     } catch {}
   }
   const label = q.source.format === "html" ? "查看原始资料" : `查看原 PDF · 第 ${Number(q.source.page) || 1} 页`;
-  return notice + `<div class="source-info"><span>${esc(q.sourceLabel)}</span><a href="${attr(href)}" target="_blank" rel="noopener noreferrer">${label} ${icon("arrow", 12)}</a></div>` + extras;
+  return `<div class="source-info"><span>${esc(q.sourceLabel)}</span><a href="${attr(href)}" target="_blank" rel="noopener noreferrer">${label} ${icon("arrow", 12)}</a></div>` + extras;
+}
+function sourceInfo(q) {
+  const aids = currentExam()?.status !== 'active';
+  return questionNotice(q) + questionDetails(q, (aids ? questionKnowledgeButton(q) : '') + questionImageTools(q)) +
+    (aids ? questionHintsHTML(q, state) : '');
+}
+function practiceQuestionAids(q, response, mixed) {
+  return `<div class="practice-question-aids">
+    <div class="practice-question-tools">${isScorable(q) ? questionUncertainty(response.uncertain, response.graded) : ''}${mixed ? '' : questionKnowledgeButton(q)}${questionImageTools(q)}</div>
+    ${mixed ? '' : questionHintsHTML(q, state)}
+    <details class="practice-question-more"><summary>更多</summary>
+      ${mixed ? '' : questionDetails(q)}<div class="practice-question-tools">${questionDisplayControls()}</div>
+    </details>
+  </div>`;
 }
 function resultBox(q, r, { mode = "practice" } = {}) {
   const mixed = mode === METHOD_MIX_MODE;
@@ -658,7 +682,7 @@ function refreshGradedPractice(p, q) {
     if (submittedWithFocus) (app.querySelector('[data-action="self-grade"]') ?? app.querySelector('[data-action="next-question"]'))?.focus({ preventScroll: true });
     if (selfAssessmentFocused) (app.querySelector('[data-action="undo-preparation-incorrect"],[data-action="mark-preparation-incorrect"]') ?? app.querySelector('[data-action="next-question"]'))?.focus({ preventScroll: true });
     if (matchMedia('(max-width:600px)').matches)
-      label?.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'instant' : 'smooth' });
+      label?.closest('.result-summary')?.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'instant' : 'smooth' });
   });
 }
 function questionNavigation(p, exam = false) {
@@ -669,7 +693,7 @@ function questionNavigation(p, exam = false) {
     : practiceProgress(p, bank).completed;
   const total = exam ? p.questionIds.length : practiceProgress(p, bank).total;
   const navStart = Math.floor(p.index / 40) * 40;
-  return `<aside class="card question-nav"><div class="card-head"><h3>题目导航</h3><span class="muted" style="font-size:10px">${completed}/${total}</span></div><div class="progress-bar" data-progress-key="session-${attr(p.id)}" role="progressbar" aria-label="本组完成进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${total ? completed / total * 100 : 0}"><span style="width:${total ? completed / total * 100 : 0}%"></span></div><div class="question-index">${p.questionIds
+  return `<aside class="card question-nav" id="question-navigation" aria-labelledby="question-navigation-title"><div class="card-head"><h3 id="question-navigation-title" tabindex="-1">题目导航</h3><span class="muted" style="font-size:10px">${completed}/${total}</span></div>${exam ? '' : button('返回当前题', 'show-practice-question', 'aria-controls="practice-question-title"', 'text-btn return-to-question')}<div class="progress-bar" data-progress-key="session-${attr(p.id)}" role="progressbar" aria-label="本组完成进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${total ? completed / total * 100 : 0}"><span style="width:${total ? completed / total * 100 : 0}%"></span></div><div class="question-index">${p.questionIds
     .slice(navStart, navStart + 40)
     .map((id, localIndex) => {
       const i = navStart + localIndex;
@@ -707,7 +731,39 @@ function practiceSession() {
     graded: false,
   };
   const mixed = p.mode === METHOD_MIX_MODE;
-  return `${head(mixed ? METHOD_MIX_TITLE : p.mode === "similar" ? "同类新题" : p.mode === "spaced" ? "到期复习" : p.mode === "prepare-diagnostic" ? "备考测评" : p.mode === "prepare-training" ? `加权训练 · 第 ${p.round} 组` : p.mode === "random" ? "随机练习" : p.mode === "review" ? "错题回顾" : p.mode === "favorites" ? "收藏练习" : "章节练习", mixed ? `${esc(subject(q.subjectId)?.name)} · ${esc(chapter({ ...q, chapterId: JSON.parse(rootChapter(bank, q))[1] }))}` : `${esc(subject(q.subjectId)?.name ?? "")} · ${esc(chapter(q))}`, button(`${icon("back", 13)} 选择练习`, "exit-practice", "", "btn") + (state.suspendedPractice ? button("返回原练习", "resume-suspended-practice", "", "btn") : ""))}${isPreparationPractice(p) ? preparationStatus(true) : ""}${questionToolbar()}<div class="question-layout"><section class="card question-main" data-source-format="${attr(q.source?.format || 'native')}" data-practice-id="${attr(p.id)}" data-question-id="${attr(q.id)}"><div class="question-top"><div class="flex"><span class="pill green">${names[q.type]}</span><span class="pill">${q.source ? "原题" : difficultyNames[q.difficulty]}</span></div>${favoriteButton(q.id, state.favorites.includes(q.id))}</div>${isPreparationPractice(p) ? preparationQuestionStatus(q.id) : ""}<p class="eyebrow">QUESTION ${String(p.index + 1).padStart(2, "0")} <span class="muted">/ ${p.questionIds.length}</span></p>${mixed ? `<p class="method-mix-prompt">先判断本题考查什么，再选方法作答。 ${questionImageTools(q)}</p>` : sourceInfo(q)}<div class="question-title rich" data-rich="${attr(q.stem)}"></div>${q.source ? `<p class="pdf-reading-note">${q.source.format === "html" ? "补充题已优化文字与公式排版；可调整字号，长公式可左右滑动，原图可放大查看" : "长公式可左右滑动查看"}</p>` : ""}${answerInput(q, r.answer, r.graded || !isScorable(q))}${r.graded ? resultBox(q, r, { mode: p.mode }) : ""}${questionNotesHTML(q.id, state, { esc, attr })}<div class="question-actions glass-surface">${button(`${icon("back", 13)} 上一题`, "navigate-question", `data-index="${p.index - 1}" ${p.index === 0 ? "disabled" : ""}`, "btn")}<span class="grow"></span>${!r.graded ? button(!isScorable(q) ? "查看参考（不计分）" : q.type === "solution" ? "查看参考答案" : "确认答案", "submit-answer", "", "btn primary") : ""}${button(`${p.index === p.questionIds.length - 1 ? "完成本组" : "下一题"} ${icon("arrow", 13)}`, "next-question", "", "btn " + (r.graded ? "primary" : ""))}</div></section>${questionNavigation(p)}</div><p class="shortcut-hint">${q.type === "fill" ? "填空题按题库答案及可接受答案匹配；等价数学表达式请以原题配置为准。" : "先思考，再确认。答题记录只保存在当前浏览器。"}</p>`;
+  const title = mixed ? METHOD_MIX_TITLE : p.mode === "prepare-training" ? `加权训练 · 第 ${p.round} 组` : ({
+    similar: "同类新题", spaced: "到期复习", "prepare-diagnostic": "备考测评", random: "随机练习",
+    review: "错题回顾", favorites: "收藏练习",
+  })[p.mode] ?? "章节练习";
+  const scopeChapter = mixed ? chapter({ ...q, chapterId: JSON.parse(rootChapter(bank, q))[1] }) : chapter(q);
+  const preparing = isPreparationPractice(p);
+  const lastQuestion = p.index === p.questionIds.length - 1;
+  const nextLabel = lastQuestion ? "完成本组" : r.graded ? "下一题" : "跳过";
+  const submitLabel = !isScorable(q) ? "查看参考（不计分）" : q.type === "solution" ? "查看参考答案" : "确认答案";
+  return `<header class="page-head practice-session-heading">
+    <div><h1>${title}</h1><p class="subtitle">${esc(subject(q.subjectId)?.name)} · ${esc(scopeChapter)}</p></div>
+    <div class="practice-session-links">${button(`${icon("back", 13)} 选择练习`, "exit-practice")}${state.suspendedPractice ? button("返回原练习", "resume-suspended-practice") : ""}</div>
+  </header>${preparing ? preparationStatus(true) : ""}
+  <div class="question-layout practice-question-layout">
+    <section class="card question-main practice-question" data-source-format="${attr(q.source?.format || 'native')}" data-practice-id="${attr(p.id)}" data-question-id="${attr(q.id)}">
+      <div class="question-top">
+        <div class="practice-question-meta">${button(`第 ${p.index + 1} / ${p.questionIds.length} 题 ${icon('chevron', 12)}`, 'show-question-navigation', 'aria-controls="question-navigation"', 'text-btn practice-question-position')}<span class="pill green">${names[q.type]}</span></div>
+        ${favoriteButton(q.id, state.favorites.includes(q.id))}
+      </div>
+      ${questionNotice(q)}${mixed ? '<p class="method-mix-prompt">先判断本题考查什么，再选方法作答。</p>' : ''}
+      <div id="practice-question-title" class="question-title rich" tabindex="-1" data-rich="${attr(q.stem)}"></div>
+      ${answerInput(q, r.answer, r.graded || !isScorable(q))}
+      ${r.graded ? resultBox(q, r, { mode: p.mode }) : ""}
+      ${preparing ? preparationQuestionStatus(q.id) : ""}
+      ${practiceQuestionAids(q, r, mixed)}
+      ${questionNotesHTML(q.id, state, { esc, attr })}
+      <div class="question-actions glass-surface">
+        ${button(`${icon("back", 13)} 上一题`, "navigate-question", `data-index="${p.index - 1}" ${p.index === 0 ? "disabled" : ""}`, "btn")}
+        <span class="grow"></span>${!r.graded ? button(submitLabel, "submit-answer", "", "btn primary") : ""}
+        ${button(`<span data-next-label>${nextLabel}</span> ${icon("arrow", 13)}`, "next-question", "", r.graded ? "btn primary" : "btn")}
+      </div>
+    </section>${questionNavigation(p)}
+  </div>${q.type === "fill" ? '<p class="shortcut-hint">填空题按题库答案及可接受答案匹配；等价数学表达式请以原题配置为准。</p>' : ''}`;
 }
 function requireBundledBank() {
   if (bank.managedBundle === false || !bank.revision?.startsWith("pdf-"))
@@ -1231,6 +1287,13 @@ async function handleAction(action, el) {
       break;
     }
     case 'close-learning': closeLearningPanel(); break;
+    case 'show-question-navigation':
+    case 'show-practice-question': {
+      const target = app.querySelector(action === 'show-question-navigation' ? '#question-navigation-title' : '#practice-question-title');
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'instant' : 'smooth' });
+      break;
+    }
     case 'next-pending-question': {
       const exam = currentExam(), session = exam ?? state.practice;
       if (!session) break;

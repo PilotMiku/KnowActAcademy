@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import { webkit } from 'playwright';
-import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { chromium, browserOptions, baseURL, revealQuestionTools } from './browser-helpers.mjs';
+
+const practiceSwipeTarget = '.practice-question .question-top .pill';
 
 async function ready(page, index) {
   await page.waitForFunction(index => {
@@ -16,7 +18,9 @@ async function swipe(page, name, selector, dx, dy = 0, {cancel = false, edge = f
   const target = page.locator(selector).first();
   await target.evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
   const box = await target.boundingBox(), width = page.viewportSize().width;
-  const x = edge ? 20 : dx < 0 ? width - 70 : 70, y = box.y + box.height / 2;
+  const startX = dx < 0 ? width - 70 : 70;
+  const x = edge ? 20 : Math.max(box.x + 2, Math.min(startX, box.x + box.width - 2));
+  const y = box.y + box.height / 2;
   const before = await page.evaluate(() => scrollY);
   if (name === 'chromium') {
     const client = await page.context().newCDPSession(page);
@@ -142,23 +146,23 @@ for (const [name, engine, options] of engines) {
       await page.setViewportSize({width,height});
       await page.locator('.index-btn[data-index="0"]').evaluate(el => el.click());
       await ready(page, 0);
-      const beforeSwipe = await swipe(page, name, '.question-main > .eyebrow', -150);
+      const beforeSwipe = await swipe(page, name, practiceSwipeTarget, -150);
       await ready(page, 1);
       assert.ok(Math.abs(await page.evaluate(() => scrollY) - beforeSwipe) < 3, 'swipe preserves reading position');
-      await swipe(page, name, '.question-main > .eyebrow', 150);
+      await swipe(page, name, practiceSwipeTarget, 150);
       await ready(page, 0);
-      await swipe(page, name, '.question-main > .eyebrow', 150);
+      await swipe(page, name, practiceSwipeTarget, 150);
       await unchanged(page, 0);
-      await swipe(page, name, '.question-main > .eyebrow', -30);
+      await swipe(page, name, practiceSwipeTarget, -30);
       await unchanged(page, 0);
-      const beforeVertical = await swipe(page, name, '.question-main > .eyebrow', -15, -120);
+      const beforeVertical = await swipe(page, name, practiceSwipeTarget, -15, -120);
       await unchanged(page, 0);
       if (name === 'chromium') assert.ok(await page.evaluate(() => scrollY) > beforeVertical + 30, 'vertical touch still scrolls the page');
-      await swipe(page, name, '.question-main > .eyebrow', -150, 0, {cancel:true});
+      await swipe(page, name, practiceSwipeTarget, -150, 0, {cancel:true});
       await unchanged(page, 0);
-      await swipe(page, name, '.question-main > .eyebrow', -100, 0, {multi:true});
+      await swipe(page, name, practiceSwipeTarget, -100, 0, {multi:true});
       await unchanged(page, 0);
-      await swipe(page, name, '.question-main > .eyebrow', 100, 0, {edge:true});
+      await swipe(page, name, practiceSwipeTarget, 100, 0, {edge:true});
       await unchanged(page, 0);
       await swipe(page, name, '.option', -150);
       await ready(page, 1);
@@ -167,9 +171,9 @@ for (const [name, engine, options] of engines) {
       assert.equal(await page.locator('#dialog').evaluate(el => el.open), false);
       await page.locator('.option').first().tap();
       await page.locator('.option.selected').waitFor();
-      await swipe(page, name, '.question-main > .eyebrow', 150);
+      await swipe(page, name, practiceSwipeTarget, 150);
       await ready(page, 0);
-      await swipe(page, name, '.question-main > .eyebrow', -150);
+      await swipe(page, name, practiceSwipeTarget, -150);
       await ready(page, 1);
       assert.equal(await page.locator('.option.selected').count(), 1, 'normal taps and saved answers still work');
 
@@ -188,16 +192,17 @@ for (const [name, engine, options] of engines) {
       await swipe(page, name, '[data-question-note]', -150);
       await unchanged(page, 1);
       await page.locator('[data-question-note]').blur();
-      await page.locator('[data-action="shortcut-help"]').evaluate(el => el.click());
-      await swipe(page, name, '.question-main > .eyebrow', -150);
+      await revealQuestionTools(page);
+      await page.locator('[data-action="shortcut-help"]').click();
+      await swipe(page, name, practiceSwipeTarget, -150);
       await unchanged(page, 1);
       await page.locator('#dialog [data-action="close-dialog"]').first().tap();
 
       await page.locator('.index-btn[data-index="39"]').evaluate(el => el.click());
       await ready(page, 39);
-      await swipe(page, name, '.question-main > .eyebrow', -150);
+      await swipe(page, name, practiceSwipeTarget, -150);
       await ready(page, 40);
-      await swipe(page, name, '.question-main > .eyebrow', 150);
+      await swipe(page, name, practiceSwipeTarget, 150);
       await ready(page, 39);
       await page.locator('.nav-pages [data-index="40"]').evaluate(el => el.click());
       await ready(page, 40);
@@ -205,10 +210,10 @@ for (const [name, engine, options] of engines) {
       await ready(page, 80);
       await page.locator('.index-btn[data-index="84"]').evaluate(el => el.click());
       await ready(page, 84);
-      await swipe(page, name, '.question-main > .eyebrow', -150);
+      await swipe(page, name, practiceSwipeTarget, -150);
       await unchanged(page, 84);
       assert.equal(await page.locator('#dialog').evaluate(el => el.open), false, 'swiping past the end must not finish the session');
-      await swipe(page, name, '.question-main > .eyebrow', 150);
+      await swipe(page, name, practiceSwipeTarget, 150);
       await ready(page, 83);
       await page.reload();
       await ready(page, 83);

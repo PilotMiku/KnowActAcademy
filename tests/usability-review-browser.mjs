@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
-import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { chromium, browserOptions, baseURL, revealQuestionTools } from './browser-helpers.mjs';
 import { fixture } from './fixture.mjs';
 
 async function current(page, index) {
@@ -22,6 +22,7 @@ try {
   await page.locator('.question-main').waitFor();
   await page.locator('[data-action="question-learning"]').click();
   await page.locator('#learning-panel').waitFor({state:'visible'});
+  await revealQuestionTools(page);
   await page.locator('[data-action="shortcut-help"]').click();
   await page.keyboard.press('Escape');
   report.escapeClosesTopDialog = await page.locator('#dialog').evaluate(el => !el.open);

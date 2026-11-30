@@ -1,12 +1,58 @@
 import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
-import { chromium, browserOptions, baseURL, revealPracticeOptions } from './browser-helpers.mjs';
+import { chromium, browserOptions, baseURL, revealPracticeOptions, revealQuestionTools } from './browser-helpers.mjs';
 import { filterQuestions } from '../dist/core.mjs';
 
-const browser = await chromium.launch(browserOptions), errors = [], report = [];
+const browser = await chromium.launch(browserOptions), errors = [], report = [], answerScreens = [];
 try {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   page.on('pageerror', error => errors.push(error.message));
+  const answerPage = await browser.newPage({ reducedMotion: 'reduce', isMobile: true, hasTouch: true, viewport: { width: 320, height: 568 } });
+  answerPage.on('pageerror', error => errors.push(error.message));
+  await answerPage.goto(baseURL + '/#/practice');
+  await answerPage.getByRole('button', { name: '顺序练习', exact: true }).click();
+  await answerPage.locator('.practice-question .katex').first().waitFor();
+  for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }]) {
+    await answerPage.setViewportSize(viewport);
+    for (const colorScheme of ['light', 'dark']) {
+      await answerPage.emulateMedia({ colorScheme });
+      await answerPage.waitForFunction(theme => document.documentElement.dataset.theme === theme, colorScheme);
+      const layout = await answerPage.evaluate(() => {
+        const stem = document.querySelector('.practice-question .question-title').getBoundingClientRect();
+        const dock = document.querySelector('.question-actions').getBoundingClientRect();
+        const shown = [...document.querySelectorAll('.practice-question .option')].filter(option => option.getBoundingClientRect().bottom <= dock.top);
+        return { stemTop: Math.round(stem.top), stemBottom: Math.round(stem.bottom), dockTop: Math.round(dock.top),
+          dockBottom: Math.round(dock.bottom), optionsInView: shown.length, overflow: document.documentElement.scrollWidth > innerWidth };
+      });
+      assert.ok(layout.stemTop >= 0 && layout.stemBottom <= layout.dockTop && layout.dockBottom <= viewport.height && !layout.overflow, JSON.stringify(layout));
+      assert.ok(layout.optionsInView >= (viewport.width === 320 ? 1 : 4), JSON.stringify({ viewport, layout }));
+      assert.equal(await answerPage.getByRole('button', { name: '确认答案', exact: true }).isVisible(), true);
+      answerScreens.push({ viewport, colorScheme, ...layout });
+      await answerPage.screenshot({ path: `artifacts/question-first-screen-${viewport.width}-${colorScheme}.png` });
+    }
+  }
+  await answerPage.locator('[data-action="show-question-navigation"]').click();
+  assert.equal(await answerPage.locator('#question-navigation-title').evaluate(el => el === document.activeElement), true);
+  await answerPage.getByRole('button', { name: '返回当前题' }).click();
+  assert.equal(await answerPage.locator('#practice-question-title').evaluate(el => el === document.activeElement), true);
+  const contentSource = answerPage.locator('.practice-question-more .source-info a');
+  assert.equal(await contentSource.isHidden(), true);
+  await revealQuestionTools(answerPage);
+  assert.equal(await contentSource.isVisible(), true);
+  await answerPage.locator('.practice-question-more > summary').click();
+  await answerPage.getByRole('button', { name: '跳过', exact: true }).waitFor();
+  await answerPage.locator('.practice-question .option[data-value="A"]').click();
+  await answerPage.getByRole('button', { name: '确认答案', exact: true }).click();
+  await answerPage.locator('.result-summary .answer-line').filter({ hasText: '参考答案：B' }).waitFor();
+  await answerPage.waitForFunction(() => {
+    const feedback = document.querySelector('.result-summary').getBoundingClientRect();
+    const dock = document.querySelector('.question-actions').getBoundingClientRect();
+    return feedback.top >= 60 && feedback.bottom <= dock.top;
+  });
+  assert.equal(await answerPage.getByRole('button', { name: '确认答案', exact: true }).count(), 0);
+  await answerPage.getByRole('button', { name: '下一题', exact: true }).click();
+  await answerPage.getByRole('button', { name: /^第 2 \/ \d+ 题$/ }).waitFor();
+  await answerPage.close();
   for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 568 }, { width: 1440, height: 1000 }]) {
     await page.setViewportSize(viewport);
     await page.goto(baseURL + '/#/practice');
@@ -159,6 +205,6 @@ try {
   await page.locator('.page-head .subtitle').filter({ hasText: /线性代数.*行列式/ }).waitFor();
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   assert.deepEqual(errors, []);
-  await writeFile('artifacts/practice-layout-report.json', JSON.stringify({ screens: report, filterPersistence: true, randomAllAndResume: true, mixedChaptersAndRepeat: true, integralMethodMix: true, emptyScope: true, pageErrors: errors }, null, 2));
+  await writeFile('artifacts/practice-layout-report.json', JSON.stringify({ screens: report, answerScreens, filterPersistence: true, randomAllAndResume: true, mixedChaptersAndRepeat: true, integralMethodMix: true, emptyScope: true, pageErrors: errors }, null, 2));
   console.log('Practice layout passed:', JSON.stringify(report));
 } finally { await browser.close(); }

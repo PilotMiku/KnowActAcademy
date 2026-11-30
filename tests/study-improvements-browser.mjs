@@ -1,4 +1,4 @@
-import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { chromium, browserOptions, baseURL, revealQuestionTools } from './browser-helpers.mjs';
 import assert from 'node:assert/strict';
 import { emptyState, normalizeBank, BACKUP_FORMAT } from '../dist/core.mjs';
 import { fixture } from './fixture.mjs';
@@ -36,9 +36,10 @@ try {
   assert.equal(await page.locator('#prepare-round-policy').inputValue(),'adaptive');
   await page.locator('[data-action="begin-preparation"]').click();
   await page.locator('.question-main').waitFor();
+  await revealQuestionTools(page);
   await page.locator('[data-action="toggle-focus"]').click();
   assert.equal(await page.locator('.page-head').isVisible(),false);
-  await page.locator('.question-toolbar [data-action="display-settings"]').click();
+  await page.locator('.practice-question-more [data-action="display-settings"]').click();
   await page.locator('#display-font').selectOption('larger');
   await page.locator('#display-spacing').selectOption('relaxed');
   await page.locator('#display-theme').selectOption('system');
@@ -88,6 +89,7 @@ try {
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.screenshot({path:'artifacts/improved-study-mobile.png',fullPage:false,animations:'disabled'});
   // Return through the header: focus mode must remain escapable.
+  await revealQuestionTools(page);
   await page.locator('[data-action="toggle-focus"]').click();
   await page.goto(`${baseURL}/#/practice?status=unseen`);
   await page.locator('[data-action="start-practice"]').first().waitFor();
