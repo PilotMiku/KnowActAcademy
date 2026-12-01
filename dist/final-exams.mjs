@@ -4,7 +4,7 @@ import { fetchJSON } from './resources.mjs';
 export const FINAL_EXAMS_URL = '#/final-exams';
 const subjects = { calculus: '高等数学（上）', linear: '线性代数' };
 const terms = { fall: '秋季', spring: '春季' };
-const parts = { paper: '试卷', answers: '参考答案', combined: '题答合订' };
+const parts = { paper: '试卷', answers: '参考答案', solutions: '自编参考答案', combined: '题答合订' };
 
 export const finalExamsLink = () => `<a class="btn" href="${FINAL_EXAMS_URL}">${icon('book', 15)} 历年期末真题</a>`;
 
@@ -52,7 +52,8 @@ function directory(data, query) {
       <ul class="final-exam-list">
         ${papers.map(paper => {
           const section = entryPart(paper);
-          const status = paper.parts.combined ? '题答合订' : paper.parts.answers ? '有参考答案' : '暂无参考答案';
+          const status = paper.parts.combined ? '题答合订' : paper.parts.solutions ? '有自编参考答案'
+            : paper.parts.answers ? '有参考答案' : '暂无参考答案';
           return `<li><div><a href="${attr(paperURL(paper, section))}">${esc(paperTitle(paper))}</a><p class="muted">${status}</p></div>
             <a class="btn small" href="${attr(paperURL(paper, section))}" aria-label="${attr(paperTitle(paper) + ' · ' + parts[section])}">${section === 'paper' ? '查看试卷' : '查看合订卷'}</a></li>`;
         }).join('')}
@@ -61,12 +62,24 @@ function directory(data, query) {
 }
 
 function renderLine(line) {
-  return line.map(([kind, text, scan]) => {
-    if (kind === 't') return esc(text);
-    if (kind === 'u') return `<img class="final-exam-formula-scan" src="data:image/webp;base64,${attr(scan)}" alt="公式原图，转写待核" title="公式原图，转写待核" loading="lazy">`;
-    const formula = line.length === 1 ? `\\[${esc(text)}\\]` : `\\(${esc(text)}\\)`;
-    return kind === 'r' ? `<span class="final-exam-uncertain" title="公式识别存疑，可对照原扫描">${formula}</span>` : formula;
-  }).join(' ');
+  const standalone = line.length === 1 && line[0][0] !== 't';
+  const position = line[0][0] === 't' ? line[0][1].trimStart() : '';
+  const rowClass = standalone ? ' final-exam-equation'
+    : /^[一二三四五六七八九十]+[、.．]/u.test(position) ? ' final-exam-section'
+    : /^(?:\d{1,2}[、.．](?!\d)|[（(]\d{1,2}[）)])/u.test(position) ? ' final-exam-item' : '';
+  const content = line.map(([kind, text, scan], index) => {
+    const previous = line[index - 1];
+    if (kind === 't') {
+      const space = previous?.[0] === 't' && /[a-z0-9]$/i.test(previous[1]) && /^[a-z0-9]/i.test(text) ? ' ' : '';
+      return space + esc(text);
+    }
+    if (kind === 'u') return `<span class="final-exam-formula"><img class="final-exam-formula-scan" src="data:image/webp;base64,${attr(scan)}" alt="公式原图，转写待核" loading="lazy"></span>`;
+    const formula = standalone ? `\\[${esc(text)}\\]` : `\\(${esc(text)}\\)`;
+    const uncertain = kind === 'r' ? ' final-exam-uncertain' : '';
+    const title = kind === 'r' ? ' title="公式识别存疑，可对照扫描"' : '';
+    return `<span class="final-exam-formula${uncertain}"${title}>${formula}</span>`;
+  }).join('');
+  return `<p class="final-exam-line${rowClass}">${content}</p>`;
 }
 
 function renderPageText(page) {
@@ -78,7 +91,7 @@ function renderPageText(page) {
     return line.length === 1 ? `$$${text}$$` : `$${text}$`;
   }).join(' ')).join('\n')).join('\n\n');
   return `${page.columns.filter(column => column.length).map(column =>
-    `<div class="final-exam-transcript rich">${column.map(line => `<p>${renderLine(line)}</p>`).join('')}</div>`).join('')}
+    `<div class="final-exam-transcript rich">${column.filter(line => line.length).map(renderLine).join('')}</div>`).join('')}
     <details class="final-exam-latex"><summary>文字与 LaTeX 源码</summary><pre>${esc(markdown)}</pre></details>`;
 }
 
@@ -89,31 +102,36 @@ function paperView(paper, body, query) {
   const requestedPage = Number(query.get('page'));
   const index = Number.isSafeInteger(requestedPage) ? Math.min(pages.length, Math.max(requestedPage, 1)) : 1;
   const page = pages[index - 1];
-  const scan = query.get('mode') === 'scan';
+  const solved = kind === 'solutions';
+  const scan = !solved && query.get('mode') === 'scan';
   const scanURL = `./final-exam-source/${page.source}/${page.number}.webp`;
   const pdfURL = `./final-exam-source/${page.source}.pdf#page=${page.number}`;
   const sourceIncludesAnswers = kind === 'paper' && body.parts.answers?.some(item => item.source === page.source);
-  const prevNext = () => `<nav class="final-exam-pages" aria-label="试卷翻页">
+  const prevNext = () => pages.length > 1 ? `<nav class="final-exam-pages" aria-label="${solved ? '答案翻页' : '试卷翻页'}">
     ${index > 1 ? `<a class="btn" href="${attr(paperURL(paper, kind, index - 1, scan ? 'scan' : ''))}">上一页</a>` : ''}
     <span>第 ${index} / ${pages.length} 页</span>
     ${index < pages.length ? `<a class="btn" href="${attr(paperURL(paper, kind, index + 1, scan ? 'scan' : ''))}">下一页</a>` : ''}
-  </nav>`;
+  </nav>` : '';
+  const tabURL = key => {
+    const samePart = kind === key || solved && key === 'paper' || kind === 'paper' && key === 'solutions';
+    return paperURL(paper, key, samePart ? index : 1, scan && key !== 'solutions' ? 'scan' : '');
+  };
   return `${head(esc(paperTitle(paper)), '', `<a class="btn" href="${attr(directoryURL(paper.subject))}">返回真题目录</a>`)}
-    <section class="card final-exam-paper">
+    <section class="card final-exam-paper${solved ? ' final-exam-solution' : ''}">
       <div class="final-exam-tools">
         <nav class="final-exam-links" aria-label="试卷和答案">${Object.entries(parts).filter(([key]) => body.parts[key]).map(([key, title]) =>
-    `<a class="btn small ${key === kind ? 'primary' : ''}" href="${attr(paperURL(paper, key, 1, scan ? 'scan' : ''))}" ${key === kind ? 'aria-current="page"' : ''}>${title}</a>`).join('')}</nav>
+    `<a class="btn small ${key === kind ? 'primary' : ''}" href="${attr(tabURL(key))}" ${key === kind ? 'aria-current="page"' : ''}>${title}</a>`).join('')}</nav>
         <nav class="final-exam-links" aria-label="查看方式">
-          <a class="btn small ${scan ? '' : 'primary'}" href="${attr(paperURL(paper, kind, index))}" ${scan ? '' : 'aria-current="page"'}>转写稿</a>
-          <a class="btn small ${scan ? 'primary' : ''}" href="${attr(paperURL(paper, kind, index, 'scan'))}" ${scan ? 'aria-current="page"' : ''}>本页原扫描</a>
-          <a class="btn small" href="${attr(pdfURL)}" target="_blank" rel="noopener">${sourceIncludesAnswers ? '原 PDF（含答案）' : '原 PDF'}</a>
+          ${solved ? '' : `<a class="btn small ${scan ? '' : 'primary'}" href="${attr(paperURL(paper, kind, index))}" ${scan ? '' : 'aria-current="page"'}>转写稿</a>
+          <a class="btn small ${scan ? 'primary' : ''}" href="${attr(paperURL(paper, kind, index, 'scan'))}" ${scan ? 'aria-current="page"' : ''}>本页扫描</a>`}
+          <a class="btn small" href="${attr(pdfURL)}" target="_blank" rel="noopener">${solved ? '对应原卷 PDF' : sourceIncludesAnswers ? '原 PDF（含答案）' : '原 PDF'}</a>
         </nav>
       </div>
-      ${kind === 'combined' ? '<p class="format-note">这份原卷包含参考答案，可能与题目同页。</p>' : kind === 'paper' && !body.parts.answers ? '<p class="format-note">暂无参考答案。</p>' : ''}
-      ${scan ? '' : page.reviewed ? '<p class="format-note">本页题面已对照原扫描校对。</p>' : '<p class="format-note">OCR 转写稿待逐题校对。带点线的公式存疑，无法排版处保留原图。</p>'}
+      ${kind === 'combined' ? '<p class="format-note">这份原卷包含参考答案，可能与题目同页。</p>' : kind === 'paper' && !body.parts.answers && !body.parts.solutions ? '<p class="format-note">暂无参考答案。</p>' : ''}
+      ${solved ? '<p class="format-note">本站自编解答，页码和题号对应原卷。</p>' : scan ? '' : page.reviewed ? '<p class="format-note">本页题面已对照原扫描校对。</p>' : '<p class="format-note">OCR 转写稿待逐题校对。带点线的公式存疑，无法排版处保留原图。</p>'}
       ${prevNext()}
       ${scan ? `<a href="${attr(scanURL)}" class="final-exam-scan" target="_blank" rel="noopener"><img src="${attr(scanURL)}" alt="${attr(paperTitle(paper) + ' · 原 PDF 第 ' + page.number + ' 页')}"></a>` : renderPageText(page)}
-      ${pages.length > 1 ? prevNext() : ''}
+      ${prevNext()}
     </section>`;
 }
 

@@ -17,6 +17,7 @@ SOURCE = ROOT / 'question-bank/期末考试'
 # The printed cover sometimes supplies labels omitted by the filename.
 COVER_LABELS = {
     'calculus-2023-2024': {'term': 'fall', 'version': 'B'},
+    'calculus-2024-2025-a': {'term': 'fall'},
     'linear-2019-2020-fall': {'version': 'A'},
     'linear-2022-2023-fall': {'version': 'A'},
     'linear-2022-2023-spring': {'version': 'B'},
@@ -27,9 +28,13 @@ SEPARATE_KEYS = {
     'linear-2019-2020-fall': 2,
 }
 REVIEWED_PAGES = {
-    'af2075d0abb146ae5c18bbe1f74a11838bb220e119ad388718354786a10d3ce6': 'calculus-2024-2025-b',
-    '617d48ac2814fca9879ee453dfe9ec8d6586d366d0ab91ed08b842aada5eea10': 'calculus-2023-2024',
-    '2e56d25d95817db89d9806d52f5c7f0bda6a4029ebcea61cd0829a4fc4c242a8': 'linear-2022-2023-fall',
+    'af2075d0abb146ae5c18bbe1f74a11838bb220e119ad388718354786a10d3ce6': ('calculus-2024-2025-b',),
+    '617d48ac2814fca9879ee453dfe9ec8d6586d366d0ab91ed08b842aada5eea10': ('calculus-2023-2024',),
+    '2e56d25d95817db89d9806d52f5c7f0bda6a4029ebcea61cd0829a4fc4c242a8': ('linear-2022-2023-fall',),
+    '6cb44b9c6157be6a015d160311c8e7d46552f3870e9d6810a3f1823eb598c694':
+        tuple(f'calculus-2024-2025-a-{page}' for page in range(1, 4)),
+    'ca28799df97de5d5d14fc2e40c09b1e1c255bc488fc771899b1f7c07ffd967e5':
+        tuple(f'linear-2025-2026-fall-{page}' for page in range(1, 3)),
 }
 
 
@@ -70,25 +75,33 @@ def page_roles(paper, source, role):
     return [(role, i) for i in range(1, count + 1)]
 
 
-def reviewed_columns():
-    directory = Path(__file__).with_name('final-exam-reviewed')
-    return {digest: [[[['m' if i % 2 else 't', token] for i, token in enumerate(line.split('$')) if token]
-                      for line in (directory / (paper + '.md')).read_text().splitlines() if line]]
-            for digest, paper in REVIEWED_PAGES.items()}
+def read_columns(path):
+    lines = []
+    for number, line in enumerate(path.read_text().splitlines(), 1):
+        if not line.strip():
+            continue
+        tokens = line.split('$')
+        if len(tokens) % 2 == 0 or not all(tokens[1::2]):
+            raise ValueError(f'公式分隔符错误：{path.name}:{number}')
+        lines.append([['m' if index % 2 else 't', token]
+                      for index, token in enumerate(tokens) if token])
+    if not lines:
+        raise ValueError('转写内容为空：' + path.name)
+    return [lines]
 
 
 def read_formulas(reviewed):
-
     formulas = {row['id']: row for row in map(json.loads, (CACHE / 'formulas.jsonl').read_text().splitlines())}
-    reviewed_math = {text for page in reviewed.values() for column in page for line in column
+    reviewed_math = {text for page in reviewed for column in page for line in column
                      for mode, text in line if mode == 'm'}
     normal = sorted(reviewed_math | {row['text'] for row in formulas.values() if row['text'] and not row['truncated']})
     render = subprocess.run(
         ['node', str(ROOT / 'experiments/pdf-documents/check_latex.cjs')],
         input=json.dumps(normal, ensure_ascii=False), capture_output=True, text=True, check=True)
     errors = json.loads(render.stdout)
-    if any(errors[text] for text in reviewed_math):
-        raise ValueError('已人工核对的公式存在 LaTeX 语法错误')
+    for text in sorted(reviewed_math):
+        if errors[text]:
+            raise ValueError(f'人工编写的公式存在 LaTeX 语法错误：{text}，{errors[text]}')
     return formulas, errors
 
 
@@ -100,10 +113,28 @@ def original_formula(identity):
     return b64encode(output.getvalue()).decode('ascii')
 
 
+# These repeated OCR blocks come from the publisher's overprint and promos.
+MARK_FRAGMENTS = {
+    'NEU', 'VEU', '台帮', '台邦', '助', '合集最后新加', '《无穷级数》',
+    '第1~6章', '第7章线性空间与线性变换',
+}
+MARK_TEXT = re.compile(
+    r'《?东大(?:高数|线代)速成课》?|[5５]小时速通(?:高数|线代)|'
+    r'获取更多(?:高数|线代)资料|东大学习互助平台|公众号[:：]?NEU学习帮|'
+    r'QQ(?:群)?[:：]?780307222|(?:B站|抖音)[:：]?翰林苑长'
+)
+
+
+def clean_text(text):
+    text = MARK_TEXT.sub('', text).strip()
+    return '' if text in MARK_FRAGMENTS else text
+
+
 def convert_columns(record, formulas, errors):
     def convert(token):
         if token['kind'] == 'text':
-            return ['t', token['text']]
+            text = clean_text(token['text'])
+            return ['t', text] if text else None
         result = formulas[token['id']]
         text = result['text']
         if not text or result['truncated'] or errors.get(text) or '$' in text or re.search(r'\\(?:\)|\])', text):
@@ -111,13 +142,32 @@ def convert_columns(record, formulas, errors):
         if result['confidence'] < .82 or result['minimumTokenConfidence'] < .35:
             return ['r', text]
         return ['m', text]
-    return [[[convert(token) for token in line] for line in col] for col in record['columns']]
+    columns = []
+    for column in record['columns']:
+        lines = []
+        for line in column:
+            tokens = [result for token in line if (result := convert(token)) is not None]
+            if tokens:
+                lines.append(tokens)
+        if lines:
+            columns.append(lines)
+    return columns
 
 
 def main():
     sources, catalog, bodies = [], {}, {}
-    reviewed = reviewed_columns()
-    formulas, errors = read_formulas(reviewed)
+    review_dir = Path(__file__).with_name('final-exam-reviewed')
+    reviewed = {(digest, number): read_columns(review_dir / f'{name}.md')
+                for digest, names in REVIEWED_PAGES.items() for number, name in enumerate(names, 1)}
+    solution_dir = Path(__file__).with_name('final-exam-solutions')
+    solutions = {}
+    for path in sorted(solution_dir.glob('*.md')):
+        identity, number = path.stem.rsplit('-', 1)
+        solutions.setdefault(identity, {})[int(number)] = read_columns(path)
+    formulas, errors = read_formulas([
+        *reviewed.values(),
+        *(columns for solution in solutions.values() for columns in solution.values()),
+    ])
     counts = Counter()
     for path in sorted(SOURCE.glob('*.pdf')):
         paper, source, role = read_pdf(path)
@@ -127,8 +177,8 @@ def main():
         sources.append(source)
         for kind, number in page_roles(paper, source, role):
             record = json.loads((CACHE / 'pages' / f'{digest}-{number}.json').read_text())
-            verified = number == 1 and digest in reviewed
-            columns = reviewed[digest] if verified else convert_columns(record, formulas, errors)
+            verified = (digest, number) in reviewed
+            columns = reviewed[digest, number] if verified else convert_columns(record, formulas, errors)
             page = {'source': digest[:16], 'number': number, 'columns': columns}
             if verified:
                 page['reviewed'] = True
@@ -143,6 +193,13 @@ def main():
 
     body_dir = ROOT / 'dist/final-exams'
     body_dir.mkdir(exist_ok=True)
+    for identity, answers in solutions.items():
+        parts = bodies[identity]
+        paper_pages = parts.get('paper', [])
+        if 'answers' in parts or set(answers) != {page['number'] for page in paper_pages}:
+            raise ValueError('自编答案需对应完整的无答案试卷：' + identity)
+        parts['solutions'] = [{'source': page['source'], 'number': page['number'],
+                               'columns': answers[page['number']]} for page in paper_pages]
     papers = []
     for identity, paper in sorted(catalog.items(), reverse=True):
         body = {'id': identity, 'parts': bodies[identity]}

@@ -9,10 +9,12 @@ import shutil
 import fitz
 from PIL import Image
 
+from final_exam_scan import clean_scan
+
 DIRECTORY = 'question-bank/期末考试/'
 SOURCE_ID = re.compile(r'[a-f0-9]{16}')
 PAPER_ID = re.compile(r'(calculus|linear)-\d{4}-\d{4}(?:-(?:spring|fall))?(?:-[ab])?')
-PARTS = {'paper', 'answers', 'combined'}
+PARTS = {'paper', 'answers', 'combined', 'solutions'}
 
 
 def load_exam_sources(root):
@@ -64,12 +66,17 @@ def check_transcriptions(root, site):
         body = json.loads(payload)
         if body['id'] != identity or body['parts'].keys() != paper['parts'].keys():
             raise ValueError(f'目录与转写稿不匹配：{identity}')
+        if 'solutions' in body['parts']:
+            original_pages = [(page['source'], page['number']) for page in body['parts'].get('paper', [])]
+            solution_pages = [(page['source'], page['number']) for page in body['parts']['solutions']]
+            if 'answers' in body['parts'] or not original_pages or solution_pages != original_pages:
+                raise ValueError(f'自编答案与题面不匹配：{identity}')
         for kind, pages in body['parts'].items():
             if len(pages) != paper['parts'][kind] or not pages:
                 raise ValueError(f'目录与转写页数不匹配：{identity}/{kind}')
             for page in pages:
                 key = (page['source'], page['number'])
-                if key not in expected or key in seen_pages or not any(page['columns']):
+                if key not in expected or (kind != 'solutions' and key in seen_pages) or not any(page['columns']):
                     raise ValueError(f'期末真题页码重复、越界或未扫描：{identity}/{key}')
                 for column in page['columns']:
                     for line in column:
@@ -79,16 +86,21 @@ def check_transcriptions(root, site):
                                     or fallback and (len(fallback[0]) > 500_000
                                                      or not re.fullmatch(r'[A-Za-z0-9+/]+={0,2}', fallback[0]))):
                                 raise ValueError(f'期末真题内容格式无效：{identity}/{key}')
-                seen_pages.add(key)
+                if kind != 'solutions':
+                    seen_pages.add(key)
     if seen_pages != expected:
         raise ValueError(f'期末真题转写未覆盖全部原件：{len(expected - seen_pages)} 页')
     return {'papers': len(seen_papers), 'sources': len(sources), 'pages': len(seen_pages)}
 
 
 def publish_exam_pdf(job):
-    source, target, count = job
+    source, target, count, mark_assets, first_page_marks = job
     target.mkdir()
     shutil.copyfile(source, target.with_suffix('.pdf'))
+    templates = {}
+    for orientation in ('landscape', 'portrait'):
+        with Image.open(mark_assets / f'{orientation}.png') as template:
+            templates[orientation] = template.convert('L')
     with fitz.open(source) as pdf:
         if len(pdf) != count:
             raise ValueError(f'期末真题原件页数不匹配：{source}')
@@ -96,7 +108,10 @@ def publish_exam_pdf(job):
             scale = 1850 / max(page.rect.width, page.rect.height)
             pixels = page.get_pixmap(matrix=fitz.Matrix(scale, scale), colorspace=fitz.csRGB, alpha=False)
             image = Image.frombytes('RGB', (pixels.width, pixels.height), pixels.samples)
-            image.save(target / f'{i}.webp', quality=88, method=2)
+            if first_page_marks is not None:
+                diagonal = templates['landscape' if image.width > image.height else 'portrait']
+                clean_scan(image, diagonal, first_page_marks if i == 1 else ())
+            image.save(target / f'{i}.webp', quality=90, method=2)
 
 
 def publish_exam_sources(root, site, workers):
@@ -105,7 +120,10 @@ def publish_exam_sources(root, site, workers):
     if sources:
         destination = site / 'final-exam-source'
         destination.mkdir()
-        jobs = [(root / source['path'], destination / identity, source['pages'])
+        mark_assets = root / 'data/final-exam-marks'
+        first_pages = json.loads((mark_assets / 'first-page.json').read_text())
+        jobs = [(root / source['path'], destination / identity, source['pages'],
+                 mark_assets, first_pages.get(identity))
                 for identity, source in sources.items()]
         with ProcessPoolExecutor(max_workers=workers) as pool:
             for _ in pool.map(publish_exam_pdf, jobs):

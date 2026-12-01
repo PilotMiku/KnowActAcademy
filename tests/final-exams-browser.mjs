@@ -18,14 +18,15 @@ try {
   await page.waitForFunction(() => document.querySelectorAll('.final-exam-list li').length === 2);
   const a = page.locator('.final-exam-list li').filter({ hasText: 'A 卷' });
   const b = page.locator('.final-exam-list li').filter({ hasText: 'B 卷' });
-  assert.match(await a.innerText(), /暂无参考答案/);
+  assert.match(await a.innerText(), /有自编参考答案/);
   assert.match(await b.innerText(), /有参考答案/);
   await a.getByRole('link').first().click();
   await page.locator('.final-exam-transcript .katex').first().waitFor();
+  assert.doesNotMatch(await page.locator('.final-exam-transcript').first().innerText(), /速成课|速通高数|合集最后新加/);
   assert.equal(await page.getByRole('link', { name: '参考答案', exact: true }).count(), 0);
   await page.getByText('文字与 LaTeX 源码', { exact: true }).click();
   assert.match(await page.locator('.final-exam-latex pre').innerText(), /\$/);
-  await page.getByRole('link', { name: '本页原扫描' }).click();
+  await page.getByRole('link', { name: '本页扫描' }).click();
   await page.waitForFunction(() => document.querySelector('.final-exam-scan img')?.naturalWidth > 0);
   const image = page.locator('.final-exam-scan img');
   assert.match(await image.getAttribute('src'), /\/1\.webp$/);
@@ -34,6 +35,14 @@ try {
   await page.getByRole('link', { name: '下一页', exact: true }).first().click();
   await page.waitForFunction(() => document.querySelector('.final-exam-scan img')?.src.endsWith('/2.webp'));
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+  await page.getByRole('link', { name: '自编参考答案', exact: true }).click();
+  await page.getByText('本站自编解答，页码和题号对应原卷。').waitFor();
+  assert.match(await page.locator('.final-exam-transcript').innerText(), /无穷间断点/);
+  assert.match(await page.getByRole('link', { name: '对应原卷 PDF' }).getAttribute('href'), /#page=2$/);
+  assert.equal(await page.getByRole('link', { name: '本页扫描' }).count(), 0);
+  await page.getByRole('link', { name: '试卷', exact: true }).click();
+  await page.getByText('本页题面已对照原扫描校对。').waitFor();
+  assert.match(await page.url(), /part=paper&page=2$/);
 
   await page.goto(`${baseURL}/#/final-exams/calculus-2003-2004`);
   await page.locator('.final-exam-transcript').first().waitFor();
@@ -51,8 +60,22 @@ try {
   assert.match(await page.locator('.final-exam-transcript').innerText(), /极大线性无关组/);
   assert.ok(await page.locator('.final-exam-transcript .katex').count() > 20);
   assert.equal(await page.locator('.final-exam-transcript .final-exam-formula-scan').count(), 0);
+  assert.ok(await page.locator('.final-exam-formula').evaluateAll(formulas =>
+    formulas.some(formula => formula.scrollWidth > formula.clientWidth + 1
+      && getComputedStyle(formula).overflowX === 'auto')));
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+
+  const desktop = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  desktop.on('pageerror', error => errors.push(error.message));
+  await desktop.goto(`${baseURL}/#/final-exams/linear-2025-2026-fall?part=solutions&page=2`);
+  await desktop.getByText('本站自编解答，页码和题号对应原卷。').waitFor();
+  const solution = desktop.locator('.final-exam-transcript');
+  assert.match(await solution.innerText(), /所有公共解为/);
+  assert.ok(await solution.locator('.katex').count() > 20);
+  assert.equal(await solution.locator('.katex-error').count(), 0);
+  assert.equal(await desktop.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
   assert.deepEqual(errors, []);
-  console.log('Final exam bank: directory, filters, missing answers, OCR and LaTeX, original scans and mixed papers verified.');
+  console.log('Final exam bank: directory, filters, authored solutions, OCR and LaTeX, original scans and mixed papers verified.');
 } finally {
   await browser.close();
 }
