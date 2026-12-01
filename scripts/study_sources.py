@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path
 from source_archives import load_archives
+from final_exam_sources import load_exam_sources
 
 SUPPORTED = {'.pdf', '.md', '.docx', '.txt'}
 
@@ -79,13 +80,14 @@ def source_report(root):
                     or not re.fullmatch(r'[a-f0-9]{64}', source.get('sha256', ''))):
                 raise ValueError('补充题库来源登记无效：' + source['path'])
             seen.add(source['path'])
-    registered = math | {s['path'] for s in sources + supplements}
+    exams = list(load_exam_sources(root).values())
+    registered = math | {s['path'] for s in sources + supplements + exams}
     actual = {p.relative_to(root).as_posix(): p for p in source_files(root)}
     changed = []
     materials = root / 'data/study-materials.json'
     if materials.exists() and metadata.get('materialsSha256') != hashlib.sha256(materials.read_bytes()).hexdigest():
         changed.append('data/study-materials.json')
-    for source in sources + supplements:
+    for source in sources + supplements + exams:
         path = root / source['path']
         if (root / 'question-bank').resolve() not in path.resolve().parents:
             raise ValueError('学习资料路径越界：' + source['path'])

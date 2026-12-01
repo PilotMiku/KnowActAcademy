@@ -14,6 +14,7 @@ from index_knowledge import note_sections, render_note
 from index_knowledge import plain_text
 from study_sources import source_report, verify_sources, source_files
 from read_study_document import read_docx
+from final_exam_sources import load_exam_sources
 
 
 class KnowledgeTests(unittest.TestCase):
@@ -27,7 +28,8 @@ class KnowledgeTests(unittest.TestCase):
         math_paths = {d['path'] for s in catalog['subjects'] for c in s['chapters'] for d in c['documents']}
         supplements = json.loads((ROOT / 'data/supplement-sources.json').read_text())['sources']
         math_paths.update(s['path'] for s in supplements)
-        actual = {p.relative_to(ROOT).as_posix() for p in source_files(ROOT)} - math_paths
+        final_exam_paths = {source['path'] for source in load_exam_sources(ROOT).values()}
+        actual = {p.relative_to(ROOT).as_posix() for p in source_files(ROOT)} - math_paths - final_exam_paths
         self.assertEqual(actual, {s['path'] for s in self.registry['sources']})
         self.assertEqual(source_report(ROOT), {'unregistered': [], 'unsupported': [], 'missing': [], 'changed': []})
         for source in self.registry['sources']:

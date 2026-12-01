@@ -1,3 +1,4 @@
+import { finalExamsLink } from './final-exams.mjs';
 import { favoriteButton } from './favorite-button.mjs';
 import { getBankIndex, hasResponse, isScorable } from "./core.mjs";
 import { examChapterSummary, examResultSummary, examInsights, examReviewFilter, examReviewFilters, examReviewIds } from "./exam-view.mjs";
@@ -9,7 +10,7 @@ export function createExamPages({ getBank, getState, subject, qById, shortDate, 
   function examsPage() {
     const state = getState(), bank = getBank();
     const active = state.exams.find((e) => e.status === "active");
-    return `${head("在正式考试前，先遇见自己。", "用一次限时练习，找到节奏，也找到还需要补上的一块。", button(`${icon("plus", 15)} 新建模拟考试`, "create-exam", "", "btn primary"))}${bankNotice()}${active ? `<div class="notice">${icon("clock", 18)}<div><strong>有一场考试正在进行</strong><p>答案已保存，计时会继续。</p></div><a href="#/exam/${encodeURIComponent(active.id)}" class="btn small">继续考试 ${icon("arrow", 13)}</a></div>` : ""}<div class="section-head"><h2>考试记录</h2><span class="muted" style="font-size:11px">${state.exams.length} 场</span></div>${
+    return `${head("在正式考试前，先遇见自己。", "用一次限时练习，找到节奏，也找到还需要补上的一块。", button(`${icon("plus", 15)} 新建模拟考试`, "create-exam", "", "btn primary"))}${bankNotice()}<nav class="final-exam-links final-exam-entry" aria-label="真题练习">${finalExamsLink()}</nav>${active ? `<div class="notice">${icon("clock", 18)}<div><strong>有一场考试正在进行</strong><p>答案已保存，计时会继续。</p></div><a href="#/exam/${encodeURIComponent(active.id)}" class="btn small">继续考试 ${icon("arrow", 13)}</a></div>` : ""}<div class="section-head"><h2>考试记录</h2><span class="muted" style="font-size:11px">${state.exams.length} 场</span></div>${
       state.exams.length
         ? `<div class="stack">${[...state.exams]
             .reverse()

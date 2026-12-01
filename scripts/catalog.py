@@ -6,6 +6,7 @@ import re
 
 import fitz
 from source_archives import load_archives
+from final_exam_sources import load_exam_sources
 
 
 def load_inventory(root):
@@ -74,7 +75,8 @@ def load_inventory(root):
     if knowledge_registry.exists():
         references = json.loads(knowledge_registry.read_text())['sources']
         reference_paths = {s['path'] for s in references if s['type'] == 'pdf'}
-    unknown = candidates - paths - reference_paths
+    exam_paths = {source['path'] for source in load_exam_sources(root).values()}
+    unknown = candidates - paths - reference_paths - exam_paths
     if unknown:
         if any(path.startswith('question-bank/习概/') for path in unknown):
             raise ValueError('New study PDFs were found. Run scripts/index_knowledge.py before indexing the math bank.')

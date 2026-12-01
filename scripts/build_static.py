@@ -12,6 +12,7 @@ import shutil
 import fitz
 from PIL import Image, ImageDraw
 from study_sources import verify_sources
+from final_exam_sources import publish_exam_sources
 from source_archives import verify_source
 from pack_figures import pack_figures
 from pack_questions import pack_questions
@@ -138,6 +139,7 @@ def build(workers=4):
     (staging / 'knowledge-source').mkdir()
     for source in registry['sources']:
         shutil.copyfile(ROOT / source['path'], staging / 'knowledge-source' / f"{source['id']}.{source['type']}")
+    final_exams = publish_exam_sources(ROOT, staging, workers)
     (staging / '.nojekyll').touch()
     write_offline_manifest(staging, bank, catalog)
     total = sum(p.stat().st_size for p in staging.rglob('*') if p.is_file())
@@ -150,7 +152,7 @@ def build(workers=4):
               'sourcePDFsIncluded': not native,
               **packed,
               'figures': packed['figures'] + len(list((staging / 'question-figures').glob('*.webp'))),
-              'knowledgeSources': len(registry['sources']), 'bytes': total,
+              'knowledgeSources': len(registry['sources']), 'finalExams': final_exams, 'bytes': total,
               'bankSha256': sha256(ROOT / 'dist/data/bank.json'),
               'knowledgeSha256': sha256(ROOT / 'dist/data/knowledge.json')}
     (staging / 'build-manifest.json').write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n')

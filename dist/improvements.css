@@ -99,3 +99,52 @@ mark { background: #fff0b4; color: #352600; border-radius: 3px; padding: 0 2px; 
   .search-result { align-items: flex-start; }
   .search-result>.btn { margin-top: 16px; }
 }
+
+.final-exam-entry { margin-bottom: 16px; }
+.final-exam-index, .final-exam-paper { padding: clamp(16px, 3vw, 28px); }
+.final-exam-tools, .final-exam-links, .final-exam-pages {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.final-exam-tools { justify-content: space-between; margin-bottom: 12px; }
+.final-exam-tools select { width: auto; margin-left: 5px; }
+.final-exam-list { margin: 10px 0 0; padding: 0; list-style: none; }
+.final-exam-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.final-exam-list li > div > a { font-weight: 650; }
+.final-exam-list li .btn { flex-shrink: 0; }
+.final-exam-list p { margin: 4px 0 0; }
+.final-exam-pages { justify-content: center; padding: 12px 0; }
+.final-exam-transcript {
+  font-size: 1rem;
+  line-height: 1.85;
+  margin: 12px 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.final-exam-transcript p { margin: 0 0 6px; }
+.final-exam-transcript .katex-display { margin: 8px 0; text-align: left; }
+.final-exam-uncertain { text-decoration: underline dotted; text-underline-offset: .18em; }
+.final-exam-latex { border-top: 1px solid var(--line); padding: 12px 0; }
+.final-exam-latex pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.final-exam-scan { display: block; }
+.final-exam-scan img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.final-exam-formula-scan {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  max-height: 5em;
+  vertical-align: middle;
+  border-radius: 3px;
+}

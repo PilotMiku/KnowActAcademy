@@ -1,3 +1,4 @@
+import { finalExamsLink } from './final-exams.mjs';
 import { normalizeReadingPositions, readingView } from "./knowledge-reading.mjs";
 
 export const emptyKnowledge = () => ({
@@ -126,7 +127,7 @@ export function knowledgePage(data, state, route, ui) {
   const descriptions = { "习概资料": "章节笔记、专题提纲与汇编资料，按需选择。", "编程入门": "从基础开始，边学边实践。", "开发工具": "Git、AI 编程工具与插件开发指南。", "部署指南": "网站发布与服务器部署资料。", "升学准备": "专业选择与面试准备资料。" };
   const filters = `<div class="card knowledge-filters"><label class="knowledge-search"><span class="sr-only">搜索学习资料全文</span>${icon("search", 18)}<input class="input" data-knowledge-query type="search" value="${attr(route.query.get("q") || "")}" placeholder="${group ? "搜索当前分类的资料全文" : "搜索全部学习资料"}，回车确认"></label><a class="btn small ${route.query.get("view") === "favorites" ? "soft" : ""}" href="${link("view", route.query.get("view") === "favorites" ? "" : "favorites")}">${icon("star", 14)} ${route.query.get("view") === "favorites" ? "查看全部" : "只看收藏"}</a></div>`;
   const overview = `<section class="card knowledge-overview"><div><span class="pill blue">${group ? esc(group.name) : "笔记与学习指南"}</span><h2>${group ? "选择资料，开始阅读。" : "选择学习方向，打开对应资料。"}</h2><p>${scope.filter(a => a.kind === "note").length} 篇知识笔记${formats ? " · " + formats : ""}</p></div><div class="knowledge-progress"><b>${done}<small> / ${scope.length}</small></b><span>已读资料 · 已回忆核对 ${scope.filter(a => state.knowledgeRecalled.includes(a.id)).length} 篇</span><div class="progress-bar"><span style="width:${scope.length ? done / scope.length * 100 : 0}%"></span></div></div></section>`;
-  if (landing) return `${head("学习资料", "先选择资料分类，再阅读对应的笔记与指南。", '<a class="btn" href="#/reference">数学章节速查</a>')}${overview}${filters}
+  if (landing) return `${head("学习资料", "先选择资料分类，再阅读对应的笔记与指南。", '<a class="btn" href="#/reference">数学章节速查</a>')}${overview}<nav class="final-exam-links final-exam-entry" aria-label="真题练习">${finalExamsLink()}</nav>${filters}
     <div class="section-head"><h2>资料分类 <small>选择一个学习方向</small></h2><span class="muted">${groups.length} 个分类</span></div>
     <div class="chapter-grid knowledge-group-grid">${groups.map((g, i) => {
       const read = g.articles.filter(a => state.knowledgeRead.includes(a.id)).length;

@@ -13,23 +13,26 @@ export function renderRich(root = document.querySelector("#app"), lazyImages = f
         for (const name of ["data-action", "tabindex", "role", "aria-label"]) image.removeAttribute(name);
       }
     }
-    if (window.renderMathInElement) {
-      try {
-        window.renderMathInElement(el, {
-          delimiters: [
-            { left: "$$", right: "$$", display: true },
-            { left: "\\[", right: "\\]", display: true },
-            { left: "$", right: "$", display: false },
-            { left: "\\(", right: "\\)", display: false },
-          ],
-          throwOnError: false,
-          trust: false,
-          strict: "ignore",
-          maxExpand: 500,
-          maxSize: 10,
-        });
-      } catch {}
-    }
+    renderMath(el);
+  }
+}
+export function renderMath(el) {
+  if (window.renderMathInElement) {
+    try {
+      window.renderMathInElement(el, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "\\[", right: "\\]", display: true },
+          { left: "$", right: "$", display: false },
+          { left: "\\(", right: "\\)", display: false },
+        ],
+        throwOnError: false,
+        trust: false,
+        strict: "ignore",
+        maxExpand: 500,
+        maxSize: 10,
+      });
+    } catch {}
   }
 }
 function safeContent(value, lazyImages = false) {

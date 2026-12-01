@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 
 from PIL import Image
 from study_sources import verify_sources
+from final_exam_sources import verify_exam_sources
 from source_archives import load_archives, source_url
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -105,6 +106,7 @@ def verify():
     assert report.get('figures', 0) == len(figures) + len(chunk_figures)
     for source in knowledge['sources']:
         assert hashlib.sha256((site / 'knowledge-source' / f"{source['id']}.{source['type']}").read_bytes()).hexdigest() == source['sha256']
+    assert report['finalExams'] == verify_exam_sources(ROOT, site)
     assert report['images'] == len(actual)
     assert report['questions'] == len(bank['questions'])
     assert not (site / 'backend').exists()

@@ -1,3 +1,4 @@
+import { createFinalExamsPage, finalExamsLink } from './final-exams.mjs';
 import { favoriteButton, animateFavorite } from './favorite-button.mjs';
 import { restoreListPosition } from './list-position.mjs';
 import { createOfflineManager } from './offline-client.mjs';
@@ -29,7 +30,7 @@ import { questionCounts, questionCountDescription } from "./question-counts.mjs"
 import { createExamSetup } from "./exam-setup.mjs";
 import { createLibraryPages } from "./library-pages.mjs";
 import { icon, brandIcon, esc, attr, button, head, empty } from "./ui.mjs";
-import { renderRich } from "./rich-content.mjs";
+import { renderMath, renderRich } from "./rich-content.mjs";
 import { createReadingController } from "./knowledge-reading.mjs";
 import { createOverviewPages } from "./overview-pages.mjs";
 import { createCollectionPages } from "./collection-pages.mjs";
@@ -170,6 +171,7 @@ const routes = {
   prepare: "备考模式",
   spaced: "间隔复习",
   exams: "模拟考试",
+  "final-exams": "历年期末真题",
   exam: "模拟考试",
   review: "错题本",
   favorites: "我的收藏",
@@ -380,6 +382,7 @@ function practicePage() {
   const knowledgeURL = card ? `#/reference?subject=${encodeURIComponent(scopeSubject)}&section=${encodeURIComponent(card.sectionId)}`
     : '#/reference?' + new URLSearchParams([...(scopeSubject ? [['subject',scopeSubject]] : []),...(filters.chapterId ? [['chapter',filters.chapterId]] : [])]);
   return `${head("章节练习", "选好科目与章节，就可以开始。", state.practice ? button(`继续上次练习 ${icon("arrow", 14)}`, "resume-practice", "", "btn soft") + (state.suspendedPractice ? button("返回原练习", "resume-suspended-practice", "", "btn") : "") : "")}
+    <nav class="final-exam-links final-exam-entry" aria-label="真题练习">${finalExamsLink()}</nav>
     <section class="card practice-start practice-setup" aria-label="选择练习范围">
       ${filtersHTML(filters, true, "basic")}
       <div class="practice-scope-summary"><strong>${esc(chapterName ?? subject(filters.subjectId)?.name ?? "全部题目")}</strong><span>共 ${questions.length.toLocaleString()} 条 · 可评分 ${questionCounts(questions).scorable.toLocaleString()} 题</span></div>
@@ -806,6 +809,7 @@ const sessionActions = createSessionActions({
   updateSelectedOptions, updateExamProgress, tickExam, submitPractice, openDialog,
 });
 
+const finalExams = createFinalExamsPage(() => { if (route().page === 'final-exams') render(); });
 let renderPending = false;
 let lastView = "";
 let contentLoad = null;
@@ -893,13 +897,16 @@ function draw() {
   const countWrong = Object.values(state.mistakes).filter(
     (m) => !m.resolved,
   ).length;
-  const markup = `<div class="local-shell"><header class="local-header glass-surface"><div class="local-navbar"><a class="local-brand" href="#/welcome" aria-label="知行学习 欢迎页">${brandIcon(document.documentElement.dataset.theme)}<strong>知行学习</strong><span>题库</span></a><nav id="primary-navigation" class="local-nav ${mobileOpen ? "open" : ""}" aria-label="主要导航">${[...navItems, ["library", "folder", "题库管理", "/library"]].map(([key, i, label, path]) => `<a href="#${path}" class="glass-control ${page === key || (page === "exam" && key === "exams") ? "active" : ""}" ${page === key ? 'aria-current="page"' : ""}>${icon(i, 16)}${label}${key === "review" && countWrong ? `<small>${countWrong}</small>` : ""}</a>`).join("")}</nav><div class="local-header-actions">${button(icon("settings", 19), "display-settings", 'aria-label="学习显示设置"', "icon-btn glass-control")}${button(icon("search", 19), "search", 'aria-label="搜索题目与知识点"', "icon-btn glass-control")}${button(icon(document.body.classList.contains("dark") ? "sun" : "moon", 19), "toggle-theme", 'aria-label="切换明暗主题"', "icon-btn glass-control")}${button(icon("menu", 20), "toggle-menu", `aria-label="${mobileOpen ? "收起导航" : "打开导航"}" aria-controls="primary-navigation" aria-expanded="${mobileOpen}"`, "icon-btn glass-control local-menu")}</div></div></header><main id="main" class="local-main" tabindex="-1">${contentNotice || (page === "dashboard" ? dashboard() : page === "practice" ? practicePage() : page === "prepare" ? preparationPage() : page === "spaced" ? spacedReviewPage() : page === "knowledge" ? knowledgePage(knowledge, state, r, { esc, attr, icon, button, head }) : page === "review" || page === "favorites" ? collectionPage(page) : page === "exams" ? examsPage() : page === "exam" ? examPage(r.query) : page === "stats" ? statsPage() : page === "offline" ? offlinePage(offline, bank) : page === "calendar" ? revisionCalendarPage(bank, state, r.query) : page === "quality" ? qualityPage() : page === "data" ? dataPage() : page === "reference" ? referencePage(bank, r.query, state.sectionSelfChecks) : libraryPage())}<div class="save-indicator" data-failed="${saveFailed}"><span data-save-message role="status" aria-live="polite">${esc(saveMessage)}</span>${button("重试保存", "retry-save", saveFailed ? "" : "hidden", "btn small")}</div><footer class="footer"><a href="#/welcome" aria-label="查看起始页">知行学习 · 练习与知识复习</a><a href="#/data">数据与备份</a><a href="#/offline">离线题库</a><a href="#/quality">题目质量与纠错</a>${button("学习指南", "open-guide", "", "text-btn")}</footer></main></div>`;
+  const markup = `<div class="local-shell"><header class="local-header glass-surface"><div class="local-navbar"><a class="local-brand" href="#/welcome" aria-label="知行学习 欢迎页">${brandIcon(document.documentElement.dataset.theme)}<strong>知行学习</strong><span>题库</span></a><nav id="primary-navigation" class="local-nav ${mobileOpen ? "open" : ""}" aria-label="主要导航">${[...navItems, ["library", "folder", "题库管理", "/library"]].map(([key, i, label, path]) => `<a href="#${path}" class="glass-control ${page === key || (page === "exam" && key === "exams") || (page === "final-exams" && key === "practice") ? "active" : ""}" ${page === key ? 'aria-current="page"' : ""}>${icon(i, 16)}${label}${key === "review" && countWrong ? `<small>${countWrong}</small>` : ""}</a>`).join("")}</nav><div class="local-header-actions">${button(icon("settings", 19), "display-settings", 'aria-label="学习显示设置"', "icon-btn glass-control")}${button(icon("search", 19), "search", 'aria-label="搜索题目与知识点"', "icon-btn glass-control")}${button(icon(document.body.classList.contains("dark") ? "sun" : "moon", 19), "toggle-theme", 'aria-label="切换明暗主题"', "icon-btn glass-control")}${button(icon("menu", 20), "toggle-menu", `aria-label="${mobileOpen ? "收起导航" : "打开导航"}" aria-controls="primary-navigation" aria-expanded="${mobileOpen}"`, "icon-btn glass-control local-menu")}</div></div></header><main id="main" class="local-main" tabindex="-1">${contentNotice || (page === "dashboard" ? dashboard() : page === "practice" ? practicePage() : page === "prepare" ? preparationPage() : page === "spaced" ? spacedReviewPage() : page === "knowledge" ? knowledgePage(knowledge, state, r, { esc, attr, icon, button, head }) : page === "review" || page === "favorites" ? collectionPage(page) : page === "exams" ? examsPage() : page === "final-exams" ? finalExams.page(r) : page === "exam" ? examPage(r.query) : page === "stats" ? statsPage() : page === "offline" ? offlinePage(offline, bank) : page === "calendar" ? revisionCalendarPage(bank, state, r.query) : page === "quality" ? qualityPage() : page === "data" ? dataPage() : page === "reference" ? referencePage(bank, r.query, state.sectionSelfChecks) : libraryPage())}<div class="save-indicator" data-failed="${saveFailed}"><span data-save-message role="status" aria-live="polite">${esc(saveMessage)}</span>${button("重试保存", "retry-save", saveFailed ? "" : "hidden", "btn small")}</div><footer class="footer"><a href="#/welcome" aria-label="查看起始页">知行学习 · 练习与知识复习</a><a href="#/data">数据与备份</a><a href="#/offline">离线题库</a><a href="#/quality">题目质量与纠错</a>${button("学习指南", "open-guide", "", "text-btn")}</footer></main></div>`;
   const restoreQuestionPosition = renderStudyLayout(app, markup, activeSession ? { key: page + ':' + activeSession.id, questionId: contentPending ? null : activeSession.questionIds[activeSession.index], index: activeSession.index } : null);
   updateMenu();
   updateToolbarRefraction(document.documentElement.hasAttribute('data-toolbar-scrolled'));
   document.title = `${routes[page]} · 知行学习`;
   document.querySelector("#main").toggleAttribute("data-enter", entering);
   renderRich(app, page === "exam" && exam?.status === "submitted");
+  if (page === "final-exams") {
+    for (const column of app.querySelectorAll('.final-exam-transcript')) renderMath(column);
+  }
   if (activeSession && !contentPending) {
     prefetchBank = bank;
     prefetchNextQuestions(bank, activeSession);
@@ -1588,6 +1595,9 @@ async function handleAction(action, el) {
       if (knowledge.articles.some((article) => article.id === el.dataset.id))
         go("/knowledge/" + el.dataset.id);
       break;
+    case "reload-final-exams":
+      finalExams.retry();
+      break;
     case "reload-knowledge":
       knowledge = await loadKnowledge();
       render();
@@ -1906,6 +1916,10 @@ document.addEventListener('submit', async event => {
   }
 });
 document.addEventListener("change", (event) => {
+  if (event.target.matches('[data-final-exam-year]')) {
+    go(event.target.value.slice(1));
+    return;
+  }
   if (event.target.matches('[data-reference-subject],[data-reference-chapter]')) {
     const form = event.target.form;
     if (event.target.matches('[data-reference-subject]')) form.elements.chapter.value = '';

@@ -9,6 +9,7 @@ import re
 import fitz
 from study_sources import source_report, source_files, load_materials
 from source_archives import load_archives
+from final_exam_sources import DIRECTORY as EXAM_DIRECTORY
 from count_questions import check_report
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -104,7 +105,10 @@ def print_report(report, verbose=False):
     for path in report['sources']['unregistered']:
         if path in math_paths or path in unsupported:
             continue
-        if path in planned or path.startswith('question-bank/习概/'):
+        if path.startswith(EXAM_DIRECTORY):
+            print('[期末真题待扫描] ' + path)
+            print('  运行 experiments/pdf-documents/final_exam_ocr.py 识别并生成真题索引')
+        elif path in planned or path.startswith('question-bank/习概/'):
             print('[待生成索引] ' + path)
             print('  运行 python scripts/index_knowledge.py')
         else:
