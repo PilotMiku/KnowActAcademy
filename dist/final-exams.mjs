@@ -82,7 +82,24 @@ function renderLine(line) {
   return `<p class="final-exam-line${rowClass}">${content}</p>`;
 }
 
-function renderPageText(page) {
+function answerColumns(columns) {
+  return columns.map(column => {
+    let previous = '';
+    return column.map(line => {
+      const cleaned = line.map(([kind, text, ...rest]) => [kind, kind === 't'
+        ? text.replace(/注意：请标明小题号，用黑色笔在答题区作答，超出答题区的答案无效。/gu, '')
+          .replace(/主观题答题区/gu, '') : text, ...rest]).filter(([kind, text]) => kind !== 't' || text.trim());
+      const plain = cleaned.every(([kind]) => kind === 't') ? cleaned.map(([, text]) => text).join('').trim() : '';
+      if (/^(?:学号|答题纸|第\s*页)$/u.test(plain)) return [];
+      if (plain === '【解析】' && previous === plain) return [];
+      if (cleaned.length) previous = plain;
+      return cleaned;
+    });
+  });
+}
+
+function renderPageText(page, answer = false) {
+  page = answer ? { ...page, columns: answerColumns(page.columns) } : page;
   if (!page.columns.some(column => column.some(line => line.length)))
     return '<p>本页转写内容为空，请查看原扫描。</p>';
   const markdown = page.columns.map(column => column.map(line => line.map(([kind, text]) => {
@@ -117,7 +134,7 @@ function paperView(paper, body, query) {
     return paperURL(paper, key, samePart ? index : 1, scan && key !== 'solutions' ? 'scan' : '');
   };
   return `${head(esc(paperTitle(paper)), '', `<a class="btn" href="${attr(directoryURL(paper.subject))}">返回真题目录</a>`)}
-    <section class="card final-exam-paper${solved ? ' final-exam-solution' : ''}">
+    <section class="card final-exam-paper${solved || kind === 'answers' ? ' final-exam-solution' : ''}">
       <div class="final-exam-tools">
         <nav class="final-exam-links" aria-label="试卷和答案">${Object.entries(parts).filter(([key]) => body.parts[key]).map(([key, title]) =>
     `<a class="btn small ${key === kind ? 'primary' : ''}" href="${attr(tabURL(key))}" ${key === kind ? 'aria-current="page"' : ''}>${title}</a>`).join('')}</nav>
@@ -130,7 +147,7 @@ function paperView(paper, body, query) {
       ${kind === 'combined' ? '<p class="format-note">这份原卷包含参考答案，可能与题目同页。</p>' : kind === 'paper' && !body.parts.answers && !body.parts.solutions ? '<p class="format-note">暂无参考答案。</p>' : ''}
       ${solved ? '<p class="format-note">本站自编解答，页码和题号对应原卷。</p>' : scan ? '' : page.reviewed ? '<p class="format-note">本页题面已对照原扫描校对。</p>' : '<p class="format-note">OCR 转写稿待逐题校对。带点线的公式存疑，无法排版处保留原图。</p>'}
       ${prevNext()}
-      ${scan ? `<a href="${attr(scanURL)}" class="final-exam-scan" target="_blank" rel="noopener"><img src="${attr(scanURL)}" alt="${attr(paperTitle(paper) + ' · 原 PDF 第 ' + page.number + ' 页')}"></a>` : renderPageText(page)}
+      ${scan ? `<a href="${attr(scanURL)}" class="final-exam-scan" target="_blank" rel="noopener"><img src="${attr(scanURL)}" alt="${attr(paperTitle(paper) + ' · 原 PDF 第 ' + page.number + ' 页')}"></a>` : renderPageText(page, solved || kind === 'answers')}
       ${prevNext()}
     </section>`;
 }

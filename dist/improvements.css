@@ -159,11 +159,14 @@ mark { background: #fff0b4; color: #352600; border-radius: 3px; padding: 0 2px; 
 .final-exam-equation .final-exam-formula { display: block; width: fit-content; }
 .final-exam-transcript .katex-display { margin: 0; padding: .2em 0; text-align: left; }
 .final-exam-solution .final-exam-section {
-  padding-top: .7em;
+  padding-top: 1em;
   border-top: 1px solid var(--line);
 }
 .final-exam-solution .final-exam-section:first-child { padding-top: 0; border-top: 0; }
-.final-exam-solution .final-exam-item { font-weight: 600; margin-top: .95em; }
+.final-exam-solution .final-exam-transcript { line-height: 1.95; }
+.final-exam-solution .final-exam-item { margin-top: 1.2em; }
+.final-exam-solution .final-exam-equation { margin: .35em 0 .65em; }
+.final-exam-solution .final-exam-equation .final-exam-formula { max-width: 100%; }
 .final-exam-uncertain { text-decoration: underline dotted; text-underline-offset: .18em; }
 .final-exam-latex { border-top: 1px solid var(--line); margin: auto; max-width: 52rem; padding: 12px 0; }
 .final-exam-latex pre { white-space: pre-wrap; overflow-wrap: anywhere; }
