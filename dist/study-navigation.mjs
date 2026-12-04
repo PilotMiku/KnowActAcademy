@@ -56,8 +56,18 @@ export function studyTabs(page) {
     ['dashboard', 'home', '学习', '/'], ['practice', 'book', '练习'],
     ['knowledge', 'folder', '资料'], ['account', 'person', '我的'],
   ];
-  return '<nav class="local-tabs" aria-label="快捷导航">' +
+  return '<nav class="local-tabs tab-bar" aria-label="快捷导航">' +
     tabs.map(entry => navLink(entry, page, tabForPage[page] ?? 'account')).join('') + '</nav>';
+}
+
+export function welcomeNavigation() {
+  const shortcuts = [
+    ['practice', 'book', '题库练习'],
+    ['prepare', 'target', '加权备考'],
+    ['knowledge', 'folder', '知识复习'],
+  ];
+  return '<nav class="welcome-footer tab-bar" aria-label="学习方式">' +
+    shortcuts.map(entry => navLink(entry, 'welcome', 'welcome')).join('') + '</nav>';
 }
 
 export function accountPage(wrongCount) {

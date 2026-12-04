@@ -2013,8 +2013,18 @@ h2 { font-size:19px; }
 }
 @media (hover:hover) {
   .navigation-control:hover { color:var(--nav-control-ink); }
-  :is(.local-nav,.local-tabs) .navigation-control:where(:not(.active)):hover {
+  :is(.local-nav,.local-tabs,.welcome-footer) .navigation-control:where(:not(.active)):hover {
     background-color:var(--nav-control-hover);
+  }
+}
+:is(.local-header,.local-nav,.local-tabs,.welcome-footer)
+  .navigation-control[data-glass-press]:where(:not(.active,[aria-expanded="true"])) {
+  background-color:var(--nav-control-hover);
+  color:var(--nav-control-ink);
+}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  html:not([data-motion="reduced"]) [data-glass-hover] {
+    --glass-pointer-light:color-mix(in srgb,var(--nav-glass-specular,var(--nav-glass-light)) 77%,transparent);
   }
 }
 .navigation-control:active:not(:disabled) { color:var(--nav-control-ink); }
@@ -2074,13 +2084,24 @@ html:has(.local-header) { scroll-padding-top:calc(var(--toolbar-offset) + var(--
   background-color:var(--nav-control-selected);
   box-shadow:inset 0 1px 0 var(--nav-control-sheen);
 }
-:is(.local-header,.local-nav,.local-tabs) .navigation-control:focus-visible { outline-offset:-3px; }
+:is(.local-header,.local-nav,.tab-bar) .navigation-control:focus-visible { outline-offset:-3px; }
 .local-nav small,.account-group small { margin-inline-start:auto; color:var(--blue); font-variant-numeric:tabular-nums; }
 .local-header-actions,.local-utility-actions { display:flex; align-items:center; gap:2px; }
 .local-header-actions { margin-inline-start:auto; }
 .local-header .icon-btn { width:44px; height:44px; border-radius:50%; flex-shrink:0; }
 .local-header .icon-btn:where(:not([aria-expanded="true"],:disabled)):hover { background-color:var(--nav-control-hover); }
 .toolbar-back { margin-inline-start:-8px; }
+.tab-bar { display:grid; gap:2px; padding:3px 6px; }
+.tab-bar a {
+  display:grid;
+  justify-items:center;
+  align-content:center;
+  gap:2px;
+  min-height:46px;
+  border-radius:999px;
+  color:var(--nav-glass-muted);
+  font-size:11px;
+}
 .local-menu,.local-tabs { display:none; }
 .account-groups { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr)); gap:16px; }
 .account-group { align-self:start; padding:14px 18px; }
@@ -2157,18 +2178,6 @@ html:has(.local-header) { scroll-padding-top:calc(var(--toolbar-offset) + var(--
     z-index:35;
     inset:auto var(--toolbar-edge) max(4px,env(safe-area-inset-bottom));
     grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:2px;
-    padding:3px 6px;
-  }
-  .local-tabs a {
-    display:grid;
-    justify-items:center;
-    align-content:center;
-    gap:2px;
-    min-height:46px;
-    border-radius:999px;
-    color:var(--nav-glass-muted);
-    font-size:11px;
   }
   .local-shell:has(> .local-tabs) > .local-main {
     padding-bottom:calc(70px + env(safe-area-inset-bottom));
@@ -2486,7 +2495,16 @@ select:focus,.input:focus { border-color:var(--blue); }
 .review-budget select { max-width:220px; }
 .concept-panel summary, .preparation-trends>summary { cursor:pointer; font-size:18px; font-weight:600; }
 .concept-panel[open]>summary, .preparation-trends[open]>summary { margin-bottom:20px; }
-.display-settings { display:grid; gap:18px; }
+.display-settings { display:grid; gap:16px; }
+.display-settings .field { margin:0; }
+.display-fullscreen .btn { justify-self:start; }
+dialog[open]:has(.display-settings) { display:flex; flex-direction:column; }
+dialog:has(.display-settings) .dialog-body { min-height:0; overflow-y:auto; }
+dialog:has(.display-settings) :is(.dialog-head,.dialog-actions) { flex-shrink:0; }
+@media (min-width:601px) {
+  .display-settings { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .display-settings > :is(.display-fullscreen,.display-focus,.format-note) { grid-column:1 / -1; }
+}
 .display-focus { display:flex; align-items:center; gap:10px; }
 .rich img[data-action="zoom-image"] { cursor:zoom-in; }
 .image-zoom-controls { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px; }

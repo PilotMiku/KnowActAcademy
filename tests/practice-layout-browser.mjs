@@ -120,6 +120,8 @@ try {
   await chapterCheckbox(childIds[1]).check();
   assert.equal(await chapterCheckbox(roots[1]).evaluate(el => el.indeterminate), true);
   assert.equal(await picker.locator('#practice-chapter-count').innerText(), '已选 2 个章节');
+  assert.match(await picker.locator('#practice-chapter-questions').innerText(), /范围内 .+ 题 · 当前可练 .+ 题/);
+  assert.ok(await picker.getByRole('button', { name:'开始顺序练习' }).isEnabled());
   assert.equal(await picker.evaluate(el => el.scrollWidth <= el.clientWidth), true);
   await picker.getByRole('button', { name: '应用章节' }).click();
   await page.locator('.practice-scope-summary').getByText('已选 2 个章节').waitFor();

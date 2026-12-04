@@ -2,7 +2,7 @@ import { createFinalExamsPage, finalExamsLink } from './final-exams.mjs';
 import { createLinearPractice, linearPracticeLink } from './linear-practice.mjs';
 import { createStudyFullscreen } from './study-fullscreen.mjs';
 import { accountPage, practiceToolbar, studySidebar, studyTabs } from './study-navigation.mjs';
-import { createNavigationGlass } from './navigation-glass.mjs';
+import { createNavigationGlass, installNavigationFeedback } from './navigation-glass.mjs';
 import { favoriteButton, animateFavorite } from './favorite-button.mjs';
 import { restoreListPosition } from './list-position.mjs';
 import { createOfflineManager } from './offline-client.mjs';
@@ -153,7 +153,8 @@ const restoreGuard = createRestoreGuard(() => ({ bank, state, version: storageVe
   hash: location.hash, dialog: dialogGeneration }));
 const app = document.querySelector("#app"),
   dialog = document.querySelector("#dialog");
-const studyFullscreen = createStudyFullscreen(app);
+const updateNavigationFeedback = installNavigationFeedback(app);
+const studyFullscreen = createStudyFullscreen(app, () => state.studySettings.fullscreen);
 installQuestionGestures(app, {
   getSession: () => !dialog.open && !storageConflicted() && !sessionTransitionPending &&
     document.body.dataset.studyActivity === 'question' && document.querySelector('.question-main')
@@ -169,7 +170,7 @@ const names = {
 };
 const DEFAULT_QUESTION_COUNT = 25;
 const sessionTransitions = new Set([
-  "start-practice", "start-method-mix", "next-practice-section", "start-collection", "practice-one", "begin-preparation",
+  "start-practice", "start-practice-from-scope", "start-method-mix", "next-practice-section", "start-collection", "practice-one", "begin-preparation",
   "next-training", "resume-preparation", "start-spaced", "spaced-one",
   "begin-exam", "navigate-question", "next-pending-question", "next-question", "complete-preparation", "finish-preparation",
   'practice-selected', 'practice-exam-weak', 'revision-practice', 'practice-exam-filter', 'practice-similar', 'resume-suspended-practice',
@@ -397,7 +398,7 @@ function practicePage() {
     <nav class="final-exam-links final-exam-entry" aria-label="更多练习">${finalExamsLink()}${linearPracticeLink()}</nav>
     <section class="card practice-start practice-setup" aria-label="选择练习范围">
       ${filtersHTML(filters, true, "basic")}
-      <div class="practice-scope-summary"><strong>${esc(chapterName ?? subject(filters.subjectId)?.name ?? "全部题目")}</strong><span>共 ${questions.length.toLocaleString()} 条 · 可评分 ${questionCounts(questions).scorable.toLocaleString()} 题</span></div>
+      <div class="practice-scope-summary"><strong>${esc(chapterName ?? subject(filters.subjectId)?.name ?? "全部题目")}</strong><span>当前可练 ${questions.length.toLocaleString()} 题 · 可评分 ${questionCounts(questions).scorable.toLocaleString()} 题</span></div>
       <div class="practice-primary-actions">${button(`${icon("book", 17)} 顺序练习`, "start-practice", `data-mode="sequential" ${questions.length ? "" : "disabled"}`, "btn primary")}${button(`${icon("refresh", 17)} 随机刷题`, "start-practice", `data-mode="random" ${questions.length && hasChapter ? "" : "disabled"}`, "btn")}<a class="btn practice-knowledge-link" href="${attr(knowledgeURL)}">${icon("book",16)} ${card ? "本小节知识卡" : "查看知识卡"}</a></div>
       <details class="practice-options" ${advanced || practiceOptionsOpen ? "open" : ""}><summary>筛选与练习设置${advanced ? " · 已启用" : ""}</summary><div class="practice-options-body">${filtersHTML(filters, true, "advanced")}${practiceControls()}<p class="format-note question-count-note">${esc(questionCountDescription(questions))}</p></div></details>
       ${hasChapter ? '' : '<p class="format-note">选择至少一个大章或小节后即可随机刷题。</p>'}
@@ -794,7 +795,11 @@ const { examsPage, examPage, timeRemaining } = createExamPages({
   getBank: () => bank, getState: () => state, subject, qById, shortDate, bankNotice,
   currentExam, currentQuestion, questionToolbar, sourceInfo, answerInput, questionNavigation, resultBox, names,
 });
-const practiceScope = createPracticeScope({ getBank: () => bank, getFilters, getQuery: () => route().query, dialog, openDialog, go });
+const practiceScope = createPracticeScope({
+  getBank: () => bank, getFilters, getQuery: () => route().query,
+  getPool: filters => practicePool(bank, filters, state),
+  startPractice, dialog, openDialog, go,
+});
 const sessionActions = createSessionActions({
   returnToPractice: () => {
     const setupQuery = state.practice?.setupQuery;
@@ -862,7 +867,7 @@ function draw() {
   if (practice && !document.hidden && !storageConflicted()) resumePracticeQuestion(practice);
   const exam = currentExam();
   const activeSession = exam?.status === 'active' ? exam : practice;
-  studyFullscreen.setAvailable(!!activeSession || page === 'linear-practice');
+  studyFullscreen.setAvailable(page !== 'welcome', !!activeSession || page === 'linear-practice');
   if (prefetchBank && (prefetchBank !== bank || !activeSession)) {
     prefetchNextQuestions(prefetchBank, null);
     prefetchBank = null;
@@ -874,6 +879,7 @@ function draw() {
   if (page === "welcome") {
     if (!app.querySelector(".welcome-shell")) app.innerHTML = welcomePage();
     updateNavigationGlass(app);
+    updateNavigationFeedback();
     document.title = "知行学习 · 行是知之始 知是行之成";
     watchActiveExams();
     return;
@@ -910,6 +916,7 @@ function draw() {
     wasGraded: practice ? id => practice.responses[id]?.graded : null,
   } : null);
   updateNavigationGlass(app);
+  updateNavigationFeedback();
   updateMenu();
   studyFullscreen.update();
   document.title = `${routes[page]} · 知行学习`;
@@ -1009,7 +1016,7 @@ function suspendCurrentPractice() {
 }
 async function startPractice(ids, mode, temporary = false, chapterQuery = null) {
   const { page, query } = route();
-  const returnPosition = chapterQuery ? { hash: "#/practice?" + chapterQuery, y: 0 }
+  const returnPosition = chapterQuery ? { hash: "#/practice" + (chapterQuery.size ? "?" + chapterQuery : ""), y: 0 }
     : page === "practice" && !query.has("session") ? { hash: location.hash, y: scrollY } : null;
   await deferredSaves.flush();
   if (!ids.length) {
@@ -1237,7 +1244,11 @@ function invokeAction(action, el) {
   }).finally(() => { if (transition) sessionTransitionPending = false; });
 }
 async function handleAction(action, el) {
-  if (action === 'toggle-study-fullscreen') return studyFullscreen.toggle();
+  if (action === 'toggle-study-fullscreen') {
+    if (el?.closest('dialog')) dialog.close();
+    closeMenu();
+    return studyFullscreen.toggle();
+  }
   if (storageConflicted()) throw new StorageConflictError();
   if (restoreGuard.pending && action !== "close-dialog") {
     toast("正在恢复学习记录，请等待或关闭弹窗取消恢复"); return;
@@ -1256,6 +1267,7 @@ async function handleAction(action, el) {
     case 'choose-practice-chapters': practiceScope.open(); break;
     case 'clear-practice-chapters': practiceScope.clear(); break;
     case 'apply-practice-chapters': practiceScope.apply(); break;
+    case 'start-practice-from-scope': await practiceScope.start(); break;
     case 'offline-check': await offline.action('check'); break;
     case 'offline-download': await offline.action('download', document.querySelector('#offline-chapter').value); break;
     case 'offline-remove': await offline.action('remove',el.dataset.id); break;
@@ -1493,7 +1505,7 @@ async function handleAction(action, el) {
       if (qById(el.dataset.id)) openDialog("错因与个人笔记", questionNotesHTML(el.dataset.id, state, { esc, attr }, { open: true }), button("完成", "close-dialog"));
       break;
     case "display-settings":
-      openDialog("学习显示设置", displaySettingsHTML(state), button("完成", "close-dialog", "", "btn primary"));
+      openDialog("学习显示设置", displaySettingsHTML(state, studyFullscreen), button("完成", "close-dialog", "", "btn primary"));
       break;
     case "toggle-focus":
       state.studySettings.focus = !state.studySettings.focus;

@@ -1,8 +1,9 @@
-export const defaultStudySettings = () => ({ fontSize: "normal", lineSpacing: "normal", focus: false, motion: "system" });
+export const defaultStudySettings = () => ({ fontSize: "normal", lineSpacing: "normal", focus: false, motion: "system", fullscreen: "auto" });
 export function normalizeStudySettings(value) {
   return { fontSize: ["normal", "large", "larger"].includes(value?.fontSize) ? value.fontSize : "normal",
     lineSpacing: value?.lineSpacing === "relaxed" ? "relaxed" : "normal", focus: value?.focus === true,
-    motion: value?.motion === "reduced" ? "reduced" : "system" };
+    motion: value?.motion === "reduced" ? "reduced" : "system",
+    fullscreen: ["layout", "native"].includes(value?.fullscreen) ? value.fullscreen : "auto" };
 }
 export function resolvedTheme(theme, systemDark = false) {
   return theme === "dark" || theme === "system" && systemDark ? "dark" : "light";

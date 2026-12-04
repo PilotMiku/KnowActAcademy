@@ -60,19 +60,11 @@
 }
 .welcome-enter:hover { background:var(--primary-hover); border-color:var(--primary-hover); color:#fff; }
 .welcome-footer {
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:4px;
-  width:max-content;
-  max-width:calc(100% - 32px);
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  width:min(420px,calc(100% - var(--toolbar-edge) * 2));
   margin:0 auto max(26px,env(safe-area-inset-bottom));
-  padding:4px 8px;
   border-radius:999px;
-  font-size:13px;
 }
-.welcome-footer>span { color:var(--muted); }
-.welcome-footer a { display:grid; place-items:center; min-height:44px; padding-inline:13px; border-radius:999px; }
 .welcome-sky { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
 .welcome-nebula { position:absolute; width:60%; height:70%; border-radius:50%; opacity:.65; }
 .welcome-nebula--blue { left:-20%; bottom:-30%; background:radial-gradient(ellipse,rgba(92,176,255,.16),transparent 68%); }
@@ -140,7 +132,6 @@ html[data-theme="dark"] .welcome-nebula--violet { background:radial-gradient(ell
   .welcome-quote footer { font-size:13px; margin-top:20px; }
   .welcome-enter { margin-top:40px; font-size:14px; padding:14px 26px; min-height:50px; }
   .welcome-footer { margin-bottom:max(20px,env(safe-area-inset-bottom)); }
-  .welcome-footer a { padding-inline:10px; }
   .welcome-constellation { --float-x:7px; --float-y:-10px; width:83px; }
   .welcome-constellation--sum { left:3%; top:19%; }
   .welcome-constellation--infinity { right:3%; top:21%; }

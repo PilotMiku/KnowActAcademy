@@ -29,4 +29,6 @@ test('motion preferences survive normalization and old backups use the system pr
   assert.equal(normalizeStudySettings({ motion: 'reduced' }).motion, 'reduced');
   assert.equal(normalizeStudySettings({ motion: 'invalid' }).motion, 'system');
   assert.equal(normalizeStudySettings({ fontSize: 'large' }).motion, 'system');
+  assert.equal(normalizeStudySettings({ fontSize: 'large' }).fullscreen, 'auto');
+  assert.equal(normalizeStudySettings({ fullscreen: 'native' }).fullscreen, 'native');
 });

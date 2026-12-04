@@ -163,6 +163,7 @@ for (const [engine, options] of engines) {
 
     const press = await search.boundingBox();
     await page.mouse.move(press.x + press.width / 2, press.y + press.height / 2);
+    await toolbar.locator('xpath=self::*[@data-glass-hover]').waitFor();
     await assertControlFill(search);
     await page.mouse.down();
     await finishTransitions(search);
@@ -252,10 +253,26 @@ for (const [engine, options] of engines) {
     await assertNavigationGlass(sidebar, engine === chromium);
 
     await page.goto(baseURL + '/#/welcome');
-    const shortcuts = page.locator('.welcome-footer');
+    const shortcuts = page.getByRole('navigation', { name:'学习方式' });
     await shortcuts.waitFor();
-    await assertTransparent(shortcuts);
-    await assertGlassRim(shortcuts);
+    await assertNavigationGlass(shortcuts, engine === chromium);
+    assert.deepEqual(await shortcuts.getByRole('link').allTextContents(), ['题库练习', '加权备考', '知识复习']);
+    assert.equal(await shortcuts.locator('a > svg').count(), 3);
+    if (engine === chromium) {
+      const touchPage = await browser.newPage({ viewport:{width:390,height:844}, isMobile:true, hasTouch:true });
+      await touchPage.goto(baseURL + '/#/welcome');
+      const shortcut = touchPage.locator('.welcome-footer a').first();
+      const bounds = await shortcut.boundingBox();
+      const session = await touchPage.context().newCDPSession(touchPage);
+      const point = {x:bounds.x + bounds.width / 2,y:bounds.y + bounds.height / 2};
+      await session.send('Input.dispatchTouchEvent', { type:'touchStart', touchPoints:[point] });
+      await touchPage.locator('.welcome-footer a[data-glass-press]').waitFor();
+      await session.send('Input.dispatchTouchEvent', { type:'touchMove', touchPoints:[{ ...point,y:point.y - 55 }] });
+      await touchPage.locator('.welcome-footer a[data-glass-press]').waitFor({state:'detached'});
+      await session.send('Input.dispatchTouchEvent', { type:'touchCancel', touchPoints:[] });
+      assert.ok(touchPage.url().endsWith('#/welcome'));
+      await touchPage.close();
+    }
     await shortcuts.getByRole('link', { name:'知识复习' }).click();
     await page.waitForURL('**/#/knowledge');
 

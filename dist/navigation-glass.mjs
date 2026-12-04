@@ -4,8 +4,84 @@ const surfaces = [
   ['.local-header', 'header', capsule],
   ['.local-nav', 'sidebar', panel],
   ['.local-tabs', 'tabs', capsule],
+  ['.welcome-footer', 'welcome', capsule],
 ];
+const glassSelector = surfaces.map(([selector]) => selector).join(',');
 const samplingMargin = 24;
+
+export function installNavigationFeedback(root) {
+  const previous = new Map();
+  const reduced = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
+  const motion = () => !reduced.matches && document.documentElement.dataset.motion !== 'reduced';
+  let hovered, frame, pointer, touch;
+
+  function clearHover() {
+    hovered?.removeAttribute('data-glass-hover');
+    hovered = pointer = null;
+  }
+
+  function clearTouch() {
+    touch?.control.removeAttribute('data-glass-press');
+    touch = null;
+  }
+
+  root.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch' && touch?.id === event.pointerId &&
+        (Math.hypot(event.clientX - touch.x, event.clientY - touch.y) > 10 ||
+          !touch.control.contains(document.elementFromPoint(event.clientX, event.clientY)))) clearTouch();
+    if (event.pointerType !== 'mouse' || !motion()) return;
+    const target = event.target.closest(glassSelector);
+    if (target !== hovered) clearHover();
+    if (!target) return;
+    hovered = target;
+    pointer = event;
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = null;
+      if (!hovered?.isConnected || !pointer || !motion()) return;
+      const rect = hovered.getBoundingClientRect();
+      hovered.style.setProperty('--glass-pointer-x', `${pointer.clientX - rect.left}px`);
+      hovered.style.setProperty('--glass-pointer-y', `${pointer.clientY - rect.top}px`);
+      hovered.setAttribute('data-glass-hover', '');
+    });
+  }, { passive:true });
+  root.addEventListener('pointerout', event => {
+    if (hovered && !hovered.contains(event.relatedTarget)) clearHover();
+  });
+  root.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'touch' || !event.isPrimary) return;
+    clearTouch();
+    const control = event.target.closest('.navigation-control:not(:disabled)');
+    if (!control?.closest(glassSelector)) return;
+    touch = { control, id:event.pointerId, x:event.clientX, y:event.clientY };
+    control.setAttribute('data-glass-press', '');
+  }, { passive:true });
+  function release(event) {
+    if (event.pointerId === touch?.id) clearTouch();
+  }
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+  window.addEventListener('scroll', clearTouch, { capture:true, passive:true });
+  window.addEventListener('blur', () => { clearHover(); clearTouch(); });
+  reduced.addEventListener('change', clearHover);
+
+  return () => {
+    if (!hovered?.isConnected) clearHover();
+    if (!touch?.control.isConnected) clearTouch();
+    for (const selector of ['.local-nav', '.local-tabs']) {
+      const selected = root.querySelector(`${selector} a.active`);
+      const href = selected?.getAttribute('href');
+      const old = previous.get(selector);
+      if (old && href && old !== href && motion()) {
+        selected.animate?.([
+          { backgroundColor:'var(--nav-control-hover)' },
+          { backgroundColor:'var(--nav-control-selected)' },
+        ], { duration:180, easing:'ease-out' });
+      }
+      previous.set(selector, href);
+    }
+  };
+}
 
 function lensMap(context, width, height, radius, profile) {
   const canvas = context.canvas;
