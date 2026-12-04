@@ -19,6 +19,7 @@ try {
     await route.fulfill({ response, body });
   });
   const page = await context.newPage();
+  const result = page.locator(".result-label");
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(`${baseURL}/`);
   await page.getByRole("link", { name: "进入学习", exact: true }).click();
@@ -49,15 +50,15 @@ try {
   await page.locator(".question-title .katex").first().waitFor();
   await page.locator('[data-action="answer-option"][data-value="A"]').click();
   await page.getByRole("button", { name: "确认答案", exact: true }).click();
-  await page.getByText("本次答错了，把思路再理一遍").waitFor();
+  await result.filter({ hasText: "本次答错了，把思路再理一遍" }).waitFor();
   await page.getByRole("button", { name: "收藏题目", exact: true }).click();
   await page.getByRole("button", { name: "下一题", exact: false }).click();
   await page.locator('[data-action="answer-option"][data-value="A"]').click();
   await page.locator('[data-action="answer-option"][data-value="B"]').click();
   await page.getByRole("button", { name: "确认答案", exact: true }).click();
-  await page.getByText("本次答对了，记得继续巩固").waitFor();
+  await result.filter({ hasText: "本次答对了，记得继续巩固" }).waitFor();
   await page.reload();
-  await page.getByText("本次答对了，记得继续巩固").waitFor();
+  await result.filter({ hasText: "本次答对了，记得继续巩固" }).waitFor();
   await page.screenshot({
     path: "artifacts/qa-synthetic-practice-desktop.png",
     fullPage: true,

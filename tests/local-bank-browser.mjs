@@ -95,7 +95,7 @@ try {
   );
   await page.locator('[data-action="answer-option"][data-value="B"]').click();
   await page.getByRole("button", { name: "确认答案", exact: true }).click();
-  await page.getByText("本次答对了，记得继续巩固", { exact: false }).waitFor();
+  await page.locator(".result-label").filter({ hasText: "本次答对了，记得继续巩固" }).waitFor();
   await waitImages();
   assert.equal(
     await page.locator(".option.correct .option-key").innerText(),

@@ -54,11 +54,12 @@ test("unverified questions can be read and annotated without grading or scheduli
   await page.goto(baseURL + "/#/practice");
   await page.locator('[data-action="practice-one"]').first().click();
   await page.getByRole('button', { name: '查看参考（不计分）', exact: true }).click();
-  await page.getByText('仅供查阅 · 本题不计分', { exact: true }).waitFor();
+  const referenceResult = page.locator('.result-label').filter({ hasText: '仅供查阅 · 本题不计分' });
+  await referenceResult.waitFor();
   assert.equal(await page.locator('.option.correct').count(), 0);
   assert.equal((await storedState(page)).attempts.length, 0);
   await page.reload();
-  await page.getByText('仅供查阅 · 本题不计分', { exact: true }).waitFor();
+  await referenceResult.waitFor();
   await page.goto(baseURL + '/#/prepare?subject=math');
   await page.locator('#prepare-availability').waitFor();
   assert.match(await page.locator('#prepare-availability').innerText(), /共 1 道题/);
