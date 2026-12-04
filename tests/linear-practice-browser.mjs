@@ -1,0 +1,96 @@
+import assert from 'node:assert/strict';
+import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+
+const browser = await chromium.launch(browserOptions);
+try {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const errors = [];
+  const wasmRequests = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('request', request => {
+    if (request.url().endsWith('/linear-engine/engine.wasm')) wasmRequests.push(request.url());
+  });
+
+  await page.goto(baseURL + '/#/practice');
+  const link = page.getByRole('link', { name: '线代随机练习' });
+  await link.waitFor();
+  assert.equal(wasmRequests.length, 0);
+  await link.click();
+  const chapter = page.getByLabel('练习章节');
+  await chapter.selectOption('1');
+  assert.equal(await chapter.locator('option').count(), 8);
+  await page.getByRole('button', { name: '随机出题' }).click();
+  await page.getByRole('heading', { name: '行列式', exact: true }).waitFor();
+  const stem = page.locator('[data-linear-math]').first();
+  await stem.locator('.katex').first().waitFor();
+  assert.equal(await stem.locator('.katex-error').count(), 0);
+  const input = page.getByLabel(/^第 1 空/);
+  await input.fill('1e1000');
+  await input.press('Enter');
+  await page.getByRole('alert').filter({ hasText: '每空请输入一个整数' }).waitFor();
+  assert.equal(await input.inputValue(), '1e1000');
+  await input.fill('9999');
+  await page.getByRole('button', { name: '提交答案' }).click();
+  await page.getByRole('heading', { name: /^答对 0 \// }).waitFor();
+  await page.getByRole('heading', { name: '解析', exact: true }).waitFor();
+  const firstQuestion = await stem.textContent();
+  await page.getByRole('button', { name: '下一题' }).click();
+  await page.getByRole('button', { name: '提交答案' }).waitFor();
+  assert.notEqual(await stem.textContent(), firstQuestion);
+  assert.equal(await page.getByLabel(/^第 1 空/).inputValue(), '');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+  assert.equal(wasmRequests.length, 1);
+
+  // Exercise the full published catalog through the same browser worker.
+  const tally = await page.evaluate(async () => {
+    const { createLinearEngine } = await import('./linear-practice.mjs');
+    const { renderMath } = await import('./rich-content.mjs');
+    const call = createLinearEngine();
+    const catalog = await call({ action: 'catalog' });
+    const formulaErrors = [];
+    let count = 0;
+    for (const chapter of catalog) {
+      for (const key of chapter.keys) {
+        const seed = 'browser-bank-test:' + key;
+        const question = await call({ action: 'roll', key, seed });
+        const ids = new Set([...question.title.matchAll(/\{\{blank:([^}]+)\}\}/g)].map(match => match[1]));
+        if (ids.size !== question.blanks.length || question.blanks.some(blank => !ids.has(blank.id))) {
+          throw new Error(key + ' has a mismatch between the stem and the answer fields');
+        }
+        const reference = await call({ action: 'grade', key, seed, answers: {} });
+        const answers = Object.fromEntries(reference.result.fields.map(field => [field.id, field.expected]));
+        const check = await call({ action: 'grade', key, seed, answers });
+        if (!check.result.all_correct || !check.solution) throw new Error(key + ' lacks valid grading or a solution');
+        for (const [part, value] of [['题干', question.title.replace(/\{\{blank:[^}]+\}\}/g, '0')], ['解析', check.solution]]) {
+          const math = document.createElement('div');
+          math.textContent = value;
+          renderMath(math);
+          for (const broken of math.querySelectorAll('.katex-error')) {
+            formulaErrors.push([key, part, broken.title]);
+          }
+        }
+        count++;
+      }
+    }
+
+    const key = 'Chapter4_3_1';
+    const seed = 'equivalent-basis';
+    const first = await call({ action: 'roll', key, seed });
+    const rerolled = await call({ action: 'roll', key, seed: 'new-basis' });
+    if (first.title === rerolled.title) throw new Error('A new seed did not change the question');
+    const reference = await call({ action: 'grade', key, seed, answers: {} });
+    // Negating each basis vector gives a different basis for the same nullspace.
+    const equivalent = Object.fromEntries(reference.result.fields.map(({ id, expected }) => [
+      id, expected === '0' ? '0' : expected.startsWith('-') ? expected.slice(1) : '-' + expected,
+    ]));
+    const alternative = await call({ action: 'grade', key, seed, answers: equivalent });
+    if (!alternative.result.all_correct) throw new Error('An equivalent basis was rejected');
+    return { count, formulaErrors };
+  });
+  assert.equal(tally.count, 70);
+  assert.deepEqual(tally.formulaErrors, []);
+  assert.deepEqual(errors, []);
+  console.log('Linear practice: lazy loading, chapter selection, mobile entry, grading, solutions and 70 templates verified.');
+} finally {
+  await browser.close();
+}

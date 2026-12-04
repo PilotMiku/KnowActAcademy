@@ -1,4 +1,8 @@
 import { createFinalExamsPage, finalExamsLink } from './final-exams.mjs';
+import { createLinearPractice, linearPracticeLink } from './linear-practice.mjs';
+import { createStudyFullscreen } from './study-fullscreen.mjs';
+import { accountPage, practiceToolbar, studySidebar, studyTabs } from './study-navigation.mjs';
+import { createNavigationGlass } from './navigation-glass.mjs';
 import { favoriteButton, animateFavorite } from './favorite-button.mjs';
 import { restoreListPosition } from './list-position.mjs';
 import { createOfflineManager } from './offline-client.mjs';
@@ -91,6 +95,11 @@ import {
 
 installDisclosureMotion();
 
+// Some engines parse SVG backdrop references but don't render them.
+if (/Chrome\//.test(navigator.userAgent) && CSS.supports('backdrop-filter', 'url("#glass-edge-refraction")'))
+  document.documentElement.setAttribute('data-glass-refraction', '');
+const updateNavigationGlass = createNavigationGlass();
+
 let knowledge = { ...emptyKnowledge(), loading: true };
 const sync = createSyncClient();
 const offline = createOfflineManager(kind => {
@@ -144,6 +153,7 @@ const restoreGuard = createRestoreGuard(() => ({ bank, state, version: storageVe
   hash: location.hash, dialog: dialogGeneration }));
 const app = document.querySelector("#app"),
   dialog = document.querySelector("#dialog");
+const studyFullscreen = createStudyFullscreen(app);
 installQuestionGestures(app, {
   getSession: () => !dialog.open && !storageConflicted() && !sessionTransitionPending &&
     document.body.dataset.studyActivity === 'question' && document.querySelector('.question-main')
@@ -167,11 +177,13 @@ const sessionTransitions = new Set([
 const routes = {
   welcome: "起始页",
   dashboard: "学习概览",
+  account: "我的",
   practice: "题库练习",
   prepare: "备考模式",
   spaced: "间隔复习",
   exams: "模拟考试",
   "final-exams": "历年期末真题",
+  "linear-practice": "线代随机练习",
   exam: "模拟考试",
   review: "错题本",
   favorites: "我的收藏",
@@ -382,7 +394,7 @@ function practicePage() {
   const knowledgeURL = card ? `#/reference?subject=${encodeURIComponent(scopeSubject)}&section=${encodeURIComponent(card.sectionId)}`
     : '#/reference?' + new URLSearchParams([...(scopeSubject ? [['subject',scopeSubject]] : []),...(filters.chapterId ? [['chapter',filters.chapterId]] : [])]);
   return `${head("章节练习", "选好科目与章节，就可以开始。", state.practice ? button(`继续上次练习 ${icon("arrow", 14)}`, "resume-practice", "", "btn soft") + (state.suspendedPractice ? button("返回原练习", "resume-suspended-practice", "", "btn") : "") : "")}
-    <nav class="final-exam-links final-exam-entry" aria-label="真题练习">${finalExamsLink()}</nav>
+    <nav class="final-exam-links final-exam-entry" aria-label="更多练习">${finalExamsLink()}${linearPracticeLink()}</nav>
     <section class="card practice-start practice-setup" aria-label="选择练习范围">
       ${filtersHTML(filters, true, "basic")}
       <div class="practice-scope-summary"><strong>${esc(chapterName ?? subject(filters.subjectId)?.name ?? "全部题目")}</strong><span>共 ${questions.length.toLocaleString()} 条 · 可评分 ${questionCounts(questions).scorable.toLocaleString()} 题</span></div>
@@ -628,16 +640,8 @@ function questionDetails(q, extraTools = '') {
       : supplement?.status === 'partial' ? '已补充现存题干的推导；选项缺损，仍待核对。'
         : '原资料未提供可用解析，已列入题目质量清单。';
   const extras = `${q.analysisMissing ? `<p class="format-note">${analysisNote}</p>` : ''}<div class="question-editorial">${difficultyBadge(q, state.questionAnnotations)}${guide.concepts.map(name => `<a class="pill" href="#/practice?concept=${encodeURIComponent(name)}">${esc(name)}</a>`).join('')}${extraTools}${button('学习标注', 'question-annotation', `data-id="${attr(q.id)}"`, 'text-btn')}${button(state.questionFeedback[q.id] ? '纠错记录' : '题目纠错', 'question-feedback', `data-id="${attr(q.id)}"`, 'text-btn')}</div>`;
-  if (!q.source?.documentId) return extras;
-  let href = `./source-pdf/${encodeURIComponent(q.source.documentId)}.pdf#page=${Number(q.source.page) || 1}`;
-  if (q.source.url) {
-    try {
-      const url = new URL(q.source.url);
-      if (url.protocol === "https:" && !url.username && !url.password) href = url.href;
-    } catch {}
-  }
-  const label = q.source.format === "html" ? "查看原始资料" : `查看原 PDF · 第 ${Number(q.source.page) || 1} 页`;
-  return `<div class="source-info"><span>${esc(q.sourceLabel)}</span><a href="${attr(href)}" target="_blank" rel="noopener noreferrer">${label} ${icon("arrow", 12)}</a></div>` + extras;
+  const source = q.source?.documentId && q.sourceLabel ? `<p class="source-info">${esc(q.sourceLabel)}</p>` : '';
+  return source + extras;
 }
 function sourceInfo(q) {
   const aids = currentExam()?.status !== 'active';
@@ -745,12 +749,12 @@ function practiceSession() {
   const submitLabel = !isScorable(q) ? "查看参考（不计分）" : q.type === "solution" ? "查看参考答案" : "确认答案";
   return `<header class="page-head practice-session-heading">
     <div><h1>${title}</h1><p class="subtitle">${esc(subject(q.subjectId)?.name)} · ${esc(scopeChapter)}</p></div>
-    <div class="practice-session-links">${button(`${icon("back", 13)} 选择练习`, "exit-practice")}${state.suspendedPractice ? button("返回原练习", "resume-suspended-practice") : ""}</div>
+    <div class="practice-session-links">${state.suspendedPractice ? button("返回原练习", "resume-suspended-practice") : ""}</div>
   </header>${preparing ? preparationStatus(true) : ""}
   <div class="question-layout practice-question-layout">
     <section class="card question-main practice-question" data-source-format="${attr(q.source?.format || 'native')}" data-practice-id="${attr(p.id)}" data-question-id="${attr(q.id)}">
       <div class="question-top">
-        <div class="practice-question-meta">${button(`第 ${p.index + 1} / ${p.questionIds.length} 题 ${icon('chevron', 12)}`, 'show-question-navigation', 'aria-controls="question-navigation"', 'text-btn practice-question-position')}<span class="pill green">${names[q.type]}</span></div>
+        <div class="practice-question-meta"><span class="pill green">${names[q.type]}</span></div>
         ${favoriteButton(q.id, state.favorites.includes(q.id))}
       </div>
       ${questionNotice(q)}${mixed ? '<p class="method-mix-prompt">先判断本题考查什么，再选方法作答。</p>' : ''}
@@ -760,7 +764,7 @@ function practiceSession() {
       ${preparing ? preparationQuestionStatus(q.id) : ""}
       ${practiceQuestionAids(q, r, mixed)}
       ${questionNotesHTML(q.id, state, { esc, attr })}
-      <div class="question-actions glass-surface">
+      <div class="question-actions">
         ${button(`${icon("back", 13)} 上一题`, "navigate-question", `data-index="${p.index - 1}" ${p.index === 0 ? "disabled" : ""}`, "btn")}
         <span class="grow"></span>${!r.graded ? button(submitLabel, "submit-answer", "", "btn primary") : ""}
         ${button(`<span data-next-label>${nextLabel}</span> ${icon("arrow", 13)}`, "next-question", "", r.graded ? "btn primary" : "btn")}
@@ -810,6 +814,8 @@ const sessionActions = createSessionActions({
 });
 
 const finalExams = createFinalExamsPage(() => { if (route().page === 'final-exams') render(); });
+const linearPractice = createLinearPractice({ render, isActive: () => route().page === 'linear-practice' });
+linearPractice.install(app);
 let renderPending = false;
 let lastView = "";
 let contentLoad = null;
@@ -856,6 +862,7 @@ function draw() {
   if (practice && !document.hidden && !storageConflicted()) resumePracticeQuestion(practice);
   const exam = currentExam();
   const activeSession = exam?.status === 'active' ? exam : practice;
+  studyFullscreen.setAvailable(!!activeSession || page === 'linear-practice');
   if (prefetchBank && (prefetchBank !== bank || !activeSession)) {
     prefetchNextQuestions(prefetchBank, null);
     prefetchBank = null;
@@ -866,6 +873,7 @@ function draw() {
   document.body.dataset.studyActivity = (practice || exam?.status === "active") ? "question" : "overview";
   if (page === "welcome") {
     if (!app.querySelector(".welcome-shell")) app.innerHTML = welcomePage();
+    updateNavigationGlass(app);
     document.title = "知行学习 · 行是知之始 知是行之成";
     watchActiveExams();
     return;
@@ -883,29 +891,35 @@ function draw() {
   const view = `${location.hash}:${state.practice?.id}:${state.practice?.index}:${exam?.id}:${exam?.index}:${exam?.status}`;
   const entering = view !== lastView;
   lastView = view;
-  const navItems = [
-    ["dashboard", "home", "学习概览", "/"],
-    ["practice", "book", "题库练习", "/practice"],
-    ["prepare", "target", "备考模式", "/prepare"],
-    ["knowledge", "book", "学习资料", "/knowledge"],
-    ["exams", "exam", "模拟考试", "/exams"],
-    ["review", "mistake", "错题本", "/review"],
-    ["favorites", "star", "我的收藏", "/favorites"],
-    ["stats", "chart", "学习统计", "/stats"],
-    ["data", "download", "数据备份", "/data"],
-  ];
   const countWrong = Object.values(state.mistakes).filter(
     (m) => !m.resolved,
   ).length;
-  const markup = `<div class="local-shell"><header class="local-header glass-surface"><div class="local-navbar"><a class="local-brand" href="#/welcome" aria-label="知行学习 欢迎页">${brandIcon(document.documentElement.dataset.theme)}<strong>知行学习</strong><span>题库</span></a><nav id="primary-navigation" class="local-nav ${mobileOpen ? "open" : ""}" aria-label="主要导航">${[...navItems, ["library", "folder", "题库管理", "/library"]].map(([key, i, label, path]) => `<a href="#${path}" class="glass-control ${page === key || (page === "exam" && key === "exams") || (page === "final-exams" && key === "practice") ? "active" : ""}" ${page === key ? 'aria-current="page"' : ""}>${icon(i, 16)}${label}${key === "review" && countWrong ? `<small>${countWrong}</small>` : ""}</a>`).join("")}</nav><div class="local-header-actions">${button(icon("settings", 19), "display-settings", 'aria-label="学习显示设置"', "icon-btn glass-control")}${button(icon("search", 19), "search", 'aria-label="搜索题目与知识点"', "icon-btn glass-control")}${button(icon(document.body.classList.contains("dark") ? "sun" : "moon", 19), "toggle-theme", 'aria-label="切换明暗主题"', "icon-btn glass-control")}${button(icon("menu", 20), "toggle-menu", `aria-label="${mobileOpen ? "收起导航" : "打开导航"}" aria-controls="primary-navigation" aria-expanded="${mobileOpen}"`, "icon-btn glass-control local-menu")}</div></div></header><main id="main" class="local-main" tabindex="-1">${contentNotice || (page === "dashboard" ? dashboard() : page === "practice" ? practicePage() : page === "prepare" ? preparationPage() : page === "spaced" ? spacedReviewPage() : page === "knowledge" ? knowledgePage(knowledge, state, r, { esc, attr, icon, button, head }) : page === "review" || page === "favorites" ? collectionPage(page) : page === "exams" ? examsPage() : page === "final-exams" ? finalExams.page(r) : page === "exam" ? examPage(r.query) : page === "stats" ? statsPage() : page === "offline" ? offlinePage(offline, bank) : page === "calendar" ? revisionCalendarPage(bank, state, r.query) : page === "quality" ? qualityPage() : page === "data" ? dataPage() : page === "reference" ? referencePage(bank, r.query, state.sectionSelfChecks) : libraryPage())}<div class="save-indicator" data-failed="${saveFailed}"><span data-save-message role="status" aria-live="polite">${esc(saveMessage)}</span>${button("重试保存", "retry-save", saveFailed ? "" : "hidden", "btn small")}</div><footer class="footer"><a href="#/welcome" aria-label="查看起始页">知行学习 · 练习与知识复习</a><a href="#/data">数据与备份</a><a href="#/offline">离线题库</a><a href="#/quality">题目质量与纠错</a>${button("学习指南", "open-guide", "", "text-btn")}</footer></main></div>`;
-  const restoreQuestionPosition = renderStudyLayout(app, markup, activeSession ? { key: page + ':' + activeSession.id, questionId: contentPending ? null : activeSession.questionIds[activeSession.index], index: activeSession.index } : null);
+  const toolbarTitle = practice ? "章节练习" : routes[page];
+  const brand = `<a class="local-brand" href="#/welcome" aria-label="知行学习 欢迎页">${brandIcon(document.documentElement.dataset.theme)}<strong>知行学习</strong></a>`;
+  const toolbar = practiceToolbar(practice, activeSession === exam ? exam : null, toolbarTitle);
+  const utilityActions = button(icon("settings", 19), "display-settings", 'aria-label="学习显示设置"', "icon-btn navigation-control") +
+    button(icon("search", 19), "search", 'aria-label="搜索题目与知识点"', "icon-btn navigation-control");
+  const theme = button(icon(document.body.classList.contains("dark") ? "sun" : "moon", 19), "toggle-theme", 'aria-label="切换明暗主题"', "icon-btn navigation-control");
+  const menu = button(icon("menu", 20), "toggle-menu",
+    `aria-label="${mobileOpen ? "收起导航" : "打开导航"}" aria-controls="primary-navigation" aria-expanded="${mobileOpen}"`, "icon-btn navigation-control local-menu");
+  const markup = `<div class="local-shell"><header class="local-header"><div class="local-navbar">${brand}${toolbar}<div class="local-header-actions">${studyFullscreen.control()}<div class="local-utility-actions">${utilityActions}</div>${theme}${menu}</div></div></header>${studySidebar(page, countWrong, mobileOpen)}<main id="main" class="local-main" tabindex="-1">${contentNotice || (page === "dashboard" ? dashboard() : page === "account" ? accountPage(countWrong) : page === "practice" ? practicePage() : page === "prepare" ? preparationPage() : page === "spaced" ? spacedReviewPage() : page === "knowledge" ? knowledgePage(knowledge, state, r, { esc, attr, icon, button, head }) : page === "review" || page === "favorites" ? collectionPage(page) : page === "exams" ? examsPage() : page === "final-exams" ? finalExams.page(r) : page === "linear-practice" ? linearPractice.page() : page === "exam" ? examPage(r.query) : page === "stats" ? statsPage() : page === "offline" ? offlinePage(offline, bank) : page === "calendar" ? revisionCalendarPage(bank, state, r.query) : page === "quality" ? qualityPage() : page === "data" ? dataPage() : page === "reference" ? referencePage(bank, r.query, state.sectionSelfChecks) : libraryPage())}<div class="save-indicator" data-failed="${saveFailed}"><span data-save-message role="status" aria-live="polite">${esc(saveMessage)}</span>${button("重试保存", "retry-save", saveFailed ? "" : "hidden", "btn small")}</div><footer class="footer"><a href="#/welcome" aria-label="查看起始页">知行学习 · 练习与知识复习</a><a href="#/data">数据与备份</a><a href="#/offline">离线题库</a><a href="#/quality">题目质量与纠错</a>${button("学习指南", "open-guide", "", "text-btn")}</footer></main>${activeSession || page === "linear-practice" ? "" : studyTabs(page)}</div>`;
+  const restoreQuestionPosition = renderStudyLayout(app, markup, activeSession ? {
+    key: page + ':' + activeSession.id,
+    questionId: contentPending ? null : activeSession.questionIds[activeSession.index],
+    index: activeSession.index,
+    wasGraded: practice ? id => practice.responses[id]?.graded : null,
+  } : null);
+  updateNavigationGlass(app);
   updateMenu();
-  updateToolbarRefraction(document.documentElement.hasAttribute('data-toolbar-scrolled'));
+  studyFullscreen.update();
   document.title = `${routes[page]} · 知行学习`;
   document.querySelector("#main").toggleAttribute("data-enter", entering);
   renderRich(app, page === "exam" && exam?.status === "submitted");
   if (page === "final-exams") {
     for (const column of app.querySelectorAll('.final-exam-transcript')) renderMath(column);
+  }
+  if (page === 'linear-practice') {
+    for (const content of app.querySelectorAll('[data-linear-math]')) renderMath(content);
   }
   if (activeSession && !contentPending) {
     prefetchBank = bank;
@@ -927,6 +941,7 @@ function draw() {
     restoreListPosition(app.querySelector('.local-main'), position);
   }
   watchActiveExams();
+  if (page === 'linear-practice') linearPractice.mount();
 }
 function watchActiveExams() {
   if (storageReady && !storageConflicted() && state.exams.some((e) => e.status === "active")) {
@@ -1222,6 +1237,7 @@ function invokeAction(action, el) {
   }).finally(() => { if (transition) sessionTransitionPending = false; });
 }
 async function handleAction(action, el) {
+  if (action === 'toggle-study-fullscreen') return studyFullscreen.toggle();
   if (storageConflicted()) throw new StorageConflictError();
   if (restoreGuard.pending && action !== "close-dialog") {
     toast("正在恢复学习记录，请等待或关闭弹窗取消恢复"); return;
@@ -1835,7 +1851,10 @@ async function handleAction(action, el) {
 }
 const IMPORT_GUIDE = `知行学习题库导入说明\n\n题目、答案与解析请使用实际原始数据。本说明不包含 NeuMathe 原题。\n\nJSON 结构：\n{\n "format":"local-neumathe.bank.v1",\n "source":{"name":"题库来源"},\n "subjects":[{"id":"math","name":"科目名称","chapters":[{"id":"chapter-1","name":"章节名称"}]}],\n "questions":[{\n  "id":"全局唯一ID", "subjectId":"math", "chapterId":"chapter-1",\n  "type":"single", "stem":"原题题干",\n  "options":[{"id":"A","text":"原选项A"},{"id":"B","text":"原选项B"}],\n  "answer":"A", "analysis":"原题解析", "difficulty":"medium", "tags":[], "concepts":["知识点名称"]\n }]\n}\n\n题型：single 单选，multiple 多选，boolean 判断，fill 填空，solution 解答。\n多选 answer 使用选项 ID 数组，例如 ["A","C"]。\n判断题默认选项 ID 为 true / false（字符串），也可提供自定义选项。\n填空 answer 为字符串或可接受答案数组；acceptedAnswers 可补充其他写法。\n填空只比较规范化文本，不提供符号代数等价判定。\n解答题保留原答案并由学习者对照自评。\n题干与解析支持常见 HTML 排版和 $…$、$$…$$、\\(…\\)、\\[…\\] LaTeX 公式。\n不执行 HTML 中的脚本、事件或其他主动内容。\n导入会替换题库并重置现有学习数据；导入前请先导出完整备份。\n学习数据只保存在本浏览器，完整备份可用于换设备。\n`;
 document.addEventListener("click", (event) => {
-  if (mobileOpen && !event.target.closest('.local-nav,[data-action="toggle-menu"]')) closeMenu();
+  if (mobileOpen && !event.target.closest('.local-nav,.local-utility-actions,[data-action="toggle-menu"]')) {
+    closeMenu();
+    if (event.target.closest('.local-main')) { event.preventDefault(); return; }
+  }
   if (event.target.closest('[data-guide-destination]')) {
     rememberEntry({ guideDismissed: true });
     if (dialog.open) dialog.close();
@@ -2094,6 +2113,9 @@ document.addEventListener("keydown", (event) => {
     app.querySelector('.local-nav a')?.focus({ preventScroll:true }); return;
   }
   if (event.key === 'Escape' && !dialog.open && !document.getElementById('learning-panel').hidden) { event.preventDefault(); closeLearningPanel(); return; }
+  if (event.key === 'Escape' && !dialog.open && studyFullscreen.inLayout()) {
+    event.preventDefault(); invokeAction('toggle-study-fullscreen', document.activeElement); return;
+  }
   if (!event.repeat && !dialog.open && !mobileOpen && !storageConflicted() && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey &&
       !event.target.closest('input,textarea,select,[contenteditable],a,summary,[role="button"]') && document.body.dataset.studyActivity === 'question' && document.querySelector('.question-main')) {
     const q = currentQuestion(), session = currentExam() ?? state.practice;
@@ -2132,23 +2154,10 @@ function updateKeyboardInset() {
 }
 window.visualViewport?.addEventListener('resize', updateKeyboardInset);
 window.visualViewport?.addEventListener('scroll', updateKeyboardInset);
-function updateToolbarRefraction(scrolled) {
-  const header = app.querySelector('.local-header');
-  // WebKit accepts the URL syntax but does not render the displacement.
-  if (header && navigator.userAgent.includes('Chrome/')) {
-    header.style.backdropFilter = scrolled ? 'url("#toolbar-refraction")' : '';
-  }
-}
-if ('IntersectionObserver' in window) {
-  // Switch material when the page starts passing under the sticky toolbar.
-  const toolbarObserver = new IntersectionObserver(([entry]) => {
-    document.documentElement.toggleAttribute('data-toolbar-scrolled', !entry.isIntersecting);
-    updateToolbarRefraction(!entry.isIntersecting);
-  });
-  toolbarObserver.observe(document.querySelector('.toolbar-scroll-marker'));
-}
 document.addEventListener('focusin', event => {
-  if (mobileOpen && !event.target.closest('.local-nav,[data-action="toggle-menu"]')) closeMenu();
+  const inStudyTools = matchMedia('(max-width:600px)').matches && document.body.dataset.studyActivity === 'question' &&
+    event.target.closest('.local-utility-actions');
+  if (mobileOpen && !inStudyTools && !event.target.closest('.local-nav,[data-action="toggle-menu"]')) closeMenu();
 });
 matchMedia('(max-width:1100px)').addEventListener('change', event => {
   const navigationFocused = !!document.activeElement?.closest('.local-nav');

@@ -101,6 +101,33 @@ mark { background: #fff0b4; color: #352600; border-radius: 3px; padding: 0 2px; 
 }
 
 .final-exam-entry { margin-bottom: 16px; }
+.linear-card { padding: clamp(16px, 3vw, 28px); margin-bottom: 16px; }
+.linear-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.linear-controls .field { flex: 1 1 230px; min-width: 0; max-width: 380px; }
+.linear-math {
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  white-space: pre-wrap;
+  margin-block: .65em 1em;
+}
+.linear-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+  gap: 12px;
+  min-width: 0;
+  margin: 12px 0 16px;
+  padding: 0;
+  border: 0;
+}
+.linear-answer { align-content: start; min-width: 0; }
+.linear-answer input { width: 100%; }
+.linear-mark { color: var(--muted); overflow-wrap: anywhere; }
+.linear-mark[data-correct="true"] { color: var(--accent); }
+.linear-feedback, #linear-error { border-top: 1px solid var(--line); padding-top: 12px; }
+.linear-feedback > p { margin-block: .45em 1em; overflow-wrap: anywhere; }
+.linear-attribution a { text-decoration: underline; }
+
 .final-exam-index, .final-exam-paper { padding: clamp(16px, 3vw, 28px); }
 .final-exam-tools, .final-exam-links, .final-exam-pages {
   display: flex;

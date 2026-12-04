@@ -53,10 +53,30 @@ async function unchanged(page, index) {
   await page.waitForTimeout(250);
   assert.equal(await page.locator('.index-btn.current').getAttribute('data-index'), String(index));
 }
+async function submitLongQuestion(page) {
+  await page.locator('#practice-question-title').evaluate(el => {
+    const paragraph = document.createElement('p');
+    paragraph.textContent = '长题题干与计算条件。'.repeat(160);
+    el.append(paragraph);
+  });
+  await page.locator('.option').first().tap();
+  await page.locator('[data-action="submit-answer"]').tap();
+  await page.locator('.result-summary').waitFor();
+  await page.waitForFunction(() => scrollY > 600);
+}
+async function assertStemAtTop(page) {
+  const { stemTop, toolbarBottom } = await page.evaluate(() => ({
+    stemTop: document.querySelector('#practice-question-title').getBoundingClientRect().top,
+    toolbarBottom: document.querySelector('.local-header').getBoundingClientRect().bottom,
+  }));
+  assert.ok(stemTop >= toolbarBottom - 1 && stemTop <= toolbarBottom + 40,
+    'Next question should start below the toolbar (' + stemTop + ' vs ' + toolbarBottom + ')');
+}
 async function frozenViewportUnit(browser, name) {
   const width = 390, height = 844;
   const page = await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true,deviceScaleFactor:3});
   try {
+    await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value:{saveData:true} }));
     // Emulate a viewport unit that remains at its old value after resize.
     // Native viewport events and innerHeight still come from the browser.
     await page.route('**/study-motion.mjs', async route => {
@@ -75,6 +95,20 @@ async function frozenViewportUnit(browser, name) {
     await page.waitForTimeout(150);
     const after = await page.evaluate(() => scrollY);
     assert.ok(Math.abs(after - before) < 3, `${name} stale viewport unit must retain reading position (${before} → ${after})`);
+    await page.locator('.nav-pages [data-index="40"]').evaluate(el => el.click());
+    await ready(page, 40);
+    await page.locator('.index-btn[data-index="50"]').evaluate(el => el.click());
+    await ready(page, 50);
+    let release;
+    const gate = new Promise(resolve => { release = resolve; });
+    await page.route('**/question-content/*.json', async route => { await gate; await route.continue(); });
+    try {
+      await submitLongQuestion(page);
+      await page.getByRole('button', {name:'下一题', exact:true}).tap();
+      await page.getByRole('status').filter({hasText:'正在加载题目'}).waitFor();
+    } finally { release(); }
+    await ready(page, 51);
+    await assertStemAtTop(page);
     console.log('Frozen viewport unit passed:',name);
   } finally { await page.close(); }
 }
@@ -217,6 +251,11 @@ for (const [name, engine, options] of engines) {
       await ready(page, 83);
       await page.reload();
       await ready(page, 83);
+
+      await submitLongQuestion(page);
+      await page.getByRole('button', {name:'下一题', exact:true}).tap();
+      await ready(page, 84);
+      await assertStemAtTop(page);
 
       await page.goto(baseURL + '/#/exams');
       await page.getByRole('button', {name:'新建模拟考试'}).tap();

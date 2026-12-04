@@ -161,7 +161,7 @@ function safeContent(value, lazyImages = false) {
             target.src = source;
             delete target.dataset.figureLoading;
           }).catch(() => {
-            target.alt = "原题插图加载失败，请刷新页面或查看原始资料";
+            target.alt = "原题插图加载失败，请刷新页面重试";
             target.classList.add("image-error");
             delete target.dataset.figureLoading;
           }), lazyImages);

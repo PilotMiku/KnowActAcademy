@@ -35,10 +35,11 @@ try {
   assert.equal(await answerPage.locator('#question-navigation-title').evaluate(el => el === document.activeElement), true);
   await answerPage.getByRole('button', { name: '返回当前题' }).click();
   assert.equal(await answerPage.locator('#practice-question-title').evaluate(el => el === document.activeElement), true);
-  const contentSource = answerPage.locator('.practice-question-more .source-info a');
+  const contentSource = answerPage.locator('.practice-question-more .source-info');
   assert.equal(await contentSource.isHidden(), true);
   await revealQuestionTools(answerPage);
   assert.equal(await contentSource.isVisible(), true);
+  assert.equal(await contentSource.locator('a').count(), 0);
   await answerPage.locator('.practice-question-more > summary').click();
   await answerPage.getByRole('button', { name: '跳过', exact: true }).waitFor();
   await answerPage.locator('.practice-question .option[data-value="A"]').click();

@@ -65,13 +65,19 @@ export function renderStudyLayout(root, html, scene = null) {
   const template = document.createElement('template');
   template.innerHTML = html;
   const sameSession = scene && previousScene?.key === scene.key;
+  const questionChanged = sameSession && scene.questionId && scene.questionId !== previousScene.questionId;
+  const stem = questionChanged && scene.wasGraded?.(previousScene.questionId) && matchMedia('(max-width:600px)').matches
+    ? template.content.querySelector('#practice-question-title') : null;
   const existingMain = root.querySelector('.local-main');
-  const position = sameSession && existingMain ? { x:scrollX, y:scrollY,
+  const position = sameSession && existingMain && !stem ? { x:scrollX, y:scrollY,
     top:existingMain.getBoundingClientRect().top + scrollY } : null;
   // The mobile viewport can grow after a tap dismisses the keyboard/toolbars.
   // A live viewport unit keeps the scroll range valid after that later resize.
   if (position) reserveViewport(existingMain, position);
-  else viewportRestore = null;
+  else {
+    viewportRestore = null;
+    if (stem) existingMain?.style.removeProperty('min-height');
+  }
   if (!sameSession) pendingFocus = null;
   const focused = document.activeElement;
   if (sameSession && root.contains(focused) &&
@@ -107,18 +113,19 @@ export function renderStudyLayout(root, html, scene = null) {
       const nextTools = template.content.querySelector('.practice-question-more');
       if (previousTools && nextTools) nextTools.open = previousTools.open;
     }
-    for (const selector of ['.local-header', '.question-nav', '.save-indicator', '.footer']) {
+    // Keep the scrollable navigation content in the connected shell.
+    const sidebar = root.querySelector('.local-nav-content'), freshSidebar = template.content.querySelector('.local-nav-content');
+    if (sidebar && freshSidebar && sidebar.innerHTML !== freshSidebar.innerHTML)
+      sidebar.replaceChildren(...freshSidebar.childNodes);
+    for (const selector of ['.question-nav', '.save-indicator', '.footer']) {
       const existing = root.querySelector(selector), fresh = template.content.querySelector(selector);
       if (!existing || !fresh) continue;
       if (selector === '.question-nav') existing.replaceChildren(...fresh.childNodes);
-      if (selector === '.local-header') {
-        const oldNav = existing.querySelector('.local-nav'), newNav = fresh.querySelector('.local-nav');
-        oldNav.className = newNav.className;
-        // Keep header controls while refreshing dynamic badges and current-page labels.
-        oldNav.replaceChildren(...newNav.childNodes);
-      }
-      if (selector !== '.local-header') fresh.replaceWith(existing);
+      fresh.replaceWith(existing);
     }
+    const progressButton = root.querySelector('.local-header .practice-question-position');
+    const nextProgressButton = template.content.querySelector('.local-header .practice-question-position');
+    if (progressButton && nextProgressButton) progressButton.replaceChildren(...nextProgressButton.childNodes);
     const main = root.querySelector('.local-main'), fresh = template.content.querySelector('.local-main');
     if (main && fresh) main.replaceChildren(...fresh.childNodes);
   }
@@ -126,7 +133,7 @@ export function renderStudyLayout(root, html, scene = null) {
   if (!sameSession || !existingMain) root.replaceChildren(template.content);
   const main = root.querySelector('.local-main');
   if (main) main.toggleAttribute('data-study-session', !!scene);
-  if (scene && sameSession && scene.questionId && scene.questionId !== previousScene.questionId && !reducedMotion()) {
+  if (questionChanged && !reducedMotion()) {
     // A transformed card would make its fixed mobile action bar scroll with it.
     for (const content of root.querySelectorAll('.question-main > .question-title, .question-main > .options, .question-main > .blank-answer'))
       content.animate([
@@ -147,6 +154,7 @@ export function renderStudyLayout(root, html, scene = null) {
   }
   // Keep the last visible question across a loading state, for direction and focus.
   previousScene = sameSession && !scene.questionId ? previousScene : scene;
+  if (stem) return () => stem.scrollIntoView({ block:'start', behavior:'instant' });
   return position ? () => {
     window.scrollTo({ left:position.x, top:position.y, behavior:'instant' });
     viewportRestore = { main:existingMain, position, width:innerWidth, height:innerHeight, visualHeight:window.visualViewport?.height, resize:null };

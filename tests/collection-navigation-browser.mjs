@@ -104,7 +104,10 @@ try {
   await toggle.click();
   assert.equal(await toggle.getAttribute('aria-controls'),'primary-navigation');
   assert.equal(await toggle.getAttribute('aria-label'),'收起导航');
-  assert.equal(await nav.evaluate(el => el.getBoundingClientRect().bottom <= innerHeight && el.scrollHeight > el.clientHeight),true);
+  assert.equal(await nav.evaluate(el => {
+    const content = el.querySelector('.local-nav-content');
+    return el.getBoundingClientRect().bottom <= innerHeight && content.scrollHeight > content.clientHeight;
+  }),true);
   await nav.getByRole('link',{ name:'题库管理', exact:true }).focus();
   await page.keyboard.press('Escape');
   assert.equal(await toggle.getAttribute('aria-expanded'),'false');

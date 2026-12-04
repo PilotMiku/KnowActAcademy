@@ -21,6 +21,11 @@ async function switchQuestion(page, key, index, focusedIndex = String(index)) {
   if (focusedIndex !== null) assert.equal(after.focused, focusedIndex, 'keyboard focus follows the current navigation/action button');
   assert.ok(Math.abs(after.y - before) < 3, `${key} to question ${index + 1} moved the page from ${before} to ${after.y}`);
 }
+async function assertSidebarRetained(sidebar) {
+  assert.ok(await sidebar.evaluate(el =>
+    el === document.querySelector('#primary-navigation') && el.isConnected && el.getBoundingClientRect().width > 0),
+  'Desktop question navigation retains the visible sidebar');
+}
 try {
   for (const width of [1440, 390]) {
     const page = await browser.newPage({ viewport:{width,height:900}, reducedMotion:width === 390 ? 'reduce' : 'no-preference' });
@@ -30,9 +35,11 @@ try {
     await page.goto(baseURL + '/#/practice?subject=calculus&chapter=s-6b82188494c1');
     await page.locator('[data-action="start-practice"][data-mode="sequential"]').click();
     await ready(page, 0);
+    const sidebar = width > 1100 ? await page.locator('#primary-navigation').elementHandle() : null;
     await page.locator('.index-btn.current').evaluate(el => el.focus({preventScroll:true}));
     await page.evaluate(() => window.scrollTo({top:350,behavior:'instant'}));
     for (const index of [1,2,3]) await switchQuestion(page, 'ArrowRight', index);
+    if (sidebar) await assertSidebarRetained(sidebar);
     for (const index of [2,1,0]) await switchQuestion(page, 'ArrowLeft', index);
 
     // Enter activates the new current number, rather than returning to the old one.
@@ -58,11 +65,16 @@ try {
     let release;
     const gate = new Promise(resolve => { release = resolve; });
     await page.route('**/question-content/*.json', async route => { await gate; await route.continue(); });
-    await page.keyboard.press('ArrowRight');
-    await page.getByRole('status').filter({hasText:'正在加载题目'}).waitFor();
-    assert.ok(Math.abs(await page.evaluate(() => scrollY) - beforeLoad) < 3, 'loading must retain scroll');
-    release();
+    try {
+      await page.keyboard.press('ArrowRight');
+      await page.getByRole('status').filter({hasText:'正在加载题目'}).waitFor();
+      assert.ok(Math.abs(await page.evaluate(() => scrollY) - beforeLoad) < 3, 'loading must retain scroll');
+      if (sidebar) await assertSidebarRetained(sidebar);
+    } finally {
+      release();
+    }
     await ready(page, 51);
+    if (sidebar) await assertSidebarRetained(sidebar);
     assert.equal(await page.evaluate(() => document.activeElement.dataset.index), '51');
     assert.ok(Math.abs(await page.evaluate(() => scrollY) - beforeLoad) < 3, 'loaded question must retain scroll');
     await page.unroute('**/question-content/*.json');

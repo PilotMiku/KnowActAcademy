@@ -38,29 +38,22 @@
     <script type="module" src="./app.mjs"></script>
   </head>
   <body>
-    <svg class="toolbar-filter" width="0" height="0" aria-hidden="true" focusable="false">
-      <filter id="toolbar-refraction" x="0%" y="0%" width="100%" height="100%" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
-        <!-- Red and green bend the side and horizontal edges. Blue weights the sharp sample. -->
-        <feFlood flood-color="#808000" result="neutral" />
-        <feFlood x="0" y="0" width=".017" height="1" flood-color="#8780b8" result="left-edge" />
-        <feFlood x=".983" y="0" width=".017" height="1" flood-color="#7880b8" result="right-edge" />
-        <feFlood x="0" y="0" width="1" height=".165" flood-color="#80f2d8" result="upper-edge" />
-        <feFlood x="0" y=".835" width="1" height=".165" flood-color="#8012d8" result="lower-edge" />
-        <feMerge>
-          <feMergeNode in="neutral" />
-          <feMergeNode in="upper-edge" />
-          <feMergeNode in="lower-edge" />
-          <feMergeNode in="left-edge" />
-          <feMergeNode in="right-edge" />
-        </feMerge>
-        <feGaussianBlur stdDeviation=".005 .05" edgeMode="duplicate" result="edge-map" />
-        <feGaussianBlur in="SourceGraphic" stdDeviation=".0006 .011" edgeMode="duplicate" result="edge-detail" />
-        <feDisplacementMap in="edge-detail" in2="edge-map" scale=".30" xChannelSelector="R" yChannelSelector="G" result="refracted" />
-        <feColorMatrix in="edge-map" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0" result="edge-mask" />
-        <feComposite in="refracted" in2="edge-mask" operator="in" result="clear-edges" />
-        <feGaussianBlur in="SourceGraphic" stdDeviation=".013 .24" edgeMode="duplicate" result="blurred" />
-        <feComposite in="clear-edges" in2="blurred" operator="over" />
-      </filter>
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none">
+      <defs>
+        <filter id="glass-lens-template" filterUnits="userSpaceOnUse"
+          color-interpolation-filters="sRGB">
+          <feImage x="0" y="0" preserveAspectRatio="none" result="lens-field" />
+          <feDisplacementMap in="SourceGraphic" in2="lens-field" scale="44"
+            xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="glass-edge-refraction" x="-8%" y="-12%" width="116%" height="124%"
+          color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency=".028 .04" numOctaves="1"
+            seed="8" result="edge-field" />
+          <feDisplacementMap in="SourceGraphic" in2="edge-field" scale="12"
+            xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
     </svg>
     <a class="skip" href="#main">跳到主要内容</a>
     <aside id="storage-conflict" class="storage-conflict" role="alert" hidden>
@@ -68,7 +61,6 @@
       <p>此页已暂停编辑，避免覆盖新记录。如有尚未保存的内容，可以先导出此页备份。</p>
       <div class="flex"><button type="button" class="btn" id="export-stale-page">导出此页备份</button><button type="button" class="btn" id="export-stale-progress" hidden>导出进度备份</button><button type="button" class="btn primary" id="reload-latest">加载最新记录</button></div>
     </aside>
-    <span class="toolbar-scroll-marker" aria-hidden="true"></span>
     <div id="app">
       <div class="boot">
         <span class="boot-mark">∑</span>

@@ -88,6 +88,36 @@ try {
   assert.ok(actions.y >= 0 && actions.y + actions.height <= 845, JSON.stringify(actions));
   assert.equal(await page.locator('.question-actions').evaluate(el => getComputedStyle(el).position), 'fixed');
   await page.locator('[data-action="answer-option"][data-value="B"]').click();
+  const fullscreen = page.getByRole('button', { name: '全屏', exact: true });
+  const exitFullscreen = page.getByRole('button', { name: '退出全屏', exact: true });
+  const originalQuestion = await page.locator('.question-main').elementHandle();
+  await fullscreen.click();
+  await exitFullscreen.waitFor();
+  assert.equal(await page.evaluate(() => document.fullscreenElement === document.documentElement), true);
+  await page.evaluate(() => document.exitFullscreen());
+  await fullscreen.waitFor();
+  assert.equal(await page.locator('html').getAttribute('data-study-fullscreen'), null);
+
+  await page.evaluate(() => Object.defineProperty(document, 'fullscreenEnabled', { configurable: true, value: false }));
+  await page.setViewportSize({ width: 320, height: 568 });
+  await fullscreen.click();
+  await exitFullscreen.waitFor();
+  assert.equal(await page.locator('html').getAttribute('data-study-fullscreen'), 'layout');
+  assert.equal(await page.locator('.practice-session-heading').isHidden(), true);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  await exitFullscreen.click();
+  await fullscreen.waitFor();
+  assert.equal(await page.locator('.practice-session-heading').isVisible(), true);
+  await fullscreen.click();
+  await exitFullscreen.waitFor();
+  await page.keyboard.press('Escape');
+  await fullscreen.waitFor();
+  await page.evaluate(() => { delete document.fullscreenEnabled; });
+  assert.ok(await originalQuestion.evaluate(el => el === document.querySelector('.question-main')));
+  assert.equal(await page.locator('.option[data-value="B"]').getAttribute('aria-pressed'), 'true');
+  await page.setViewportSize({ width: 390, height: 844 });
+  report.studyFullscreen = true;
+
   await page.locator('[data-action="submit-answer"]').focus();
   await page.keyboard.press('Enter');
   await page.locator('.result-label').filter({ hasText: '本次答对了' }).waitFor();
