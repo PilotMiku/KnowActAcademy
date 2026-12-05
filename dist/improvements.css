@@ -124,7 +124,9 @@ mark { background: #fff0b4; color: #352600; border-radius: 3px; padding: 0 2px; 
 .linear-answer input { width: 100%; }
 .linear-mark { color: var(--muted); overflow-wrap: anywhere; }
 .linear-mark[data-correct="true"] { color: var(--accent); }
+.linear-actions { flex-wrap: wrap; }
 .linear-feedback, #linear-error { border-top: 1px solid var(--line); padding-top: 12px; }
+.linear-feedback { margin-top: 16px; }
 .linear-feedback > p { margin-block: .45em 1em; overflow-wrap: anywhere; }
 .linear-attribution a { text-decoration: underline; }
 
