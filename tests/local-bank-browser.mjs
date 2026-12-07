@@ -50,10 +50,13 @@ try {
     clip: { x: 0, y: 0, width: 1440, height: 1060 },
   });
   assert.match(await page.title(), /知行学习/);
-  assert.equal(
-    await page.locator(".course-tab:not(.knowledge-entry)").count(),
-    2,
+  assert.deepEqual(
+    await page.locator('.course-tab[href^="#/?subject="]').evaluateAll(
+      tabs => tabs.map(tab => tab.getAttribute("href")),
+    ),
+    bank.subjects.map(subject => `#/?subject=${encodeURIComponent(subject.id)}`),
   );
+  await page.locator('.course-tab[href="#/cet"]').filter({ hasText: "英语四六级" }).waitFor();
   await page.locator(".course-tab[href*=linear]").click();
   await page.locator(".course-tab.active[href*=linear]").waitFor();
   assert.equal(await page.locator(".chapter-card").count(), 3);
