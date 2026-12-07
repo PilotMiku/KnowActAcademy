@@ -4,6 +4,7 @@ const groups = [
   ['学习', [
     ['dashboard', 'home', '学习概览', '/'],
     ['practice', 'book', '题库练习'],
+    ['cet', 'book', '英语四六级'],
     ['prepare', 'target', '备考模式'],
     ['exams', 'exam', '模拟考试'],
     ['knowledge', 'folder', '学习资料'],
@@ -27,7 +28,7 @@ const parents = {
   reference: 'knowledge', spaced: 'calendar',
 };
 const tabForPage = {
-  dashboard:'dashboard', practice:'practice', prepare:'practice', exams:'practice',
+  cet:'practice', dashboard:'dashboard', practice:'practice', prepare:'practice', exams:'practice',
   knowledge:'knowledge', reference:'knowledge', 'final-exams':'practice',
   'linear-practice':'practice', exam:'practice', calendar:'dashboard', spaced:'dashboard',
 };

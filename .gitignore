@@ -12,3 +12,5 @@ __pycache__/
 .env.*
 !.env.example
 .DS_Store
+
+/四六级原始资料/

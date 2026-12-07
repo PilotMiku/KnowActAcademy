@@ -1,0 +1,104 @@
+import { player, reader, bindPlayers } from './cet-reader.mjs';
+const sets = {
+  cet4: {
+    title: '四级 · 校园生活', file: 'library',
+    transcript: 'The university library will open an hour later than usual on Friday because staff need to replace the lights. Students who only want to return books can still use the box beside the east entrance. The repair work will finish before noon.',
+    questions: [
+      ['Why will the library open late?', ['The staff are attending a meeting.', 'The lights need replacing.', 'New books are arriving.', 'The east entrance is closed.'], 1, '开馆延迟的原因是工作人员要更换灯具。'],
+      ['How can students return books before the library opens?', ['Visit the main desk.', 'Wait until noon.', 'Use the box near the east entrance.', 'Leave them in a classroom.'], 2, '录音提到东入口旁的还书箱仍然可用。']
+    ],
+    prompt: 'How can college students make better use of their time? Give an example from campus life.', words: '120–180',
+    online: 'https://cet4.koolearn.com/20230621/892001.html', onlineTitle: '大学生的时间安排',
+    source: 'Benjamin Franklin · The Way to Wealth', url: 'https://www.gutenberg.org/files/43855/old/43855-h/43855-h.htm',
+    model: [
+      'At college, an empty hour between classes can disappear surprisingly quickly. I used to spend that hour looking at my phone and then complain that I had no time to read. What helped me was giving just one of those hours a clear purpose.',
+      'Every Tuesday, I now meet a classmate at the library after lunch. We each bring a book and read for half an hour. Before leaving, we tell each other about one idea we would like to remember. Knowing that my friend is waiting makes it easier to keep the appointment.',
+      'There is still room in my week for games and long conversations. Planning a small part of my day simply gives me a choice about where my time goes. A reading habit that once seemed impossible now fits between lunch and my next lecture.'
+    ]
+  },
+  cet6: {
+    title: '六级 · 研究与论证', file: 'survey',
+    transcript: 'A research team found that students who cycled to class reported higher levels of concentration. Before recommending cycling to everyone, the team examined an important detail. Most cyclists lived close to campus and slept longer than students who took the bus. The researchers therefore plan to compare students with similar sleep schedules in their next study.',
+    questions: [
+      ['Why did the researchers hesitate to recommend cycling?', ['Cyclists refused to answer the survey.', 'Bus routes had recently changed.', 'Cyclists attended fewer classes.', 'Sleep differences might explain the finding.'], 3, '骑车组也睡得更久，单凭这次调查难以判断专注力差异来自哪一个因素。'],
+      ['What will the next study do?', ['Compare students with similar sleep schedules.', 'Ask every student to cycle.', 'Measure the distance between bus stops.', 'Exclude students who live near campus.'], 0, '下一步会比较睡眠安排相近的学生，减少睡眠差异的影响。']
+    ],
+    prompt: 'Discuss how university students can combine reading with practical experience to improve their judgment.', words: '150–200',
+    online: 'https://cq.xdf.cn/dxks/cet/201506/148211416_7.html', onlineTitle: '用实践检验知识',
+    source: 'Francis Bacon · Of Studies', url: 'https://en.wikisource.org/wiki/The_Essays_of_Francis_Bacon/L_Of_Studies',
+    model: [
+      'A book can give a student a reason to expect something to happen. Experience gives that expectation a demanding test. University courses are particularly valuable when students have time to move between the two and explain why their first predictions sometimes fail.',
+      'Consider a student who reads that shorter queues make public services easier to use. She might suggest opening another desk at the campus clinic. After spending a morning there, however, she may discover that most visitors are waiting for directions, while the nurse at the existing desk has time to spare. A sign at the entrance would cost less and might solve the actual problem. Reading gave her a question worth asking. Observation helped her choose an answer that suited the people involved.',
+      'Students can develop this habit by writing down a prediction before a placement and revisiting it afterwards. Recording the difference forces them to identify which assumptions held and which need revision. Over time, that small discipline makes both their reading and their practical decisions more thoughtful.'
+    ]
+  }
+};
+
+export const examPapers = {
+  cet4: { title: '四级第一套', answers: 'DACBDABBCDBDAACBCACADCDAB' },
+  cet6: { title: '六级第二套', answers: 'ACABDCDBABBDCCADCBACBADDA' }
+};
+
+function examHTML(id) {
+  const exam = examPapers[id];
+  const path = './cet-papers/' + id;
+  const documents = id === 'cet4' ? ['451a0a9470c043cd6e54','f7bb689ec7f373f756a0'] : ['8f92a3530cdb47948105','7f83bc156ee56d87281f'];
+  return `<section class="card"><h2>2024 年 12 月 · ${exam.title}</h2>
+    ${reader('阅读真题试卷', './cet-content/'+documents[0]+'.json', true)}
+    <h3>真题听力</h3>${player('真题配套听力', path+'/listening.mp3')}
+    <details><summary>听力答题卡（25 题）</summary><p>对照试卷 Part II 选择答案，再交卷查看正确题数。</p>
+    <form id="exam-sheet"><div class="answer-grid">${Array.from(exam.answers, (_, i) =>
+      `<label>第 ${i + 1} 题 <select required name="q${i}"><option value="">请选择</option>${['A','B','C','D'].map(letter => `<option>${letter}</option>`).join('')}</select></label>`).join('')}</div>
+    <button class="btn primary">提交听力答案</button> <button class="btn" type="reset">重新作答</button><p role="status"></p></form></details>
+    ${reader('阅读作文范文、听力原文与解析','./cet-content/'+documents[1]+'.json',true)}
+    <small><a href="https://github.com/0609x/CET46-Resources/tree/0739f9810cc5884c4b0f7d2804343725296f1e94">资料来源 · CET46-Resources</a></small></section>`;
+}
+
+function bindExamSheet(form, key) {
+  const status = form.querySelector('[role=status]');
+  form.onchange = form.onreset = () => { status.textContent = ''; };
+  form.onsubmit = event => {
+    event.preventDefault();
+    const errors = [];
+    Array.from(key).forEach((answer, i) => {
+      if (form.elements['q' + i].value !== answer) errors.push(`第 ${i + 1} 题选 ${answer}`);
+    });
+    status.textContent = `听力答对 ${key.length - errors.length} / ${key.length} 题。` + errors.join('，');
+  };
+}
+
+export function mountPractice(panel, id) {
+  const set = sets[id];
+  panel.innerHTML = `${examHTML(id)}<h2>模拟练习 · ${set.title}</h2><section class="card"><h3>听力理解</h3><p>原创模拟 · 合成语音。听完短文后作答，每题 1 分。</p>
+    ${player('英语听力短文', './assets/cet/'+set.file+'.wav')}
+    <form>${set.questions.map(([stem, options], i) => `<fieldset><legend lang="en">${i + 1}. ${stem}</legend>${options.map((option, j) => `<label lang="en"><input required name="q${i}" type="radio" value="${j}"> ${String.fromCharCode(65+j)}. ${option}</label>`).join('')}<p data-feedback hidden></p></fieldset>`).join('')}
+    <button class="btn primary">提交判分</button> <button class="btn" type="reset">重新作答</button><p role="status"></p></form>
+    <details><summary>查看听力原文</summary><p lang="en">${set.transcript}</p></details></section>
+    <section class="card"><h3>写作练习</h3><p lang="en">${set.prompt}</p><label for="draft">我的作文（建议 ${set.words} 词）</label><textarea id="draft" lang="en" rows="7"></textarea>
+    <details><summary>查看参考范文</summary><article>${set.model.map(p => `<p lang="en">${p}</p>`).join('')}</article><p>本站练习范文，立意参考 <a href="${set.url}">${set.source}</a>。</p><p>同主题网络范文：<a href="${set.online}">新东方 · ${set.onlineTitle}</a></p></details></section>`;
+  bindPlayers(panel);
+  const draft = panel.querySelector('textarea');
+  const key = 'zhixing-cet-draft:' + location.pathname + ':' + id;
+  try { draft.value = localStorage.getItem(key) ?? localStorage.getItem('zhixing-cet-draft:' + new URL('./cet.html', location.href).pathname + ':' + id) ?? ''; } catch {}
+  draft.oninput = () => { try { localStorage.setItem(key, draft.value); } catch {} };
+  bindExamSheet(panel.querySelector('#exam-sheet'), examPapers[id].answers);
+  const form = panel.querySelector('form:not(#exam-sheet)');
+  const feedback = form.querySelectorAll('[data-feedback]');
+  function clearResult() {
+    feedback.forEach(p => { p.hidden = true; });
+    form.querySelector('[role=status]').textContent = '';
+  }
+  form.onchange = clearResult;
+  form.onreset = clearResult;
+  form.onsubmit = event => {
+    event.preventDefault();
+    let score = 0;
+    set.questions.forEach(([, options, answer, explanation], i) => {
+      const correct = form.elements['q' + i].value === String(answer);
+      if (correct) score++;
+      feedback[i].textContent = (correct ? '答对了。' : '正确答案为 ' + options[answer] + '。') + explanation;
+      feedback[i].hidden = false;
+    });
+    form.querySelector('[role=status]').textContent = `听力得分 ${score} / ${set.questions.length}`;
+  };
+}

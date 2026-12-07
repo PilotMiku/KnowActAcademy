@@ -16,7 +16,7 @@
   --glass-wash: rgb(255 255 255 / .34);
   --glass-cool: rgb(112 163 239 / .12);
   --glass-inner-edge: rgb(94 133 184 / .22);
-  --nav-glass-coverage:54%;
+  --nav-glass-coverage:50%;
   --nav-glass-menu-coverage:72%;
   --nav-glass-body:color-mix(in srgb,var(--surface) 98%,var(--accent));
   --nav-glass-depth:color-mix(in srgb,var(--line),var(--muted) 55%);
@@ -55,7 +55,7 @@ html[data-theme="dark"], body.dark {
   --glass-wash:rgb(147 186 247 / .16);
   --glass-cool:rgb(63 111 191 / .17);
   --glass-inner-edge:rgb(134 169 226 / .22);
-  --nav-glass-coverage:43%;
+  --nav-glass-coverage:40%;
   --nav-glass-menu-coverage:72%;
   --nav-glass-body:color-mix(in srgb,var(--surface) 94%,var(--accent));
   --nav-glass-depth:color-mix(in srgb,black 78%,var(--accent));

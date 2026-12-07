@@ -67,7 +67,9 @@ def load_inventory(root):
                     'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
                 })
     candidates = {str(p.relative_to(root)) for p in root.rglob('*.pdf')
-                  if not any(part.startswith('.') or part in {'node_modules', 'artifacts', '_site'}
+                  if p.relative_to(root).parts[0] != '四六级原始资料'
+                  and p.relative_to(root).parts[:2] != ('dist', 'cet-papers')
+                  and not any(part.startswith('.') or part in {'node_modules', 'artifacts', '_site'}
                              for part in p.relative_to(root).parts)}
     # Reading notes are registered separately and are not multiple-choice PDF exports.
     knowledge_registry = root / 'data/knowledge-sources.json'

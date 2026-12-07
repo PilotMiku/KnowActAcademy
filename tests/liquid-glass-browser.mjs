@@ -63,7 +63,7 @@ async function assertNavigationGlass(surface, refracts) {
   assert.equal(border, '0px');
   assert.notEqual(shadow, 'none');
   const open = await surface.evaluate(el => el.classList.contains('open'));
-  assert.ok(lens.startsWith(open ? 'blur(5px) saturate(' : 'blur(3.5px) saturate('), lens);
+  assert.ok(lens.startsWith(open ? 'blur(4px) saturate(' : 'blur(2.75px) saturate('), lens);
   assert.equal(lens.includes('#glass-lens-'), refracts);
 }
 async function assertCurvedRefraction(page, toolbar) {

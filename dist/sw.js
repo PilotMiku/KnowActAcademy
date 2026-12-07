@@ -125,7 +125,7 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || url.origin !== base.origin || !url.pathname.startsWith(base.pathname) || url.searchParams.has('check')) return;
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
-    const key = event.request.mode === 'navigate' ? urlFor('index.html') : url.origin + url.pathname;
+    const key = url.pathname === base.pathname ? urlFor('index.html') : url.origin + url.pathname;
     const cached = await cache.match(key);
     if (cached) return cached;
     return fetch(event.request);

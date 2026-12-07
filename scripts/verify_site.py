@@ -25,6 +25,14 @@ def verify():
     for source in (ROOT / 'dist').rglob('*'):
         if source.is_file() and source.name not in {'.DS_Store', 'Thumbs.db'} and not (source.parent.name == 'question-figures' and source.suffix == '.json') and source != ROOT / 'dist/data/manifest.json':
             assert source.read_bytes() == (site / source.relative_to(ROOT / 'dist')).read_bytes(), source
+    cet = json.loads((site / 'cet-content/catalog.json').read_text())
+    assert cet and len({entry['source'] for entry in cet}) == len(cet)
+    for entry in cet:
+        asset = site / (entry.get('text') or entry['audio'])
+        assert asset.is_file() and asset.stat().st_size, entry['name']
+        if 'text' in entry:
+            pages = json.loads(asset.read_text())
+            assert pages and any(page['text'].strip() for page in pages), entry['name']
     manifest = json.loads((site / 'data/manifest.json').read_text())
     original_manifest = json.loads((ROOT / 'dist/data/manifest.json').read_text())
     assert {key: manifest[key] for key in original_manifest} == original_manifest
@@ -125,7 +133,7 @@ def verify():
     pdf_location = '随站点发布' if report.get('sourcePDFsIncluded', True) else '通过固定的历史来源链接查看'
     print(f"静态校验通过：{len(bank['questions'])} 道题，{len(chunk_figures) + len(figures)} 张共享插图，"
           f"{len(actual)} 张旧版题图；{len(index['documents'])} 份数学 PDF {pdf_location}，"
-          f"{len(knowledge['sources'])} 份知识资料。")
+          f"{len(knowledge['sources'])} 份知识资料，{len(cet)} 份四六级资料。")
 
 
 if __name__ == '__main__':

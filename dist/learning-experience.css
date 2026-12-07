@@ -317,7 +317,7 @@ html[data-background-hidden] .welcome-sky * { animation-play-state:paused !impor
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) and
     (color:color-mix(in srgb,white,black)) {
   :where(.local-header,.local-nav,.local-tabs,.welcome-footer) {
-    --nav-glass-blur:3.5px;
+    --nav-glass-blur:2.75px;
     --nav-glass-coat:var(--nav-glass-coverage);
     --nav-glass-curve-width:72px;
     --nav-glass-curve-height:73%;
@@ -340,7 +340,7 @@ html[data-background-hidden] .welcome-sky * { animation-play-state:paused !impor
   }
   .local-nav.open {
     --nav-glass-coat:var(--nav-glass-menu-coverage);
-    --nav-glass-blur:5px;
+    --nav-glass-blur:4px;
   }
   :where(.local-header,.local-nav,.local-tabs,.welcome-footer)::before,
   :where(.local-header,.local-nav,.local-tabs,.welcome-footer)::after {
@@ -372,6 +372,7 @@ html[data-background-hidden] .welcome-sky * { animation-play-state:paused !impor
         at 100% var(--nav-glass-right-light),var(--inner-light),var(--soft-light) 50%,transparent 95%),
       radial-gradient(ellipse var(--nav-glass-curve-width) var(--nav-glass-curve-height)
         at 0% var(--nav-glass-left-light),var(--inner-light),transparent 87%),
+      linear-gradient(155deg, color-mix(in srgb,var(--nav-glass-light) 4%,transparent), transparent 68%),
       color-mix(in srgb,var(--nav-glass-body) var(--nav-glass-coat),transparent);
     box-shadow:
       inset 0 0 2px 1px var(--soft-light),

@@ -7,7 +7,7 @@ const suites = ['welcome-browser', 'brand-theme-browser', 'local-bank-browser', 
 // Includes durable calendar, knowledge-aid and motion regressions.
 suites.push('calendar-motion-browser');
 suites.push('second-round-browser', 'offline-browser');
-suites.push('keyboard-navigation-browser');
+suites.push('keyboard-navigation-browser', 'cet-browser');
 // Surface cross-platform viewport failures at the start of the full run.
 suites.unshift('mobile-navigation-browser');
 suites.push('usability-review-browser');
