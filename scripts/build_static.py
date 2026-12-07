@@ -16,6 +16,7 @@ from final_exam_sources import publish_exam_sources
 from source_archives import verify_source
 from pack_figures import pack_figures
 from pack_questions import pack_questions
+from build_cet_notes import build_cet_notes
 from offline_manifest import write_offline_manifest
 from supplemental_analysis import publish as verify_supplemental_analysis
 from section_knowledge import publish as verify_section_knowledge
@@ -94,6 +95,7 @@ def build(workers=4):
     if staging.exists():
         shutil.rmtree(staging)
     shutil.copytree(ROOT / 'dist', staging, ignore=shutil.ignore_patterns('.DS_Store', 'Thumbs.db'))
+    build_cet_notes(staging)
     catalog = pack_questions(bank, staging)
     (staging / 'data/manifest.json').write_bytes(json.dumps({**manifest, 'catalog': catalog}, ensure_ascii=False, separators=(',', ':')).encode())
     packed = pack_figures(ROOT / 'dist/question-figures', staging, bank)

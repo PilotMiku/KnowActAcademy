@@ -1,5 +1,14 @@
 import { esc, attr } from './ui.mjs';
 
+export function documentTitle(entry) {
+  if (entry.name === 'README.md') return '学习方法与资料说明';
+  const stem = entry.name.replace(/\.[^.]+$/, '').replace(/【[^】]+】/g, '').trim();
+  const numbered = stem.match(/^cet[46]_(\d{4})_(\d{2})_([1-3](?:-[1-3])?)(_ans)?$/i);
+  if (!numbered) return stem;
+  const [, year, month, set, analysis] = numbered;
+  return `${year} 年 ${Number(month)} 月 · 第 ${set.replace('-', '、')} 套${analysis ? '解析' : '试卷'}`;
+}
+
 export function reader(title, path, practice = false) {
   const query = new URLSearchParams(location.hash.split('?')[1]);
   query.set('doc', path.split('/').pop().replace(/\.json$/, ''));
@@ -22,7 +31,7 @@ export async function loadReader(details) {
       if (page.method === 'ocr') heading.textContent += ' · OCR 转写';
       const paragraph = document.createElement('div');
       paragraph.className = 'cet-prose';
-      paragraph.textContent = page.text || '此页未识别到文字，可对照原件查看。';
+      paragraph.textContent = page.text || '此页无可显示的文字。';
       fragment.append(heading, paragraph);
     }
     body.replaceChildren(fragment);

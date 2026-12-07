@@ -4,7 +4,15 @@
 .cet-section summary{cursor:pointer;overflow-wrap:anywhere;font-weight:600;padding:.65rem 0}
 .cet-section details+details{border-top:1px solid var(--line, #80808040)}
 .cet-sessions>details>summary{font-size:1.06rem}.cet-sessions small{margin-left:.5rem;font-size:.8rem;font-weight:400}
-.cet-files{padding:0 clamp(.4rem,2vw,1.5rem) 1rem}.cet-files h3,.cet-section .card h3{margin-top:1.25rem}
+.cet-files{display:grid;gap:.65rem;padding:0 0 .85rem}
+.cet-section .card h3{margin-top:1.25rem}
+.cet-paper{border:1px solid var(--line);border-radius:.8rem;padding:.8rem 1rem}
+.cet-paper header{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem}
+.cet-section .cet-paper h3{margin:0}
+.cet-paper-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 1rem}
+.cet-paper-links>.cet-document-link{border:0}
+.cet-paper-links .cet-alternate{border:0}
+.cet-paper .cet-player{margin-bottom:.15rem}
 .cet-prose{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;max-width:78ch;margin:0 auto 1.5rem}
 .cet-pages h4{margin:1rem auto .5rem;max-width:78ch}.cet-pages{max-height:72vh;overflow:auto;overscroll-behavior:contain}
 .cet-section .answer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.55rem;margin:1rem 0}
@@ -43,6 +51,12 @@
 .cet-question :checked+.cet-letter{background:var(--primary-fill);color:white}
 .cet-question-actions{border-top:1px solid var(--line);padding-top:1rem;align-items:center}
 .cet-result:not(:empty){padding:.75rem;background:var(--accent-light);border-radius:.65rem}
+.cet-answer-feedback:empty,.cet-result:empty,.cet-review-list:empty{display:none}
+.cet-section button[hidden]{display:none}
+.cet-review-list ul{list-style:none;padding:0;margin:0 0 1rem}
+.cet-review-list li{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem 1rem;padding:.5rem 0;border-bottom:1px solid var(--line)}
+.cet-review-list li span{color:var(--muted)}
+.cet-question fieldset:disabled label,.cet-question fieldset:disabled input{cursor:default}
 .cet-reader[open]>.cet-pages{background:var(--surface);border-block:1px solid var(--line);padding:1rem .5rem;margin-block:.4rem}
 .cet-prose{font-size:var(--reading-font-size,1rem);line-height:var(--study-line-height,1.9)}
 @media(max-width:650px){
@@ -62,3 +76,13 @@
 .cet-document h1{overflow-wrap:anywhere;font-size:clamp(1.3rem,3vw,2rem)}
 .cet-document .cet-pages{max-height:none;overflow:visible}
 .cet-document .cet-pages h4{color:var(--muted);margin-block:2rem .8rem}
+
+.cet-note-book h2 small{margin-left:.5rem;font-size:.85rem;color:var(--muted);font-weight:500}
+.cet-note-preview{max-width:65ch;line-height:1.7}
+.cet-note-article header label{display:block;margin-top:.65rem}
+.cet-note-article header select{max-width:min(100%,32rem)}
+.cet-note-content{font-size:var(--reading-font-size,1rem);line-height:var(--study-line-height,1.9);overflow-wrap:anywhere}
+.cet-note-content table{display:block;overflow-x:auto;max-width:100%;border-collapse:collapse}
+.cet-note-content td,.cet-note-content th{border:1px solid var(--line);padding:.35rem .6rem;min-width:5rem}
+.cet-note-content blockquote{margin-inline:0;border-inline-start:3px solid var(--accent);padding-inline:1rem}
+.cet-note-content details{margin-block:1rem;padding-inline:1rem;background:var(--side);border-radius:.75rem}

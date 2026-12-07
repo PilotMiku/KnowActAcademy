@@ -3,25 +3,14 @@ import { bindPlayers, player } from './cet-reader.mjs';
 import { examPapers } from './cet.mjs';
 import { listeningOptions } from './cet-listening-options.mjs';
 
-function storageKey(level) {
-  return 'zhixing-cet-listening:' + new URL('./',location.href).pathname + ':2024-12:' + level;
-}
-
-function progress(level) {
-  let data;
-  try { data = JSON.parse(localStorage.getItem(storageKey(level))); } catch {}
-  return {
-    index: Number.isInteger(data?.index) && data.index >= 0 && data.index < 25 ? data.index : 0,
-    answers: Array.from({length:25}, (_,i) => /^[A-D]$/.test(data?.answers?.[i]) ? data.answers[i] : ''),
-    time: Number.isFinite(data?.time) ? Math.max(0,data.time) : 0,
-    rate: [0.5,0.75,1,1.25,1.5,1.75,2].includes(data?.rate) ? data.rate : 1,
-    graded: data?.graded === true
-  };
-}
+import {
+  bindListeningAudio, clearListeningAnswers, listeningProgress, listeningURL,
+  renderListeningResult, updateListeningProgress, wrongListeningQuestions
+} from './cet-listening-progress.mjs';
 
 export function listeningEntry(level) {
-  const saved = progress(level);
-  const action = saved.index || saved.time || saved.answers.some(Boolean) ? '继续听力' : '开始听力';
+  const saved = listeningProgress(level, examPapers[level].answers.length);
+  const action = saved.graded ? '查看听力结果' : saved.index || saved.time || saved.answers.some(Boolean) ? '继续听力' : '开始听力';
   const answered = saved.answers.filter(Boolean).length;
   return `<section class="card cet-feature"><div><p class="cet-feature-type">${icon('exam',17)} 真题听力</p>
     <h2>2024 年 12 月 · ${examPapers[level].title}</h2>
@@ -30,55 +19,112 @@ export function listeningEntry(level) {
 }
 
 export function mountListening(body, level, entries) {
-  const exam = examPapers[level], options = listeningOptions[level], saved = progress(level);
+  const exam = examPapers[level], options = listeningOptions[level], length = options.length;
+  const query = new URLSearchParams(location.hash.split('?')[1]);
+  let saved = listeningProgress(level, length);
+  const wrong = saved.graded ? wrongListeningQuestions(exam.answers, saved.answers) : [];
+  const retry = query.get('retry') === '1' && wrong.length > 0;
+  const questions = retry ? wrong : options.map((_, i) => i);
+  const active = progress => retry ? progress.retry : progress;
+  const q = Number(query.get('q')) - 1;
+  const start = questions.includes(q) ? q
+    : questions.includes(active(saved).index) ? active(saved).index : questions[0];
   const path = './cet-papers/' + level + '/listening.mp3';
   const tracks = entries.filter(e=>e.level===level && e.audio && e.audio!==path)
     .sort((a,b)=>b.date.localeCompare(a.date) || a.name.localeCompare(b.name,'zh'));
-  body.innerHTML = `<section class="card cet-listening"><h2>2024 年 12 月 · ${exam.title}</h2>
+  body.innerHTML = `<section class="card cet-listening"><h2>2024 年 12 月 · ${exam.title}${retry ? ' · 错题重做' : ''}</h2>
+    ${retry ? `<a class="text-btn" href="${listeningURL(level)}">← 返回整套结果</a>` : ''}
     ${player(exam.title+'听力',path)}
     <div class="cet-question"></div><div class="flex cet-question-actions">
-    <button class="btn" data-prev>上一题</button><label>跳题 <select aria-label="跳到听力题">${options.map((_,i)=>`<option value="${i}">第 ${i+1} 题</option>`).join('')}</select></label>
-    <button class="btn primary" data-next>下一题</button><button class="btn" data-grade>交卷判分</button></div>
-    <p role="status" class="cet-result"></p></section>
+    <button class="btn" type="button" data-prev>上一题</button>
+    <label>跳题 <select aria-label="跳到听力题">${questions.map(i=>`<option value="${i}">第 ${i+1} 题</option>`).join('')}</select></label>
+    <button class="btn primary" type="button" data-next>下一题</button>
+    <button class="btn" type="button" data-grade>交卷判分</button>
+    <button class="btn" type="button" data-reset hidden>${retry ? '重新做本组错题' : '重新作答'}</button></div>
+    <p class="cet-answer-feedback"></p>
+    <div class="cet-results"><p role="status" class="cet-result"></p><div class="cet-review-list"></div></div>
+    </section>
     <section class="card"><h2>其他真题录音</h2>${tracks.map(t=>`<details class="cet-other-track"><summary>${esc(t.name.replace(/\.mp3$/i,''))}</summary>${player(t.name,t.audio)}</details>`).join('')}</section>`;
   bindPlayers(body);
   const card = body.querySelector('.cet-listening'), audio = card.querySelector('audio');
-  const rate = card.querySelector('.cet-player select'), jump = card.querySelector('[aria-label="跳到听力题"]');
-  const letters = 'ABCD', result = card.querySelector('.cet-result');
-  const save = () => { try { localStorage.setItem(storageKey(level),JSON.stringify(saved)); } catch {} };
-  rate.value = String(saved.rate);
-  audio.defaultPlaybackRate = audio.playbackRate = saved.rate;
-  audio.addEventListener('loadedmetadata',()=>{ if (saved.time) audio.currentTime = Math.min(saved.time,audio.duration); },{once:true});
-  rate.addEventListener('change',()=>{ saved.rate = Number(rate.value); save(); });
-  audio.addEventListener('timeupdate',()=>{ if (!audio.seeking && audio.readyState && Math.abs(audio.currentTime-saved.time)>=1) { saved.time=audio.currentTime; save(); } });
+  bindListeningAudio(card.querySelector('.cet-player'), level, length);
+  const jump = card.querySelector('[aria-label="跳到听力题"]');
+  const question = card.querySelector('.cet-question');
+  const result = card.querySelector('.cet-results');
+  const message = result.querySelector('[role=status]');
+  const previous = card.querySelector('[data-prev]'), next = card.querySelector('[data-next]');
+  const grade = card.querySelector('[data-grade]'), reset = card.querySelector('[data-reset]');
   const rewind = document.createElement('button');
   rewind.type='button'; rewind.className='btn'; rewind.textContent='回听 10 秒';
   rewind.onclick=()=>{ if (audio.readyState) audio.currentTime=Math.max(0,audio.currentTime-10); };
   card.querySelector('.cet-play').after(rewind);
-  function draw() {
-    const i = saved.index;
-    jump.value = String(i);
-    card.querySelector('.cet-question').innerHTML = `<fieldset><legend>第 ${i+1} / 25 题</legend>${options[i].map((option,j)=>
-      `<label lang="en"><input type="radio" name="listening-answer" value="${letters[j]}" ${saved.answers[i]===letters[j]?'checked':''}><span class="cet-letter">${letters[j]}</span><span>${esc(option)}</span></label>`).join('')}</fieldset>`;
-    card.querySelector('[data-prev]').disabled = i===0;
-    card.querySelector('[data-next]').disabled = i===24;
-    if (saved.graded) {
-      const score=saved.answers.filter((a,j)=>a===exam.answers[j]).length;
-      result.textContent=`全卷答对 ${score} / 25 题。本题正确答案 ${exam.answers[i]}。`;
-    } else result.textContent='';
+  let i = start;
+  function change(update) {
+    saved = updateListeningProgress(level, length, progress => update(active(progress), progress));
   }
-  function move(i) { saved.index=i; save(); draw(); }
-  card.querySelector('[data-prev]').onclick=()=>move(saved.index-1);
-  card.querySelector('[data-next]').onclick=()=>move(saved.index+1);
-  jump.onchange=()=>move(Number(jump.value));
-  card.querySelector('.cet-question').onchange=event=>{
-    saved.answers[saved.index]=event.target.value; saved.graded=false; result.textContent=''; save();
+  function draw() {
+    const attempt = active(saved);
+    const position = questions.indexOf(i);
+    jump.value = String(i);
+    const legend = retry ? `第 ${i+1} 题 · 错题 ${position+1} / ${questions.length}` : `第 ${i+1} / ${length} 题`;
+    question.innerHTML = `<fieldset ${attempt.graded?'disabled':''}><legend>${legend}</legend>${options[i].map((option,j)=>{
+      const letter = 'ABCD'[j];
+      return `<label lang="en"><input type="radio" name="listening-answer" value="${letter}" ${attempt.answers[i]===letter?'checked':''}><span class="cet-letter">${letter}</span><span>${esc(option)}</span></label>`;
+    }).join('')}</fieldset>`;
+    previous.disabled = position===0;
+    next.disabled = position===questions.length-1;
+    grade.hidden = attempt.graded;
+    reset.hidden = !attempt.graded;
+    card.querySelector('.cet-answer-feedback').textContent = attempt.graded ? `本题正确答案 ${exam.answers[i]}。` : '';
+    if (attempt.graded) renderListeningResult(result, level, exam.answers, attempt, questions, retry);
+    else {
+      message.textContent = '';
+      result.querySelector('.cet-review-list').replaceChildren();
+    }
+  }
+  function move(index) {
+    i = index;
+    change(attempt => { attempt.index = i; });
+    draw();
+  }
+  previous.onclick = () => move(questions[questions.indexOf(i)-1]);
+  next.onclick = () => move(questions[questions.indexOf(i)+1]);
+  jump.onchange = () => move(Number(jump.value));
+  question.onchange = event => {
+    change(attempt => {
+      if (!attempt.graded) {
+        attempt.answers[i] = event.target.value;
+        attempt.index = i;
+      }
+    });
+    if (active(saved).graded) draw();
+    else message.textContent = '';
   };
-  card.querySelector('[data-grade]').onclick=()=>{
-    const missing=saved.answers.indexOf('');
-    if(missing!==-1){ move(missing); result.textContent='请完成本题后交卷。'; return; }
-    saved.graded=true; save(); draw();
+  grade.onclick = () => {
+    change(attempt => {
+      attempt.graded = questions.every(index => attempt.answers[index]);
+    });
+    const missing = questions.find(index => !active(saved).answers[index]);
+    if (missing !== undefined) {
+      move(missing);
+      message.textContent = '请完成本题后交卷。';
+    } else { audio.pause(); draw(); }
   };
+  reset.onclick = () => {
+    change((attempt, full) => {
+      clearListeningAnswers(attempt);
+      if (!retry) clearListeningAnswers(full.retry);
+    });
+    move(questions[0]);
+  };
+  result.addEventListener('click', event => {
+    const link = event.target.closest('[data-review-question]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    move(Number(link.dataset.reviewQuestion));
+    question.scrollIntoView({block:'nearest'});
+    jump.focus({preventScroll:true});
+  });
   for (const track of body.querySelectorAll('.cet-other-track')) track.ontoggle=()=>{ if(!track.open) track.querySelector('audio').pause(); };
   draw();
 }

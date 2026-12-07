@@ -1,4 +1,8 @@
 import { player, reader, bindPlayers } from './cet-reader.mjs';
+import {
+  bindListeningAudio, clearListeningAnswers, listeningProgress,
+  renderListeningResult, updateListeningProgress
+} from './cet-listening-progress.mjs';
 const sets = {
   cet4: {
     title: '四级 · 校园生活', file: 'library',
@@ -35,35 +39,73 @@ const sets = {
 };
 
 export const examPapers = {
-  cet4: { title: '四级第一套', answers: 'DACBDABBCDBDAACBCACADCDAB' },
-  cet6: { title: '六级第二套', answers: 'ACABDCDBABBDCCADCBACBADDA' }
+  cet4: { title: '四级第一套', date: '2024.12', set: '1',
+    paper: './cet-content/451a0a9470c043cd6e54.json',
+    analysis: './cet-content/f7bb689ec7f373f756a0.json',
+    answers: 'DACBDABBCDBDAACBCACADCDAB' },
+  cet6: { title: '六级第二套', date: '2024.12', set: '2',
+    paper: './cet-content/8f92a3530cdb47948105.json',
+    analysis: './cet-content/7f83bc156ee56d87281f.json',
+    answers: 'ACABDCDBABBDCCADCBACBADDA' }
 };
 
 function examHTML(id) {
   const exam = examPapers[id];
   const path = './cet-papers/' + id;
-  const documents = id === 'cet4' ? ['451a0a9470c043cd6e54','f7bb689ec7f373f756a0'] : ['8f92a3530cdb47948105','7f83bc156ee56d87281f'];
   return `<section class="card"><h2>2024 年 12 月 · ${exam.title}</h2>
-    ${reader('阅读真题试卷', './cet-content/'+documents[0]+'.json', true)}
+    ${reader('阅读真题试卷', exam.paper, true)}
     <h3>真题听力</h3>${player('真题配套听力', path+'/listening.mp3')}
     <details><summary>听力答题卡（25 题）</summary><p>对照试卷 Part II 选择答案，再交卷查看正确题数。</p>
     <form id="exam-sheet"><div class="answer-grid">${Array.from(exam.answers, (_, i) =>
       `<label>第 ${i + 1} 题 <select required name="q${i}"><option value="">请选择</option>${['A','B','C','D'].map(letter => `<option>${letter}</option>`).join('')}</select></label>`).join('')}</div>
-    <button class="btn primary">提交听力答案</button> <button class="btn" type="reset">重新作答</button><p role="status"></p></form></details>
-    ${reader('阅读作文范文、听力原文与解析','./cet-content/'+documents[1]+'.json',true)}
+    <button class="btn primary" type="submit">提交听力答案</button> <button class="btn" type="reset">重新作答</button>
+    <div class="cet-results"><p role="status" class="cet-result"></p><div class="cet-review-list"></div></div></form></details>
+    ${reader('阅读作文范文、听力原文与解析', exam.analysis, true)}
     <small><a href="https://github.com/0609x/CET46-Resources/tree/0739f9810cc5884c4b0f7d2804343725296f1e94">资料来源 · CET46-Resources</a></small></section>`;
 }
 
-function bindExamSheet(form, key) {
-  const status = form.querySelector('[role=status]');
-  form.onchange = form.onreset = () => { status.textContent = ''; };
+function bindExamSheet(form, level, key) {
+  const result = form.querySelector('.cet-results');
+  const audio = form.closest('section').querySelector('.cet-player');
+  bindListeningAudio(audio, level, key.length);
+  const questions = [...key].map((_, i) => i);
+  const choices = questions.map(i => form.elements['q' + i]);
+  function show(saved) {
+    choices.forEach((field, i) => {
+      field.value = saved.answers[i];
+      field.disabled = saved.graded;
+    });
+    form.querySelector('[type=submit]').hidden = saved.graded;
+    if (saved.graded) renderListeningResult(result, level, key, saved, questions);
+    else {
+      result.querySelector('[role=status]').textContent = '';
+      result.querySelector('.cet-review-list').replaceChildren();
+    }
+  }
+  const saved = listeningProgress(level, key.length);
+  show(saved);
+  form.closest('details').open = saved.answers.some(Boolean);
+  form.onchange = event => {
+    const i = choices.indexOf(event.target);
+    if (i === -1) return;
+    show(updateListeningProgress(level, key.length, progress => {
+      if (!progress.graded) progress.answers[i] = event.target.value;
+    }));
+  };
+  form.onreset = event => {
+    event.preventDefault();
+    show(updateListeningProgress(level, key.length, progress => {
+      clearListeningAnswers(progress);
+      clearListeningAnswers(progress.retry);
+    }));
+  };
   form.onsubmit = event => {
     event.preventDefault();
-    const errors = [];
-    Array.from(key).forEach((answer, i) => {
-      if (form.elements['q' + i].value !== answer) errors.push(`第 ${i + 1} 题选 ${answer}`);
+    const current = updateListeningProgress(level, key.length, progress => {
+      progress.graded = progress.answers.every(Boolean);
     });
-    status.textContent = `听力答对 ${key.length - errors.length} / ${key.length} 题。` + errors.join('，');
+    audio.querySelector('audio').pause();
+    show(current);
   };
 }
 
@@ -81,7 +123,7 @@ export function mountPractice(panel, id) {
   const key = 'zhixing-cet-draft:' + location.pathname + ':' + id;
   try { draft.value = localStorage.getItem(key) ?? localStorage.getItem('zhixing-cet-draft:' + new URL('./cet.html', location.href).pathname + ':' + id) ?? ''; } catch {}
   draft.oninput = () => { try { localStorage.setItem(key, draft.value); } catch {} };
-  bindExamSheet(panel.querySelector('#exam-sheet'), examPapers[id].answers);
+  bindExamSheet(panel.querySelector('#exam-sheet'), id, examPapers[id].answers);
   const form = panel.querySelector('form:not(#exam-sheet)');
   const feedback = form.querySelectorAll('[data-feedback]');
   function clearResult() {

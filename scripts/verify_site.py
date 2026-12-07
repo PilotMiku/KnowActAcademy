@@ -27,12 +27,25 @@ def verify():
             assert source.read_bytes() == (site / source.relative_to(ROOT / 'dist')).read_bytes(), source
     cet = json.loads((site / 'cet-content/catalog.json').read_text())
     assert cet and len({entry['source'] for entry in cet}) == len(cet)
+    for directory in ('cet-content', 'cet-papers'):
+        assert all(path.suffix in {'.json', '.mp3'}
+                   for path in (site / directory).rglob('*') if path.is_file())
     for entry in cet:
         asset = site / (entry.get('text') or entry['audio'])
         assert asset.is_file() and asset.stat().st_size, entry['name']
         if 'text' in entry:
+            assert re.fullmatch(r'\./cet-content/[a-f0-9]{20}\.json', entry['text']), entry['name']
             pages = json.loads(asset.read_text())
             assert pages and any(page['text'].strip() for page in pages), entry['name']
+    notes = site / 'cet-notes'
+    notes_index = json.loads((notes / 'index.json').read_text())
+    assert {book['id'] for book in notes_index} == {
+        Path(entry['text']).stem for entry in cet if entry['category'] == '学习笔记'
+    }
+    for book in notes_index:
+        topics = json.loads((notes / (book['id'] + '.json')).read_text())
+        assert set(topics) == {topic['id'] for topic in book['topics']}
+        assert all(body.strip() for body in topics.values()), book['title']
     manifest = json.loads((site / 'data/manifest.json').read_text())
     original_manifest = json.loads((ROOT / 'dist/data/manifest.json').read_text())
     assert {key: manifest[key] for key in original_manifest} == original_manifest

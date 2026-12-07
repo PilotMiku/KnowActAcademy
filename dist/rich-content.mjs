@@ -35,7 +35,7 @@ export function renderMath(el) {
     } catch {}
   }
 }
-function safeContent(value, lazyImages = false) {
+export function safeContent(value, lazyImages = false) {
   const fragment = document.createDocumentFragment();
   const raw = String(value ?? "");
   if (!/<\/?[a-z][\s\S]*>/i.test(raw)) {
