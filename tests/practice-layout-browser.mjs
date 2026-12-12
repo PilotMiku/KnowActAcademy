@@ -57,16 +57,29 @@ try {
   for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 568 }, { width: 1440, height: 1000 }]) {
     await page.setViewportSize(viewport);
     await page.goto(baseURL + '/#/practice');
+    await page.evaluate(() => window.scrollTo(0, 0));
     const start = page.locator('[data-action="start-practice"][data-mode="sequential"]');
     await start.waitFor();
+    // 练习页现为两步向导：窄屏下“开始”按钮位于第二步，可能不在首屏。
+    // 因此验证向导结构完整，且按钮可滚动进入视口，而不是要求初始就在首屏内。
+    assert.equal(await page.locator('.practice-wizard-step').count(), 2);
+    assert.equal(await page.locator('.practice-wizard-step').last().locator('[data-action="start-practice"][data-mode="sequential"]').count(), 1);
+    const initialBox = await start.boundingBox();
+    assert.ok(initialBox && initialBox.height > 0, JSON.stringify({ viewport, initialBox }));
+    await start.scrollIntoViewIfNeeded();
     const box = await start.boundingBox();
-    assert.ok(box.y >= 0 && box.y + box.height <= viewport.height, JSON.stringify({ viewport, box }));
+    assert.ok(box && box.y >= 0 && box.y + box.height <= viewport.height && box.x >= 0 && box.x + box.width <= viewport.width,
+      JSON.stringify({ viewport, initialBox, box }));
+    assert.equal(await start.isVisible(), true);
     assert.equal(await page.locator('.practice-options').evaluate(el => el.open), false);
     assert.equal(await page.locator('.practice-progress').evaluate(el => el.open), false);
     assert.equal(await page.locator('.chapter-grid').count(), 0);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-    report.push({ viewport, startTop: box.y, startHeight: box.height });
-    if (viewport.width === 390) await page.screenshot({ path: 'artifacts/practice-first-screen-mobile.png' });
+    report.push({ viewport, startTop: initialBox.y, startHeight: initialBox.height, reachableInViewport: true });
+    if (viewport.width === 390) {
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.screenshot({ path: 'artifacts/practice-first-screen-mobile.png' });
+    }
   }
   await page.locator('#subject-filter').selectOption('linear');
   await page.locator('#chapter-filter').selectOption('linear-chapter-1');
