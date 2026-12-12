@@ -28,7 +28,7 @@ def verify():
     cet = json.loads((site / 'cet-content/catalog.json').read_text())
     assert cet and len({entry['source'] for entry in cet}) == len(cet)
     for directory in ('cet-content', 'cet-papers'):
-        assert all(path.suffix in {'.json', '.mp3'}
+        assert all(path.suffix in {'.json', '.mp3', '.m4a'}
                    for path in (site / directory).rglob('*') if path.is_file())
     for entry in cet:
         asset = site / (entry.get('text') or entry['audio'])

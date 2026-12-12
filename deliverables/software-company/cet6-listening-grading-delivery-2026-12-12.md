@@ -43,12 +43,12 @@
 | --- | --- | --- | --- | --- |
 | 2015.12 | 第1套 | 📄 纸面 | `ACBDDABDBDADACBABCCCDDDAB` | — |
 | 2015.12 | 第2套 | 📄 纸面 | `DBCADABACCDADDCACBBDBADCA` | — |
-| 2022.06 | 第1套 | 🎧 带音频 | `ABCADDCDABBCDABADCCBAADDB` | ./cet-content/baf049101a22b4b7077a.mp3 |
+| 2022.06 | 第1套 | 🎧 带音频 | `ABCADDCDABBCDABADCCBAADDB` | ./cet-content/baf049101a22b4b7077a.m4a |
 | 2022.09 | 第1套 | 🎧 带音频 | `CDABCBBDDCADCBADAABCDBCAB` | ./cet-content/4b67329de56971b4edf2.mp3 |
-| 2022.12 | 第1套 | 🎧 带音频 | `ABADCCDBBACDDBADABCABBCCD` | ./cet-content/3c44ab29e498f31d6fd3.mp3 |
-| 2022.12 | 第2套 | 🎧 带音频 | `AADCCDBBABCACDBCABBDADAAC` | ./cet-content/765025e97ae8a0860713.mp3 |
-| 2023.06 | 第1套 | 🎧 带音频 | `BBCADCADABDCDBCACBDCBDADA` | ./cet-content/2cf3e68b98488d9f091b.mp3 |
-| 2023.06 | 第2套 | 🎧 带音频 | `DABCCADBDCBCBAADBACDBDAAC` | ./cet-content/ec04e996cc9f92d13f68.mp3 |
+| 2022.12 | 第1套 | 🎧 带音频 | `ABADCCDBBACDDBADABCABBCCD` | ./cet-content/3c44ab29e498f31d6fd3.m4a |
+| 2022.12 | 第2套 | 🎧 带音频 | `AADCCDBBABCACDBCABBDADAAC` | ./cet-content/765025e97ae8a0860713.m4a |
+| 2023.06 | 第1套 | 🎧 带音频 | `BBCADCADABDCDBCACBDCBDADA` | ./cet-content/2cf3e68b98488d9f091b.m4a |
+| 2023.06 | 第2套 | 🎧 带音频 | `DABCCADBDCBCBAADBACDBDAAC` | ./cet-content/ec04e996cc9f92d13f68.m4a |
 | 2024.06 | 第1套 | 📄 纸面 | `BACCABADABBDCCDACBABDDADC` | — |
 | 2024.06 | 第2套 | 📄 纸面 | `ABDADCDAADBBCDCDACCBCBBAD` | — |
 | 2024.12 | 第1套 | 🎧 带音频 | `DDBCAABCDBDCBAACBDADBCCDA` | ./cet-content/fc55a9951fae6b300a07.mp3 |
