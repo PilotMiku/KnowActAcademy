@@ -33,6 +33,47 @@ def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 
 
+def topic_meta(title):
+    """Split "001｜2026年6月第1套｜主题" into chips used by the topic list."""
+    parts = [part.strip() for part in re.split(r'[｜|]', title)]
+    number = re.fullmatch(r'[A-Za-z]*\d*[-_]?\d{2,3}', parts[0]) if parts else None
+    if number:
+        return {'no': parts[0], 'exam': parts[1] if len(parts) > 1 else '',
+                'topic': '｜'.join(parts[2:]) if len(parts) > 2 else ''}
+    # Translation topics use "001科技与医疗" without separators.
+    plain = re.match(r'^(\d{2,3})\s*(.+)$', title.strip())
+    if plain:
+        return {'no': plain.group(1), 'exam': '', 'topic': plain.group(2)}
+    return {}
+
+
+def clean_preview(line):
+    line = line.strip()
+    if not line or line.startswith(('|', '#', '-', '*', '>')):
+        return ''
+    clean = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', line)
+    clean = re.sub(r'[*`_\[\]]', '', clean).strip()
+    return clean if len(clean) >= 20 else ''
+
+
+def pick_preview(topics):
+    """Use a readable sentence, not a Markdown table header, as the card preview."""
+    lessons = [body for topic, _, body in topics if LESSON.fullmatch(topic)]
+    for body in lessons:
+        for match in PREVIEW.finditer(body):
+            if clean := clean_preview(match.group(1)):
+                return clean[:140]
+    for body in lessons:
+        for match in re.finditer(r'^\*\*材料说明：\*\*(.+)$', body, re.M):
+            if clean := clean_preview(match.group(1)):
+                return clean[:140]
+    for body in lessons:
+        for line in body.split('\n'):
+            if clean := clean_preview(line):
+                return clean[:140]
+    return ''
+
+
 def render_topic(topic, text):
     if topic.startswith('cet4-writing-') and (prompt := CET4_PRACTICE.get(topic[-3:])):
         text = text.replace(
@@ -58,14 +99,13 @@ def build_cet_notes(site):
         for i, section in enumerate(sections):
             end = sections[i + 1].start() if i + 1 < len(sections) else len(text)
             topics.append((*section.groups(), text[section.end():end]))
-        headings = [{'id': topic, 'title': title, 'lesson': bool(LESSON.fullmatch(topic))}
+        headings = [{'id': topic, 'title': title, 'lesson': bool(LESSON.fullmatch(topic)),
+                     'meta': topic_meta(title)}
                     for topic, title, _ in topics]
         level, title = BOOKS.get(entry['name'], ('', '学习方法与资料说明'))
-        sample = next((match[1] for topic, _, body in topics
-                       if LESSON.fullmatch(topic) and (match := PREVIEW.search(body))), '')
         index.append({
             'id': source.stem, 'name': entry['name'], 'level': level, 'title': title, 'topics': headings,
-            'preview': sample.replace('**', '')[:140],
+            'preview': pick_preview(topics),
         })
         parsed = {}
         for i, (topic, _, body) in enumerate(topics):

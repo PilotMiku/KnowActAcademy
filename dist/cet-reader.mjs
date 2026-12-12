@@ -1,4 +1,6 @@
 import { esc, attr } from './ui.mjs';
+import { formatCetPage } from './cet-format.mjs';
+import { skeleton, toast } from './feedback.mjs';
 
 export function documentTitle(entry) {
   if (entry.name === 'README.md') return '学习方法与资料说明';
@@ -15,29 +17,42 @@ export function reader(title, path, practice = false) {
   return `<a class="cet-document-link" href="#/cet?${attr(query.toString())}" ${practice?'target="_blank" rel="noopener"':''}>${esc(title)}</a>`;
 }
 
+export function renderPages(details, pages, options = {}) {
+  const body = details.querySelector('.cet-pages');
+  const fragment = document.createDocumentFragment();
+  for (const [i, page] of pages.entries()) {
+    const section = document.createElement('section');
+    section.className = 'cet-page';
+    const heading = document.createElement('p');
+    heading.className = 'cet-page-label';
+    heading.textContent = pages.length > 1 ? `第 ${i + 1} 页` : '正文';
+    if (page.method === 'ocr') heading.textContent += ' · OCR 转写';
+    const paragraph = document.createElement('div');
+    paragraph.className = 'cet-prose';
+    paragraph.innerHTML = page.text
+      ? formatCetPage(page.text, { first: i === 0, ...options })
+      : '<p class="cet-empty">此页无可显示的文字。</p>';
+    section.append(heading, paragraph);
+    fragment.append(section);
+  }
+  body.replaceChildren(fragment);
+  body.dataset.ready = 'true';
+}
+
 export async function loadReader(details) {
   const body = details.querySelector('.cet-pages');
   if (body.dataset.loading || body.dataset.ready) return;
   body.dataset.loading = 'true';
-  body.textContent = '正在加载正文…';
+  body.innerHTML = skeleton(5);
   try {
     const response = await fetch(details.dataset.document);
     if (!response.ok) throw new Error();
     const pages = await response.json();
-    const fragment = document.createDocumentFragment();
-    for (const [i, page] of pages.entries()) {
-      const heading = document.createElement('h4');
-      heading.textContent = pages.length > 1 ? `第 ${i + 1} 页` : '正文';
-      if (page.method === 'ocr') heading.textContent += ' · OCR 转写';
-      const paragraph = document.createElement('div');
-      paragraph.className = 'cet-prose';
-      paragraph.textContent = page.text || '此页无可显示的文字。';
-      fragment.append(heading, paragraph);
-    }
-    body.replaceChildren(fragment);
-    body.dataset.ready = 'true';
+    details._cetPages = pages;
+    renderPages(details, pages);
   } catch {
     body.innerHTML = '<p>正文加载失败。</p><button class="btn">重新加载</button>';
+    toast('真题正文加载失败，请重试。', 'danger');
     body.querySelector('button').onclick = () => loadReader(details);
   } finally { delete body.dataset.loading; }
 }

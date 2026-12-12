@@ -397,22 +397,30 @@ function practicePage() {
   const knowledgeURL = card ? `#/reference?subject=${encodeURIComponent(scopeSubject)}&section=${encodeURIComponent(card.sectionId)}`
     : '#/reference?' + new URLSearchParams([...(scopeSubject ? [['subject',scopeSubject]] : []),...(filters.chapterId ? [['chapter',filters.chapterId]] : [])]);
   return `${head("章节练习", "选好科目与章节，就可以开始。", state.practice ? button(`继续上次练习 ${icon("arrow", 14)}`, "resume-practice", "", "btn soft") + (state.suspendedPractice ? button("返回原练习", "resume-suspended-practice", "", "btn") : "") : "")}
-    <nav class="final-exam-links final-exam-entry" aria-label="更多练习">${finalExamsLink()}${linearPracticeLink()}</nav>
     <section class="card practice-start practice-setup" aria-label="选择练习范围">
-      ${filtersHTML(filters, true, "basic")}
-      <div class="practice-scope-summary"><strong>${esc(chapterName ?? subject(filters.subjectId)?.name ?? "全部题目")}</strong><span>当前可练 ${questions.length.toLocaleString()} 题 · 可评分 ${questionCounts(questions).scorable.toLocaleString()} 题</span></div>
-      <div class="practice-primary-actions">${button(`${icon("book", 17)} 顺序练习`, "start-practice", `data-mode="sequential" ${questions.length ? "" : "disabled"}`, "btn primary")}${button(`${icon("refresh", 17)} 随机刷题`, "start-practice", `data-mode="random" ${questions.length && hasChapter ? "" : "disabled"}`, "btn")}<a class="btn practice-knowledge-link" href="${attr(knowledgeURL)}">${icon("book",16)} ${card ? "本小节知识卡" : "查看知识卡"}</a></div>
-      <details class="practice-options" ${advanced || practiceOptionsOpen ? "open" : ""}><summary>筛选与练习设置${advanced ? " · 已启用" : ""}</summary><div class="practice-options-body">${filtersHTML(filters, true, "advanced")}${practiceControls()}<p class="format-note question-count-note">${esc(questionCountDescription(questions))}</p></div></details>
-      ${hasChapter ? '' : '<p class="format-note">选择至少一个大章或小节后即可随机刷题。</p>'}
+      <div class="practice-wizard">
+        <section class="practice-wizard-step"><h3><span class="practice-step-no">1</span> 选择范围</h3>
+          ${filtersHTML(filters, true, "basic")}
+          <details class="practice-options" ${advanced || practiceOptionsOpen ? "open" : ""}><summary>筛选与练习设置${advanced ? " · 已启用" : ""}</summary><div class="practice-options-body">${filtersHTML(filters, true, "advanced")}${practiceControls()}<p class="format-note question-count-note">${esc(questionCountDescription(questions))}</p></div></details>
+          ${hasChapter ? '' : '<p class="format-note">选择至少一个大章或小节后即可随机刷题。</p>'}
+        </section>
+        <section class="practice-wizard-step"><h3><span class="practice-step-no">2</span> 确认并开始</h3>
+          <div class="practice-scope-summary"><strong>${esc(chapterName ?? subject(filters.subjectId)?.name ?? "全部题目")}</strong><span>当前可练 ${questions.length.toLocaleString()} 题 · 可评分 ${questionCounts(questions).scorable.toLocaleString()} 题</span></div>
+          <div class="practice-primary-actions">${button(`${icon("book", 17)} 顺序练习`, "start-practice", `data-mode="sequential" ${questions.length ? "" : "disabled"}`, "btn primary")}${button(`${icon("refresh", 17)} 随机刷题`, "start-practice", `data-mode="random" ${questions.length && hasChapter ? "" : "disabled"}`, "btn")}<a class="btn practice-knowledge-link" href="${attr(knowledgeURL)}">${icon("book",16)} ${card ? "本小节知识卡" : "查看知识卡"}</a></div>
+        </section>
+      </div>
     </section>
-    ${mixOptions.length ? `<section class="card method-mix-entry"><div class="field"><label for="method-mix-topic">${METHOD_MIX_TITLE}</label><select id="method-mix-topic">${mixOptions.join('')}</select></div>${button('开始混练', 'start-method-mix', '', 'btn')}</section>` : ''}
-    <details class="practice-progress" ${practiceProgressOpen ? "open" : ""}><summary><span>${icon("chevron", 13)} 学习进度</span><span>已完成 ${progress.completed} / ${progress.total} 题 · ${progress.completion}%</span></summary>${learningProgressCard(progress)}</details>
     <nav class="practice-view-switch" aria-label="浏览练习内容"><a href="${attr(href("questions"))}" ${view === "questions" ? 'aria-current="page"' : ""}>题目列表</a><a href="${attr(href("chapters"))}" ${view === "chapters" ? 'aria-current="page"' : ""}>章节目录</a><a href="#/prepare" class="practice-prepare-link">${icon("target", 14)} 备考测评</a></nav>
     ${view === "chapters" ? `<div class="section-head"><h2>章节目录 <small>展开查看小节</small></h2></div>${bank.subjects.filter(s => !filters.subjectId || s.id === filters.subjectId).map(s => `<section class="subject-chapters"><h3 class="subject-label">${esc(s.name)}</h3>${chapterCards(true, s.id)}</section>`).join("")}`
       : questions.length ? `<div class="section-head"><h2>题目列表 <small>第 ${offset + 1}–${Math.min(offset + 20, questions.length)} 题 · 共 ${questions.length} 题</small></h2></div><section class="card">${questions.slice(offset, offset + 20).map((q, i) => collectionRow(q, offset + i, "preview")).join("")}${paginationHTML(pageNumber, questions.length, query)}</section>`
        : card?.exercises?.length && !advanced
         ? empty("本小节有自编自测", "可到知识卡练习填空和解答，完成后展开核对推导。", `<a class="btn primary" href="${attr(knowledgeURL)}">打开小节自测</a>`)
-        : empty("没有符合条件的题目", "请调整筛选，或返回全部题目。", '<a class="btn" href="#/practice">清除筛选</a>')}`;
+        : empty("没有符合条件的题目", "请调整筛选，或返回全部题目。", '<a class="btn" href="#/practice">清除筛选</a>')}
+    <nav class="final-exam-links final-exam-entry" aria-label="更多练习">${finalExamsLink()}${linearPracticeLink()}</nav>
+    ${mixOptions.length ? `<section class="card method-mix-entry"><div class="field"><label for="method-mix-topic">${METHOD_MIX_TITLE}</label><select id="method-mix-topic">${mixOptions.join('')}</select></div>${button('开始混练', 'start-method-mix', '', 'btn')}</section>` : ''}
+    <details class="practice-progress" ${practiceProgressOpen ? "open" : ""}><summary><span>${icon("chevron", 13)} 学习进度</span><span>已完成 ${progress.completed} / ${progress.total} 题 · ${progress.completion}%</span></summary>${learningProgressCard(progress)}</details>
+`;
+
 }
 function preparationSelection() {
   const query = route().query;

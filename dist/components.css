@@ -1,0 +1,37 @@
+/* Shared component primitives. Tokens come from theme.css. */
+.ui-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg,20px);box-shadow:var(--shadow);padding:1rem 1.25rem}
+.ui-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:36px;padding:.5rem .9rem;border:1px solid var(--line);border-radius:var(--radius-sm,8px);background:var(--surface);color:var(--ink);font-size:var(--fs-sm,13px);cursor:pointer}
+.ui-btn:hover{border-color:var(--accent);color:var(--accent)}
+.ui-btn.primary{border-color:var(--primary-fill);background:var(--primary-fill);color:#fff}
+.ui-btn.small{min-height:30px;padding:.3rem .6rem;font-size:var(--fs-xs,12px)}
+.ui-chip{display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .55rem;border-radius:99px;background:var(--side);color:var(--muted);font-size:var(--fs-xs,12px)}
+.ui-chip.info{background:var(--accent-light);color:var(--accent)}
+.ui-chip.success{background:var(--green-light);color:var(--green)}
+.ui-chip.danger{background:var(--danger-light);color:var(--danger)}
+.ui-tabs{display:flex;flex-wrap:wrap;gap:.4rem;border-bottom:1px solid var(--line);padding-bottom:.5rem}
+.ui-tabs a,.ui-tabs button{padding:.45rem .75rem;border:0;border-radius:var(--radius-sm,8px);color:var(--muted);font-size:var(--fs-sm,13px)}
+.ui-tabs [aria-current],.ui-tabs .active{background:var(--accent-light);color:var(--accent);font-weight:500}
+.ui-field{display:grid;gap:.35rem;color:var(--muted);font-size:var(--fs-sm,13px)}
+.ui-field input,.ui-field select,.ui-field textarea{width:100%;min-width:0;padding:.5rem .65rem;border:1px solid var(--line);border-radius:var(--radius-sm,8px);background:var(--surface);color:var(--ink)}
+.ui-progress{height:6px;border-radius:99px;background:var(--side);overflow:hidden}
+.ui-progress>span{display:block;height:100%;background:var(--primary-fill);border-radius:inherit;transition:width .2s ease-out}
+.ui-skeleton{position:relative;overflow:hidden;background:var(--side);border-radius:var(--radius-sm,8px)}
+.ui-skeleton::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--surface) 70%,transparent),transparent);animation:ui-shimmer 1.3s infinite}
+@keyframes ui-shimmer{to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.ui-skeleton::after{animation:none}}
+
+.ui-toast-host{position:fixed;z-index:200;right:20px;bottom:20px;display:grid;gap:8px;max-width:min(360px,calc(100vw - 32px));pointer-events:none}
+.ui-toast{padding:.7rem .9rem;border:1px solid var(--line);border-radius:var(--radius-md,12px);background:var(--surface);color:var(--ink);font-size:var(--fs-sm,13px);line-height:1.5;box-shadow:var(--overlay-shadow);animation:ui-toast-in .18s ease-out}
+.ui-toast-success{border-color:var(--green);color:var(--green)}
+.ui-toast-danger{border-color:var(--danger);color:var(--danger)}
+.ui-toast.leaving{opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s}
+@keyframes ui-toast-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ui-skeleton-list{display:grid;gap:10px;padding:4px 0}
+@media(prefers-reduced-motion:reduce){.ui-toast{animation:none}}
+
+/* Shared primitives: legacy .btn/.card adopt the same token-based base.
+   Variant rules such as .btn.primary keep their higher specificity. */
+:is(.btn,.ui-btn){display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:var(--radius-sm,8px);background:var(--surface);color:var(--ink);min-height:38px;padding:9px 16px;font-size:var(--fs-sm,13px);font-weight:500;transition:transform .15s,border-color .15s,background .15s}
+:is(.btn,.ui-btn):hover:not(:disabled){border-color:var(--accent);transform:translateY(-1px)}
+:is(.card,.ui-card){border:1px solid var(--line);border-radius:var(--radius-lg,20px);background:var(--surface);box-shadow:var(--shadow)}
+:is(.card,.ui-card):focus-within{border-color:var(--accent)}

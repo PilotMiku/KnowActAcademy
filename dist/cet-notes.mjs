@@ -16,20 +16,125 @@ function topicURL(level, book, topic) {
 }
 
 function topicLink(level, book, topic) {
-  return `<a class="cet-document-link" href="${attr(topicURL(level, book, topic.id))}">${esc(topic.title)}</a>`;
+  const meta = topic.meta || {};
+  const parts = [
+    meta.no ? `<span class="cet-note-no">${esc(meta.no)}</span>` : '',
+    meta.exam ? `<span class="cet-note-exam">${esc(meta.exam)}</span>` : '',
+    `<span class="cet-note-title">${esc(meta.topic || topic.title)}</span>`
+  ].filter(Boolean).join('');
+  const shape = !meta.no && !meta.exam ? ' cet-note-link-simple'
+    : !meta.exam ? ' cet-note-link-compact' : '';
+  return `<a class="cet-note-link${shape}" href="${attr(topicURL(level, book, topic.id))}">${parts}</a>`;
+}
+
+function yearGroups(level, book, lessons) {
+  const groups = new Map();
+  for (const lesson of lessons) {
+    const exam = lesson.meta?.exam || '';
+    const year = /^(\d{4})/.exec(exam)?.[1] || '其他';
+    if (!groups.has(year)) groups.set(year, []);
+    groups.get(year).push(lesson);
+  }
+  const years = [...groups.keys()].sort((a, b) => b.localeCompare(a));
+  if (groups.has('其他')) {
+    years.splice(years.indexOf('其他'), 1);
+    years.push('其他');
+  }
+  return years.map(year => `<div class="cet-note-year-group"><h4>${year === '其他' ? (years.length === 1 ? '全部专题' : '其他专题') : year + ' 年'}</h4>
+    ${groups.get(year).map(lesson => topicLink(level, book, lesson)).join('')}</div>`).join('');
 }
 
 function bookCard(level, book) {
   const lessons = book.topics.filter(topic => topic.lesson);
   const references = book.topics.filter(topic => /词汇|句型/.test(topic.title) && !topic.lesson);
   return `<section class="card cet-note-book">
-    <h2>${esc(book.title)} <small>${lessons.length} 个专题</small></h2>
-    ${book.preview ? `<p class="cet-note-preview">${esc(book.preview)}</p>` : ''}
-    ${lessons.slice(0,3).map(topic => topicLink(level, book, topic)).join('')}
-    ${lessons.length > 3 ? `<details><summary>全部专题（${lessons.length}）</summary>
-      ${lessons.slice(3).map(topic => topicLink(level, book, topic)).join('')}</details>` : ''}
+    <header class="cet-note-book-head"><div>
+      <h2>${esc(book.title)} ${lessons.length ? `<small>${lessons.length} 个专题</small>` : ''}</h2>
+      ${book.preview ? `<p class="cet-note-preview">${esc(book.preview)}</p>` : ''}
+    </div></header>
+    ${lessons.slice(0, 4).map(topic => topicLink(level, book, topic)).join('')}
+    ${lessons.length > 4 ? `<details class="cet-note-all"><summary>全部专题（${lessons.length}）· 按年份查看</summary>
+      <label class="cet-note-search">搜索专题<input type="search" aria-label="搜索${esc(book.title)}专题" placeholder="题目、年份或关键词"></label>
+      <div class="cet-note-groups">${yearGroups(level, book, lessons)}</div>
+      <p class="cet-note-empty" hidden>没有匹配的专题。</p>
+    </details>` : ''}
     ${references.map(topic => topicLink(level, book, topic)).join('')}
   </section>`;
+}
+
+function bindBookSearch(body) {
+  for (const input of body.querySelectorAll('.cet-note-search input')) {
+    input.oninput = () => {
+      const query = input.value.trim().toLowerCase();
+      const card = input.closest('.cet-note-book');
+      for (const link of card.querySelectorAll('.cet-note-all .cet-note-link')) {
+        link.hidden = !!query && !link.textContent.toLowerCase().includes(query);
+      }
+      for (const group of card.querySelectorAll('.cet-note-year-group')) {
+        group.hidden = ![...group.querySelectorAll('.cet-note-link')].some(link => !link.hidden);
+      }
+      const empty = card.querySelector('.cet-note-empty');
+      if (empty) empty.hidden = [...card.querySelectorAll('.cet-note-all .cet-note-link')].some(link => !link.hidden);
+    };
+  }
+}
+
+/** The source keeps 材料类型/整理日期/真题来源 in one long paragraph. */
+function structureMeta(fragment) {
+  const paragraph = [...fragment.querySelectorAll('p')].find(p =>
+    /<strong>/.test(p.innerHTML) && /材料类型|真题信息|原题来源/.test(p.textContent));
+  if (!paragraph) return;
+  const fields = [...paragraph.innerHTML.matchAll(/<strong>([^<]+?)<\/strong>([\s\S]*?)(?=<strong>|$)/g)];
+  if (fields.length < 2) return;
+  const meta = document.createElement('div');
+  meta.className = 'cet-note-meta';
+  for (const field of fields) {
+    const holder = document.createElement('div');
+    holder.innerHTML = field[2];
+    const value = holder.textContent.replace(/^[\s\u3000:：]+|[\s\u3000]+$/g, '');
+    if (!value) continue;
+    const item = document.createElement('span');
+    const label = document.createElement('b');
+    label.textContent = field[1].replace(/[\s\u3000:：]+$/g, '');
+    const text = document.createElement('span');
+    text.textContent = value;
+    item.append(label, text);
+    meta.append(item);
+  }
+  if (meta.childElementCount) paragraph.replaceWith(meta);
+}
+
+function buildToc(fragment) {
+  const headings = [...fragment.querySelectorAll('h2,h3,h4')].filter(heading => {
+    const text = heading.textContent.trim();
+    return text.length >= 2 && text.length <= 40;
+  });
+  if (headings.length < 3) return null;
+  headings.forEach((heading, index) => { heading.id = 'cet-note-sec-' + index; });
+  const nav = document.createElement('nav');
+  nav.className = 'cet-note-toc';
+  const label = document.createElement('span');
+  label.className = 'cet-note-toc-label';
+  label.textContent = '本页目录';
+  nav.append(label);
+  for (const [index, heading] of headings.entries()) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'cet-note-toc-item';
+    button.textContent = heading.textContent.trim();
+    button.onclick = () => heading.scrollIntoView({behavior: 'smooth', block: 'start'});
+    nav.append(button);
+  }
+  return nav;
+}
+
+function markEnglish(fragment) {
+  for (const paragraph of fragment.querySelectorAll('p')) {
+    const text = paragraph.textContent;
+    if (text.length < 150) continue;
+    const letters = (text.match(/[A-Za-z]/g) || []).length;
+    if (letters / text.length > 0.65) paragraph.classList.add('cet-note-en');
+  }
 }
 
 function linkNotes(fragment, books, book, level) {
@@ -61,7 +166,8 @@ export async function mountCetNotes(body, level, docId, topicId) {
     if (!docId) {
       const help = books.find(book => !book.level);
       body.innerHTML = books.filter(book => book.level === level).map(book => bookCard(level, book)).join('') +
-        (help ? `<a class="text-btn" href="${attr(topicURL(level, help))}">资料说明</a>` : '');
+        (help ? `<a class="text-btn cet-note-help" href="${attr(topicURL(level, help))}">资料说明与使用顺序 →</a>` : '');
+      bindBookSearch(body);
       return;
     }
     const back = `<a class="text-btn" href="#/cet?level=${level}&amp;view=notes">← 返回学习积累</a>`;
@@ -73,20 +179,38 @@ export async function mountCetNotes(body, level, docId, topicId) {
     }
     const content = await getJSON('./cet-notes/' + book.id + '.json');
     if (!body.isConnected) return;
+    const lessons = book.topics.filter(item => item.lesson);
+    const position = lessons.indexOf(topic);
+    const previous = lessons[position - 1], next = lessons[position + 1];
+    const siblings = position < 0 ? '' : `<nav class="cet-note-siblings" aria-label="专题翻页">
+      ${previous ? `<a class="btn" href="${attr(topicURL(level, book, previous.id))}">← 上一篇</a>` : '<span></span>'}
+      <span class="cet-note-position">${position + 1} / ${lessons.length}</span>
+      ${next ? `<a class="btn" href="${attr(topicURL(level, book, next.id))}">下一篇 →</a>` : '<span></span>'}
+    </nav>`;
     body.innerHTML = back + `<article class="card cet-note-article">
       <header><p class="subtitle">${esc(book.title)}</p><h1>${esc(topic.title)}</h1>
-      ${book.topics.length > 1 ? `<label>跳到专题 <select aria-label="跳到专题">${book.topics.map(item =>
+      ${book.topics.length > 1 ? `<label class="cet-note-jump">跳到专题 <select aria-label="跳到专题">${book.topics.map(item =>
         `<option value="${attr(item.id)}" ${item.id===topic.id?'selected':''}>${esc(item.title)}</option>`).join('')}</select></label>` : ''}
-      </header><div class="cet-note-content"></div>
+      </header>${siblings}
+      <nav class="cet-note-toc-host" aria-label="本页目录"></nav>
+      <div class="cet-note-content"></div>
+      ${siblings ? siblings.replace('cet-note-siblings', 'cet-note-siblings cet-note-siblings-bottom') : ''}
     </article>`;
     document.title = topic.title + ' · 英语四六级';
     const select = body.querySelector('select');
     if (select) select.onchange = () => { location.hash = topicURL(level, book, select.value); };
-    const fragment = safeContent(content[topic.id]);
+    const fragment = safeContent(content[topic.id] || '');
     linkNotes(fragment, books, book, level);
+    if (!body.isConnected) return;
+    structureMeta(fragment);
+    markEnglish(fragment);
+    const toc = buildToc(fragment);
+    if (toc) body.querySelector('.cet-note-toc-host').replaceWith(toc);
+    else body.querySelector('.cet-note-toc-host').remove();
     body.querySelector('.cet-note-content').append(fragment);
   } catch {
     body.innerHTML = '<p role="alert">学习积累加载失败。</p><button class="btn">重试</button>';
+    toast('学习积累加载失败，请重试。', 'danger');
     body.querySelector('button').onclick = () => mountCetNotes(body, level, docId, topicId);
   }
 }

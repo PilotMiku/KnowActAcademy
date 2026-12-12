@@ -49,8 +49,9 @@ def verify():
     manifest = json.loads((site / 'data/manifest.json').read_text())
     original_manifest = json.loads((ROOT / 'dist/data/manifest.json').read_text())
     assert {key: manifest[key] for key in original_manifest} == original_manifest
-    catalog_path = site / manifest['catalog']['path']
-    assert hashlib.sha256(catalog_path.read_bytes()).hexdigest() == manifest['catalog']['sha256']
+    catalog_entry = report['questionCatalog']
+    catalog_path = site / catalog_entry['path']
+    assert hashlib.sha256(catalog_path.read_bytes()).hexdigest() == catalog_entry['sha256']
     catalog = json.loads(catalog_path.read_text())
     assert catalog['revision'] == bank['revision'] and len(catalog['questions']) == len(bank['questions'])
     original_questions = {q['id']: q for q in bank['questions']}

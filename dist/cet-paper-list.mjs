@@ -51,8 +51,9 @@ function textLinks(entries, action, preferred) {
     ${alternatives.map(entry => reader(documentTitle(entry), entry.text)).join('')}</details>` : '');
 }
 
-function paperCard(level, date, number, entries) {
+function paperCard(level, date, number, entries, listeningSets = []) {
   const feature = examPapers[level];
+  const listenSet = listeningSets.find(item => item.level === level && item.date === date && item.set === number);
   const graded = feature.date === date && feature.set === number;
   const papers = entries.filter(entry => ['真题PDF', '真题Word'].includes(entry.category));
   const analyses = entries.filter(entry => entry.category === '答案解析');
@@ -60,27 +61,29 @@ function paperCard(level, date, number, entries) {
   const notes = entries.filter(entry => entry.category === '听力音频' && entry.text);
   const title = setTitle(number);
   const listening = recordings.map((entry, i) => player(recordings.length === 1 ? title + '听力' : title + '听力 ' + (i+1), entry.audio)).join('');
-  return `<section class="cet-paper" data-set="${attr(number)}">
-    <header><h3>${esc(title)}</h3>${number ? `<small>${graded ? '听力可判分' : recordings.length ? '有听力' : '本套暂无单独录音'}</small>` : ''}</header>
+  return `<section class="cet-paper cet-paper-row" data-set="${attr(number)}">
+    <div class="cet-paper-set"><strong>${esc(title)}</strong>${number ? `<small>${graded ? '听力可判分' : recordings.length ? '有听力' : '暂无单独录音'}</small>` : ''}</div>
     <div class="cet-paper-links">
       ${textLinks(papers, '阅读试卷', graded ? feature.paper : undefined)}
       ${textLinks(analyses, '阅读解析', graded ? feature.analysis : undefined)}
-      ${graded ? `<a class="cet-document-link" href="#/cet?level=${level}&amp;view=listening">进入听力答题</a>` : ''}
+      ${listenSet ? `<a class="cet-document-link" href="#/cet?level=${level}&amp;view=listening&amp;set=${attr(listenSet.id)}">进入听力答题</a>` : graded ? `<a class="cet-document-link" href="#/cet?level=${level}&amp;view=listening">进入听力答题</a>` : ''}
       ${notes.map(entry => reader(documentTitle(entry), entry.text)).join('')}
-    </div>${listening}
+    </div>
+    <div class="cet-paper-audio">${listening || '<span class="cet-paper-none">—</span>'}</div>
   </section>`;
 }
 
-export function mountPaperSet(group, level, sets) {
+export function mountPaperSet(group, level, sets, options = {}) {
   const target = group.querySelector('.cet-files');
   group.ontoggle = () => {
     if (!group.open) {
       target.querySelectorAll('audio').forEach(audio => audio.pause());
       return;
     }
-    if (target.childElementCount) return;
+    if (target.childElementCount > 1) return;
     const ordered = [...sets.keys()].sort((a,b) => Number(!a) - Number(!b) || a.localeCompare(b));
-    target.innerHTML = ordered.map(number => paperCard(level, group.dataset.date, number, sets.get(number))).join('');
+    const head = target.querySelector('.cet-files-head')?.outerHTML || '';
+    target.innerHTML = head + ordered.map(number => paperCard(level, group.dataset.date, number, sets.get(number), options.listeningSets || [])).join('');
     bindPlayers(target);
   };
 }

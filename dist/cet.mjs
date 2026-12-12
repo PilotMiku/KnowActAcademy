@@ -3,6 +3,8 @@ import {
   bindListeningAudio, clearListeningAnswers, listeningProgress,
   renderListeningResult, updateListeningProgress
 } from './cet-listening-progress.mjs';
+import { toast } from './feedback.mjs';
+import { transcriptHTML } from './cet-transcript.mjs';
 const sets = {
   cet4: {
     title: '四级 · 校园生活', file: 'library',
@@ -57,7 +59,7 @@ function examHTML(id) {
     <h3>真题听力</h3>${player('真题配套听力', path+'/listening.mp3')}
     <details><summary>听力答题卡（25 题）</summary><p>对照试卷 Part II 选择答案，再交卷查看正确题数。</p>
     <form id="exam-sheet"><div class="answer-grid">${Array.from(exam.answers, (_, i) =>
-      `<label>第 ${i + 1} 题 <select required name="q${i}"><option value="">请选择</option>${['A','B','C','D'].map(letter => `<option>${letter}</option>`).join('')}</select></label>`).join('')}</div>
+      `<label class="cet-answer-cell"><span>${i + 1}</span><select required name="q${i}" aria-label="第 ${i + 1} 题"><option value="">—</option>${['A','B','C','D'].map(letter => `<option>${letter}</option>`).join('')}</select></label>`).join('')}</div>
     <button class="btn primary" type="submit">提交听力答案</button> <button class="btn" type="reset">重新作答</button>
     <div class="cet-results"><p role="status" class="cet-result"></p><div class="cet-review-list"></div></div></form></details>
     ${reader('阅读作文范文、听力原文与解析', exam.analysis, true)}
@@ -82,7 +84,8 @@ function bindExamSheet(form, level, key) {
       result.querySelector('.cet-review-list').replaceChildren();
     }
   }
-  const saved = listeningProgress(level, key.length);
+  const setId = examPapers[level].paper.split('/').pop().replace(/\.json$/, '');
+  const saved = listeningProgress(level, key.length, setId);
   show(saved);
   form.closest('details').open = saved.answers.some(Boolean);
   form.onchange = event => {
@@ -90,20 +93,20 @@ function bindExamSheet(form, level, key) {
     if (i === -1) return;
     show(updateListeningProgress(level, key.length, progress => {
       if (!progress.graded) progress.answers[i] = event.target.value;
-    }));
+    }, setId));
   };
   form.onreset = event => {
     event.preventDefault();
     show(updateListeningProgress(level, key.length, progress => {
       clearListeningAnswers(progress);
       clearListeningAnswers(progress.retry);
-    }));
+    }, setId));
   };
   form.onsubmit = event => {
     event.preventDefault();
     const current = updateListeningProgress(level, key.length, progress => {
       progress.graded = progress.answers.every(Boolean);
-    });
+    }, setId);
     audio.querySelector('audio').pause();
     show(current);
   };
@@ -113,12 +116,46 @@ export function mountPractice(panel, id) {
   const set = sets[id];
   panel.innerHTML = `${examHTML(id)}<h2>模拟练习 · ${set.title}</h2><section class="card"><h3>听力理解</h3><p>原创模拟 · 合成语音。听完短文后作答，每题 1 分。</p>
     ${player('英语听力短文', './assets/cet/'+set.file+'.wav')}
-    <form>${set.questions.map(([stem, options], i) => `<fieldset><legend lang="en">${i + 1}. ${stem}</legend>${options.map((option, j) => `<label lang="en"><input required name="q${i}" type="radio" value="${j}"> ${String.fromCharCode(65+j)}. ${option}</label>`).join('')}<p data-feedback hidden></p></fieldset>`).join('')}
+    <div class="cet-loop-controls ui-card"><span class="ui-chip">A-B 复听</span>
+      <button class="ui-btn small" type="button" data-practice-a>设 A</button>
+      <span class="cet-loop-range">未设置</span>
+      <button class="ui-btn small" type="button" data-practice-b>设 B</button>
+      <button class="ui-btn small" type="button" data-practice-clear>清除</button></div>
+    <form class="cet-question">${set.questions.map(([stem, options], i) => `<fieldset><legend><span class="cet-question-index">${i + 1}</span><span lang="en">${stem}</span></legend>${options.map((option, j) => `<label lang="en"><input required name="q${i}" type="radio" value="${j}"><span class="cet-letter">${String.fromCharCode(65+j)}</span><span>${option}</span></label>`).join('')}<p data-feedback hidden></p></fieldset>`).join('')}
     <button class="btn primary">提交判分</button> <button class="btn" type="reset">重新作答</button><p role="status"></p></form>
-    <details><summary>查看听力原文</summary><p lang="en">${set.transcript}</p></details></section>
+    <details class="cet-transcript"><summary>听力原文 · 逐句定位</summary>
+      <p class="cet-transcript-note">位置按文本长度估算，仅供跟读参考。</p>
+      <div class="cet-transcript-body">${transcriptHTML([set.transcript.split(/(?<=[.!?])\s+/)])}</div></details></section>
     <section class="card"><h3>写作练习</h3><p lang="en">${set.prompt}</p><label for="draft">我的作文（建议 ${set.words} 词）</label><textarea id="draft" lang="en" rows="7"></textarea>
     <details><summary>查看参考范文</summary><article>${set.model.map(p => `<p lang="en">${p}</p>`).join('')}</article><p>本站练习范文，立意参考 <a href="${set.url}">${set.source}</a>。</p><p>同主题网络范文：<a href="${set.online}">新东方 · ${set.onlineTitle}</a></p></details></section>`;
   bindPlayers(panel);
+  const practiceAudio = panel.querySelector('.cet-listening audio, section .cet-player audio') || panel.querySelector('audio');
+  if (practiceAudio) {
+    let loopA = null, loopB = null;
+    const range = panel.querySelector('.cet-loop-range');
+    const stamp = seconds => Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
+    const refresh = () => { range.textContent = loopA === null || loopB === null ? '未设置' : `${stamp(loopA)} → ${stamp(loopB)}`; };
+    panel.querySelector('[data-practice-a]').onclick = () => { loopA = practiceAudio.currentTime; if (loopB !== null && loopB <= loopA) loopB = null; refresh(); toast('已设置 A 点'); };
+    panel.querySelector('[data-practice-b]').onclick = () => {
+      if (loopA === null) { toast('请先设置 A 点'); return; }
+      if (practiceAudio.currentTime <= loopA) { toast('B 点需要在 A 点之后', 'danger'); return; }
+      loopB = practiceAudio.currentTime; refresh(); toast('已设置 B 点，将循环这一段');
+    };
+    panel.querySelector('[data-practice-clear]').onclick = () => { loopA = loopB = null; refresh(); };
+    practiceAudio.addEventListener('timeupdate', () => {
+      if (loopA !== null && loopB !== null && practiceAudio.currentTime >= loopB) practiceAudio.currentTime = loopA;
+    });
+    const transcriptBody = panel.querySelector('.cet-transcript-body');
+    transcriptBody.onclick = event => {
+      const button = event.target.closest('[data-transcript-at]');
+      if (!button) return;
+      if (!Number.isFinite(practiceAudio.duration)) { toast('音频尚未加载完成，请稍后再试。'); return; }
+      practiceAudio.currentTime = Number(button.dataset.transcriptAt) * practiceAudio.duration;
+      practiceAudio.play().catch(() => {});
+      transcriptBody.querySelectorAll('li.current').forEach(item => item.classList.remove('current'));
+      button.closest('li').classList.add('current');
+    };
+  }
   const draft = panel.querySelector('textarea');
   const key = 'zhixing-cet-draft:' + location.pathname + ':' + id;
   try { draft.value = localStorage.getItem(key) ?? localStorage.getItem('zhixing-cet-draft:' + new URL('./cet.html', location.href).pathname + ':' + id) ?? ''; } catch {}
@@ -128,6 +165,7 @@ export function mountPractice(panel, id) {
   const feedback = form.querySelectorAll('[data-feedback]');
   function clearResult() {
     feedback.forEach(p => { p.hidden = true; });
+    for (const label of form.querySelectorAll('label[data-state]')) delete label.dataset.state;
     form.querySelector('[role=status]').textContent = '';
   }
   form.onchange = clearResult;
@@ -136,9 +174,17 @@ export function mountPractice(panel, id) {
     event.preventDefault();
     let score = 0;
     set.questions.forEach(([, options, answer, explanation], i) => {
-      const correct = form.elements['q' + i].value === String(answer);
+      const field = form.elements['q' + i];
+      const correct = field.value === String(answer);
       if (correct) score++;
-      feedback[i].textContent = (correct ? '答对了。' : '正确答案为 ' + options[answer] + '。') + explanation;
+      const fieldset = form.querySelector(`input[name="q${i}"]`)?.closest('fieldset');
+      for (const label of fieldset ? fieldset.querySelectorAll('label') : []) {
+        const value = Number(label.querySelector('input').value);
+        if (value === answer) label.dataset.state = 'correct';
+        else if (value === Number(field.value)) label.dataset.state = 'wrong';
+        else delete label.dataset.state;
+      }
+      feedback[i].textContent = (correct ? '答对了。' : '正确答案为 ' + String.fromCharCode(65 + answer) + '（' + options[answer] + '）。') + explanation;
       feedback[i].hidden = false;
     });
     form.querySelector('[role=status]').textContent = `听力得分 ${score} / ${set.questions.length}`;

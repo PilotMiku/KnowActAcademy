@@ -26,7 +26,14 @@ export function dailyTasks(bank, state, now = Date.now()) {
 export function dailyTasksHTML(bank, state, ui) {
   const { esc, attr, button } = ui;
   const tasks = dailyTasks(bank, state);
+  const progress = stats(state, Date.now(), bank);
   const percent = tasks.goal ? Math.min(100, Math.round(tasks.completed / tasks.goal * 100)) : 100;
+  const metrics = `<div class="daily-task-metrics">
+    <div><b>${tasks.completed}</b><span>今日完成</span></div>
+    <div><b>${progress.streak || 0}</b><span>连续天数</span></div>
+    <div><b>${progress.minutes || 0}</b><span>累计分钟</span></div>
+    <div><b>${progress.accuracy || 0}%</b><span>总正确率</span></div>
+  </div>`;
   const items = [];
   if (tasks.exam) items.push(`<article><strong>模拟考试进行中</strong><p>${tasks.exam.questionIds.length} 题，交卷后查看成绩</p><a class="btn primary" href="#/exam/${attr(encodeURIComponent(tasks.exam.id))}">继续模拟考试</a></article>`);
   if (tasks.preparation) {
@@ -49,7 +56,7 @@ export function dailyTasksHTML(bank, state, ui) {
   } else items.push(`<article><strong>${tasks.due ? `待复习 ${tasks.due} 题` : "暂无到期复习"}</strong><p>${tasks.due ? "先巩固快忘记的题，再练新题" : "做过的题会按复习间隔回到这里"}</p>${tasks.due ? button("复习到期题", "start-spaced", "", items.length ? "btn" : "btn primary") : '<a class="btn" href="#/spaced">查看复习安排</a>'}</article>`);
   if (!tasks.calendar && !tasks.exam && !tasks.preparation && (!tasks.practice || tasks.practice.progress.ready))
     items.unshift('<article><strong>开始今天的练习</strong><p>选择章节，或围绕薄弱项开展备考训练</p><a class="btn primary" href="#/practice">选择今天的练习</a></article>');
-  return `<section class="card daily-tasks" aria-label="今日学习安排"><div class="daily-task-head"><div><span class="pill blue">${tasks.calendar ? `${esc(tasks.calendar.plan.title)} · 距考试 ${tasks.calendar.daysLeft} 天` : '今天接着学'}</span><h2>${tasks.remaining ? `距离今日目标还差 ${tasks.remaining} 题` : "今天的学习目标已完成"}</h2><p>${tasks.calendar ? `计划范围已练 ${tasks.completed} 道不同题 · 今日安排 ${tasks.goal} 道 · 今日可用 ${tasks.calendar.days[0].budget} 分钟` : `今日有效作答 ${tasks.completed} 题次 · 目标 ${tasks.goal} 题`}</p></div>${tasks.calendar ? '<a class="btn small" href="#/calendar">调整复习计划</a>' : button("调整每日目标", "goal", "", "btn small")}</div><div class="progress-bar" data-progress-key="daily-goal" role="progressbar" aria-label="每日目标题量" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"><span style="width:${percent}%"></span></div><div class="daily-task-items">${items.join("")}</div></section>`;
+  return `<section class="card daily-tasks" aria-label="今日学习安排"><div class="daily-task-head"><div><span class="pill blue">${tasks.calendar ? `${esc(tasks.calendar.plan.title)} · 距考试 ${tasks.calendar.daysLeft} 天` : '今天接着学'}</span><h2>${tasks.remaining ? `距离今日目标还差 ${tasks.remaining} 题` : "今天的学习目标已完成"}</h2><p>${tasks.calendar ? `计划范围已练 ${tasks.completed} 道不同题 · 今日安排 ${tasks.goal} 道 · 今日可用 ${tasks.calendar.days[0].budget} 分钟` : `今日有效作答 ${tasks.completed} 题次 · 目标 ${tasks.goal} 题`}</p></div>${tasks.calendar ? '<a class="btn small" href="#/calendar">调整复习计划</a>' : button("调整每日目标", "goal", "", "btn small")}</div>${metrics}<div class="progress-bar" data-progress-key="daily-goal" role="progressbar" aria-label="每日目标题量" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"><span style="width:${percent}%"></span></div><div class="daily-task-items">${items.join("")}</div></section>`;
 }
 
 export function completionHTML(summary) {

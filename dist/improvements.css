@@ -210,3 +210,75 @@ mark { background: #fff0b4; color: #352600; border-radius: 3px; padding: 0 2px; 
   max-height: 8em;
   border-radius: 3px;
 }
+
+/* Daily progress metrics (P1) */
+.daily-task-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 12px}
+.daily-task-metrics>div{display:grid;gap:3px;padding:12px 14px;border-radius:var(--radius-md,12px);background:var(--side)}
+.daily-task-metrics b{font-size:22px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2}
+.daily-task-metrics span{font-size:var(--fs-sm,13px);color:var(--muted)}
+@media(max-width:700px){.daily-task-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Practice setup focus (P1) */
+.practice-view-switch{position:sticky;top:calc(var(--toolbar-height,64px) + 8px);z-index:12;margin:8px 0 12px;padding:8px 0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-radius:var(--radius-md,12px)}
+.practice-setup .practice-primary-actions{margin-top:12px}
+.practice-progress{margin-top:16px}
+
+/* UI polish pass */
+:where(.card):hover{border-color:var(--line)}
+:where(a,button,input,select,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.guide-options > a{position:relative;transition:transform .18s ease-out,border-color .18s ease-out,box-shadow .18s ease-out}
+.guide-options > a:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 8px 20px #1c407214}
+.guide-options > a::before{content:counter(guide);counter-increment:guide;position:absolute;right:16px;top:14px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.guide-options{counter-reset:guide}
+.guide-options svg{width:42px;height:42px;padding:9px;box-sizing:content-box;border-radius:12px;background:var(--accent-light)}
+.guide-options strong{letter-spacing:.01em}
+
+.daily-task-metrics>div{position:relative;padding:14px 16px 13px;overflow:hidden}
+.daily-task-metrics>div::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);opacity:.55}
+.daily-task-metrics b{font-size:25px}
+.daily-tasks .progress-bar{height:8px;border-radius:99px;overflow:hidden}
+.daily-tasks .progress-bar>span{border-radius:inherit;background:linear-gradient(90deg,var(--primary-fill),var(--accent))}
+
+.cet-sessions>details>summary{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.cet-sessions>details>summary::marker{color:var(--accent)}
+.cet-sessions>details>summary:hover{color:var(--accent)}
+.cet-sessions>details{transition:border-color .18s ease-out,box-shadow .18s ease-out}
+.cet-sessions>details:hover{border-color:var(--accent);box-shadow:0 4px 14px #1c40720f}
+.cet-feature{transition:transform .18s ease-out,box-shadow .18s ease-out}
+.cet-feature:hover{transform:translateY(-2px);box-shadow:var(--overlay-shadow)}
+.cet-note-book{transition:border-color .18s ease-out,box-shadow .18s ease-out}
+.cet-note-book:hover{border-color:var(--accent);box-shadow:0 6px 18px #1c407213}
+.cet-listening-set{transition:transform .15s ease-out}
+.cet-listening-set:hover{transform:translateY(-1px)}
+
+.local-header{box-shadow:0 1px 0 var(--line)}
+.local-navbar .brand{font-weight:600}
+
+.practice-wizard{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr);gap:24px;align-items:start}
+.practice-wizard-step{display:grid;align-content:start;gap:12px;min-width:0}
+.practice-wizard-step>h3{display:flex;align-items:center;gap:10px;margin:0;font-size:15px;font-weight:600}
+.practice-step-no{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent-light);color:var(--accent);font-size:12px;font-variant-numeric:tabular-nums}
+.practice-wizard-step+.practice-wizard-step{padding-left:24px;border-left:1px solid var(--line)}
+.practice-wizard .practice-primary-actions{flex-wrap:wrap;margin:0}
+.practice-wizard .practice-scope-summary{padding:12px 14px;border-radius:var(--radius-md,12px);background:var(--side)}
+@media(max-width:900px){
+  .practice-wizard{grid-template-columns:minmax(0,1fr);gap:18px}
+  .practice-wizard-step+.practice-wizard-step{padding-left:0;padding-top:18px;border-left:0;border-top:1px solid var(--line)}
+}
+
+.guide-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:20px;padding:4px 0 18px;border-bottom:1px solid var(--line)}
+.guide-hero-copy{display:grid;gap:6px}
+.guide-hero-copy .pill{justify-self:start}
+.guide-hero-copy h2{margin:0;font-size:24px;letter-spacing:-.01em}
+.guide-hero-copy p{margin:0;color:var(--muted);font-size:var(--fs-sm,13px)}
+.guide-hero>.btn{position:absolute;right:0;top:0}
+.guide-hero-goal{display:grid;place-items:center;align-content:center;flex:none;width:82px;height:82px;margin-right:90px;border:2px solid var(--accent);border-radius:50%;background:var(--accent-light);color:var(--accent)}
+.guide-hero-goal-value{font-size:24px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.guide-hero-goal-label{margin-top:4px;font-size:11px}
+@media(max-width:900px){
+  .guide-hero{align-items:flex-start;gap:12px;padding-top:36px}
+  .guide-hero-goal{width:64px;height:64px;margin-right:0}
+  .guide-hero-goal-value{font-size:19px}
+  .guide-hero-copy h2{font-size:20px}
+}
