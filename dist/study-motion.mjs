@@ -5,6 +5,7 @@ export function reducedMotion() {
 let previousScene = null;
 let pendingFocus = null;
 let viewportRestore = null;
+let pendingStem = null;
 const updates = new WeakMap();
 function reserveViewport(main, position) {
   const offset = position.y - position.top;
@@ -18,7 +19,7 @@ function reserveViewport(main, position) {
 // Keep the reading position until the next interaction, including when toolbar
 // resizing arrives after slow content/figure decoding. User input takes over.
 for (const type of ['touchstart', 'pointerdown', 'wheel', 'keydown'])
-  window.addEventListener(type, () => { viewportRestore = null; }, { capture:true, passive:true });
+  window.addEventListener(type, () => { viewportRestore = pendingStem = null; }, { capture:true, passive:true });
 function restoreResizedViewport() {
   const saved = viewportRestore;
   if (!saved) return;
@@ -61,7 +62,26 @@ window.addEventListener('scroll', () => {
         (Math.abs(scrollY - saved.position.y) > 2 || Math.abs(scrollX - saved.position.x) > 2)) viewportRestore = null;
   }));
 }, { passive:true });
+// The heading can reflow after the first scroll. Check the actual gap during
+// the next two frames only, and yield immediately to input or a new render.
+function showGradedSuccessor(root, stem) {
+  const header = root.querySelector('.local-header');
+  stem.scrollIntoView({ block:'start', behavior:'instant' });
+  if (!header) return;
+  pendingStem = stem;
+  function align(frames) {
+    if (pendingStem !== stem || !stem.isConnected) return;
+    const gap = stem.getBoundingClientRect().top - header.getBoundingClientRect().bottom;
+    if (gap < 8 || gap > 16)
+      window.scrollBy({ top:gap - 12, behavior:'instant' });
+    if (frames > 1) requestAnimationFrame(() => align(frames - 1));
+    else pendingStem = null;
+  }
+  requestAnimationFrame(() => align(2));
+}
+
 export function renderStudyLayout(root, html, scene = null) {
+  pendingStem = null;
   const template = document.createElement('template');
   template.innerHTML = html;
   const sameSession = scene && previousScene?.key === scene.key;
@@ -154,7 +174,7 @@ export function renderStudyLayout(root, html, scene = null) {
   }
   // Keep the last visible question across a loading state, for direction and focus.
   previousScene = sameSession && !scene.questionId ? previousScene : scene;
-  if (stem) return () => stem.scrollIntoView({ block:'start', behavior:'instant' });
+  if (stem) return () => showGradedSuccessor(root, stem);
   return position ? () => {
     window.scrollTo({ left:position.x, top:position.y, behavior:'instant' });
     viewportRestore = { main:existingMain, position, width:innerWidth, height:innerHeight, visualHeight:window.visualViewport?.height, resize:null };

@@ -106,6 +106,18 @@ async function frozenViewportUnit(browser, name) {
       await submitLongQuestion(page);
       await page.getByRole('button', {name:'下一题', exact:true}).tap();
       await page.getByRole('status').filter({hasText:'正在加载题目'}).waitFor();
+      // Simulate a heading losing a line after the initial scroll, before paint.
+      await page.evaluate(() => {
+        const style = document.createElement('style');
+        style.textContent = '.practice-question .question-top { padding-top:25px }';
+        document.head.append(style);
+        const observer = new MutationObserver(() => {
+          if (!document.querySelector('#practice-question-title')) return;
+          observer.disconnect();
+          style.remove();
+        });
+        observer.observe(document.body, {childList:true, subtree:true});
+      });
     } finally { release(); }
     await ready(page, 51);
     await assertStemAtTop(page);
