@@ -71,6 +71,6 @@
 
 其中 `symbolic-result-matches-draft` 只表示受限符号计算与文字候选一致，仍可能需要核对原图。`previous-authored-derivation` 指此前保存的补充推导，和本轮重新求解分开统计。
 
-重新执行：`python3 scripts/audit_questions.py`。符号筛查需本地 SymPy 和 ANTLR4 环境，运行 `experiments/pdf-documents/audit_math.py`；若筛查快照尚未更新到当前题库版本，可先使用 `python3 scripts/audit_questions.py --skip-stale-symbolic` 生成不含符号匹配的审计快照。来源文字比对使用本机保留的原图分割与转写证据。普通静态构建只校验已发布的编辑记录，无需 OCR 环境。
+默认执行 `python3 scripts/audit_questions.py` 从已提交的 `data/question-audit-evidence.json` 重建审计。更新题库后，使用本地转写资料运行 `python3 scripts/audit_questions.py --refresh-evidence` 更新证据。符号筛查需本地 SymPy 和 ANTLR4 环境，运行 `experiments/pdf-documents/audit_math.py`；若筛查快照尚未更新到当前题库版本，可先使用 `python3 scripts/audit_questions.py --skip-stale-symbolic` 生成不含符号匹配的审计快照。来源文字比对使用本机保留的原图分割与转写证据。普通静态构建只校验已发布的编辑记录，无需 OCR 环境。
 
 人工核对与更正依据保存在 `data/question-reviews.json`。`scripts/question_reviews.py` 将更正写入正式题库，网站构建检查两者一致；Markdown 导出和 OCR 重建也使用同一份编辑记录。

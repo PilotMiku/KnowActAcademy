@@ -21,7 +21,79 @@ def chinese(text):
     return collections.Counter(re.findall(r'[\u3400-\u9fff]', re.sub(r'<[^>]+>', '', text)))
 
 
-def scan(skip_stale_symbolic=False):
+EVIDENCE = 'data/question-audit-evidence.json'
+
+
+def publish_evidence(report):
+    """Keep the OCR and symbolic results, without the local source images or drafts."""
+    groups = collections.defaultdict(list)
+    symbolic = []
+    for row in report['questions']:
+        groups[row['sourceTranscription'], row['stemProse']].append(row['questionId'])
+        if 'symbolicScreening' in row:
+            symbolic.append(row['symbolicScreening'])
+    return {'bankSha256': report['bankSha256'], 'symbolicSkipped': report['symbolicSkipped'],
+            'symbolic': symbolic,
+            'groups': [{'transcription': status, 'prose': prose, 'ids': ids}
+                       for (status, prose), ids in groups.items()]}
+
+
+def unpack_evidence(evidence, digest, questions):
+    if evidence['bankSha256'] != digest:
+        raise ValueError('题库已变化，请使用本地转写证据运行 scripts/audit_questions.py --refresh-evidence')
+    sources = {}
+    for group in evidence['groups']:
+        for qid in group['ids']:
+            if qid in sources:
+                raise ValueError(f'重复转写证据: {qid}')
+            sources[qid] = (group['transcription'], group['prose'])
+    if sources.keys() != {q['id'] for q in questions}:
+        raise ValueError('转写证据未准确覆盖当前题库')
+    return sources
+
+
+def local_evidence(bank, reviews, originals, skip_stale_symbolic):
+    math = read('artifacts/question-math-screening.json', {})
+    symbolic_skipped = False
+    if math and math.get('bankRevision') != bank['revision']:
+        if not skip_stale_symbolic:
+            raise ValueError('Symbolic screening is stale; rerun experiments/pdf-documents/audit_math.py or pass --skip-stale-symbolic')
+        math, symbolic_skipped = {}, True
+    draft_review = read('artifacts/pdf-transcription/unified-review.json', {}).get('questions', {})
+    segments_path = ROOT / '.cache/supplement-transcription/segments.jsonl'
+    if not draft_review or not segments_path.is_file():
+        raise ValueError('刷新审计证据需要本地转写记录和分段缓存')
+    draft = read('artifacts/pdf-transcription/unified-native-draft.json')
+    apply_draft_reviews(draft, draft_review, reviews)
+    source_segments = {}
+    with segments_path.open() as lines:
+        for line in lines:
+            row = json.loads(line)
+            source_segments[row['id']] = row
+    sources = {}
+    for q in bank['questions']:
+        source = draft_review.get(q['id'], {})
+        stem_review = source.get('parts', {}).get('stem', {})
+        segment = source_segments.get(stem_review.get('sourceImageId'))
+        prose = 'not-applicable-or-not-available'
+        if q['id'] in reviews and 'stem' in reviews[q['id']].get('parts', {}):
+            prose = 'visually-restored'
+        elif stem_review.get('manualReview'):
+            prose = 'previous-visual-source-review'
+        elif segment and 'data-kind="figure"' not in q['stem']:
+            text = ''.join(n['text'] for n in segment['nodes'] if n['kind'] == 'text')
+            missing = chinese(text) - chinese(q['stem'])
+            prose = 'candidate-loss' if sum(missing.values()) >= 2 else 'no-dropped-chinese-prose-detected'
+        elif 'data-kind="figure"' in q['stem']:
+            prose = 'original-whole-part-image-retained'
+        elif q['id'] in originals:
+            prose = 'pdf-native-prose-or-reviewed-correction'
+        transcription = source.get('status', 'review-evidence-unavailable')
+        sources[q['id']] = (transcription, prose)
+    return math.get('questions', []), symbolic_skipped, sources
+
+
+def scan(skip_stale_symbolic=False, *, refresh=False):
     raw = (ROOT / 'dist/data/bank.json').read_bytes()
     bank = json.loads(raw)
     originals = {q['id']: q for q in read('data/pdf-source-bank.json')['questions']}
@@ -29,23 +101,18 @@ def scan(skip_stale_symbolic=False):
     reviews = review_data['entries']
     duplicate_reviews = review_data.get('duplicateOptionScreening', {})
     supplemental = supplemental_entries()
-    math = read('artifacts/question-math-screening.json', {})
-    symbolic_skipped = False
-    if math and math.get('bankRevision') != bank['revision']:
-        if not skip_stale_symbolic:
-            raise ValueError('Symbolic screening is stale; rerun experiments/pdf-documents/audit_math.py or pass --skip-stale-symbolic')
-        math, symbolic_skipped = {}, True
-    math_rows = {row['questionId']: row for row in math.get('questions', [])}
-    draft_review = read('artifacts/pdf-transcription/unified-review.json', {}).get('questions', {})
-    # Apply the same source-bound corrections used by the website and export.
-    if draft_review:
-        draft = read('artifacts/pdf-transcription/unified-native-draft.json')
-        apply_draft_reviews(draft, draft_review, reviews)
-    source_segments = {}
-    segments_path = ROOT / '.cache/supplement-transcription/segments.jsonl'
-    if segments_path.exists():
-        for line in segments_path.open():
-            row = json.loads(line); source_segments[row['id']] = row
+    digest = hashlib.sha256(raw).hexdigest()
+    if refresh:
+        symbolic, symbolic_skipped, sources = local_evidence(
+            bank, reviews, originals, skip_stale_symbolic)
+    else:
+        evidence = read(EVIDENCE)
+        if not evidence:
+            raise ValueError(f'缺少审计证据 {EVIDENCE}')
+        sources = unpack_evidence(evidence, digest, bank['questions'])
+        symbolic_skipped = evidence['symbolicSkipped']
+        symbolic = evidence['symbolic']
+    math_rows = {row['questionId']: row for row in symbolic}
     rows = []
     for q in bank['questions']:
         issues = []
@@ -64,23 +131,9 @@ def scan(skip_stale_symbolic=False):
         if expected == editorial.get('referenceAnswer') and q['answer'] == editorial.get('correctedAnswer'):
             key_status = 'corrected-primary-source-key'
         if key_status in ('source-key-unavailable', 'source-key-mismatch'): issues.append(key_status)
-        source = draft_review.get(q['id'], {})
-        stem_review = source.get('parts', {}).get('stem', {})
-        segment = source_segments.get(stem_review.get('sourceImageId'))
-        prose = 'not-applicable-or-not-available'
-        if q['id'] in reviews and 'stem' in reviews[q['id']].get('parts', {}):
-            prose = 'visually-restored'
-        elif stem_review.get('manualReview'):
-            prose = 'previous-visual-source-review'
-        elif segment and 'data-kind="figure"' not in q['stem']:
-            text = ''.join(n['text'] for n in segment['nodes'] if n['kind'] == 'text')
-            missing = chinese(text) - chinese(q['stem'])
-            prose = 'candidate-loss' if sum(missing.values()) >= 2 else 'no-dropped-chinese-prose-detected'
-            if prose == 'candidate-loss': issues.append('possible-dropped-source-prose')
-        elif 'data-kind="figure"' in q['stem']:
-            prose = 'original-whole-part-image-retained'
-        elif q['id'] in originals:
-            prose = 'pdf-native-prose-or-reviewed-correction'
+        transcription, prose = sources[q['id']]
+        if prose == 'candidate-loss':
+            issues.append('possible-dropped-source-prose')
         excluded = bool(q.get('sourceIncomplete') or q.get('answerVerified') is False or review_required(q, supplemental))
         if q.get('sourceIncomplete'): issues.append('known-source-incomplete')
         math_status = 'not-independently-recomputed'
@@ -96,7 +149,7 @@ def scan(skip_stale_symbolic=False):
             math_status = 'prior-review-only'
         row = {'questionId': q['id'], 'label': q['sourceLabel'], 'scanned': True,
                'referenceAnswer': editorial.get('referenceAnswer', q['answer']), 'sourceKey': key_status, 'stemProse': prose,
-               'sourceTranscription': source.get('status', 'review-evidence-unavailable'),
+               'sourceTranscription': transcription,
                'mathematics': math_status, 'scorable': not excluded, 'issues': issues}
         if key_status == 'corrected-primary-source-key': row['correctedAnswer'] = q['answer']
         if q['id'] in duplicate_reviews: row['duplicateOptionScreening'] = duplicate_reviews[q['id']]['status']
@@ -122,7 +175,7 @@ def scan(skip_stale_symbolic=False):
     if symbolic_skipped:
         limitations.append('The symbolic-screening snapshot belongs to an older bank revision and was excluded from this run; affected questions stay not-independently-recomputed.')
     return {'format': 'zhixing.question-audit.v1', 'updated': review_data['updated'], 'revision': bank['revision'],
-            'bankSha256': hashlib.sha256(raw).hexdigest(), 'symbolicSkipped': symbolic_skipped,
+            'bankSha256': digest, 'symbolicSkipped': symbolic_skipped,
             'scope': 'All question IDs scanned for stem/option structure, recorded primary-source answer keys, source prose loss, answer/analysis letter conflicts and draft duplicate options; supported scalar limits/integrals additionally recomputed.',
             'limitations': limitations,
             'summary': summary, 'questions': rows}
@@ -156,23 +209,27 @@ def markdown(report):
     lines += ['', '## 独立数学证据的覆盖', '', '| 证据状态 | 题量 |', '| --- | ---: |']
     for name, count in summary['mathematicalEvidence'].items(): lines.append(f'| `{name}` | {count} |')
     lines += ['', '其中 `symbolic-result-matches-draft` 只表示受限符号计算与文字候选一致，仍可能需要核对原图。`previous-authored-derivation` 指此前保存的补充推导，和本轮重新求解分开统计。', '',
-              '重新执行：`python3 scripts/audit_questions.py`。符号筛查需本地 SymPy 和 ANTLR4 环境，运行 `experiments/pdf-documents/audit_math.py`；若筛查快照尚未更新到当前题库版本，可先使用 `python3 scripts/audit_questions.py --skip-stale-symbolic` 生成不含符号匹配的审计快照。来源文字比对使用本机保留的原图分割与转写证据。普通静态构建只校验已发布的编辑记录，无需 OCR 环境。', '',
+              '默认执行 `python3 scripts/audit_questions.py` 从已提交的 `data/question-audit-evidence.json` 重建审计。更新题库后，使用本地转写资料运行 `python3 scripts/audit_questions.py --refresh-evidence` 更新证据。符号筛查需本地 SymPy 和 ANTLR4 环境，运行 `experiments/pdf-documents/audit_math.py`；若筛查快照尚未更新到当前题库版本，可先使用 `python3 scripts/audit_questions.py --skip-stale-symbolic` 生成不含符号匹配的审计快照。来源文字比对使用本机保留的原图分割与转写证据。普通静态构建只校验已发布的编辑记录，无需 OCR 环境。', '',
               '人工核对与更正依据保存在 `data/question-reviews.json`。`scripts/question_reviews.py` 将更正写入正式题库，网站构建检查两者一致；Markdown 导出和 OCR 重建也使用同一份编辑记录。']
     return '\n'.join(lines) + '\n'
 
 
 def check():
     current = json.loads((ROOT / 'data/question-audit.json').read_text())
-    expected = scan(skip_stale_symbolic=current.get('symbolicSkipped', False))
+    expected = scan()
     if current != expected:
         raise ValueError('审计快照与当前题库不一致，请运行 scripts/audit_questions.py')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--refresh-evidence', action='store_true', help='rebuild published evidence from local OCR and symbolic files')
     parser.add_argument('--skip-stale-symbolic', action='store_true', help='exclude a stale symbolic-screening snapshot instead of failing')
     args = parser.parse_args()
-    report = scan(skip_stale_symbolic=args.skip_stale_symbolic)
+    refresh = args.refresh_evidence or args.skip_stale_symbolic
+    report = scan(skip_stale_symbolic=args.skip_stale_symbolic, refresh=refresh)
+    if refresh:
+        (ROOT / EVIDENCE).write_text(json.dumps(publish_evidence(report), ensure_ascii=False, indent=2) + '\n')
     (ROOT / 'data/question-audit.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
     (ROOT / 'docs/QUESTION_AUDIT.md').write_text(markdown(report))
     print(json.dumps(report['summary'], ensure_ascii=False, indent=2))
