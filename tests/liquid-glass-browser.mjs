@@ -316,7 +316,9 @@ for (const [engine, options] of engines) {
       await session.send('Input.dispatchTouchEvent', { type:'touchCancel', touchPoints:[] });
       assert.ok(touchPage.url().endsWith('#/welcome'));
       await touchPage.goto(baseURL + '/#/');
+      await touchPage.locator('.dashboard-heading').waitFor();
       const tabs = touchPage.locator('.local-tabs');
+      await tabs.waitFor();
       const start = await tabs.locator('a').first().boundingBox();
       const end = await tabs.locator('a').last().boundingBox();
       const y = start.y + start.height/2;
@@ -340,9 +342,18 @@ for (const [engine, options] of engines) {
       await touchPage.waitForURL('**/#/account');
       await touchPage.locator('.account-groups').waitFor();
       assert.equal(await tabs.locator('.navigation-capsule').count(),0);
+      // Wait for the replacement tab bar to reach the compositor after the drag.
+      await touchPage.evaluate(() => new Promise(resolve =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve))));
       await tabs.locator('a').first().tap();
       await touchPage.waitForURL('**/#/');
       await touchPage.locator('.dashboard-heading').waitFor();
+      // Also exercise a tap when Chromium omits the compatibility click.
+      await tabs.evaluate(el => el.addEventListener('touchend', event => event.preventDefault(),
+        { once:true, passive:false }));
+      await tabs.locator('a').last().tap();
+      await touchPage.waitForURL('**/#/account');
+      await touchPage.locator('.account-groups').waitFor();
       await session.send('Emulation.setEmulatedMedia', {
         features:[{name:'prefers-reduced-transparency', value:'reduce'}],
       });

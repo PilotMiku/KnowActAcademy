@@ -32,7 +32,7 @@ function slide(track, from, to) {
 
 export function installCapsule(root, motion) {
   const previous = new Map();
-  let drag, landing, suppressClick = false;
+  let drag, landing, handledPointer;
 
   function cancel() {
     if (!drag) return;
@@ -44,10 +44,10 @@ export function installCapsule(root, motion) {
 
   root.addEventListener('pointerdown', event => {
     cancel();
-    suppressClick = false;
+    handledPointer = null;
     const link = event.target.closest('.local-tabs a');
     if (!link || event.button !== 0 || !event.isPrimary || event.pointerType === 'mouse') return;
-    drag = { id:event.pointerId, x:event.clientX, y:event.clientY, track:link.parentElement };
+    drag = { link, time:event.timeStamp, id:event.pointerId, x:event.clientX, y:event.clientY, track:link.parentElement };
   }, { passive:true });
 
   root.addEventListener('pointermove', event => {
@@ -78,12 +78,21 @@ export function installCapsule(root, motion) {
 
   root.addEventListener('pointerup', event => {
     if (event.pointerId !== drag?.id) return;
-    const { track, links, rect } = drag;
+    const { track, links, rect, link, time, x:startX, y:startY } = drag;
     cancel();
-    if (!links) return;
+    if (!links) {
+      // A tap immediately after a captured drag can arrive without a native click.
+      // Handle short, stationary touches only. Leave long presses and pens native.
+      if (event.pointerType !== 'touch' || event.timeStamp - time >= 500 ||
+          Math.hypot(event.clientX - startX, event.clientY - startY) >= 10 ||
+          !link.contains(document.elementFromPoint(event.clientX, event.clientY))) return;
+      handledPointer = event.pointerId;
+      link.click();
+      return;
+    }
     // Ignore the compatibility click following the captured pointer, never
     // the keyboard click or the navigation we dispatch below.
-    suppressClick = true;
+    handledPointer = event.pointerId;
     if (event.clientY < rect.top || event.clientY > rect.bottom ||
         event.clientX < rect.left || event.clientX > rect.right) return;
     const x = event.clientX - rect.left;
@@ -94,8 +103,9 @@ export function installCapsule(root, motion) {
     target.click();
   });
   root.addEventListener('click', event => {
-    if (!suppressClick || !event.detail || !event.target.closest('.local-tabs')) return;
-    suppressClick = false;
+    if (handledPointer == null || !event.detail || !event.target.closest('.local-tabs')) return;
+    if (event.pointerId > 0 && event.pointerId !== handledPointer) return;
+    handledPointer = null;
     event.preventDefault();
     event.stopPropagation();
   }, true);
