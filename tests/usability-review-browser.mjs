@@ -30,11 +30,13 @@ try {
   await page.locator('[data-action="question-learning"]').click();
   await page.locator('#learning-panel').waitFor({state:'visible'});
   await page.evaluate(() => {
+    const panel = document.querySelector('#learning-panel');
     document.querySelector('[data-action="close-learning"]').click();
+    // A stalled animation must not keep the previous question's panel visible.
+    for (const animation of panel.getAnimations()) animation.pause();
     document.querySelector('[data-action="next-question"]').click();
   });
   await page.waitForFunction(() => document.querySelector('.index-btn.current')?.dataset.index === '1');
-  await page.waitForTimeout(250);
   report.closingPanelStaysClosed = await page.locator('#learning-panel').isHidden();
   assert.equal(report.escapeClosesTopDialog, true, 'Escape closes the top dialog before the learning panel');
   assert.equal(report.closingPanelStaysClosed, true, 'a quick question change must not reopen a closing panel');

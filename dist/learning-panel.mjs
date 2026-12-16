@@ -48,7 +48,12 @@ export function openLearningPanel(question, bank, state, { reveal = true } = {})
 export function syncLearningPanel(question, bank, state, active) {
   const panel = document.getElementById('learning-panel');
   if (!panel || panel.hidden) return;
-  if (!active) { closeLearningPanel({ focus:false }); return; }
+  // A closing panel belongs to the previous question. Finish without moving
+  // focus back to its trigger when the next question (or loader) takes over.
+  if (!active || (closing && panel.dataset.questionId !== question?.id)) {
+    closeLearningPanel({ focus:false });
+    return;
+  }
   if (closing) return;
   if (!question) {
     panel.dataset.questionId = '';
