@@ -1,0 +1,370 @@
+[
+  {
+    "questionIds": [
+      "u-calculus-2a7f15ab8d14e588",
+      "u-calculus-2fcdb4e44f05be87",
+      "u-calculus-6af073ae50c0422a"
+    ],
+    "sha256": "b5630d6d0ae7ee408630c01e038b9280f661a5577481567c8249835f64db1e33",
+    "answers": [
+      "C",
+      "B",
+      "B"
+    ],
+    "reason": "三题分别选择发散积分。第一题 C 在无穷远等价于 $5\\sqrt{x}$，第二题 B 在 1 右侧等价于 $1/(x-1)$，第三题 B 在无穷远等价于 $1/x$。其余项的端点奇性可积，或在无穷远衰减得足够快。"
+  },
+  {
+    "questionIds": [
+      "u-calculus-542701773d8e3c36",
+      "u-calculus-9856a51d612cbc49",
+      "u-calculus-ba7b21fbd3e55ebd"
+    ],
+    "sha256": "e8ee7ca2ea62bdfa51676125ff0720c46477360680bd8f6cfe2509174af3fffb",
+    "answers": [
+      "A",
+      "D",
+      "B"
+    ],
+    "reason": "绝对收敛蕴含收敛。第二题把绝对值级数的起点平移一项不影响收敛性。交错调和级数可排除把条件收敛误判为绝对收敛的命题。"
+  },
+  {
+    "questionIds": [
+      "s-4dad1292a888-q0002",
+      "s-4dad1292a888-q0009"
+    ],
+    "sha256": "82f920decd4d98e1620e795536b9f4fdf8681d2b74e1f249f22c63ba55964a3b",
+    "answers": [
+      "A",
+      "A"
+    ],
+    "reason": "链式法则给出 $f'(\\ln x/x)(1-\\ln x)\\,dx/x^2$。",
+    "concerns": {
+      "s-4dad1292a888-q0009": "第二题 D 的对数项分母写成了题中未定义的 r，需回查 PDF 第 4 页。该疑点不影响 A 的推导。"
+    }
+  },
+  {
+    "questionIds": [
+      "s-6b82188494c1-q0041",
+      "s-6b82188494c1-q0051"
+    ],
+    "sha256": "c3d867e2f3ff553ee233191ef3ace1d16712dde7903419d3efedca51cc997f61",
+    "answers": [
+      "C",
+      "B"
+    ],
+    "reason": "$3x^2-x^3$ 与 $\\sin x-\\cos x+1$ 都有非零奇部和非零偶部，均非奇非偶。"
+  },
+  {
+    "questionIds": [
+      "s-6d7a175c5f89-q0012",
+      "s-6d7a175c5f89-q0023"
+    ],
+    "sha256": "52f7a33acf069b598648aedb33e0292afbabdf97721219dd0e1e5515e82010e4",
+    "answers": [
+      "C",
+      "A"
+    ],
+    "reason": "第一题的 $x^{2/3}$ 在内点 0 不可导。第二题的 $x^3\\sin x$ 在 0 处右极限为 0，指定函数值为 1，端点不连续。两者均不满足拉格朗日中值定理的假设。"
+  },
+  {
+    "questionIds": [
+      "u-calculus-2f4f6618eedd312b",
+      "u-calculus-ae41ca07eb861c55"
+    ],
+    "sha256": "97f4b9ed9223c2cd0f5ed20fcd52370ef8aa855771dd2928591ff0eed7423340",
+    "answers": [
+      "C",
+      "C"
+    ],
+    "reason": "第一题 C 在 0 附近等价于 $x^{-1/2}$，第二题 C 在无穷远等价于 $x^{-3/2}$，在各自端点均可积。"
+  },
+  {
+    "questionIds": [
+      "u-calculus-1677f750bee64a7d",
+      "u-calculus-72fbb44f1b92b8c2"
+    ],
+    "sha256": "04e2097be44224238f08ca7afc8087b5d8dad958c9bb976926a112668324a7b5",
+    "answers": [
+      "A",
+      "C"
+    ],
+    "reason": "第一题 A 在无穷远等价于 $x^{-3/2}$。第二题 C 在 $x\\ge e$ 时不超过 $x^{-2}$，其他三项令 $u=\\ln x$ 后均发散。"
+  },
+  {
+    "questionIds": [
+      "u-calculus-0f2252ed9ec7e917",
+      "u-calculus-c96b6f57b1709bca"
+    ],
+    "sha256": "b83dc3364bf63d4ea3196ed553c258c6586c35ae2da1337c3af64101a37e6ed4",
+    "answers": [
+      "A",
+      "B"
+    ],
+    "reason": "第一题根号要求 $x^2+y^2\\ge1$，对数要求 $x^2+y^2<8$。第二题按完整的未定义点集判断，B 的对数恰好排除平面 $x=y$，C 的分母在两条坐标轴上均为零。",
+    "concerns": {
+      "u-calculus-c96b6f57b1709bca": "第二题需明确所列集合是否要求覆盖全部间断点。若允许只列一部分，C 的两条坐标轴也包含题述的 x 轴。"
+    }
+  },
+  {
+    "questionIds": [
+      "u-calculus-62f94b32911b5bdc",
+      "u-calculus-e2a601f6e8d0e79a"
+    ],
+    "sha256": "89de34416d713303bdcbfcae1b1f6355611e89c1d16853e25fced4831f472011",
+    "answers": [
+      "B",
+      "A"
+    ],
+    "reason": "第一题令 $t=1/x$，由 $\\sin t/t\\to1$ 得 B。第二题取对数，$2x\\ln(1+1/x)\\to2$，故极限为 $e^2$。"
+  },
+  {
+    "questionIds": [
+      "u-calculus-44900579d61f4b2d",
+      "u-calculus-c7645b008bdd6760"
+    ],
+    "sha256": "1a4225a187f33e9608b9c3a70d3393cb220ce1cbe9b9bbdb90a8d9dc433fc581",
+    "answers": [
+      "B",
+      "B"
+    ],
+    "reason": "第一题 B 的通项趋于 $1/9$，第二题 B 的通项绝对值趋于 1，都不满足级数收敛的必要条件。"
+  },
+  {
+    "questionIds": [
+      "u-calculus-60c11e6ae6052d41",
+      "u-calculus-8bdf05e5b8bbd071"
+    ],
+    "sha256": "3780d154a1f25d0cb78831560f997b5102d342e2affa328e0e63621d42e1e782",
+    "answers": [
+      "D",
+      "D"
+    ],
+    "reason": "第一题 D 的通项开 $n$ 次方后为 $1/\\ln(n+1)\\to0$。第二题 D 的相邻项比值趋于 $1/3$，两者均收敛。"
+  },
+  {
+    "questionIds": [
+      "u-calculus-2091b78ec156d835",
+      "u-calculus-897f6683157d10c9"
+    ],
+    "sha256": "0452172ed6ec21946388171a94f7e9cd52da8dbba1c0ea601d57535ca310b335",
+    "answers": [
+      "B",
+      "C"
+    ],
+    "reason": "$x^2y''-2xy'+3y=e^x$ 和 $2y''+(2x+1)y'=-1$ 都只含未知函数及其导数的一次项，系数仅依赖自变量。"
+  },
+  {
+    "questionIds": [
+      "u-linear-475196f67aef258f",
+      "u-linear-ca2b7831f9238f21"
+    ],
+    "sha256": "0ae392a13a0e716953592857b20f8056f8716c676f2728d3f09660f13697fda5",
+    "answers": [
+      "B",
+      "C"
+    ],
+    "reason": "第一题 B 强制第一列为首个单位向量，第二题 C 强制第一行全为 1。两者都把零矩阵映为非零矩阵，故不线性。"
+  },
+  {
+    "questionIds": [
+      "u-calculus-7914ebc9ec256731",
+      "u-calculus-b27f9a9b4b6bf51d"
+    ],
+    "sha256": "5d8a5e59d9293ad99def48d20de92d2485842df096996d0d86126a5b2bc9a55e",
+    "answers": [
+      "D",
+      "D"
+    ],
+    "reason": "两直线在 $0\\le x\\le1$ 内的高度差为 $4x$，三角形面积为 $\\int_0^1 4x\\,dx=2$。"
+  },
+  {
+    "questionIds": [
+      "u-calculus-cd8f14a7f1449f8c",
+      "u-calculus-ddbc7a4c3866ff56"
+    ],
+    "sha256": "eb83a3a93e6bbe16d09461ffb637f6d347043f8a7e6657695a7f91be64f58bbe",
+    "answers": [
+      null,
+      null
+    ],
+    "reason": "题干均为缺失占位符，选项分别涉及间断点和二重积分。无法由占位符判断原题关系或推算答案，两题均已停用评分。"
+  },
+  {
+    "questionIds": [
+      "s-19ca5965a0a2-q0003",
+      "s-19ca5965a0a2-q0011"
+    ],
+    "sha256": "88dd1452e41fc05cc991cbbc8e1558da2e5a96631bd758a02ab5980127b3ed7d",
+    "answers": [
+      "A",
+      "A"
+    ],
+    "reason": "先分解为 $1/(x-2)-1/(x-1)$。求 $n$ 阶导后得 $(-1)^n n![(x-2)^{-n-1}-(x-1)^{-n-1}]$，第一题把负号移到括号外。"
+  },
+  {
+    "questionIds": [
+      "u-calculus-7874a2587edb914d",
+      "u-calculus-8e81666a609a609b"
+    ],
+    "sha256": "f5002409e4b7c1d25af28411b07124669cb06bf0bb8cfa6e9fc63639012214fb",
+    "answers": [
+      "A",
+      "B"
+    ],
+    "reason": "法向量 $(3,0,-5)$ 与 $y$ 轴垂直，代入 $x=z=0$ 后方程不成立，故平面与该轴平行且不包含它。"
+  },
+  {
+    "questionIds": [
+      "s-00ec8d743d0b-q0003",
+      "s-5510ec9ef5b5-q0004"
+    ],
+    "sha256": "8efcff76ff83594e8d36f7e74aa2a58a961adbf0cf2740efd9329b453d2ee63c",
+    "answers": [
+      "D",
+      "A"
+    ],
+    "reason": "左端在 $(1,2)$ 和 $(2,3)$ 上均严格递减，各自从正无穷降至负无穷，各有一根。区间外三项同号。"
+  },
+  {
+    "questionIds": [
+      "u-calculus-69519a840d5c84ff",
+      "u-calculus-aef687304e9d29b9"
+    ],
+    "sha256": "ef38d9d73bbf6f5a5c701c93b65061488e5666f4266c814feec7a295df118def",
+    "answers": [
+      "D",
+      "A"
+    ],
+    "reason": "按 $0\\le y\\le1$、$-\\sqrt y\\le x\\le\\sqrt y$ 积分，体积为 $\\int_0^1(2y^{3/2}/3+2y^{5/2})\\,dy=88/105$。"
+  },
+  {
+    "questionIds": [
+      "s-1a9622e69962-q0010",
+      "u-calculus-e113b5c837932a44"
+    ],
+    "sha256": "844ae14e1ec0b06ed91b9ea8645cc47eeb99304a2d8a2cc3170f43aa14be029f",
+    "answers": [
+      "A",
+      "A"
+    ],
+    "reason": "以水深为变量，合力为 $1000\\times9.8\\int_1^4 2h\\,dh=1.47\\times10^5\\,\\mathrm{N}$。第二题仅按数值对应 A。",
+    "concerns": {
+      "u-calculus-e113b5c837932a44": "补充第 7 题四幅选项原图均写 J，原解析只列数值。合力应以 N 表示，按原单位没有完全正确的选项。建议复查评分资格并统一更正四项单位。"
+    },
+    "numericOnly": [
+      "u-calculus-e113b5c837932a44"
+    ]
+  },
+  {
+    "questionIds": [
+      "s-73cc3a94d49a-q0020",
+      "s-f3c2285366b2-q0022"
+    ],
+    "sha256": "b2f63dc74a9e4d7dddfdb7f4816bdc3a7f949345650e7cd302823a658f196f79",
+    "answers": [
+      "C",
+      "D"
+    ],
+    "reason": "对数趋于 $\\lim_{x\\to0}2\\ln(1+3x)/\\sin x=6$，故极限为 $e^6$。"
+  },
+  {
+    "questionIds": [
+      "s-73cc3a94d49a-q0003",
+      "s-73cc3a94d49a-q0007"
+    ],
+    "sha256": "e41387456e3a6391d00e85c904d988d4d302ce0fb79baa3554901ff89560457d",
+    "answers": [
+      "A",
+      "B"
+    ],
+    "reason": "对数趋于 $\\lim_{x\\to0}\\ln(1-2x)/x=-2$，故极限为 $e^{-2}$。"
+  },
+  {
+    "questionIds": [
+      "u-calculus-366c4b1426b76cd1",
+      "u-calculus-d40855e3bfd61f4a"
+    ],
+    "sha256": "efecc318262634077e41067797f47da1a75e70ef812819eaed7e0985c73e0f57",
+    "answers": [
+      "C",
+      "D"
+    ],
+    "reason": "两切线交于 $x=3/2$，切线与抛物线的高度差分段为 $x^2$ 和 $(3-x)^2$，面积为 $2\\int_0^{3/2}x^2\\,dx=9/4$。"
+  },
+  {
+    "questionIds": [
+      "s-5c90c116e2c1-q0021",
+      "s-ec108dd15714-q0004"
+    ],
+    "sha256": "234e244ae310ab0dba4df81f07252cbf85bdbdfa5b5e5e764322ac55dfca0f9b",
+    "answers": [
+      "D",
+      "A"
+    ],
+    "reason": "奇偶两子级数都收敛时，原级数的奇偶部分和趋于同一极限。交错调和级数收敛但两子级数发散，故条件充分而不必要。"
+  },
+  {
+    "questionIds": [
+      "u-calculus-50036174c06d5e3a",
+      "u-calculus-8ff8c8f232bded3b"
+    ],
+    "sha256": "acfa5cd69c899d425d52c95dc99f850d156117aab29e32e8b3d7342dfc385ce5",
+    "answers": [
+      "C",
+      "D"
+    ],
+    "reason": "通项为 $n(x^2/2)^n$，比值判别给出 $x^2<2$，两个端点的通项均为 $n$，故收敛域为 $(-\\sqrt2,\\sqrt2)$。"
+  },
+  {
+    "questionIds": [
+      "s-f31bfb7ac1b6-q0003",
+      "u-calculus-1b0627116e86137a"
+    ],
+    "sha256": "9830b97c4b2b2e027b4cb089ad6ad446f12d6dde6903537726d7112dc5e16e5c",
+    "answers": [
+      "A",
+      "A"
+    ],
+    "reason": "按题设引力模型，单位质量克服引力所需的功为 $\\int_R^\\infty gR^2/r^2\\,dr=gR$，令其等于初动能 $v^2/2$，得 $v=\\sqrt{2gR}$。"
+  },
+  {
+    "questionIds": [
+      "s-cb71d4d9fbf8-q0024",
+      "s-d59696bc112d-q0001"
+    ],
+    "sha256": "d97b739051badcd2a9560aa5c242b90b7b3f25c6f60124bcbab15f9ca476df50",
+    "answers": [
+      "D",
+      "D"
+    ],
+    "reason": "两个无穷小的二次项系数分别为 $a/3$ 和 $-1/2$，等价要求两系数相等，故 $a=-3/2$。"
+  },
+  {
+    "questionIds": [
+      "s-8df004948022-q0034",
+      "s-8df004948022-q0072"
+    ],
+    "sha256": "f283e47f082280ba35dad8a3b3fcb6a7551a2e81c3f60d65a59b68b2c9ee3450",
+    "answers": [
+      "B",
+      "D"
+    ],
+    "reason": "分块对角矩阵为 $2n$ 阶，数乘贡献 $(-2)^{2n}$，对角块行列式相乘得 $\\det(A)/\\det(B)$。"
+  },
+  {
+    "questionIds": [
+      "u-calculus-60f7715f6ba2b52b",
+      "u-calculus-be3e2070c9c6c632"
+    ],
+    "sha256": "27a624d14a45c7cc80283a50cc34140b063d06be2089770c81f80c2e6fe2ad50",
+    "answers": [
+      "A",
+      "D"
+    ],
+    "reason": "单位球上由柯西不等式得 $x+y+z\\le\\sqrt3$。用单调性取上界，再乘球体积 $4\\pi/3$，得到两题中的小于等于式。",
+    "concerns": {
+      "u-calculus-60f7715f6ba2b52b": "另有严格小于选项。若“单调增加”表示严格递增，球内几乎处处严格小于上界，两种不等式都成立。按允许常函数的非降定义，只有非严格上界普遍成立。",
+      "u-calculus-be3e2070c9c6c632": "另有严格小于选项。若“单调增加”表示严格递增，球内几乎处处严格小于上界，两种不等式都成立。按允许常函数的非降定义，只有非严格上界普遍成立。"
+    }
+  }
+]

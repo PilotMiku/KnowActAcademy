@@ -1,4 +1,6 @@
-import { dayKey, getBankIndex, isEffectiveAttempt, isScorable } from './core.mjs';
+import { getAttemptIndex } from './attempt-index.mjs';
+import { revisionPriorities, newQuestionPicker } from './revision-priorities.mjs';
+import { dayKey, getBankIndex, isScorable } from './core.mjs';
 import { spacedReview } from './study.mjs';
 
 // Calendar arithmetic uses civil dates, independently of DST and device offsets.
@@ -38,55 +40,57 @@ export function revisionSchedule(bank, state, now = Date.now()) {
   const today = dayKey(now), first = dateNumber(today), end = dateNumber(plan.examDate);
   const daysLeft = Math.max(0, end - first), index = getBankIndex(bank);
   const ids = new Set(plan.chapterIds.flatMap(id => (index.chapterQuestions.get(plan.subjectId)?.get(id) ?? []).filter(isScorable).map(q => q.id)));
-  const latest = new Map(), doneToday = new Set(), durations = [];
-  for (const attempt of state.attempts) {
-    if (!ids.has(attempt.questionId) || !isEffectiveAttempt(attempt, index.questions.get(attempt.questionId))) continue;
-    if (!latest.has(attempt.questionId) || latest.get(attempt.questionId).at <= attempt.at) latest.set(attempt.questionId, attempt);
-    if (dayKey(attempt.at) === today) doneToday.add(attempt.questionId);
-    if (Number.isFinite(attempt.durationMs) && attempt.durationMs >= 10000) durations.push(attempt.durationMs);
-  }
-  const recent = durations.slice(-100).sort((a, b) => a - b);
-  const secondsPerQuestion = Math.max(30, Math.min(480, (recent[Math.floor(recent.length / 2)] ?? 120000) / 1000));
+  const attempts = getAttemptIndex(state, bank).answered
+    .filter(a => ids.has(a.questionId) && a.at <= now).sort((a, b) => a.at - b.at);
+  const doneToday = new Set(attempts.filter(a => dayKey(a.at) === today).map(a => a.questionId));
+  const recent = attempts.filter(a => Number.isFinite(a.durationMs) && a.durationMs >= 10000)
+    .slice(-100).map(a => a.durationMs).sort((a, b) => a - b);
+  const secondsPerQuestion = Math.max(30, Math.min(480, Math.ceil((recent[Math.floor(recent.length / 2)] ?? 120000) / 1000)));
   const skipped = new Set(plan.skippedDates);
   const minutesFor = day => {
     if (skipped.has(dateFromNumber(day))) return 0;
     const weekday = new Date(day * DAY).getUTCDay();
     return weekday === 0 || weekday === 6 ? (plan.weekendMinutes ?? plan.minutesPerDay) : plan.minutesPerDay;
   };
-  const capacity = minutes => minutes ? Math.max(1, Math.floor(minutes * 60 / secondsPerQuestion)) : 0;
+  const capacity = minutes => Math.floor(minutes * 60 / secondsPerQuestion);
   const dailyCapacity = capacity(minutesFor(first));
   const schedule = spacedReview(bank, state, now).schedule;
-  const unseen = [], review = [];
-  for (const id of ids) {
-    const attempt = latest.get(id);
-    if (!attempt) unseen.push(id);
-    else {
-      const due = schedule.get(id);
-      const weak = !attempt.correct || attempt.uncertain;
-      const dueDay = weak ? first : dateNumber(dayKey(due?.dueAt ?? now));
-      if (dueDay < end && !doneToday.has(id)) review.push({ id, dueDay, weak });
-    }
+  const { items, repeated, mastered, sections } = revisionPriorities(bank, state, ids, attempts, schedule, today);
+  const pickNew = newQuestionPicker(sections);
+  const queues = [[], [], [], []];
+  for (const item of items.values()) {
+    const { id, weak } = item;
+    const dueDay = weak ? first + Number(doneToday.has(id)) : dateNumber(dayKey(schedule.get(id)?.dueAt ?? now));
+    if (dueDay < end && (weak || !doneToday.has(id))) queues[item.rank].push({ id, dueDay, errors:item.errors });
   }
-  review.sort((a, b) => a.dueDay - b.dueDay || Number(b.weak) - Number(a.weak));
-  let newIndex = 0, reviewIndex = 0;
+
   const days = [];
+  const remaining = ids.size - items.size + queues.reduce((n, q) => n + q.length, 0);
+  let unscheduled = remaining;
+  // Process the highest tier first, then the oldest eligible date within each tier.
+  queues.reverse();
+  for (const queue of queues) queue.sort((a, b) => b.dueDay - a.dueDay || a.errors - b.errors);
   // Large imported dates cannot create an unbounded page or allocation loop.
   for (let day = first; day < Math.min(end, first + 730); day++) {
     const completed = day === first ? doneToday.size : 0;
     const budget = minutesFor(day);
     let slots = Math.max(0, capacity(budget) - completed);
-    const reviewIds = [], newIds = [];
-    while (slots && reviewIndex < review.length && review[reviewIndex].dueDay <= day) {
-      reviewIds.push(review[reviewIndex++].id); slots--;
+    const reviewIds = [];
+    for (const queue of queues) {
+      while (slots && queue.length && queue.at(-1).dueDay <= day) {
+        reviewIds.push(queue.pop().id);
+        slots--;
+      }
     }
-    while (slots && newIndex < unseen.length) { newIds.push(unseen[newIndex++]); slots--; }
+    const newIds = pickNew(slots, end - day);
+    unscheduled -= reviewIds.length + newIds.length;
     days.push({ date: dateFromNumber(day), budget, newIds, reviewIds, completed,
       questionIds: [...reviewIds, ...newIds], minutes: Math.ceil((reviewIds.length + newIds.length) * secondsPerQuestion / 60) });
   }
   let nextReviewAt = null;
   for (const row of schedule.values()) if (ids.has(row.questionId) && row.dueAt > now && (nextReviewAt === null || row.dueAt < nextReviewAt)) nextReviewAt = row.dueAt;
-  return { plan, today, daysLeft, days, total: ids.size, covered: latest.size, dailyCapacity, nextReviewAt,
-    secondsPerQuestion: Math.round(secondsPerQuestion), completedToday: doneToday.size,
-    remaining: unseen.length + review.length, unscheduled: unseen.length - newIndex + review.length - reviewIndex,
+  return { plan, today, daysLeft, days, total: ids.size, covered: items.size, sections, repeated, mastered, dailyCapacity, nextReviewAt,
+    secondsPerQuestion, completedToday: doneToday.size,
+    remaining, unscheduled,
     expired: daysLeft === 0, truncated: daysLeft > 730 };
 }

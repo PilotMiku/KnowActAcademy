@@ -1,4 +1,5 @@
 """Scan every question and record evidence without certifying unsolved maths."""
+import argparse
 import collections
 import hashlib
 import json
@@ -20,7 +21,7 @@ def chinese(text):
     return collections.Counter(re.findall(r'[\u3400-\u9fff]', re.sub(r'<[^>]+>', '', text)))
 
 
-def scan():
+def scan(skip_stale_symbolic=False):
     raw = (ROOT / 'dist/data/bank.json').read_bytes()
     bank = json.loads(raw)
     originals = {q['id']: q for q in read('data/pdf-source-bank.json')['questions']}
@@ -29,8 +30,11 @@ def scan():
     duplicate_reviews = review_data.get('duplicateOptionScreening', {})
     supplemental = supplemental_entries()
     math = read('artifacts/question-math-screening.json', {})
+    symbolic_skipped = False
     if math and math.get('bankRevision') != bank['revision']:
-        raise ValueError('Symbolic screening is stale; rerun experiments/pdf-documents/audit_math.py')
+        if not skip_stale_symbolic:
+            raise ValueError('Symbolic screening is stale; rerun experiments/pdf-documents/audit_math.py or pass --skip-stale-symbolic')
+        math, symbolic_skipped = {}, True
     math_rows = {row['questionId']: row for row in math.get('questions', [])}
     draft_review = read('artifacts/pdf-transcription/unified-review.json', {}).get('questions', {})
     # Apply the same source-bound corrections used by the website and export.
@@ -111,13 +115,16 @@ def scan():
                'scorable': sum(r['scorable'] for r in rows), 'mathematicalEvidence': dict(counts),
                'duplicateOptionCandidatesVisuallyReviewed': len(duplicate_reviews),
                'remainingProseLossCandidates': sum('possible-dropped-source-prose' in r['issues'] for r in rows)}
+    limitations = ['A matching historical key is not proof of mathematical correctness.',
+                   'No-warning and valid-rendering records are not certified correct.',
+                   'Symbolic screening checks a restricted OCR-draft subset, may abstain and never changes grading automatically.',
+                   'Questions without an independent derivation remain explicitly unverified; this is not an 8,425-question mathematical certification.']
+    if symbolic_skipped:
+        limitations.append('The symbolic-screening snapshot belongs to an older bank revision and was excluded from this run; affected questions stay not-independently-recomputed.')
     return {'format': 'zhixing.question-audit.v1', 'updated': review_data['updated'], 'revision': bank['revision'],
-            'bankSha256': hashlib.sha256(raw).hexdigest(),
+            'bankSha256': hashlib.sha256(raw).hexdigest(), 'symbolicSkipped': symbolic_skipped,
             'scope': 'All question IDs scanned for stem/option structure, recorded primary-source answer keys, source prose loss, answer/analysis letter conflicts and draft duplicate options; supported scalar limits/integrals additionally recomputed.',
-            'limitations': ['A matching historical key is not proof of mathematical correctness.',
-                           'No-warning and valid-rendering records are not certified correct.',
-                           'Symbolic screening checks a restricted OCR-draft subset, may abstain and never changes grading automatically.',
-                           'Questions without an independent derivation remain explicitly unverified; this is not an 8,425-question mathematical certification.'],
+            'limitations': limitations,
             'summary': summary, 'questions': rows}
 
 
@@ -126,6 +133,7 @@ def markdown(report):
     lines = ['# 题库逐题扫描报告', '', f"审计记录更新于 {report['updated']}。题库版本 `{report['revision']}`。", '',
              f"已扫描全部 **{summary['recordsScanned']:,} 道题**，逐题结果保存在 `data/question-audit.json`。", '',
              '**全量扫描不等于全部数学答案已经独立证明正确。** 历史参考字母匹配、公式可渲染、未触发规则，均不能作为数学正确性的证明。尚未独立复算的题目在逐题记录中明确标为 `not-independently-recomputed`。', '',
+             *(['> 本轮符号筛查快照版本滞后，已跳过符号结果匹配；相关题目保留 `not-independently-recomputed`。站点证据索引由 `scripts/question_evidence.py` 按当前题库、编辑核对与补充解析独立生成，统计口径以 8,177 题未独立复算为准。', ''] if report.get('symbolicSkipped') else []),
              '| 检查 / 处理 | 数量 |', '| --- | ---: |',
              f"| 逐条扫描的题号 | {summary['recordsScanned']} |",
              f"| 与原记录的主来源参考字母一致 | {summary['primarySourceKeysMatched']} |",
@@ -148,13 +156,23 @@ def markdown(report):
     lines += ['', '## 独立数学证据的覆盖', '', '| 证据状态 | 题量 |', '| --- | ---: |']
     for name, count in summary['mathematicalEvidence'].items(): lines.append(f'| `{name}` | {count} |')
     lines += ['', '其中 `symbolic-result-matches-draft` 只表示受限符号计算与文字候选一致，仍可能需要核对原图。`previous-authored-derivation` 指此前保存的补充推导，和本轮重新求解分开统计。', '',
-              '重新执行：`python3 scripts/audit_questions.py`。符号筛查需本地 SymPy 和 ANTLR4 环境，运行 `experiments/pdf-documents/audit_math.py`；来源文字比对使用本机保留的原图分割与转写证据。普通静态构建只校验已发布的编辑记录，无需 OCR 环境。', '',
+              '重新执行：`python3 scripts/audit_questions.py`。符号筛查需本地 SymPy 和 ANTLR4 环境，运行 `experiments/pdf-documents/audit_math.py`；若筛查快照尚未更新到当前题库版本，可先使用 `python3 scripts/audit_questions.py --skip-stale-symbolic` 生成不含符号匹配的审计快照。来源文字比对使用本机保留的原图分割与转写证据。普通静态构建只校验已发布的编辑记录，无需 OCR 环境。', '',
               '人工核对与更正依据保存在 `data/question-reviews.json`。`scripts/question_reviews.py` 将更正写入正式题库，网站构建检查两者一致；Markdown 导出和 OCR 重建也使用同一份编辑记录。']
     return '\n'.join(lines) + '\n'
 
 
+def check():
+    current = json.loads((ROOT / 'data/question-audit.json').read_text())
+    expected = scan(skip_stale_symbolic=current.get('symbolicSkipped', False))
+    if current != expected:
+        raise ValueError('审计快照与当前题库不一致，请运行 scripts/audit_questions.py')
+
+
 if __name__ == '__main__':
-    report = scan()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--skip-stale-symbolic', action='store_true', help='exclude a stale symbolic-screening snapshot instead of failing')
+    args = parser.parse_args()
+    report = scan(skip_stale_symbolic=args.skip_stale_symbolic)
     (ROOT / 'data/question-audit.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
     (ROOT / 'docs/QUESTION_AUDIT.md').write_text(markdown(report))
     print(json.dumps(report['summary'], ensure_ascii=False, indent=2))

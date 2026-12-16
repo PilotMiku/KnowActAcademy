@@ -59,7 +59,10 @@ export function patchPracticeAnswer({ root, question: q, practice, response, fee
   main.querySelector('[data-action="submit-answer"]')?.remove();
   const next = main.querySelector('[data-action="next-question"]');
   next.classList.add("primary");
-  next.querySelector('[data-next-label]').textContent = practice.index === practice.questionIds.length - 1 ? "完成本组" : "下一题";
+  const finishedEarly = practice.batch && progress?.ready && practice.index < practice.questionIds.length - 1;
+  if (finishedEarly) next.dataset.action = 'round-summary';
+  next.querySelector('[data-next-label]').textContent = finishedEarly ? '查看总结'
+    : practice.index === practice.questionIds.length - 1 ? "完成本组" : "下一题";
   const completed = progress?.completed ?? practice.questionIds.filter((id) => typeof practice.responses[id]?.correct === "boolean").length;
   const total = progress?.total ?? practice.questionIds.length;
   const nav = root.querySelector(".question-nav");

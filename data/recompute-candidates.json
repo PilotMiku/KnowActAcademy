@@ -1,0 +1,241 @@
+{
+  "screeningRevision": "pdf-8b725f83ff6497f2",
+  "reviewRevision": "pdf-210ba6a0e9f763a0",
+  "questions": [
+    {
+      "questionId": "s-5f440bae2af9-q0004",
+      "referenceAnswer": "D",
+      "contentSha256": "52dcbc3b3037723fe7800df3918b3550cd2c9b98e2294a3c5f4320e77e5f8507"
+    },
+    {
+      "questionId": "s-5f440bae2af9-q0006",
+      "referenceAnswer": "A",
+      "contentSha256": "2c65a5ace731cb1b81fe8e852da777621b609c66cec0b3a2ea3c14417cc9d8b3"
+    },
+    {
+      "questionId": "s-5ab605e621bb-q0003",
+      "referenceAnswer": "B",
+      "contentSha256": "f1396272e4fba6c997bdc681cd788e7c96d1447891bf58b4fc4ac701e2118522"
+    },
+    {
+      "questionId": "s-3b18eecdd531-q0002",
+      "referenceAnswer": "A",
+      "contentSha256": "bdea58290a189b6014cb088d4c7aaba625ff24af8545dc2783f75c099cf7c99e"
+    },
+    {
+      "questionId": "s-3b18eecdd531-q0005",
+      "referenceAnswer": "A",
+      "contentSha256": "4594bc78ecc1cda597d8fd73ceb9f3f78bb593354247357b9b325a073abc38a4"
+    },
+    {
+      "questionId": "s-3b18eecdd531-q0009",
+      "referenceAnswer": "B",
+      "contentSha256": "afc11d2b5a90af4617283fa38997ec37d93df6f7dd01e0778f0ee542351ff515"
+    },
+    {
+      "questionId": "s-3b18eecdd531-q0011",
+      "referenceAnswer": "C",
+      "contentSha256": "57916c33ea4e8e8b9f88a6ca879fe94fbbf1be93135328e1e825cc64ace8904c"
+    },
+    {
+      "questionId": "s-3b18eecdd531-q0013",
+      "referenceAnswer": "D",
+      "contentSha256": "c0b9e387ca299f522251bf081943bc25856bb90ae9cacd13d8148001cf39dbe7"
+    },
+    {
+      "questionId": "s-3b18eecdd531-q0018",
+      "referenceAnswer": "C",
+      "contentSha256": "42bedf92fcf8c08fddbb3617f553db1f9177574a024897f436896fd754dbd658"
+    },
+    {
+      "questionId": "s-3b18eecdd531-q0019",
+      "referenceAnswer": "C",
+      "contentSha256": "1a11a07fcdeb63b0223f1dd7dbd9ac0d22f2abc2e093d15bc77079748105568e"
+    },
+    {
+      "questionId": "s-3b18eecdd531-q0021",
+      "referenceAnswer": "A",
+      "contentSha256": "ab164900d13d780f717b660fdb75b8120575ee34d661e4fb3989fd06dba12600"
+    },
+    {
+      "questionId": "s-3b18eecdd531-q0023",
+      "referenceAnswer": "B",
+      "contentSha256": "2b3f3c4742313d5fd3017257e8fcd5557108bbd7ce066bd4b09b0088289a729d"
+    },
+    {
+      "questionId": "s-3b18eecdd531-q0024",
+      "referenceAnswer": "C",
+      "contentSha256": "225a5e709ce2e7a73cb7e58256ddc3bb85883e00cb10b0fd29ce54c267545bae"
+    },
+    {
+      "questionId": "s-3b18eecdd531-q0030",
+      "referenceAnswer": "C",
+      "contentSha256": "2daa7b90429f0f84245d0cbaeef8af53c65817dff6904dbc147b7b47423a5315"
+    },
+    {
+      "questionId": "s-3b18eecdd531-q0034",
+      "referenceAnswer": "C",
+      "contentSha256": "1a1bea38e107c19c8e700073bfa2f2c4515a98b48061844a94bc36f2b1bc2b79"
+    },
+    {
+      "questionId": "s-3b18eecdd531-q0039",
+      "referenceAnswer": "C",
+      "contentSha256": "eae3778672954cb87be38a63f043319242e4e9e2bb999f4730b0e7287fb3a6ce"
+    },
+    {
+      "questionId": "s-3b18eecdd531-q0050",
+      "referenceAnswer": "B",
+      "contentSha256": "435811f5f0082b2008109ab92f6c1832a2b96954b0fbb5886347a5a2fd3f2c71"
+    },
+    {
+      "questionId": "s-eca93681b020-q0003",
+      "referenceAnswer": "B",
+      "contentSha256": "41699c575d78dd418912840bf468d86a409c5f69e3ca3156fe30219586b27f8d"
+    },
+    {
+      "questionId": "s-eca93681b020-q0008",
+      "referenceAnswer": "A",
+      "contentSha256": "7dad9d6838462ceffa40770f56fa483e1d46f2a2a137e01b8c912e522b654800"
+    },
+    {
+      "questionId": "s-eca93681b020-q0015",
+      "referenceAnswer": "B",
+      "contentSha256": "2b2beba093b17a3758f4272e6d69ed86494df5cd16ce7df16d2218c4069f85ff"
+    },
+    {
+      "questionId": "s-f3c2285366b2-q0014",
+      "referenceAnswer": "C",
+      "contentSha256": "a26f4d24619fe40dd099e5b69ec14ca8c3fda02a066e3eb9909af71d03bb5ec2"
+    },
+    {
+      "questionId": "s-cb71d4d9fbf8-q0021",
+      "referenceAnswer": "B",
+      "contentSha256": "4be9574f1a3639b6a0f0df44c7203642136dff4b331ed223a491356aea901895"
+    },
+    {
+      "questionId": "s-cb71d4d9fbf8-q0029",
+      "referenceAnswer": "D",
+      "contentSha256": "075493c48789146dc086aa910bbade66954364f6c0e18c1b3ddb15b6425e4788"
+    },
+    {
+      "questionId": "s-d59696bc112d-q0014",
+      "referenceAnswer": "C",
+      "contentSha256": "b76355b2595cf0fa0110caf0b18b606182a3dbc3019363b5de0c98900b1fd725"
+    },
+    {
+      "questionId": "s-f76bc88ff42f-q0009",
+      "referenceAnswer": "D",
+      "contentSha256": "778f65541057809cac5437b4bcb9878526b6cf1c7f1da39e0f84714bfa42159a"
+    },
+    {
+      "questionId": "s-529620d19b3b-q0002",
+      "referenceAnswer": "B",
+      "contentSha256": "98cf7af3acf8bc7ff6672161b8101d83a5230dfa7122388aa1cc43e4e4ac24a2"
+    },
+    {
+      "questionId": "s-529620d19b3b-q0017",
+      "referenceAnswer": "A",
+      "contentSha256": "1297591a295ab72b3276e645618220fcd64f02fef142ef4d6a1f5ffd016164d2"
+    },
+    {
+      "questionId": "s-529620d19b3b-q0020",
+      "referenceAnswer": "D",
+      "contentSha256": "366b57a2d07689e39cad7d9532969d454c654d57356d26397acaffaf1548b56c"
+    },
+    {
+      "questionId": "s-839e31ffc4ae-q0001",
+      "referenceAnswer": "A",
+      "contentSha256": "a5ffe9081224e0f72716bf7e113e0cdd11e503995dbe8c416886337aaea94cc5"
+    },
+    {
+      "questionId": "s-839e31ffc4ae-q0002",
+      "referenceAnswer": "C",
+      "contentSha256": "f4b234ecfd241d4fd46a1bb12a75a59227efe18c136d9050e67178a6885a0f76"
+    },
+    {
+      "questionId": "s-839e31ffc4ae-q0006",
+      "referenceAnswer": "A",
+      "contentSha256": "6ec0e842952900b81ee7c22e5400f1312c2f4af8a8c8db528b042e4ee45cf2fe"
+    },
+    {
+      "questionId": "s-839e31ffc4ae-q0007",
+      "referenceAnswer": "D",
+      "contentSha256": "63171d951b2803aacb38ad43290244b5ff4d654227b8a7524ad2a7404a5f00fa"
+    },
+    {
+      "questionId": "s-839e31ffc4ae-q0011",
+      "referenceAnswer": "D",
+      "contentSha256": "cbcd00c56b2bffe786514942f22ee78ca36a059820234d6cacf2099ecabb60d6"
+    },
+    {
+      "questionId": "s-d78d50219c82-q0004",
+      "referenceAnswer": "B",
+      "contentSha256": "c3a05b1d748fc7b935cb9a662a9fff7c2b6d67b5b605e4ea7dffbea45ea33ee6"
+    },
+    {
+      "questionId": "s-28375703e59c-q0037",
+      "referenceAnswer": "C",
+      "contentSha256": "2de2523c7daebf82831e45b26167fdc00e81c29d824b67fd9e483aec0f6f50f3"
+    },
+    {
+      "questionId": "s-35914e93a3d7-q0027",
+      "referenceAnswer": "D",
+      "contentSha256": "89421301083de57752a6501be5ef46da278a43b0a53e963f7bff261495dc38a0"
+    },
+    {
+      "questionId": "s-35914e93a3d7-q0037",
+      "referenceAnswer": "A",
+      "contentSha256": "4d1668049f7e6ef188d112d24cdd7e311e774b7b5a82224df3a76cd0cdce4e36"
+    },
+    {
+      "questionId": "s-7f5535efc30a-q0001",
+      "referenceAnswer": "D",
+      "contentSha256": "8bfbf89c3724d8be3dab3be89bdd959a06426ed0cb07d3db1885414e365942bc"
+    },
+    {
+      "questionId": "s-7f5535efc30a-q0005",
+      "referenceAnswer": "C",
+      "contentSha256": "9c86f3f3ce2c3d750b815ed1c48d103465b7339d724897e941cc502236d7cb13"
+    },
+    {
+      "questionId": "s-7f5535efc30a-q0009",
+      "referenceAnswer": "D",
+      "contentSha256": "9bbf6c0bf29c8d545621d9f8e635ab62202208a84a226a4d64b204f59728b017"
+    },
+    {
+      "questionId": "s-7f5535efc30a-q0010",
+      "referenceAnswer": "C",
+      "contentSha256": "75cd2fac35701422bb1b97a60e2b772ed830463ac5e472cd15afab0b68d2a187"
+    },
+    {
+      "questionId": "s-7f5535efc30a-q0015",
+      "referenceAnswer": "D",
+      "contentSha256": "6bed67f40dc4ee383a859cd9421d4e13a81ef2c2b5b09442d421ae657c3ea578"
+    },
+    {
+      "questionId": "s-7f5535efc30a-q0018",
+      "referenceAnswer": "C",
+      "contentSha256": "951c825c2584e76bcf121744834d7d711fe513899665e467c5b3a30e570003e0"
+    },
+    {
+      "questionId": "s-7f5535efc30a-q0022",
+      "referenceAnswer": "C",
+      "contentSha256": "d8edcaa4dc07ad84fdf39b023323c5f0ddfa82f42b277088f84bf3af768a23f3"
+    },
+    {
+      "questionId": "s-a6e01a165c34-q0008",
+      "referenceAnswer": "C",
+      "contentSha256": "5e254b2a7e32f57db2c677c826ae5186ac87bf9ad078ff134f1c2b68d5aec756"
+    },
+    {
+      "questionId": "s-a6e01a165c34-q0016",
+      "referenceAnswer": "B",
+      "contentSha256": "e402aa94c6ef64d30031596f434768b22ad47c3c61b899100c6643318be26720"
+    },
+    {
+      "questionId": "u-calculus-3d6fc969c3dc8132",
+      "referenceAnswer": "C",
+      "contentSha256": "714b8a9aeb24601b25fcf20f7342933201e45a6230ee6a3092e8e841d4547ee4"
+    }
+  ]
+}

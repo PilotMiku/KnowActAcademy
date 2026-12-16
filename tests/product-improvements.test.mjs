@@ -68,3 +68,18 @@ test('collection filters are shared by preview, batch practice and export queues
 test('new reference cards cover exactly the seventeen existing root chapters',()=>{
   assert.equal(mathReferences.length,17);assert.equal(new Set(mathReferences.map(r=>r.subjectId+':'+r.chapterId)).size,17);
 });
+
+test('weak section links include only wrong or uncertain questions and disappear after correction', async () => {
+  const {weakSectionsHTML} = await import('../dist/dashboard-view.mjs');
+  const b = bank(), state = emptyState(), [q0,q1,q2] = b.questions;
+  recordAttempt(state,q0,'A',true);
+  assert.deepEqual(learningSummary(b,state).weak,[]);
+  recordAttempt(state,q1,'B',false);
+  recordAttempt(state,q2,'A',true,{uncertain:true});
+  const summary = learningSummary(b,state);
+  assert.equal(summary.weak[0].review,2);
+  assert.match(weakSectionsHTML(summary),/chapter=a1&status=fragile&batch=10/);
+  assert.deepEqual(practicePool(b,{subjectId:'s',chapterId:'a1',status:'fragile'},state).map(q=>q.id),[q1.id,q2.id]);
+  for(const q of [q1,q2]) recordAttempt(state,q,'A',true);
+  assert.deepEqual(learningSummary(b,state).weak,[]);
+});

@@ -49,13 +49,14 @@ try {
   await page.route('**/data/knowledge.json', route => held.push(route));
   await page.goto(baseURL + '/#/practice');
   await page.locator('.practice-start').waitFor();
-  assert.equal(held.length, 2);
+  assert.equal(held.length, 1, 'practice does not download the reading library');
+  await page.unroute('**/data/knowledge.json');
   await page.locator('[data-action="practice-one"]').first().click();
   await page.locator('.question-main').waitFor();
   await page.evaluate(() => { window.auditQuestion = document.querySelector('.question-main'); });
-  const knowledgeLoaded = page.waitForResponse(response => response.url().endsWith('/data/knowledge.json'));
+
   for (const route of held) await route.continue();
-  await (await knowledgeLoaded).finished();
+  await page.waitForLoadState("networkidle");
   assert.equal(await page.evaluate(() => window.auditQuestion === document.querySelector('.question-main')), true);
   report.independentBoot = true;
   await page.goto(baseURL + '/#/');

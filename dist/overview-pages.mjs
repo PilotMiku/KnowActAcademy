@@ -1,3 +1,4 @@
+import { insightsHTML } from './study-insights.mjs';
 import { getAttemptIndex } from "./attempt-index.mjs";
 import { stats, dayKey, getBankIndex, isScorable } from "./core.mjs";
 import { questionCounts, questionCountDescription } from "./question-counts.mjs";
@@ -78,7 +79,7 @@ export function createOverviewPages({ getBank, getState, getKnowledge, getFilter
       });
     }
     const max = Math.max(5, ...daily.map((d) => d.count));
-    return `${head("让积累，看得见。", "和昨天的自己比，就已经是一种进步。")}<div class="stat-cards">${[
+    return `${head("学习统计", "查看近七天的练习变化与各小节掌握情况。")}<div class="stat-cards">${[
       ["累计做题", s.total],
       ["综合正确率", s.total ? s.accuracy + "%" : "—"],
       ["连续学习", s.streak + " 天"],
@@ -92,7 +93,7 @@ export function createOverviewPages({ getBank, getState, getKnowledge, getFilter
         const row = summary.subjects.find(r => r.id === sub.id);
         return `<article class="subject-learning-row"><h3>${esc(sub.name)}</h3><div class="subject-learning-metrics"><span>题库覆盖 <b>${row.coverage}%</b><small>${row.covered} / ${row.total} 题</small></span><span>最近作答正确率 <b>${row.accuracy === null ? '—' : row.accuracy+'%'}</b><small>每题最近一次有效作答</small></span><span>隔日巩固 <b>${row.stable} 题</b><small>最近两次确定答对分属不同日期</small></span></div></article>`;
       })
-      .join("")}</section>${weakSectionsHTML(summary)}`;
+      .join("")}</section>${weakSectionsHTML(summary)}${insightsHTML(bank,state,summary)}`;
   }
 
   return { dashboard, chapterCards, statsPage };

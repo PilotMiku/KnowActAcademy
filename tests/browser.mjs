@@ -65,11 +65,11 @@ try {
   });
   await page.locator('.local-nav a[href="#/review"]').click();
   await page
-    .getByRole("heading", { name: "回头看，是为了走得更远。" })
+    .getByRole("heading", { name: "错题本" })
     .waitFor();
   assert.equal(await page.locator(".collection-stem").count(), 1);
   await page.locator('.local-nav a[href="#/favorites"]').click();
-  await page.getByRole("heading", { name: "好题，值得再见。" }).waitFor();
+  await page.getByRole("heading", { name: "我的收藏" }).waitFor();
   assert.equal(await page.locator(".collection-stem").count(), 1);
   await page.locator('.local-nav a[href="#/stats"]').click();
   await page.locator(".big-stat b").first().waitFor();
@@ -197,7 +197,7 @@ try {
   await mp.getByRole("button", { name: "打开导航" }).click();
   await mp.locator('.local-nav a[href="#/library"]').click();
   await mp
-    .getByRole("heading", { name: "让原题，回到你的学习节奏。" })
+    .getByRole("heading", { name: "题库管理" })
     .waitFor();
   assert.equal(
     await mp.evaluate(() => document.documentElement.scrollWidth <= innerWidth),

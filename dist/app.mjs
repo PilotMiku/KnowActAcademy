@@ -1,4 +1,7 @@
-import { cetPage, mountCet } from './cet-section.mjs';
+import { preparationSetupHTML, preparationAvailability } from './preparation-setup-view.mjs';
+import { sprintIds } from './study-insights.mjs';
+import { optionPrompt, roundPicker, splitRound, roundReport } from './practice-round.mjs';
+let cetModule, cetRequest, mathReady = false;
 import { createFinalExamsPage, finalExamsLink } from './final-exams.mjs';
 import { createLinearPractice, linearPracticeLink } from './linear-practice.mjs';
 import { createStudyFullscreen } from './study-fullscreen.mjs';
@@ -11,12 +14,12 @@ import { offlinePage, formatBytes, offlineProgressDisplay } from './offline-view
 import { openLearningPanel, closeLearningPanel, syncLearningPanel } from './learning-panel.mjs';
 import { installDisclosureMotion, toggleMenuMotion } from './disclosure-motion.mjs';
 import { entryPreferences, rememberEntry, resumeRoute, guideHTML } from "./learning-guide.mjs";
-import { questionPreviewHTML, highlightedText, paginationHTML } from "./question-discovery.mjs";
+import { questionPreviewHTML, highlightedText, questionPage } from "./question-discovery.mjs";
 import { questionGuidance, difficultyLabels, starLabels, difficultyBadge, difficultyCategory, normalizeQuestionFeedback, normalizeQuestionAnnotations } from './question-guidance.mjs';
 import { createQualityPages } from './quality-pages.mjs';
 import { printableCollection } from './collection-export.mjs';
-import { normalizeRevisionPlan, revisionSchedule, dateNumber } from './revision-planner.mjs';
-import { revisionCalendarPage, revisionScopeHTML } from './revision-planner-view.mjs';
+import { normalizeRevisionPlan, revisionSchedule, dateNumber, dateFromNumber } from './revision-planner.mjs';
+import { preparationCalendarHTML, revisionCalendarPage, revisionScopeHTML } from './revision-planner-view.mjs';
 import { learningCardsHTML, questionHintsHTML, questionLearningCards } from './question-learning.mjs';
 import { METHOD_MIX_MODE, METHOD_MIX_TITLE, METHOD_MIX_TOPIC, methodMixCount, methodMixRound, methodMixFeedback, chapterMethodMixes, chapterMethodMixRound } from './method-mix.mjs';
 import { renderStudyLayout, reducedMotion, animateFeedback } from './study-motion.mjs';
@@ -29,7 +32,7 @@ import { similarFreshQuestions, rootChapter } from "./study-planning.mjs";
 import { examReviewFilter, examReviewIds } from "./exam-view.mjs";
 import { referencePage } from './math-reference.mjs';
 import { drawExam, normalizeExamTemplates } from './exam-design.mjs';
-import { preparationTreeHTML, syncPreparationTree, changeScope } from "./preparation-scope.mjs";
+import { syncPreparationTree, changeScope } from "./preparation-scope.mjs";
 import { practiceChapters, clearPracticeChapters, createPracticeScope } from "./practice-scope.mjs";
 import { questionCounts, questionCountDescription } from "./question-counts.mjs";
 import { createExamSetup } from "./exam-setup.mjs";
@@ -67,19 +70,19 @@ import {
 import { openStorage, saveStorage, onStorageConflict, storageConflicted, storageVersion, StorageConflictError } from "./storage.mjs";
 import { createRestoreGuard } from "./restore-guard.mjs";
 import {
-  PREPARATION_COUNT, preparationQuestions, diagnosticProgress,
+  preparationQuestions, diagnosticProgress,
   preparationProfile, trainingCount, practiceProgress,
   currentPreparationPractice,
   preparationMetrics, syncPreparationMistakes, markPreparationIncorrect, undoPreparationIncorrect,
 } from "./preparation.mjs";
 import { getConceptIndex } from "./concepts.mjs";
 import { practicePool } from "./study-planning.mjs";
-import { applyPreferences } from "./preferences.mjs";
+import { applyPreferences, applyGlassTint } from "./preferences.mjs";
 import { displaySettingsHTML } from "./preferences-view.mjs";
 import { questionNotesHTML, installQuestionNotes } from "./question-notes.mjs";
 import { welcomePage, enterStudy, cancelWelcomeExit } from "./welcome.mjs";
 import { createSaveScheduler } from "./save-scheduler.mjs";
-import { fetchJSON } from "./resources.mjs";
+import { fetchJSON, loadMath } from "./resources.mjs";
 import { createBackup, MAX_BACKUP_BYTES, PROGRESS_BACKUP_FORMAT } from "./backup-codec.mjs";
 import { loadedQuestion, loadQuestionContent, materializeBank, prefetchNextQuestions } from "./question-content.mjs";
 import { pauseExamQuestion, resumeExamQuestion } from "./exam-timing.mjs";
@@ -123,6 +126,20 @@ async function loadConfig() {
   return "";
 }
 
+let readingRequest;
+function ensureKnowledge() {
+  if (!knowledge.loading) return;
+  readingRequest ??= loadKnowledge().then(notes => {
+    // The dashboard already uses the lightweight article index. Replacing
+    // its header on search completion would detach the dialog's focus target.
+    const needsIndex = !knowledge.articles.length;
+    knowledge = notes;
+    const page = route().page;
+    if (storageReady && (page === 'knowledge' || (page === 'dashboard' && needsIndex))) render();
+    const field = document.querySelector('#global-search');
+    if (dialog.open && field?.value) updateSearchResults(field.value);
+  });
+}
 async function loadKnowledge() {
   try {
     const data = await fetchJSON("./data/knowledge.json");
@@ -134,6 +151,7 @@ async function loadKnowledge() {
   }
 }
 
+let bankError = null;
 let bank = emptyBank(),
   state = emptyState(),
   storageReady = false,
@@ -171,7 +189,7 @@ const names = {
 };
 const DEFAULT_QUESTION_COUNT = 25;
 const sessionTransitions = new Set([
-  "start-practice", "start-practice-from-scope", "start-method-mix", "next-practice-section", "start-collection", "practice-one", "begin-preparation",
+  "revision-sprint", "revision-section", "round-summary", "round-question", "round-next", "round-review", "round-pending", "start-practice", "start-practice-from-scope", "start-method-mix", "next-practice-section", "start-collection", "practice-one", "begin-preparation",
   "next-training", "resume-preparation", "start-spaced", "spaced-one",
   "begin-exam", "navigate-question", "next-pending-question", "next-question", "complete-preparation", "finish-preparation",
   'practice-selected', 'practice-exam-weak', 'revision-practice', 'practice-exam-filter', 'practice-similar', 'resume-suspended-practice',
@@ -356,7 +374,7 @@ function filtersHTML(filters, search = true, mode = "all") {
 }
 function practiceControls() {
   const query = route().query;
-  return `<div class="practice-extra-controls"><div class="field"><label for="practice-status">练习范围</label><select id="practice-status" data-filter="status"><option value="">全部题目</option><option value="unseen" ${query.get("status") === "unseen" ? "selected" : ""}>只练未做题</option><option value="unmastered" ${query.get("status") === "unmastered" ? "selected" : ""}>只练未掌握题</option></select></div><div class="field"><label for="random-distribution">随机刷题顺序</label><select id="random-distribution" data-filter="distribution"><option value="random">全部题目打乱</option><option value="balanced" ${query.get("distribution") === "balanced" ? "selected" : ""}>按大章节交替刷题</option></select></div><div class="field"><label for="practice-difficulty">五星难度</label><select id="practice-difficulty" data-filter="difficulty"><option value="">全部难度</option>${Object.entries(starLabels).map(([id,label])=>`<option value="${id}" ${query.get('difficulty')===id?'selected':''}>${'★'.repeat(Number(id))}${'☆'.repeat(5-Number(id))} · ${label}</option>`).join('')}<option value="unrated" ${query.get('difficulty')==='unrated'?'selected':''}>待标注</option></select></div><div class="field"><label for="practice-concept">逐题知识点</label><input class="input" id="practice-concept" data-filter="concept" value="${attr(query.get('concept') || '')}" placeholder="例如：函数奇偶性"></div><p class="format-note">难度采用 1～5 星建议，个人标注优先于编辑标注与自动初评。自动初评按知识点、题型及可识别解题要点估计，尚未经实测校准，可在学习标注中调整。备考范围的题答对即掌握，可选择“其实不会做”改记错题，后续保留少量间隔抽测；其他范围按连续两次确定答对筛选。</p></div>`;
+  return `<div class="practice-extra-controls"><div class="field"><label for="practice-status">练习范围</label><select id="practice-status" data-filter="status"><option value="">全部题目</option><option value="unseen" ${query.get("status") === "unseen" ? "selected" : ""}>只练未做题</option><option value="unmastered" ${query.get("status") === "unmastered" ? "selected" : ""}>只练未掌握题</option><option value="fragile" ${query.get("status") === "fragile" ? "selected" : ""}>最近答错或拿不准</option><option value="weekly" ${query.get("status") === "weekly" ? "selected" : ""}>近七天薄弱题</option></select></div><div class="field"><label for="random-distribution">随机刷题顺序</label><select id="random-distribution" data-filter="distribution"><option value="random">全部题目打乱</option><option value="balanced" ${query.get("distribution") === "balanced" ? "selected" : ""}>按大章节交替刷题</option></select></div><div class="field"><label for="practice-difficulty">五星难度</label><select id="practice-difficulty" data-filter="difficulty"><option value="">全部难度</option>${Object.entries(starLabels).map(([id,label])=>`<option value="${id}" ${query.get('difficulty')===id?'selected':''}>${'★'.repeat(Number(id))}${'☆'.repeat(5-Number(id))} · ${label}</option>`).join('')}<option value="unrated" ${query.get('difficulty')==='unrated'?'selected':''}>待标注</option></select></div><div class="field"><label for="practice-concept">逐题知识点</label><input class="input" id="practice-concept" data-filter="concept" value="${attr(query.get('concept') || '')}" placeholder="例如：函数奇偶性"></div><p class="format-note">难度采用 1～5 星建议，个人标注优先于编辑标注与自动初评。自动初评按知识点、题型及可识别解题要点估计，尚未经实测校准，可在学习标注中调整。备考范围的题答对即掌握，可选择“其实不会做”改记错题，后续保留少量间隔抽测；其他范围按连续两次确定答对筛选。</p></div>`;
 }
 function questionDisplayControls() {
   return button(`${icon("target", 15)} ${state.studySettings.focus ? "退出专注" : "专注模式"}`, "toggle-focus", `aria-pressed="${state.studySettings.focus}"`, "btn small") +
@@ -385,9 +403,7 @@ function practicePage() {
   ];
   const progress = learningProgress(questions, state);
   const view = query.get("view") === "chapters" ? "chapters" : "questions";
-  const pageCount = Math.max(1, Math.ceil(questions.length / 20));
-  const pageNumber = Math.max(1, Math.min(pageCount, Number.isSafeInteger(Number(query.get('page'))) ? Number(query.get('page')) : 1));
-  const offset = (pageNumber - 1) * 20;
+  const { offset, rows, pagination } = questionPage(questions, query);
   const advanced = !!(filters.type || filters.search || filters.status || filters.difficulty || filters.concept || query.get("distribution"));
   const href = (view) => { const next = new URLSearchParams(query); next.set("view", view); return "#/practice?" + next; };
   const chapterName = filters.chapters ? `已选 ${filters.chapters.length} 个章节` : getBankIndex(bank).chapters.get(filters.subjectId)?.get(filters.chapterId)?.name
@@ -403,16 +419,18 @@ function practicePage() {
           ${filtersHTML(filters, true, "basic")}
           <details class="practice-options" ${advanced || practiceOptionsOpen ? "open" : ""}><summary>筛选与练习设置${advanced ? " · 已启用" : ""}</summary><div class="practice-options-body">${filtersHTML(filters, true, "advanced")}${practiceControls()}<p class="format-note question-count-note">${esc(questionCountDescription(questions))}</p></div></details>
           ${hasChapter ? '' : '<p class="format-note">选择至少一个大章或小节后即可随机刷题。</p>'}
+          <p class="practice-next-hint">下一步：确认范围并开始 ↓</p>
         </section>
         <section class="practice-wizard-step"><h3><span class="practice-step-no">2</span> 确认并开始</h3>
           <div class="practice-scope-summary"><strong>${esc(chapterName ?? subject(filters.subjectId)?.name ?? "全部题目")}</strong><span>当前可练 ${questions.length.toLocaleString()} 题 · 可评分 ${questionCounts(questions).scorable.toLocaleString()} 题</span></div>
+          ${roundPicker(questions.length, hasChapter, query)}
           <div class="practice-primary-actions">${button(`${icon("book", 17)} 顺序练习`, "start-practice", `data-mode="sequential" ${questions.length ? "" : "disabled"}`, "btn primary")}${button(`${icon("refresh", 17)} 随机刷题`, "start-practice", `data-mode="random" ${questions.length && hasChapter ? "" : "disabled"}`, "btn")}<a class="btn practice-knowledge-link" href="${attr(knowledgeURL)}">${icon("book",16)} ${card ? "本小节知识卡" : "查看知识卡"}</a></div>
         </section>
       </div>
     </section>
     <nav class="practice-view-switch" aria-label="浏览练习内容"><a href="${attr(href("questions"))}" ${view === "questions" ? 'aria-current="page"' : ""}>题目列表</a><a href="${attr(href("chapters"))}" ${view === "chapters" ? 'aria-current="page"' : ""}>章节目录</a><a href="#/prepare" class="practice-prepare-link">${icon("target", 14)} 备考测评</a></nav>
     ${view === "chapters" ? `<div class="section-head"><h2>章节目录 <small>展开查看小节</small></h2></div>${bank.subjects.filter(s => !filters.subjectId || s.id === filters.subjectId).map(s => `<section class="subject-chapters"><h3 class="subject-label">${esc(s.name)}</h3>${chapterCards(true, s.id)}</section>`).join("")}`
-      : questions.length ? `<div class="section-head"><h2>题目列表 <small>第 ${offset + 1}–${Math.min(offset + 20, questions.length)} 题 · 共 ${questions.length} 题</small></h2></div><section class="card">${questions.slice(offset, offset + 20).map((q, i) => collectionRow(q, offset + i, "preview")).join("")}${paginationHTML(pageNumber, questions.length, query)}</section>`
+      : questions.length ? `<div class="section-head"><h2>题目列表 <small>第 ${offset + 1}–${offset + rows.length} 题 · 共 ${questions.length} 题</small></h2></div><section class="card">${rows.map((q, i) => collectionRow(q, offset + i, "preview")).join("")}${pagination}</section>`
        : card?.exercises?.length && !advanced
         ? empty("本小节有自编自测", "可到知识卡练习填空和解答，完成后展开核对推导。", `<a class="btn primary" href="${attr(knowledgeURL)}">打开小节自测</a>`)
         : empty("没有符合条件的题目", "请调整筛选，或返回全部题目。", '<a class="btn" href="#/practice">清除筛选</a>')}
@@ -456,24 +474,26 @@ function updateRevisionScope(input) {
 function preparationTopics() {
   const profile = preparationProfile(bank, state);
   const topics = profile.topics;
-  return `<section class="card preparation-topics"><h2>复习重点</h2><p class="subtitle">按本次备考的小节与题型调整出题频率。答错后增加，答对后逐步减少；每组结束后重新抽题；已答对的题转入少量间隔抽查。</p>${topics.length ? `<div class="preparation-topic-list">${topics.slice(0, 8).map((t) => `<div class="preparation-topic"><div><strong>${esc(getBankIndex(bank).chapters.get(t.subjectId)?.get(t.chapterId)?.name)}</strong><small>${names[t.type]} · 已答 ${t.answered} 次 · 答对 ${t.correct} 次</small></div><span class="pill ${t.priority > 1.15 ? "blue" : t.priority < 0.85 ? "green" : ""}">${t.priority > 1.15 ? "加强训练" : t.priority < 0.85 ? "减少频率" : "常规巩固"}</span></div>`).join("")}</div>` : `<p class="muted">完成测评后，这里会显示你的复习重点。</p>`}<p class="format-note">其他知识点仍有机会抽中，同组题目不重复；已答对的题至少隔一组或隔日再抽查，兼顾新题、错题与不同小节。</p></section>${conceptPanel(profile.concepts, { esc, attr, button })}`;
+  return `<section class="card preparation-topics"><h2>复习重点</h2><p class="subtitle">每组结束后，根据各小节与题型的答题结果调整出题频率。</p>${topics.length ? `<div class="preparation-topic-list">${topics.slice(0, 8).map((t) => `<div class="preparation-topic"><div><strong>${esc(getBankIndex(bank).chapters.get(t.subjectId)?.get(t.chapterId)?.name)}</strong><small>${names[t.type]} · 已答 ${t.answered} 次 · 答对 ${t.correct} 次</small></div><span class="pill ${t.priority > 1.15 ? "blue" : t.priority < 0.85 ? "green" : ""}">${t.priority > 1.15 ? "加强训练" : t.priority < 0.85 ? "减少频率" : "常规巩固"}</span></div>`).join("")}</div>` : `<p class="muted">完成测评后，这里会显示你的复习重点。</p>`}<p class="format-note">其他知识点仍有机会抽中，同组题目不重复；已答对的题至少隔一组或隔日再抽查，兼顾新题、错题与不同小节。</p></section>${conceptPanel(profile.concepts, { esc, attr, button })}`;
 }
 function preparationPage() {
   if (route().query.has("session") && state.practice?.preparationId === state.preparation?.id && state.preparation)
     return practiceSession();
   const selection = preparationSelection();
-  const available = preparationQuestions(bank, selection).length;
+  const questions = preparationQuestions(bank, selection);
   const prep = state.preparation;
   const diagnostic = diagnosticProgress(state, bank);
   const active = currentPreparationPractice(state);
   const unfinished = active && !practiceProgress(active, bank).ready;
   const nextCount = prep ? trainingCount(bank, prep, state) : 0;
   const scope = prep ? prep.chapterIds.map((id) => getBankIndex(bank).chapters.get(prep.subjectId)?.get(id)?.name).filter(Boolean).join("、") : "";
-  return `${head("备考模式", "先随机测评，再围绕薄弱知识点加权刷题。掌握得越好，相关题目出现得越少。")}${prep ? `${preparationStatus()}<section class="card preparation-current"><div><span class="pill blue">当前备考 · ${esc(subject(prep.subjectId)?.name)}</span><h2>${diagnostic.ready ? "测评完成，开始专项巩固" : `测评进度 ${diagnostic.completed} / ${diagnostic.total}`}</h2><p>${esc(scope)}</p><p class="muted">${diagnostic.ready ? `已开启 ${prep.round} 组加权训练。${!nextCount && !unfinished ? "当前范围已通过，先学习其他范围或次日再抽查。" : "每场少量抽查，首次答对后不再逐题重刷。"}` : "请完成全部测评题，解答题对照答案自评后计入。"}</p></div><div class="flex">${unfinished || !diagnostic.ready ? button("继续备考", "resume-preparation", "", "btn primary") : button(nextCount ? `开始加权训练 · ${nextCount} 题` : "本场暂无待练题", "next-training", nextCount ? "" : "disabled", "btn primary")}${active && !unfinished ? button("查看本组结果", "resume-preparation") : ""}</div></section>${preparationReviewCard()}${preparationTopics()}` : ""}${prep || state.preparationHistory.length ? trendPanel(bank, state, route().query.get("plan"), { esc, attr }) : ""}<section class="card preparation-setup"><h2>${prep ? "重新选择备考范围" : "选择备考范围"}</h2><p class="subtitle">一次选择一个科目，可勾选多个大章或小节。大章包含下属全部小节。</p><div class="field"><label for="prepare-subject">备考科目</label><select id="prepare-subject">${bank.subjects.map((s) => `<option value="${attr(s.id)}" ${s.id === selection.subjectId ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select></div><div class="preparation-launch"><p id="prepare-availability" aria-live="polite">${preparationAvailability(available)}</p>${button(`开始 ${PREPARATION_COUNT} 题测评`, "begin-preparation", available ? "" : "disabled", "btn primary")}</div><fieldset class="exam-chapters preparation-chapters" aria-describedby="prepare-availability"><legend>章节范围（可多选）</legend><div class="flex">${button("全选大章", "prepare-select-all", "", "btn small")}${button("清空选择", "prepare-select-none", "", "btn small")}</div><p class="scope-help">勾选大章包含全部小节。取消整章后，可展开选择小节。下列数量为可评分题量。</p><div class="preparation-chapter-options">${preparationTreeHTML(bank, selection.subjectId, selection.chapterIds)}</div></fieldset><details class="preparation-progress"><summary>查看所选范围的学习进度</summary><div id="prepare-learning-progress">${learningProgressCard(learningProgress(preparationQuestions(bank, selection), state))}</div></details><details class="preparation-options"><summary>训练题量与测评说明</summary><div class="field"><label for="prepare-round-policy">后续训练题量</label><select id="prepare-round-policy"><option value="adaptive" ${selection.roundPolicy === "adaptive" ? "selected" : ""}>自动强化：小题库使用短组</option><option value="fixed" ${selection.roundPolicy === "fixed" ? "selected" : ""}>每组最多 20 题，不为凑数重刷</option></select></div><p class="format-note">${prep ? "重新测评会建立新的备考计划，已有答题记录保留。" : "首组均匀随机抽题，不受历史成绩影响。"}选择、判断、填空题自动判分，解答题需自评。</p></details></section>`;
-}
-function preparationAvailability(count) {
-  return count ? `所选范围共 ${count} 道题，本次测评 ${Math.min(PREPARATION_COUNT, count)} 道${count < PREPARATION_COUNT ? "（不足 20 题，使用全部题目）" : ""}。`
-    : "当前范围没有题目，请至少选择一个有题目的章节。";
+  const calendar = preparationCalendarHTML(bank, state);
+  const activePlan = state.revisionPlan?.examDate > dayKey();
+  return `${head("备考模式", "按考试日期安排每日训练，或先测评再强化薄弱项。", activePlan ? "" : calendar)}
+    ${activePlan ? calendar : ""}
+    ${prep ? `${preparationStatus()}<section class="card preparation-current"><div><span class="pill blue">当前备考 · ${esc(subject(prep.subjectId)?.name)}</span><h2>${diagnostic.ready ? "测评完成，开始专项巩固" : `测评进度 ${diagnostic.completed} / ${diagnostic.total}`}</h2><p>${esc(scope)}</p><p class="muted">${diagnostic.ready ? `已开启 ${prep.round} 组加权训练。${!nextCount && !unfinished ? "当前范围已通过，先学习其他范围或次日再抽查。" : "每场少量抽查，首次答对后不再逐题重刷。"}` : "请完成全部测评题，解答题对照答案自评后计入。"}</p></div><div class="flex">${unfinished || !diagnostic.ready ? button("继续备考", "resume-preparation", "", "btn primary") : button(nextCount ? `开始加权训练 · ${nextCount} 题` : "本场暂无待练题", "next-training", nextCount ? "" : "disabled", "btn primary")}${active && !unfinished ? button("查看本组结果", "resume-preparation") : ""}</div></section>${preparationReviewCard()}${preparationTopics()}` : ""}
+    ${prep || state.preparationHistory.length ? trendPanel(bank, state, route().query.get("plan"), { esc, attr }) : ""}
+    ${preparationSetupHTML(bank, state, selection, questions.length, learningProgressCard(learningProgress(questions, state)))}`;
 }
 function preparationReviewCard() {
   const review = spacedReview(bank, state);
@@ -671,9 +691,12 @@ function practiceQuestionAids(q, response, mixed) {
 function resultBox(q, r, { mode = "practice" } = {}) {
   const mixed = mode === METHOD_MIX_MODE;
   const source = mixed ? `<details class="related-learning"><summary>原题来源与学习资料</summary>${sourceInfo(q)}</details>` : '';
+  const guide = !mixed && isScorable(q) && (r.correct === false || r.uncertain) ? questionGuidance(q,state.questionAnnotations) : null;
+  const prompt = guide && (optionPrompt(q,r,bank) || guide.method);
+  const method = prompt ? `<p class="method-mix-feedback"><strong>解题切入点</strong> <span data-rich="${attr(prompt)}"></span></p>` : '';
   return feedbackHTML(q, r, { mode,
     mistake: state.mistakes[q.id], aids: source + learningCardsHTML(q, bank, state),
-    methodFeedback: mixed ? methodMixFeedback(q, bank, state.questionAnnotations) : '',
+    methodFeedback: mixed ? methodMixFeedback(q, bank, state.questionAnnotations) : method,
     followup: !mixed && (r.correct === false || (r.correct === true && r.uncertain)) && similarFreshQuestions(bank, state, q).length
       ? button("练同类新题（最多 3 题）", "practice-similar", `data-id="${attr(q.id)}"`, "btn small") : "" }, { icon, attr, button });
 }
@@ -697,7 +720,7 @@ function refreshGradedPractice(p, q) {
     const announcement = document.querySelector('#answer-announcement');
     announcement.textContent = '';
     requestAnimationFrame(() => { if (currentQuestion()?.id === q.id) announcement.textContent = label?.textContent ?? ''; });
-    if (submittedWithFocus) (app.querySelector('[data-action="self-grade"]') ?? app.querySelector('[data-action="next-question"]'))?.focus({ preventScroll: true });
+    if (submittedWithFocus) (app.querySelector('[data-action="self-grade"]') ?? app.querySelector('.question-actions [data-action="next-question"],.question-actions [data-action="round-summary"]'))?.focus({ preventScroll: true });
     if (selfAssessmentFocused) (app.querySelector('[data-action="undo-preparation-incorrect"],[data-action="mark-preparation-incorrect"]') ?? app.querySelector('[data-action="next-question"]'))?.focus({ preventScroll: true });
     if (matchMedia('(max-width:600px)').matches)
       label?.closest('.result-summary')?.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'instant' : 'smooth' });
@@ -711,7 +734,7 @@ function questionNavigation(p, exam = false) {
     : practiceProgress(p, bank).completed;
   const total = exam ? p.questionIds.length : practiceProgress(p, bank).total;
   const navStart = Math.floor(p.index / 40) * 40;
-  return `<aside class="card question-nav" id="question-navigation" aria-labelledby="question-navigation-title"><div class="card-head"><h3 id="question-navigation-title" tabindex="-1">题目导航</h3><span class="muted" style="font-size:10px">${completed}/${total}</span></div>${exam ? '' : button('返回当前题', 'show-practice-question', 'aria-controls="practice-question-title"', 'text-btn return-to-question')}<div class="progress-bar" data-progress-key="session-${attr(p.id)}" role="progressbar" aria-label="本组完成进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${total ? completed / total * 100 : 0}"><span style="width:${total ? completed / total * 100 : 0}%"></span></div><div class="question-index">${p.questionIds
+  return `<aside class="card question-nav" id="question-navigation" aria-labelledby="question-navigation-title"><div class="card-head"><h3 id="question-navigation-title" tabindex="-1">题目导航</h3><span class="muted" style="font-size:10px">${completed}/${total}</span></div>${total < p.questionIds.length ? `<p class="format-note">进度仅统计可评分题，另有 ${p.questionIds.length-total} 题仅供查阅。</p>` : ''}${exam ? '' : button('返回当前题', 'show-practice-question', 'aria-controls="practice-question-title"', 'text-btn return-to-question')}<div class="progress-bar" data-progress-key="session-${attr(p.id)}" role="progressbar" aria-label="本组完成进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${total ? completed / total * 100 : 0}"><span style="width:${total ? completed / total * 100 : 0}%"></span></div><div class="question-index">${p.questionIds
     .slice(navStart, navStart + 40)
     .map((id, localIndex) => {
       const i = navStart + localIndex;
@@ -750,7 +773,7 @@ function practiceSession() {
   };
   const mixed = p.mode === METHOD_MIX_MODE;
   const title = mixed ? METHOD_MIX_TITLE : p.mode === "prepare-training" ? `加权训练 · 第 ${p.round} 组` : ({
-    similar: "同类新题", spaced: "到期复习", "prepare-diagnostic": "备考测评", random: "随机练习",
+    calendar: "日历练习", similar: "同类新题", spaced: "到期复习", "prepare-diagnostic": "备考测评", random: "随机练习",
     review: "错题回顾", favorites: "收藏练习",
   })[p.mode] ?? "章节练习";
   const scopeChapter = mixed ? chapter({ ...q, chapterId: JSON.parse(rootChapter(bank, q))[1] }) : chapter(q);
@@ -759,7 +782,7 @@ function practiceSession() {
   const nextLabel = lastQuestion ? "完成本组" : r.graded ? "下一题" : "跳过";
   const submitLabel = !isScorable(q) ? "查看参考（不计分）" : q.type === "solution" ? "查看参考答案" : "确认答案";
   return `<header class="page-head practice-session-heading">
-    <div><h1>${title}</h1><p class="subtitle">${esc(subject(q.subjectId)?.name)} · ${esc(scopeChapter)}</p></div>
+    <div><h1>${title}${p.batch ? ` · 第 ${p.batch.number ?? 1} 组` : ''}</h1><p class="subtitle">${esc(subject(q.subjectId)?.name)} · ${esc(scopeChapter)}</p></div>
     <div class="practice-session-links">${state.suspendedPractice ? button("返回原练习", "resume-suspended-practice") : ""}</div>
   </header>${preparing ? preparationStatus(true) : ""}
   <div class="question-layout practice-question-layout">
@@ -854,11 +877,56 @@ function prepareQuestionView(ids) {
     ? `<section class="card question-placeholder" role="alert"><h2>题目暂时无法加载</h2><p>${esc(contentLoad.error.message)}</p>${button("重新加载题目", "retry-content", "", "btn primary")}<a class="btn" href="#/practice">返回题库</a><a class="btn" href="#/offline">检查离线章节</a></section>`
     : '<section class="card question-placeholder" role="status" aria-busy="true"><p>正在加载题目…</p><div class="question-loading-lines" aria-hidden="true"><span></span><span></span><span></span></div><a class="text-btn" href="#/practice">返回题库</a></section>';
 }
+function pageContent(r, countWrong) {
+  switch (r.page) {
+    case 'cet': return cetModule.cetPage(r.query);
+    case 'dashboard': return dashboard();
+    case 'account': return accountPage(countWrong);
+    case 'practice': return practicePage();
+    case 'prepare': return preparationPage();
+    case 'spaced': return spacedReviewPage();
+    case 'knowledge': return knowledgePage(knowledge, state, r, { esc, attr, icon, button, head });
+    case 'review':
+    case 'favorites': return collectionPage(r.page);
+    case 'exams': return examsPage();
+    case 'final-exams': return finalExams.page(r);
+    case 'linear-practice': return linearPractice.page();
+    case 'exam': return examPage(r.query);
+    case 'stats': return statsPage();
+    case 'offline': return offlinePage(offline, bank);
+    case 'calendar': return revisionCalendarPage(bank, state, r.query);
+    case 'quality': return qualityPage();
+    case 'data': return dataPage();
+    case 'reference': return referencePage(bank, r.query, state.sectionSelfChecks);
+    default: return libraryPage();
+  }
+}
+
 function render() {
   if (renderPending) return;
   renderPending = true;
   queueMicrotask(() => {
     renderPending = false;
+    const page = route().page;
+    if (storageReady && page === 'cet' && !cetModule) {
+      app.innerHTML = '<main class="boot" role="status">正在加载英语练习…</main>';
+      cetRequest ??= import('./cet-section.mjs').then(module => {
+        cetModule = module;
+        if (route().page === 'cet') render();
+      }).catch(() => {
+        if (route().page === 'cet') app.innerHTML = '<main class="boot"><p>英语练习暂时无法加载。</p><a href="#/">回到学习台</a><button class="btn" onclick="location.reload()">重新加载</button></main>';
+        cetRequest = null;
+      });
+      return;
+    }
+    if (storageReady && !mathReady && !['welcome','dashboard','cet','account','data','offline','stats','calendar'].includes(page)) {
+      app.innerHTML = '<main class="boot" role="status">正在准备学习内容…</main>';
+      loadMath().catch(() => toast('公式组件暂时无法加载，将显示原文')).finally(() => {
+        mathReady = true;
+        if (route().page === page) render();
+      });
+      return;
+    }
     draw();
   });
 }
@@ -898,6 +966,14 @@ function draw() {
     app.innerHTML = '<main id="main" class="boot"><span class="boot-mark">∑</span><p role="status">正在准备学习空间…</p></main>';
     return;
   }
+  if (page === 'knowledge') ensureKnowledge();
+  if (bankError && !['knowledge','cet','final-exams','linear-practice'].includes(page)) {
+    app.innerHTML = `<main id="main" class="boot"><span class="boot-mark">∑</span><h1>题库加载失败</h1>
+      <p>请检查网络连接后重试。仍可先阅读资料或练习英语。</p>
+      <div class="flex"><button class="btn primary" onclick="location.reload()">重新加载题库</button>
+      <a class="btn" href="#/knowledge">学习资料</a><a class="btn" href="#/cet">英语四六级</a></div></main>`;
+    return;
+  }
   const ids = page === 'exam' && exam ? exam.status === 'submitted' ? examReviewIds(bank, exam, examReviewFilter(r.query)) : [exam.questionIds[exam.index]]
     : practice ? [practice.questionIds[practice.index]] : [];
   let contentNotice = prepareQuestionView(ids);
@@ -918,7 +994,7 @@ function draw() {
   const theme = button(icon(document.body.classList.contains("dark") ? "sun" : "moon", 19), "toggle-theme", 'aria-label="切换明暗主题"', "icon-btn navigation-control");
   const menu = button(icon("menu", 20), "toggle-menu",
     `aria-label="${mobileOpen ? "收起导航" : "打开导航"}" aria-controls="primary-navigation" aria-expanded="${mobileOpen}"`, "icon-btn navigation-control local-menu");
-  const markup = `<div class="local-shell"><header class="local-header"><div class="local-navbar">${brand}${toolbar}<div class="local-header-actions">${studyFullscreen.control()}<div class="local-utility-actions">${utilityActions}</div>${theme}${menu}</div></div></header>${studySidebar(page, countWrong, mobileOpen)}<main id="main" class="local-main" tabindex="-1">${contentNotice || (page === "cet" ? cetPage(r.query) : page === "dashboard" ? dashboard() : page === "account" ? accountPage(countWrong) : page === "practice" ? practicePage() : page === "prepare" ? preparationPage() : page === "spaced" ? spacedReviewPage() : page === "knowledge" ? knowledgePage(knowledge, state, r, { esc, attr, icon, button, head }) : page === "review" || page === "favorites" ? collectionPage(page) : page === "exams" ? examsPage() : page === "final-exams" ? finalExams.page(r) : page === "linear-practice" ? linearPractice.page() : page === "exam" ? examPage(r.query) : page === "stats" ? statsPage() : page === "offline" ? offlinePage(offline, bank) : page === "calendar" ? revisionCalendarPage(bank, state, r.query) : page === "quality" ? qualityPage() : page === "data" ? dataPage() : page === "reference" ? referencePage(bank, r.query, state.sectionSelfChecks) : libraryPage())}<div class="save-indicator" data-failed="${saveFailed}"><span data-save-message role="status" aria-live="polite">${esc(saveMessage)}</span>${button("重试保存", "retry-save", saveFailed ? "" : "hidden", "btn small")}</div><footer class="footer"><a href="#/welcome" aria-label="查看起始页">知行学习 · 练习与知识复习</a><a href="#/data">数据与备份</a><a href="#/offline">离线题库</a><a href="#/quality">题目质量与纠错</a>${button("学习指南", "open-guide", "", "text-btn")}</footer></main>${activeSession || page === "linear-practice" ? "" : studyTabs(page)}</div>`;
+  const markup = `<div class="local-shell"><header class="local-header"><div class="local-navbar">${brand}${toolbar}<div class="local-header-actions">${studyFullscreen.control()}<div class="local-utility-actions">${utilityActions}</div>${theme}${menu}</div></div></header>${studySidebar(page, countWrong, mobileOpen)}<main id="main" class="local-main" tabindex="-1">${contentNotice || pageContent({ ...r, page }, countWrong)}<div class="save-indicator" data-failed="${saveFailed}"><span data-save-message role="status" aria-live="polite">${esc(saveMessage)}</span>${button("重试保存", "retry-save", saveFailed ? "" : "hidden", "btn small")}</div><footer class="footer"><a href="#/welcome" aria-label="查看起始页">知行学习 · 练习与知识复习</a><a href="#/data">数据与备份</a><a href="#/offline">离线题库</a><a href="#/quality">题目质量与纠错</a>${button("学习指南", "open-guide", "", "text-btn")}</footer></main>${activeSession || page === "linear-practice" ? "" : studyTabs(page)}</div>`;
   const restoreQuestionPosition = renderStudyLayout(app, markup, activeSession ? {
     key: page + ':' + activeSession.id,
     questionId: contentPending ? null : activeSession.questionIds[activeSession.index],
@@ -931,7 +1007,7 @@ function draw() {
   studyFullscreen.update();
   document.title = `${routes[page]} · 知行学习`;
   document.querySelector("#main").toggleAttribute("data-enter", entering);
-  if (page === 'cet') mountCet(app.querySelector('.cet-section'));
+  if (page === 'cet') cetModule.mountCet(app.querySelector('.cet-section'));
   renderRich(app, page === "exam" && exam?.status === "submitted");
   if (page === "final-exams") {
     for (const column of app.querySelectorAll('.final-exam-transcript')) renderMath(column);
@@ -1021,12 +1097,21 @@ function selectFile(mode = "bank") {
 let practiceReturn = null, pendingPracticeScroll = null;
 function suspendCurrentPractice() {
   const practice = state.practice;
-  if (!practice || practice.temporary || practice.preparationId || practiceProgress(practice, bank).ready) return;
+  if (!practice || practice.temporary || practice.preparationId || (practiceProgress(practice, bank).ready && !practice.batch?.rest.length)) return;
   pausePracticeQuestion(practice);
   state.suspendedPractice = practice;
 }
-async function startPractice(ids, mode, temporary = false, chapterQuery = null) {
+async function startPractice(ids, mode, temporary = false, chapterQuery = null, batch = null) {
   const { page, query } = route();
+  const continuing = !!batch;
+  if (page === 'practice' && !query.has('session') && !temporary && ['random','sequential'].includes(mode)) {
+    const picker = document.querySelector('#round-size');
+    const custom = document.querySelector('#round-custom');
+    if (picker?.value === 'custom' && !custom.reportValidity()) return;
+    const size = Number(picker?.value === 'custom' ? custom.value : picker?.value);
+    ({ ids, batch } = splitRound(ids, size, bank));
+    if (chapterQuery && query.has('batch')) chapterQuery.set('batch', query.get('batch'));
+  }
   const returnPosition = chapterQuery ? { hash: "#/practice" + (chapterQuery.size ? "?" + chapterQuery : ""), y: 0 }
     : page === "practice" && !query.has("session") ? { hash: location.hash, y: scrollY } : null;
   await deferredSaves.flush();
@@ -1036,8 +1121,8 @@ async function startPractice(ids, mode, temporary = false, chapterQuery = null) 
     return;
   }
   const previous = state.practice, suspended = state.suspendedPractice;
-  suspendCurrentPractice();
-  const practice = { ...createPractice(ids, mode), temporary };
+  if (!continuing) suspendCurrentPractice();
+  const practice = { ...createPractice(ids, mode), temporary, ...(batch ? { batch } : {}) };
   if (returnPosition && !temporary && ["random", "sequential", METHOD_MIX_MODE].includes(mode)) practice.setupQuery = (chapterQuery ?? query).toString();
   state.practice = practice;
   try { await persist(); }
@@ -1240,6 +1325,12 @@ function scheduleSearch(input, composing = false) {
   }, 120);
 }
 function showSearch() {
+  ensureKnowledge();
+  if (!mathReady) loadMath().then(() => {
+    mathReady = true;
+    const field = document.querySelector('#global-search');
+    if (dialog.open && field?.value) updateSearchResults(field.value);
+  }).catch(() => toast('公式组件暂时无法加载，将显示原文'));
   openDialog(
     "搜索题目与知识点",
     `<label class="sr-only" for="global-search">搜索题目与知识点</label><input class="input" id="global-search" type="search" placeholder="搜索题目、学习资料…" autocomplete="off"><div class="search-results" id="search-results"><p style="padding:16px 8px">输入关键词，查找数学题目或学习资料。</p></div>`,
@@ -1266,6 +1357,33 @@ async function handleAction(action, el) {
   }
   if (await sessionActions(action, el)) return;
   switch (action) {
+    case 'round-question':
+    case 'round-pending':
+    case 'round-next':
+    case 'round-review': {
+      const p = state.practice;
+      const fromHome = route().page === 'dashboard';
+      if (!p || currentExam() || isPreparationPractice(p) || (!fromHome && !route().query.has('session'))) break;
+      if (!(fromHome && action === 'round-next') && (!dialog.open || !dialog.querySelector('.round-report'))) break;
+      const report = roundReport(p, bank, state);
+      if (action === 'round-question' || action === 'round-pending') {
+        const index = action === 'round-question' ? Number(el.dataset.index) : report.pending;
+        if (!Number.isInteger(index) || index < 0 || index >= p.questionIds.length) break;
+        dialog.close();
+        await sessionActions('navigate-question', { dataset:{ index:String(index) } });
+        if (fromHome) go('/practice?session=1');
+      } else if (action === 'round-next' && report.next) {
+        const next = splitRound(report.remaining, p.batch.size, bank, (p.batch.number ?? 1) + 1);
+        await startPractice(next.ids, p.mode, false, new URLSearchParams(p.setupQuery), next.batch);
+      } else if (action === 'round-next') {
+        dialog.close();
+        render();
+        toast('当前范围已没有符合条件的题目');
+      } else if (action === 'round-review' && report.review.length && report.pending < 0) {
+        await startPractice(report.review, 'review', true);
+      }
+      break;
+    }
     case 'start-method-mix': {
       const topic = document.querySelector('#method-mix-topic')?.value;
       const mix = topic !== 'integrals' && chapterMethodMixes(bank, practicePool(bank, getFilters(), state), state.questionAnnotations)
@@ -1287,9 +1405,24 @@ async function handleAction(action, el) {
       if (state.exams.some(exam => exam.status === 'active')) { toast('请先完成模拟考试，再更新离线内容'); break; }
       await offline.action('update', null, async () => { await deferredSaves.flush(); await persist(); });
       break;
+    case 'revision-week': {
+      const form = el.form;
+      form.elements.examDate.value = dateFromNumber(dateNumber(dayKey()) + 7);
+      form.elements.examDate.dispatchEvent(new Event('change', { bubbles: true }));
+      break;
+    }
+    case 'revision-sprint': {
+      const ids = sprintIds(bank,state,revisionSchedule(bank,state));
+      if (ids.length) await startPractice(ids,'calendar');
+      else toast('今天暂无冲刺安排');
+      break;
+    }
+    case 'revision-section':
     case 'revision-practice': {
       const today = revisionSchedule(bank, state)?.days[0];
-      if (today?.questionIds.length) await startPractice(today.questionIds.slice(0, 20), 'calendar');
+      const ids = today?.questionIds ?? [];
+      const selected = el.dataset.section ? ids.filter(id => qById(id)?.chapterId === el.dataset.section) : ids;
+      if (selected.length) await startPractice(selected.slice(0, 20), 'calendar');
       else toast('今天暂无待完成的安排');
       break;
     }
@@ -1382,7 +1515,8 @@ async function handleAction(action, el) {
       const previous = state.practice;
       pausePracticeQuestion(previous);
       state.practice = suspended;
-      state.suspendedPractice = previous && !previous.temporary && !previous.preparationId && !practiceProgress(previous, bank).ready ? previous : null;
+      state.suspendedPractice = previous && !previous.temporary && !previous.preparationId &&
+        (previous.batch?.rest.length || !practiceProgress(previous, bank).ready) ? previous : null;
       try { await persist(); }
       catch (error) { state.practice = previous; state.suspendedPractice = suspended; throw error; }
       go("/practice?session=1");
@@ -1958,6 +2092,17 @@ document.addEventListener('submit', async event => {
   }
 });
 document.addEventListener("change", (event) => {
+  if (event.target.matches('#round-size,#round-custom')) {
+    const picker = document.querySelector('#round-size'), custom = document.querySelector('#round-custom');
+    custom.hidden = picker.value !== 'custom';
+    if (!custom.hidden && event.target === picker) custom.focus();
+    const query = route().query;
+    if (custom.hidden || custom.validity.valid) {
+      query.set('batch', custom.hidden ? picker.value : custom.value);
+      history.replaceState(history.state, '', '#/practice?' + query);
+    }
+    return;
+  }
   if (event.target.matches('[data-final-exam-year]')) {
     go(event.target.value.slice(1));
     return;
@@ -1994,6 +2139,7 @@ document.addEventListener("change", (event) => {
   if (event.target.matches("[data-study-setting]")) {
     const key = event.target.dataset.studySetting;
     if (key === "theme") state.theme = event.target.value;
+    else if (key === 'glassTint') state.studySettings.glassTint = event.target.valueAsNumber;
     else state.studySettings[key] = key === "focus" ? event.target.checked : event.target.value;
     updateTheme(); persist();
     return;
@@ -2060,6 +2206,11 @@ document.addEventListener("change", (event) => {
   }
 });
 document.addEventListener("input", (event) => {
+  if (event.target.id === 'display-glass') {
+    applyGlassTint(event.target.valueAsNumber);
+    dialog.querySelector('#glass-value').value = event.target.value + '%';
+    return;
+  }
   if (event.target.matches('[data-self-check-answer]')) {
     const card = event.target.closest('[data-self-check]');
     const key = card.dataset.selfCheck;
@@ -2153,7 +2304,7 @@ document.addEventListener("keydown", (event) => {
       }
     }
     if (event.key === 'Enter' && (!event.target.closest('button') || event.target.matches('.option'))) {
-      const action = document.querySelector('[data-action="submit-answer"]') ?? (!currentExam() ? document.querySelector('[data-action="next-question"]') : null);
+      const action = document.querySelector('[data-action="submit-answer"]') ?? (!currentExam() ? document.querySelector('.question-actions [data-action="next-question"],.question-actions [data-action="round-summary"]') : null);
       if (action) { event.preventDefault(); action.click(); return; }
     }
   }
@@ -2232,13 +2383,14 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
 matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () => { if (storageReady) updateTheme(); });
 if (route().page === "welcome") render();
 loadConfig().then(api => { configuredAPI = api; });
-loadKnowledge().then(notes => {
-  knowledge = notes;
-  if (storageReady && ["dashboard", "knowledge", "welcome"].includes(route().page)) render();
-});
+
 try {
   const data = await openStorage();
   bank = data.bank;
+  bankError = data.bankError;
+  if (Array.isArray(data.readingIndex?.articles) && data.readingIndex.sources && knowledge.loading)
+    Object.assign(knowledge, { articles:data.readingIndex.articles, sources:data.readingIndex.sources });
+  else ensureKnowledge();
   const originalState = JSON.stringify(data.state);
   state = normalizeKnowledgeRecords({ ...emptyState(), ...data.state });
   if (state.practice) state.practice.questionStartedAt = null;
@@ -2251,10 +2403,10 @@ try {
       finishExam(state, bank, exam);
   if (data.needsSave || JSON.stringify(state) !== originalState) await persist();
   else setSaveState("已保存到此浏览器");
-  if (!location.hash && entryPreferences().entered) history.replaceState(null, "", "#" + resumeRoute(state));
+  if (!location.hash && entryPreferences().entered) history.replaceState(null, "", "#" + resumeRoute(state, Date.now(), bank));
   if (route().page !== "welcome") rememberEntry();
   render();
-  if (data.notice) toast(data.notice);
+  if (data.notice && !bankError) toast(data.notice);
 } catch (err) {
   if (err instanceof StorageConflictError) render();
   else

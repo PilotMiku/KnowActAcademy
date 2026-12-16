@@ -1,3 +1,5 @@
+import { weeklyReport } from './study-insights.mjs';
+import { getAttemptIndex } from './attempt-index.mjs';
 import { filterQuestions, getBankIndex, isEffectiveAttempt, isScorable, shuffle } from "./core.mjs";
 import { preparationMastery } from "./preparation.mjs";
 import { spacedReview } from "./study.mjs";
@@ -26,11 +28,27 @@ export function practicePool(bank, filters, state) {
     return matchesDifficulty(guide, filters.difficulty) &&
       (!filters.concept || guide.concepts.some(name => name.toLocaleLowerCase().includes(filters.concept.toLocaleLowerCase())));
   });
-  if (!filters.status) return questions;
+  return filterPracticeStatus(bank, questions, filters.status, state);
+}
+
+// A saved draw freezes the subject and order but learning status can change.
+export function filterPracticeStatus(bank, questions, status, state) {
+  if (!status) return questions;
+  if (status === 'weekly') {
+    const {ids} = weeklyReport(bank,state);
+    return questions.filter(q=>ids.has(q.id));
+  }
+  if (status === 'fragile') {
+    const {latest} = getAttemptIndex(state,bank);
+    return questions.filter(q=>{
+      const a = latest.get(q.id);
+      return a && (!a.correct || a.uncertain);
+    });
+  }
   const activity = questionActivity(questions, state);
-  const mastery = filters.status === "unmastered" ? preparationMastery(bank, state) : null;
+  const mastery = status === "unmastered" ? preparationMastery(bank, state) : null;
   const preparationIds = new Set(mastery?.pool.map((q) => q.id) ?? []);
-  return questions.filter((q) => filters.status === "unseen" ? !activity.has(q.id)
+  return questions.filter((q) => status === "unseen" ? !activity.has(q.id)
     : preparationIds.has(q.id) ? !mastery.questions.get(q.id)?.mastered : (activity.get(q.id)?.streak ?? 0) < 2);
 }
 

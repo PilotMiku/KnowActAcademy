@@ -1,6 +1,7 @@
 """Build the complete GitHub Pages site without changing question-bank content."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
+from audit_questions import check as verify_audit_snapshot
 import hashlib
 import io
 import json
@@ -12,6 +13,8 @@ import shutil
 import fitz
 from PIL import Image, ImageDraw
 from study_sources import verify_sources
+from transcription_audit import publish as verify_transcription_audit
+from independent_recompute import publish as verify_independent_recompute
 from final_exam_sources import publish_exam_sources
 from source_archives import verify_source
 from pack_figures import pack_figures
@@ -21,6 +24,7 @@ from offline_manifest import write_offline_manifest
 from supplemental_analysis import publish as verify_supplemental_analysis
 from section_knowledge import publish as verify_section_knowledge
 from question_difficulty import publish as verify_question_difficulty
+from question_evidence import publish as verify_question_evidence
 from readable_formulas import publish as verify_readable_formulas
 from question_reviews import publish as verify_question_reviews
 
@@ -61,10 +65,14 @@ def render_document(job):
 
 
 def build(workers=4):
+    verify_audit_snapshot()
+    verify_transcription_audit(check=True)
+    verify_independent_recompute(check=True)
     verify_question_reviews(check=True)
     verify_supplemental_analysis(check=True)
     verify_section_knowledge(check=True)
     verify_question_difficulty(check=True)
+    verify_question_evidence(check=True)
     verify_readable_formulas(check=True)
     verify_sources(ROOT)
     destination, previous = ROOT / '_site', ROOT / '.previous-site'
@@ -97,7 +105,11 @@ def build(workers=4):
     shutil.copytree(ROOT / 'dist', staging, ignore=shutil.ignore_patterns('.DS_Store', 'Thumbs.db'))
     build_cet_notes(staging)
     catalog = pack_questions(bank, staging)
-    (staging / 'data/manifest.json').write_bytes(json.dumps({**manifest, 'catalog': catalog}, ensure_ascii=False, separators=(',', ':')).encode())
+    reading_index = {
+        'articles': [{k: article.get(k) for k in ('id', 'title', 'category', 'sources')} for article in knowledge['articles']],
+        'sources': {key: {'path': value.get('path', '')} for key, value in knowledge['sources'].items()},
+    }
+    (staging / 'data/manifest.json').write_bytes(json.dumps({**manifest, 'catalog': catalog, 'readingIndex': reading_index}, ensure_ascii=False, separators=(',', ':')).encode())
     packed = pack_figures(ROOT / 'dist/question-figures', staging, bank)
     for path in (staging / 'question-figures').glob('*.json'):
         path.unlink()

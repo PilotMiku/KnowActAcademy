@@ -71,6 +71,7 @@ try {
     assert.ok(box && box.y >= 0 && box.y + box.height <= viewport.height && box.x >= 0 && box.x + box.width <= viewport.width,
       JSON.stringify({ viewport, initialBox, box }));
     assert.equal(await start.isVisible(), true);
+    assert.equal(await page.locator('.practice-next-hint').isVisible(), viewport.width <= 900);
     assert.equal(await page.locator('.practice-options').evaluate(el => el.open), false);
     assert.equal(await page.locator('.practice-progress').evaluate(el => el.open), false);
     assert.equal(await page.locator('.chapter-grid').count(), 0);

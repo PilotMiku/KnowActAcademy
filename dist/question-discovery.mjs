@@ -30,6 +30,15 @@ export function questionPreviewHTML(question, query = '') {
   return `<div class="question-excerpt rich" data-rich="${attr('<p>' + highlightedText(excerpt || '本题包含题图，可打开预览查看。', query) + '</p>')}"></div>${question.previewHasImages || /<img\b/i.test(question.stem) ? '<small class="preview-image-note">含题图或原式图片，打开预览查看完整题干</small>' : ''}`;
 }
 
+export function questionPage(questions, query, route = 'practice', size = 12) {
+  const requested = Number(query.get('page'));
+  const pages = Math.max(1, Math.ceil(questions.length / size));
+  const page = Number.isSafeInteger(requested) ? Math.max(1, Math.min(pages, requested)) : 1;
+  const offset = (page - 1) * size;
+  return { offset, rows: questions.slice(offset, offset + size),
+    pagination: paginationHTML(page, questions.length, query, route, size) };
+}
+
 export function paginationHTML(page, total, query, route = 'practice', size = 20) {
   const pages = Math.max(1, Math.ceil(total / size));
   const href = number => { const next = new URLSearchParams(query); next.set('page', number); return `#/${route}?${next}`; };

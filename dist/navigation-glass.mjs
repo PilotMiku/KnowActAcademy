@@ -1,5 +1,8 @@
-const capsule = { bevel:20, edge:.33, curve:.98, capsule:true };
-const panel = { bevel:18, edge:.27, curve:.80, capsule:false };
+import { installGlassRenderer } from './glass-renderer.mjs';
+import { installCapsule } from './navigation-capsule.mjs';
+
+const capsule = { bevel:24, edge:.44, curve:1, capsule:true };
+const panel = { bevel:21, edge:.33, curve:.94, capsule:false };
 const surfaces = [
   ['.local-header', 'header', capsule],
   ['.local-nav', 'sidebar', panel],
@@ -7,13 +10,28 @@ const surfaces = [
   ['.welcome-footer', 'welcome', capsule],
 ];
 const glassSelector = surfaces.map(([selector]) => selector).join(',');
-const samplingMargin = 24;
 
 export function installNavigationFeedback(root) {
-  const previous = new Map();
   const reduced = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
   const motion = () => !reduced.matches && document.documentElement.dataset.motion !== 'reduced';
+  const updateOptics = installGlassRenderer(root);
+  const updateCapsule = installCapsule(root, motion);
   let hovered, frame, pointer, touch;
+  let header, tabs, scrollFrame;
+  // Change material only on crossing a content boundary. No image sampling
+  // or regeneration of the displacement map while the page scrolls.
+  function syncContrast() {
+    scrollFrame = null;
+    const overBottom = tabs && document.documentElement.scrollHeight - innerHeight - scrollY > 12;
+    header?.toggleAttribute('data-over-content', scrollY > 12);
+    tabs?.toggleAttribute('data-over-content', overBottom);
+  }
+  function requestContrast() {
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(syncContrast);
+  }
+  window.addEventListener('scroll', requestContrast, { passive:true });
+  window.addEventListener('resize', requestContrast);
+  if (window.ResizeObserver) new ResizeObserver(requestContrast).observe(root);
 
   function clearHover() {
     hovered?.removeAttribute('data-glass-hover');
@@ -68,25 +86,20 @@ export function installNavigationFeedback(root) {
   return () => {
     if (!hovered?.isConnected) clearHover();
     if (!touch?.control.isConnected) clearTouch();
-    for (const selector of ['.local-nav', '.local-tabs']) {
-      const selected = root.querySelector(`${selector} a.active`);
-      const href = selected?.getAttribute('href');
-      const old = previous.get(selector);
-      if (old && href && old !== href && motion()) {
-        selected.animate?.([
-          { backgroundColor:'var(--nav-control-hover)' },
-          { backgroundColor:'var(--nav-control-selected)' },
-        ], { duration:180, easing:'ease-out' });
-      }
-      previous.set(selector, href);
-    }
+    header = root.querySelector('.local-header');
+    tabs = root.querySelector('.local-tabs');
+    requestContrast();
+    updateCapsule();
+    updateOptics();
   };
 }
 
 function lensMap(context, width, height, radius, profile) {
   const canvas = context.canvas;
-  canvas.width = Math.ceil(width / 2);
-  canvas.height = Math.ceil(height / 2);
+  // Bound temporary allocations on large displays and at high page zoom.
+  const step = Math.max(2, Math.sqrt(width * height / 180000));
+  canvas.width = Math.ceil(width / step);
+  canvas.height = Math.ceil(height / step);
   const map = context.createImageData(canvas.width, canvas.height);
   const bevel = Math.min(profile.bevel, radius);
   const halfWidth = width / 2;
@@ -106,7 +119,7 @@ function lensMap(context, width, height, radius, profile) {
       // The shoulder bends inward at the silhouette and back outward on the
       // inner slope. Both the displacement and its slope vanish on the face.
       const thickness = Math.max(0, Math.min(1, depth / bevel));
-      const bend = (1 - thickness) ** 2 * (1 + 2 * thickness - 10 * thickness ** 2);
+      const bend = (1 - thickness) ** 2 * (1 + 2 * thickness - 13 * thickness ** 2);
       const curvature = profile.capsule ? normalX : 2 * normalX * normalY;
       const strength = profile.edge + (profile.curve - profile.edge) * curvature;
       const displacement = 127.5 * strength * bend;
@@ -124,8 +137,11 @@ export function createNavigationGlass() {
   const template = document.querySelector('#glass-lens-template');
   const reducedTransparency = matchMedia('(prefers-reduced-transparency: reduce), (forced-colors: active)');
   // Some engines parse SVG backdrop references but don't render them.
-  if (!template || !/Chrome\//.test(navigator.userAgent) ||
+  if (!template || !window.ResizeObserver || !/Chrome\//.test(navigator.userAgent) ||
       !CSS.supports('backdrop-filter', 'url("#glass-lens-template")')) return () => {};
+  // SVG offsets span half the displacement scale in either direction.
+  const scale = template.querySelector('feDisplacementMap').scale.baseVal;
+  const samplingMargin = Math.ceil(Math.abs(scale) / 2) + 2;
   const context = document.createElement('canvas').getContext('2d');
   if (!context) return () => {};
   const lenses = new Map();

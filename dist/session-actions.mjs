@@ -1,3 +1,4 @@
+import { roundReport } from './practice-round.mjs';
 import { shuffle, filterQuestions, isScorable, getBankIndex } from "./core.mjs";
 import { preparationQuestions, createPreparation, diagnosticProgress, restoreDiagnostic,
   createTraining, practiceProgress, currentPreparationPractice } from "./preparation.mjs";
@@ -8,7 +9,7 @@ import { pausePracticeQuestion } from "./practice-timing.mjs";
 import { button } from "./ui.mjs";
 import { METHOD_MIX_MODE } from "./method-mix.mjs";
 
-const actions = new Set(["start-practice", "prepare-select-all", "prepare-select-none", "begin-preparation", "concept-details", "start-spaced", "spaced-one", "resume-preparation", "complete-preparation", "finish-preparation", "next-training", "start-collection", "practice-one", "resume-practice", "exit-practice", "choose-practice-again", "answer-option", "submit-answer", "self-grade", "navigate-question", "next-question", "finish-practice"]);
+const actions = new Set(["round-summary", "start-practice", "prepare-select-all", "prepare-select-none", "begin-preparation", "concept-details", "start-spaced", "spaced-one", "resume-preparation", "complete-preparation", "finish-preparation", "next-training", "start-collection", "practice-one", "resume-practice", "exit-practice", "choose-practice-again", "answer-option", "submit-answer", "self-grade", "navigate-question", "next-question", "finish-practice"]);
 
 // Own practice/preparation transitions; persistence and navigation stay explicit.
 export function createSessionActions({ getBank, getState, getFilters, route, subject, collectionPageQuestions,
@@ -171,12 +172,17 @@ export function createSessionActions({ getBank, getState, getFilters, route, sub
         render();
         break;
       }
+      case "round-summary":
       case "finish-preparation":
       case "next-question": {
         const p = state.practice;
         if (!p) return true;
+        const summary = action === "round-summary";
+        const fromHome = summary && route().page === 'dashboard';
+        if (summary && (isPreparationPractice(p) || !practiceProgress(p,bank).ready ||
+            (!fromHome && (route().page !== 'practice' || !route().query.has('session'))))) return true;
         if (action === "finish-preparation" && (!isPreparationPractice(p) || !practiceProgress(p, bank).ready)) return true;
-        if (action !== "finish-preparation" && p.index < p.questionIds.length - 1) {
+        if (!summary && action !== "finish-preparation" && p.index < p.questionIds.length - 1) {
           pausePracticeQuestion(p);
           p.index++;
           p.questionStartedAt = null;
@@ -187,14 +193,12 @@ export function createSessionActions({ getBank, getState, getFilters, route, sub
             go("/prepare?session=1&summary=1");
             break;
           }
-          const done = Object.values(p.responses).filter(
-            (r) => r.graded && r.correct !== null,
-          ).length;
+          const report = roundReport(p, bank, state);
           const chooseAgain = ["random", METHOD_MIX_MODE].includes(p.mode) ? button("返回章节选择", "choose-practice-again") : "";
           openDialog(
-            "又向前，走了一小步。",
-            `<p>本组 ${p.questionIds.length} 道题，已完成 ${done} 道。${done < p.questionIds.length ? "你可以返回补完，也可以稍作休息。" : "给自己一点肯定，再开始下一段。"}</p>`,
-            `${button("继续查看", "close-dialog")}${chooseAgain}${state.suspendedPractice && p.temporary ? button("返回原练习", "resume-suspended-practice", "", "btn primary") : button("回到学习台", "finish-practice", "", "btn primary")}`,
+            p.batch ? `第 ${p.batch.number ?? 1} 组练习总结` : "本组练习总结", `<div class="round-report">${report.html}</div>`,
+            fromHome ? report.actions + button("关闭总结","close-dialog") :
+            `${report.actions}${button("继续查看", "close-dialog")}${chooseAgain}${state.suspendedPractice && p.temporary ? button("返回原练习", "resume-suspended-practice", "", "btn primary") : button("回到学习台", "finish-practice", "", report.pending >= 0 || report.next ? "btn" : "btn primary")}`,
           );
         }
         break;

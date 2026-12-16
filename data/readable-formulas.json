@@ -1815,6 +1815,36 @@
       "version": "33981e99d5b9e830",
       "latex": "\\frac1r",
       "review": "visually-checked-original"
+    },
+    "257c5020eafb6a26918d5a53": {
+      "version": "21bfbca658ae0ea1",
+      "latex": "\\colon \\lim_{x\\to\\infty}\\left(x-x^2\\ln\\left(1+\\frac{1}{x}\\right)\\right)=[\\quad].",
+      "review": "visually-checked-original"
+    },
+    "d543d027d732ee8c751990e4": {
+      "version": "5a6a87162b7a36a5",
+      "latex": "2.",
+      "review": "visually-checked-original"
+    },
+    "9c9836c11d6aa8da8595364a": {
+      "version": "e778fd82ccb6f3a8",
+      "latex": "\\frac{1}{3};",
+      "review": "visually-checked-original"
+    },
+    "4a85032c607f7c86baf42d19": {
+      "version": "0f3889c92c75067e",
+      "latex": "\\frac{1}{2};",
+      "review": "visually-checked-original"
+    },
+    "71fbe3536e50710b51971f38": {
+      "version": "ac58275fbf751782",
+      "latex": "1;",
+      "review": "visually-checked-original"
+    },
+    "719758b1f6c2ad4a2faed22c": {
+      "version": "ac58275fbf751782",
+      "latex": "\\begin{aligned}&\\lim_{x\\to\\infty}\\left(x-x^2\\ln\\left(1+\\frac{1}{x}\\right)\\right)\\\\&=\\lim_{x\\to\\infty}\\left(x-x^2\\left(\\frac{1}{x}-\\frac{1}{2}\\frac{1}{x^2}+o\\left(\\frac{1}{x^2}\\right)\\right)\\right)\\\\&=\\lim_{x\\to\\infty}\\left(\\frac{1}{2}-x^2o\\left(\\frac{1}{x^2}\\right)\\right)=\\frac{1}{2}.\\end{aligned}",
+      "review": "visually-checked-original"
     }
   }
 }

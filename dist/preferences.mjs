@@ -1,7 +1,14 @@
+export const defaultGlassTint = 20;
+export function applyGlassTint(value = defaultGlassTint) {
+  document.documentElement.style.setProperty('--glass-adjust', (value - defaultGlassTint) + '%');
+}
+
 export const defaultStudySettings = () => ({ fontSize: "normal", lineSpacing: "normal", focus: false, motion: "system", fullscreen: "auto" });
 export function normalizeStudySettings(value) {
   return { fontSize: ["normal", "large", "larger"].includes(value?.fontSize) ? value.fontSize : "normal",
     lineSpacing: value?.lineSpacing === "relaxed" ? "relaxed" : "normal", focus: value?.focus === true,
+    ...(Number.isInteger(value?.glassTint) && value.glassTint >= 0 && value.glassTint <= 100
+      ? { glassTint:value.glassTint } : {}),
     motion: value?.motion === "reduced" ? "reduced" : "system",
     fullscreen: ["layout", "native"].includes(value?.fullscreen) ? value.fullscreen : "auto" };
 }
@@ -11,6 +18,7 @@ export function resolvedTheme(theme, systemDark = false) {
 export function applyPreferences(state) {
   const theme = resolvedTheme(state.theme, matchMedia("(prefers-color-scheme: dark)").matches);
   const settings = normalizeStudySettings(state.studySettings);
+  applyGlassTint(settings.glassTint);
   document.documentElement.dataset.theme = theme;
   document.documentElement.dataset.motion = settings.motion === 'reduced' || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'full';
   document.documentElement.style.colorScheme = theme;

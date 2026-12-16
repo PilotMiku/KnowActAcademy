@@ -19,14 +19,18 @@ export function learningSummary(bank, state) {
   const summarize = questions => {
     const pool = questions.filter(isScorable), done = pool.filter(q => attempts.latest.has(q.id));
     const correct = done.filter(q => attempts.latest.get(q.id).correct).length;
-    return { total: pool.length, covered: done.length, correct, stable: pool.filter(q => stable.has(q.id)).length,
+    const review = done.filter(q => {
+      const a = attempts.latest.get(q.id);
+      return !a.correct || a.uncertain;
+    }).length;
+    return { review, total: pool.length, covered: done.length, correct, stable: pool.filter(q => stable.has(q.id)).length,
       coverage: pool.length ? Math.round(done.length / pool.length * 1000) / 10 : 0,
       accuracy: done.length ? Math.round(correct / done.length * 1000) / 10 : null };
   };
   const subjects = bank.subjects.map(s => ({ id:s.id, name:s.name, ...summarize(index.subjectQuestions.get(s.id) || []) }));
   const sections = bank.subjects.flatMap(s => s.chapters.filter(c => c.parentId).map(c => ({ subjectId:s.id, chapterId:c.id,
-    name:c.name, ...summarize(index.chapterQuestions.get(s.id).get(c.id) || []) })));
-  const result = { subjects, weak: sections.filter(s => s.covered).sort((a,b) => a.accuracy-b.accuracy || b.covered-a.covered).slice(0,5) };
+    parentId:c.parentId, name:c.name, ...summarize(index.chapterQuestions.get(s.id).get(c.id) || []) })));
+  const result = { subjects, sections, weak: sections.filter(s => s.review > 0).sort((a,b) => b.review-a.review || a.accuracy-b.accuracy || b.covered-a.covered).slice(0,5) };
   cache.set(attempts, { version: attempts.version, result });
   return result;
 }

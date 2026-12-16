@@ -9,7 +9,10 @@
   --primary-fill: #0064d9; --primary-hover: #0057bf;
   --shadow: 0 4px 24px #1c407207; --radius: 22px;
   --serif: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
-  --ambient-blue: #d4e5fb; --ambient-violet: #e7e3fb;
+  --sky-arc:#539bff77;
+  --sky-sheen:#f7ffffcb;
+  --sky-orchid:#956dfe5c;
+  --ambient-blue:#a0c8ff; --ambient-violet:#c7b7ff;
   --field-edge: #808b9e;
   --overlay-edge: #cdd7e6;
   --overlay-shadow: 0 14px 38px #1b2b502b, 0 2px 8px #1b2b5012;
@@ -20,17 +23,19 @@
   --glass-wash: rgb(255 255 255 / .34);
   --glass-cool: rgb(112 163 239 / .12);
   --glass-inner-edge: rgb(94 133 184 / .22);
-  --nav-glass-coverage:50%;
-  --nav-glass-menu-coverage:72%;
+  --nav-glass-coverage:21%;
+  --pill-glint:#ffffffed;
+  --pill-tint:rgb(225 241 255 / .58);
+  --nav-glass-menu-coverage:59%;
   --nav-glass-body:color-mix(in srgb,var(--surface) 98%,var(--accent));
-  --nav-glass-depth:color-mix(in srgb,var(--line),var(--muted) 55%);
-  --nav-glass-tone:saturate(112%) contrast(.82) brightness(1.05);
-  --nav-glass-specular:var(--surface);
-  --nav-glass-rim-light:95%;
-  --nav-glass-rim-shade:38%;
-  --nav-glass-inner-light:67%;
-  --nav-glass-inner-shade:11%;
-  --nav-glass-shadow:0 10px 24px -12px #273c6340, 0 3px 7px -4px #273c6330;
+  --nav-glass-depth:#3c5e93;
+  --nav-glass-tone:saturate(137%) contrast(.93) brightness(1.02);
+  --nav-glass-specular:#fff;
+  --nav-glass-rim-light:100%;
+  --nav-glass-rim-shade:41%;
+  --nav-glass-inner-light:70%;
+  --nav-glass-inner-shade:23%;
+  --nav-glass-shadow:0 1px 2px #2443781a, 0 5px 12px -5px #203c7333, 0 17px 32px -15px #345ea84a;
   --nav-glass-muted:color-mix(in srgb,var(--muted),var(--ink) 76%);
   --nav-control-ink:var(--accent);
   --nav-control-hover:color-mix(in srgb,var(--accent-light) 58%,transparent);
@@ -49,7 +54,10 @@ html[data-theme="dark"], body.dark {
   --danger:#f07a7a; --danger-light:#3a2229;
   --green:#68dfb6; --green-light:#173e35; --blue-light:#243b5d;
   --shadow:none; --focus-ring:#a2caff;
-  --ambient-blue:#1c2e49; --ambient-violet:#29233c;
+  --sky-arc:#3980ef91;
+  --sky-sheen:#8ddfff52;
+  --sky-orchid:#9662fc85;
+  --ambient-blue:#224e88; --ambient-violet:#483678;
   --field-edge:#77859e;
   --overlay-edge:#46546e;
   --overlay-shadow:0 16px 46px #0008, 0 2px 12px #0005;
@@ -60,17 +68,19 @@ html[data-theme="dark"], body.dark {
   --glass-wash:rgb(147 186 247 / .16);
   --glass-cool:rgb(63 111 191 / .17);
   --glass-inner-edge:rgb(134 169 226 / .22);
-  --nav-glass-coverage:40%;
-  --nav-glass-menu-coverage:72%;
+  --nav-glass-coverage:26%;
+  --pill-glint:#deefff93;
+  --pill-tint:rgb(105 160 238 / .23);
+  --nav-glass-menu-coverage:59%;
   --nav-glass-body:color-mix(in srgb,var(--surface) 94%,var(--accent));
-  --nav-glass-depth:color-mix(in srgb,black 78%,var(--accent));
-  --nav-glass-tone:saturate(125%) brightness(.57);
-  --nav-glass-specular:initial;
-  --nav-glass-rim-light:62%;
-  --nav-glass-rim-shade:51%;
-  --nav-glass-inner-light:47%;
-  --nav-glass-inner-shade:70%;
-  --nav-glass-shadow:0 9px 24px -11px #060a165c, 0 2px 6px -3px #060a1666;
+  --nav-glass-depth:#030e27;
+  --nav-glass-tone:saturate(130%) brightness(.73);
+  --nav-glass-specular:#eaf6ffde;
+  --nav-glass-rim-light:68%;
+  --nav-glass-rim-shade:80%;
+  --nav-glass-inner-light:31%;
+  --nav-glass-inner-shade:53%;
+  --nav-glass-shadow:0 1px 3px #040c1f73, 0 10px 27px -9px #02071cc4;
   --nav-glass-muted:color-mix(in srgb,var(--muted),var(--ink) 84%);
   --nav-control-ink:color-mix(in srgb,var(--accent),var(--ink) 26%);
   --nav-control-hover:color-mix(in srgb,var(--accent-light) 67%,transparent);
@@ -80,6 +90,21 @@ html[data-theme="dark"], body.dark {
 }
 @media (max-width:600px) {
   :root { --toolbar-height:56px; --toolbar-offset:max(8px,env(safe-area-inset-top)); }
+}
+/* Soft pools of light behind the workspace give the lens a changing backdrop. */
+body:has(.local-shell) {
+  background:
+    radial-gradient(ellipse 48% 200px at 5% -100px,transparent 67%,var(--sky-sheen) 82%,transparent 84%),
+    radial-gradient(ellipse 48% 200px at 5% -100px,transparent 58%,var(--sky-arc) 82%,transparent 102%),
+    radial-gradient(ellipse 46% 214px at 95% -114px,transparent 67%,var(--sky-sheen) 84%,transparent 87%),
+    radial-gradient(ellipse 46% 214px at 95% -114px,transparent 64%,var(--sky-orchid) 85%,transparent 112%),
+    radial-gradient(ellipse 20% 130px at 25% -12px, color-mix(in srgb,var(--surface) 90%,transparent),transparent),
+    radial-gradient(ellipse 29% 180px at 6% 0%,var(--ambient-blue),transparent),
+    radial-gradient(ellipse 21% 146px at 58% -24px,color-mix(in srgb,var(--ambient-blue) 60%,#61e5df 40%),transparent),
+    radial-gradient(ellipse 30% 190px at 88% -26px,var(--ambient-violet),transparent),
+    radial-gradient(ellipse 270px 460px at 0% 285px,color-mix(in srgb,var(--ambient-blue) 58%,transparent),transparent),
+    radial-gradient(ellipse 250px 320px at 2% 685px,color-mix(in srgb,var(--ambient-violet) 50%,transparent),transparent),
+    var(--bg);
 }
 body {
   background:

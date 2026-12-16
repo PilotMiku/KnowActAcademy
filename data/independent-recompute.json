@@ -1,0 +1,673 @@
+{
+  "format": "zhixing.independent-recompute.v1",
+  "screeningRevision": "pdf-8b725f83ff6497f2",
+  "bankRevision": "pdf-210ba6a0e9f763a0",
+  "method": "numeric limit/quadrature from each question expression; option LaTeX compiled independently; screening result used only for final cross-check",
+  "scope": "Review-only. No bank / answer / eligibility / source change.",
+  "summary": {
+    "total": 47,
+    "agree": 47,
+    "disagree": 0,
+    "needsManual": 0
+  },
+  "rows": [
+    {
+      "id": "s-5f440bae2af9-q0004",
+      "independentValue": 5.0,
+      "method": "converged",
+      "optionValues": [
+        4.0,
+        3.0,
+        2.0,
+        5.0
+      ],
+      "independentAnswer": "D",
+      "screeningAnswer": "D",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-5f440bae2af9-q0006",
+      "independentValue": 3.0,
+      "method": "converged",
+      "optionValues": [
+        3.0,
+        7.0,
+        5.0,
+        9.0
+      ],
+      "independentAnswer": "A",
+      "screeningAnswer": "A",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-5ab605e621bb-q0003",
+      "independentValue": "+inf",
+      "method": "diverges",
+      "optionValues": [
+        0.0,
+        "+inf",
+        0.2,
+        -1.0
+      ],
+      "independentAnswer": "B",
+      "screeningAnswer": "B",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-3b18eecdd531-q0002",
+      "independentValue": 1.9968551241811383,
+      "method": "weak-signal",
+      "optionValues": [
+        2.0,
+        4.0,
+        3.0,
+        1.0
+      ],
+      "independentAnswer": "A",
+      "screeningAnswer": "A",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-3b18eecdd531-q0005",
+      "independentValue": 0.6666655555517599,
+      "method": "converged",
+      "optionValues": [
+        0.6666666666666666,
+        0.3333333333333333,
+        0.0,
+        1.0
+      ],
+      "independentAnswer": "A",
+      "screeningAnswer": "A",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-3b18eecdd531-q0009",
+      "independentValue": 0.7500014062501164,
+      "method": "converged",
+      "optionValues": [
+        0.5,
+        0.75,
+        0.25,
+        1.5
+      ],
+      "independentAnswer": "B",
+      "screeningAnswer": "B",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-3b18eecdd531-q0011",
+      "independentValue": -0.4999875001124988,
+      "method": "weak-signal",
+      "optionValues": [
+        -1.0,
+        0.5,
+        -0.5,
+        1.0
+      ],
+      "independentAnswer": "C",
+      "screeningAnswer": "C",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-3b18eecdd531-q0013",
+      "independentValue": 1.9999949999898818,
+      "method": "converged",
+      "optionValues": [
+        1.0,
+        -1.0,
+        0.0,
+        2.0
+      ],
+      "independentAnswer": "D",
+      "screeningAnswer": "D",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-3b18eecdd531-q0018",
+      "independentValue": "-inf",
+      "method": "analytic",
+      "optionValues": [
+        "+inf",
+        1.0,
+        "-inf",
+        0.0
+      ],
+      "independentAnswer": "C",
+      "screeningAnswer": "C",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-3b18eecdd531-q0019",
+      "independentValue": 1.4999824999624983e-05,
+      "method": "weak-signal",
+      "optionValues": [
+        1.5,
+        1.0,
+        0.0,
+        -1.0
+      ],
+      "independentAnswer": "C",
+      "screeningAnswer": "C",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-3b18eecdd531-q0021",
+      "independentValue": -2.33330111128148,
+      "method": "weak-signal",
+      "optionValues": [
+        -2.3333333333333335,
+        2.3333333333333335,
+        2.0,
+        -2.0
+      ],
+      "independentAnswer": "A",
+      "screeningAnswer": "A",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-3b18eecdd531-q0023",
+      "independentValue": 3323.4837320186953,
+      "method": "weak-signal",
+      "optionValues": [
+        3.0968866591152278e-06,
+        3325.256730079651,
+        3.247321025468409,
+        0.0
+      ],
+      "independentAnswer": "B",
+      "screeningAnswer": "B",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-3b18eecdd531-q0024",
+      "independentValue": "+inf",
+      "method": "diverges",
+      "optionValues": [
+        1.5,
+        0.0,
+        "+inf",
+        0.6666666666666666
+      ],
+      "independentAnswer": "C",
+      "screeningAnswer": "C",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-3b18eecdd531-q0030",
+      "independentValue": 1.0,
+      "method": "analytic",
+      "optionValues": [
+        0.0,
+        "+inf",
+        1.0,
+        "-inf"
+      ],
+      "independentAnswer": "C",
+      "screeningAnswer": "C",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-3b18eecdd531-q0034",
+      "independentValue": 1.5001025030958914,
+      "method": "weak-signal",
+      "optionValues": [
+        1.3333333333333333,
+        "+inf",
+        1.5,
+        1.0
+      ],
+      "independentAnswer": "C",
+      "screeningAnswer": "C",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-3b18eecdd531-q0039",
+      "independentValue": 0.6666666114842017,
+      "method": "converged",
+      "optionValues": [
+        1.0,
+        0.3333333333333333,
+        0.6666666666666666,
+        2.0
+      ],
+      "independentAnswer": "C",
+      "screeningAnswer": "C",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-3b18eecdd531-q0050",
+      "independentValue": 1.000005000025414,
+      "method": "converged",
+      "optionValues": [
+        2.0,
+        1.0,
+        0.0,
+        -1.0
+      ],
+      "independentAnswer": "B",
+      "screeningAnswer": "B",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-eca93681b020-q0003",
+      "independentValue": 5.0,
+      "method": "converged",
+      "optionValues": [
+        1.0,
+        5.0,
+        3.0,
+        "+inf"
+      ],
+      "independentAnswer": "B",
+      "screeningAnswer": "B",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-eca93681b020-q0008",
+      "independentValue": 3.0,
+      "method": "converged",
+      "optionValues": [
+        3.0,
+        5.0,
+        1.0,
+        "+inf"
+      ],
+      "independentAnswer": "A",
+      "screeningAnswer": "A",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-eca93681b020-q0015",
+      "independentValue": 1.0000049999875,
+      "method": "converged",
+      "optionValues": [
+        1.4142135623730951,
+        1.0,
+        0.0,
+        2.0
+      ],
+      "independentAnswer": "B",
+      "screeningAnswer": "B",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-f3c2285366b2-q0014",
+      "independentValue": 5.000000004166667,
+      "method": "converged",
+      "optionValues": [
+        1.0,
+        -1.0,
+        5.0,
+        0.2
+      ],
+      "independentAnswer": "C",
+      "screeningAnswer": "C",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0021",
+      "independentValue": 0.125,
+      "method": "analytic",
+      "optionValues": [
+        0.25,
+        0.125,
+        1.0,
+        12.0
+      ],
+      "independentAnswer": "B",
+      "screeningAnswer": "B",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0029",
+      "independentValue": 1.666665001637457,
+      "method": "converged",
+      "optionValues": [
+        0.3333333333333333,
+        2.0,
+        1.5,
+        1.6666666666666667
+      ],
+      "independentAnswer": "D",
+      "screeningAnswer": "D",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-d59696bc112d-q0014",
+      "independentValue": 0.24999877068404375,
+      "method": "converged",
+      "optionValues": [
+        0.3333333333333333,
+        0.16666666666666666,
+        0.25,
+        0.5
+      ],
+      "independentAnswer": "C",
+      "screeningAnswer": "C",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-f76bc88ff42f-q0009",
+      "independentValue": 0.9999987500065104,
+      "method": "converged",
+      "optionValues": [
+        2.0,
+        -2.0,
+        -1.0,
+        1.0
+      ],
+      "independentAnswer": "D",
+      "screeningAnswer": "D",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-529620d19b3b-q0002",
+      "independentValue": 0.1666666804567285,
+      "method": "converged",
+      "optionValues": [
+        0.0,
+        0.16666666666666666,
+        0.3333333333333333,
+        -0.16666666666666666
+      ],
+      "independentAnswer": "B",
+      "screeningAnswer": "B",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-529620d19b3b-q0017",
+      "independentValue": 0.1666647575049606,
+      "method": "converged",
+      "optionValues": [
+        0.16666666666666666,
+        0.3333333333333333,
+        0.0,
+        1.0
+      ],
+      "independentAnswer": "A",
+      "screeningAnswer": "A",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-529620d19b3b-q0020",
+      "independentValue": 0.49999999993333333,
+      "method": "converged",
+      "optionValues": [
+        "+inf",
+        0.0,
+        1.0,
+        0.5
+      ],
+      "independentAnswer": "D",
+      "screeningAnswer": "D",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-839e31ffc4ae-q0001",
+      "independentValue": 0.9998848773724706,
+      "method": "weak-signal",
+      "optionValues": [
+        1.0,
+        0.0,
+        2.0,
+        "+inf"
+      ],
+      "independentAnswer": "A",
+      "screeningAnswer": "A",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-839e31ffc4ae-q0002",
+      "independentValue": 1.0,
+      "method": "analytic",
+      "optionValues": [
+        1.252762968495368,
+        2.0,
+        1.0,
+        3.5
+      ],
+      "independentAnswer": "C",
+      "screeningAnswer": "C",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-839e31ffc4ae-q0006",
+      "independentValue": 1.0000244350021066,
+      "method": "weak-signal",
+      "optionValues": [
+        1.0,
+        0.0,
+        -1.0,
+        2.0
+      ],
+      "independentAnswer": "A",
+      "screeningAnswer": "A",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-839e31ffc4ae-q0007",
+      "independentValue": -0.0001151292546497023,
+      "method": "weak-signal",
+      "optionValues": [
+        -1.0,
+        0.5,
+        1.0,
+        0.0
+      ],
+      "independentAnswer": "D",
+      "screeningAnswer": "D",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-839e31ffc4ae-q0011",
+      "independentValue": -0.9999999999971046,
+      "method": "converged",
+      "optionValues": [
+        0.5,
+        0.0,
+        1.0,
+        -1.0
+      ],
+      "independentAnswer": "D",
+      "screeningAnswer": "D",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-d78d50219c82-q0004",
+      "independentValue": 0.9998848773724648,
+      "method": "weak-signal",
+      "optionValues": [
+        2.0,
+        1.0,
+        -1.0,
+        0.0
+      ],
+      "independentAnswer": "B",
+      "screeningAnswer": "B",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-28375703e59c-q0037",
+      "independentValue": 1.0337177297444074e-63,
+      "method": "integral-limit",
+      "optionValues": [
+        1.0,
+        0.5,
+        0.0,
+        -1.0
+      ],
+      "independentAnswer": "C",
+      "screeningAnswer": "C",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-35914e93a3d7-q0027",
+      "independentValue": 0.1666666666552494,
+      "method": "quadrature",
+      "optionValues": [
+        0.25,
+        0.3333333333333333,
+        0.125,
+        0.16666666666666666
+      ],
+      "independentAnswer": "D",
+      "screeningAnswer": "D",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-35914e93a3d7-q0037",
+      "independentValue": 1.1890697837827349,
+      "method": "quadrature",
+      "optionValues": [
+        1.1890697837836712,
+        0.5753641449035617,
+        2.8109302162163288,
+        0.8109302162163288
+      ],
+      "independentAnswer": "A",
+      "screeningAnswer": "A",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-7f5535efc30a-q0001",
+      "independentValue": 0.859259259257433,
+      "method": "quadrature",
+      "optionValues": [
+        0.42962962962962964,
+        0.21481481481481482,
+        0.9407407407407408,
+        0.8592592592592593
+      ],
+      "independentAnswer": "D",
+      "screeningAnswer": "D",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-7f5535efc30a-q0005",
+      "independentValue": 0.1401861527720838,
+      "method": "quadrature",
+      "optionValues": [
+        1.5264805138932787,
+        0.8333333333333334,
+        0.14018615277338808,
+        0.6931471805599453
+      ],
+      "independentAnswer": "C",
+      "screeningAnswer": "C",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-7f5535efc30a-q0009",
+      "independentValue": 0.13333333429606073,
+      "method": "quadrature",
+      "optionValues": [
+        0.26666666666666666,
+        0.8,
+        0.4,
+        0.13333333333333333
+      ],
+      "independentAnswer": "D",
+      "screeningAnswer": "D",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-7f5535efc30a-q0010",
+      "independentValue": 1.157601272842855,
+      "method": "quadrature",
+      "optionValues": [
+        1.6137056388801094,
+        7.1588830833596715,
+        1.1588830833596715,
+        4.386294361119891
+      ],
+      "independentAnswer": "C",
+      "screeningAnswer": "C",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-7f5535efc30a-q0015",
+      "independentValue": 28.53333333328847,
+      "method": "quadrature",
+      "optionValues": [
+        40.333333333333336,
+        8.066666666666666,
+        85.6,
+        28.533333333333335
+      ],
+      "independentAnswer": "D",
+      "screeningAnswer": "D",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-7f5535efc30a-q0018",
+      "independentValue": 0.10981384722478958,
+      "method": "quadrature",
+      "optionValues": [
+        0.5833333333333334,
+        0.6931471805599453,
+        0.10981384722661192,
+        1.2764805138932787
+      ],
+      "independentAnswer": "C",
+      "screeningAnswer": "C",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-7f5535efc30a-q0022",
+      "independentValue": 4.5877866648827075,
+      "method": "quadrature",
+      "optionValues": [
+        4.5108256237659905,
+        3.4891743762340095,
+        4.587786664902119,
+        3.8176784432060455
+      ],
+      "independentAnswer": "C",
+      "screeningAnswer": "C",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-a6e01a165c34-q0008",
+      "independentValue": -0.2746530721667999,
+      "method": "quadrature",
+      "optionValues": [
+        1.0986122886681098,
+        -0.5493061443340549,
+        -0.27465307216702745,
+        0.5493061443340549
+      ],
+      "independentAnswer": "C",
+      "screeningAnswer": "C",
+      "verdict": "agree"
+    },
+    {
+      "id": "s-a6e01a165c34-q0016",
+      "independentValue": 1.25,
+      "method": "quadrature",
+      "optionValues": [
+        0.5,
+        1.25,
+        0.8333333333333334,
+        0.75
+      ],
+      "independentAnswer": "B",
+      "screeningAnswer": "B",
+      "verdict": "agree"
+    },
+    {
+      "id": "u-calculus-3d6fc969c3dc8132",
+      "independentValue": 0.49999666668009013,
+      "method": "converged",
+      "optionValues": [
+        2.0,
+        0.3333333333333333,
+        0.5,
+        1.0
+      ],
+      "independentAnswer": "C",
+      "screeningAnswer": "C",
+      "verdict": "agree"
+    }
+  ]
+}

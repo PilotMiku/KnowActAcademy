@@ -1,4 +1,5 @@
 """Verify the complete static output, including every image reference and original."""
+import gzip
 import hashlib
 import base64
 import io
@@ -52,6 +53,8 @@ def verify():
     catalog_entry = report['questionCatalog']
     catalog_path = site / catalog_entry['path']
     assert hashlib.sha256(catalog_path.read_bytes()).hexdigest() == catalog_entry['sha256']
+    if catalog_entry.get('gzip'):
+        assert gzip.decompress(Path(str(catalog_path) + '.gz').read_bytes()) == catalog_path.read_bytes()
     catalog = json.loads(catalog_path.read_text())
     assert catalog['revision'] == bank['revision'] and len(catalog['questions']) == len(bank['questions'])
     original_questions = {q['id']: q for q in bank['questions']}

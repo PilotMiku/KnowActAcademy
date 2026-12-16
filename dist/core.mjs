@@ -704,6 +704,10 @@ export function validateBackup(input, installedBank = null) {
     new Set(p.questionIds).size === p.questionIds.length &&
     p.questionIds.every((id) => ids.has(id)) &&
     Number.isInteger(p.index) && p.index >= 0 && p.index < p.questionIds.length &&
+    (p.batch === undefined || record(p.batch) && Number.isSafeInteger(p.batch.size) && p.batch.size > 0 &&
+      (p.batch.number === undefined || Number.isSafeInteger(p.batch.number) && p.batch.number > 0) &&
+      Array.isArray(p.batch.rest) && p.batch.rest.every(id => ids.has(id)) &&
+      new Set([...p.questionIds, ...p.batch.rest]).size === p.questionIds.length + p.batch.rest.length) &&
     record(p.responses) && Object.values(p.responses).every(record) &&
     (p.questionTimes === undefined || record(p.questionTimes) && Object.entries(p.questionTimes).every(([id, ms]) =>
       p.questionIds.includes(id) && Number.isFinite(ms) && ms >= 0));

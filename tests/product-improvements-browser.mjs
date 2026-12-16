@@ -11,6 +11,7 @@ try {
   await page.locator('.question-excerpt .katex').first().waitFor();
   const firstId=await page.locator('[data-action="practice-one"]').first().getAttribute('data-id');
   await page.locator('.question-pagination a').filter({hasText:'下一页'}).click();
+  await page.locator('.question-pagination [aria-current="page"]').filter({hasText:/^2$/}).waitFor();
   assert.match(await page.locator('.section-head').last().innerText(),/第 21/);
   const id=await page.locator('[data-action="practice-one"]').first().getAttribute('data-id');assert.notEqual(firstId,id);
   await page.reload();await page.locator('[aria-current="page"]').filter({hasText:'2'}).waitFor();

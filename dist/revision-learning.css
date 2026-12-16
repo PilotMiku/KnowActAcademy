@@ -2,7 +2,29 @@
 .revision-summary h2 { font-size:18px; margin:10px 0; }
 .revision-summary p,.revision-overview p { color:var(--muted); line-height:1.8; }
 .revision-summary > .btn { flex-shrink:0; }
-.revision-overview { margin-bottom:24px; padding:28px; }
+.revision-brief { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:16px; margin-bottom:24px; }
+.revision-overview,.revision-focus { min-width:0; padding:24px; overflow-wrap:anywhere; }
+.revision-overview p,.revision-focus p,.revision-focus small,.revision-focus .muted { font-size:13px; line-height:1.7; color:var(--muted); }
+.revision-brief details { margin-top:12px; border-top:1px solid var(--line); font-size:14px; }
+.revision-brief summary { cursor:pointer; padding:12px 0 4px; font-weight:550; }
+.revision-load { margin:16px 0 0; background:var(--accent-light); border-radius:var(--radius-md); color:var(--accent); padding:12px 16px; font-size:14px; }
+.revision-load b { font-size:26px; font-variant-numeric:tabular-nums; }
+.revision-load span { display:inline-block; margin-left:6px; color:var(--ink); }
+.revision-focus { display:flex; flex-direction:column; }
+.revision-focus .card-head { margin-bottom:6px; }
+.revision-focus ol { list-style:none; counter-reset:focus; padding:0; margin:0; }
+.revision-focus li,.focus-preview,.focus-evidence details > div { display:flex; align-items:center; gap:12px; width:100%; padding:8px 0; font-size:14px; }
+.revision-focus li::before { counter-increment:focus; content:counter(focus); border-radius:50%; background:var(--side); color:var(--muted); font-weight:600; text-align:center; flex:0 0 28px; line-height:28px; }
+.revision-focus li:first-child::before { background:var(--primary-fill); color:white; }
+.revision-focus li .text-btn { margin-left:auto; flex-shrink:0; min-height:44px; color:var(--accent); }
+.revision-focus small { display:block; }
+.revision-focus b { margin-left:auto; white-space:nowrap; font-size:13px; color:var(--accent); }
+.focus-preview { text-align:left; color:var(--ink); background:none; border:none; cursor:pointer; min-height:44px; }
+.focus-preview:hover { color:var(--accent); }
+.focus-evidence details[open] { max-height:280px; overflow:auto; }
+.focus-buttons { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:18px; }
+.revision-day > strong { display:block; font-size:18px; margin-top:14px; }
+.revision-summary .flex { flex-wrap:wrap; }
 .revision-overview h2 { font-size:25px; margin:15px 0 10px; }
 .revision-overview .progress-bar { margin:20px 0 12px; }
 .revision-overview .notice { color:var(--ink); }
@@ -144,7 +166,12 @@ details { overflow-anchor:none; }
   .revision-days { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
   .revision-day { padding:16px; }
   .revision-fields,#revision-scope { grid-template-columns:minmax(0,1fr); }
-  .revision-overview,.revision-editor { padding:20px; }
+  .revision-overview,.revision-editor,.revision-focus { padding:18px; }
+  .focus-buttons .btn { flex:1 0 auto; min-height:44px; padding:8px; }
+  .revision-brief .revision-overview h2 { margin:8px 0; font-size:20px; }
+  .revision-brief .revision-overview .progress-bar { margin:12px 0 6px; }
+  .revision-brief .revision-overview .notice { padding:8px 10px; margin:6px 0; }
+  .revision-brief .revision-overview details { margin-top:6px; }
   .revision-editor .flex { flex-wrap:wrap; }
   .revision-fields .input { min-height:44px; }
   .learning-card { padding:14px; }

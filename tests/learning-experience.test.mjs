@@ -32,3 +32,8 @@ test('motion preferences survive normalization and old backups use the system pr
   assert.equal(normalizeStudySettings({ fontSize: 'large' }).fullscreen, 'auto');
   assert.equal(normalizeStudySettings({ fullscreen: 'native' }).fullscreen, 'native');
 });
+
+test('navigation tint accepts saved endpoints and ignores unsupported backup values', () => {
+  for (const glassTint of [0,20,100]) assert.equal(normalizeStudySettings({glassTint}).glassTint,glassTint);
+  for (const glassTint of [undefined,-1,101,1.2,'40',NaN]) assert.equal(normalizeStudySettings({glassTint}).glassTint,undefined);
+});

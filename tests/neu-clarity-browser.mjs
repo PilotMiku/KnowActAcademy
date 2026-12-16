@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
 
-const ids = ['u-linear-17c894477f3cf990', 'u-linear-ebaf25ab05feb525', 'u-calculus-801e7c98f1bfe7f3', 'u-calculus-6f3b5ba99624b436', 'u-calculus-9bc4cff8f2250ee8'];
+const ids = ['u-linear-17c894477f3cf990', 'u-linear-ebaf25ab05feb525', 'u-calculus-801e7c98f1bfe7f3', 'u-calculus-6f3b5ba99624b436', 'u-calculus-9bc4cff8f2250ee8', 'u-calculus-3d6fc969c3dc8132'];
 const browser = await chromium.launch(browserOptions), errors = [];
 try {
   const page = await browser.newPage({ viewport: { width: 1360, height: 1000 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
@@ -25,6 +25,15 @@ try {
         await page.locator(`.index-btn[data-index="${index}"]`).click();
         await page.locator(`.question-main[data-question-id="${id}"] .readable-formula .katex`).first().waitFor();
         await page.waitForFunction(() => [...document.querySelectorAll('.question-main img')].every(img => !img.dataset.figureLoading && img.complete && img.naturalWidth > 0));
+        if (id === 'u-calculus-3d6fc969c3dc8132') {
+          assert.equal(await page.locator('.option .readable-formula .katex').count(),4);
+          if (!await page.locator('.result-label').count()) {
+            await page.locator('.option[data-value="C"]').click();
+            await page.locator('[data-action="submit-answer"]').click();
+          }
+          await page.locator('.analysis .readable-formula .katex').waitFor();
+          assert.equal(await page.locator('.option.correct').getAttribute('data-value'),'C');
+        }
         assert.equal(await page.locator('.question-main .katex-error').count(), 0);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${id} ${theme} ${width}`);
         assert.equal(await page.locator('.option .readable-formula [data-action], .option .readable-formula[tabindex]').count(), 0);

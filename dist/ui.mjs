@@ -40,7 +40,7 @@ function icon(name, size = 18) {
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name] ?? paths.book}"/></svg>`;
 }
 function brandIcon(theme = "light") {
-  const light = "./assets/brand/icon-light.png", dark = "./assets/brand/icon-dark.png";
+  const light = "./apple-touch-icon.png", dark = "./apple-touch-icon-dark.png";
   return `<img src="${theme === "dark" ? dark : light}" data-theme-asset data-light-src="${light}" data-dark-src="${dark}" width="48" height="48" alt="">`;
 }
 function esc(s) {
@@ -57,7 +57,7 @@ function button(label, action, extra = "", className = "btn") {
   return `<button type="button" class="${className}" data-action="${action}" ${extra}>${label}</button>`;
 }
 function head(title, description, action = "") {
-  return `<header class="page-head"><div><div class="eyebrow">知行学习 · 学习空间</div><h1>${title}</h1>${description ? `<p class="subtitle">${description}</p>` : ""}</div>${action}</header>`;
+  return `<header class="page-head"><div><h1>${title}</h1>${description ? `<p class="subtitle">${description}</p>` : ""}</div>${action}</header>`;
 }
 
 function empty(

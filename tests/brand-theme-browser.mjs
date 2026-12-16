@@ -8,8 +8,8 @@ async function assertBrand(page, theme) {
   const logo = page.locator('[data-theme-asset]:not(link)');
   await logo.waitFor();
   await page.waitForFunction(() => [...document.querySelectorAll('img[data-theme-asset]')]
-    .every(image => image.complete && image.naturalWidth === 512));
-  assert.match(await logo.getAttribute('src'), new RegExp(`icon-${theme}\\.png$`));
+    .every(image => image.complete && image.naturalWidth === 180));
+  assert.match(await logo.getAttribute('src'), new RegExp(`apple-touch-icon${theme === "dark" ? "-dark" : ""}\\.png$`));
   const assets = await page.locator('link[data-theme-asset]').evaluateAll(links => links.map(link => ({
     href: link.getAttribute('href'), expected: link.dataset[document.documentElement.dataset.theme === 'dark' ? 'darkSrc' : 'lightSrc'],
   })));
@@ -40,14 +40,14 @@ try {
   // A saved manual choice applies to the welcome logo and favicons before bank loading finishes.
   let releaseBank;
   const gate = new Promise(resolve => { releaseBank = resolve; });
-  await page.route('**/data/question-catalog-*.json', async route => { await gate; await route.continue(); });
+  await page.route('**/data/question-catalog-*.json*', async route => { await gate; await route.continue(); });
   try {
     await page.goto(baseURL + '/#/welcome', { waitUntil: 'domcontentloaded' });
     await page.locator('.welcome-brand').waitFor();
     await assertBrand(page, 'dark');
   } finally {
     releaseBank();
-    await page.unroute('**/data/question-catalog-*.json');
+    await page.unroute('**/data/question-catalog-*.json*');
   }
   await page.getByRole('link', { name: '进入学习', exact: true }).click();
   await page.locator('.local-hero').waitFor();

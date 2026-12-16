@@ -1,0 +1,206 @@
+/* The backdrop is sampled behind the tint, reflections and controls. */
+.local-header,.local-tabs { border-radius:999px; }
+.local-nav,.local-nav.open { border-radius:22px; }
+.local-nav a > svg { color:var(--accent); stroke-width:1.8; }
+.local-nav a.active > svg { color:currentColor; }
+:is(.local-header,.local-nav,.local-nav.open,.local-tabs) { border:0; }
+:where(.local-header,.local-nav,.local-tabs,.welcome-footer) {
+  isolation:isolate;
+  background-color:var(--surface);
+  box-shadow:0 0 0 1px var(--line),var(--nav-glass-shadow);
+}
+.welcome-footer { box-shadow:var(--nav-glass-shadow); }
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) and
+    (color:color-mix(in srgb,white,black)) {
+  :where(.local-header,.local-nav,.local-tabs,.welcome-footer) {
+    --nav-glass-blur:2.25px;
+    --nav-glass-coat:var(--nav-glass-coverage);
+    --glass-fill:clamp(var(--glass-min,5%),calc(var(--nav-glass-coat) + var(--glass-adjust,0%)),96%);
+    --reflection-width:clamp(60px,10vw,126px);
+    --reflection-height:90%;
+    --nav-glass-light:color-mix(in srgb,white 90%,var(--accent));
+    --nav-glass-filter:blur(var(--nav-glass-blur)) var(--nav-glass-tone);
+    background-color:transparent;
+    box-shadow:var(--nav-glass-shadow);
+    -webkit-backdrop-filter:var(--nav-glass-filter);
+    backdrop-filter:var(--nav-glass-filter) var(--glass-lens,);
+  }
+  :is(.local-header,.local-tabs)[data-over-content] {
+    --nav-glass-blur:7px;
+    --nav-glass-coat:calc(var(--nav-glass-coverage) + 8%);
+    --glass-min:22%;
+    --left-reflection:color-mix(in srgb,var(--sky-arc) 23%,transparent);
+    --right-reflection:color-mix(in srgb,var(--sky-orchid) 20%,transparent);
+  }
+  /* Keep thin labels legible when a bright control passes behind the lens. */
+  .local-tabs[data-over-content] a:not(.active) span,
+  .local-header[data-over-content] .local-view-title {
+    text-shadow:0 0 3px var(--surface),0 1px 2px var(--surface);
+  }
+  .local-nav {
+    --nav-glass-coat:calc(var(--nav-glass-coverage) + 7%);
+    --reflection-width:92px;
+    --reflection-height:105px;
+  }
+  .local-nav.open {
+    --nav-glass-coat:var(--nav-glass-menu-coverage);
+    --glass-min:46%;
+    --nav-glass-blur:10px;
+  }
+  :where(.local-header,.local-nav,.local-tabs,.welcome-footer)::before,
+  :where(.local-header,.local-nav,.local-tabs,.welcome-footer)::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    pointer-events:none;
+  }
+  :where(.local-header,.local-nav,.local-tabs,.welcome-footer)::after {
+    z-index:-2;
+    --inner-light:color-mix(in srgb,var(--nav-glass-light) var(--nav-glass-inner-light),transparent);
+    --inner-shade:color-mix(in srgb,var(--nav-glass-depth) var(--nav-glass-inner-shade),transparent);
+    --soft-light:color-mix(in srgb,var(--inner-light) 46%,transparent);
+    /* A dark inner lip separates the small glints from the broad reflected light. */
+    background:
+      radial-gradient(ellipse 26% 3px at 24% 3px,var(--inner-light),transparent),
+      radial-gradient(ellipse 22% 4px at 78% calc(100% - 3px),var(--inner-light),transparent),
+      radial-gradient(ellipse var(--reflection-width) var(--reflection-height) at 0 0,
+        var(--inner-light),transparent 78%),
+      radial-gradient(ellipse var(--reflection-width) var(--reflection-height) at 100% 100%,
+        var(--inner-light),transparent 74%),
+      radial-gradient(ellipse 18% 80% at var(--glass-pointer-x,50%) var(--glass-pointer-y,0%),
+        color-mix(in srgb,var(--glass-pointer-light,transparent) 18%,transparent),transparent),
+      radial-gradient(ellipse 120px 90% at 4% 100%,var(--left-reflection,transparent),transparent),
+      radial-gradient(ellipse 90px 90% at 96% 0%,var(--right-reflection,transparent),transparent),
+      var(--caption-shield,linear-gradient(transparent,transparent)),
+      linear-gradient(166deg,var(--soft-light),transparent 32%,transparent 66%,var(--soft-light)),
+      color-mix(in srgb,var(--nav-glass-body) var(--glass-fill),transparent);
+    box-shadow:
+      inset 0 0 0 1px var(--inner-shade),
+      inset 0 -2px 3px -1px var(--inner-light),
+      inset 0 -5px 9px -6px var(--inner-shade),
+      inset 0 5px 9px -6px var(--inner-shade),
+      inset 3px 0 6px -4px var(--inner-light),
+      inset -3px 0 6px -4px var(--inner-shade);
+  }
+  @supports (mask-composite:exclude) {
+    :where(.local-header,.local-nav,.local-tabs,.welcome-footer)::before {
+      z-index:-1;
+      padding:1.5px;
+      --edge-light:color-mix(in srgb,var(--nav-glass-light) var(--nav-glass-rim-light),transparent);
+      --edge-shade:color-mix(in srgb,var(--nav-glass-depth) var(--nav-glass-rim-shade),transparent);
+      --edge-glint:var(--nav-glass-specular,transparent);
+      background:
+        radial-gradient(ellipse 58px 28px at var(--glass-pointer-x,50%) var(--glass-pointer-y,0%),
+          var(--glass-pointer-light,transparent),transparent),
+        radial-gradient(ellipse 36px 26px at 13px 9px,var(--edge-glint) 22%,transparent),
+        radial-gradient(ellipse 44px 26px at calc(100% - 16px) calc(100% - 10px),var(--edge-glint) 18%,transparent),
+        linear-gradient(152deg,var(--edge-light) 5%,transparent 29% 71%,var(--edge-light) 97%),
+        linear-gradient(172deg,var(--edge-light),var(--edge-shade) 42%,transparent 65%,var(--edge-light));
+      mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+      mask-composite:exclude;
+    }
+    .local-nav::before {
+      background:
+        radial-gradient(ellipse 68px 90px at var(--glass-pointer-x,0%) var(--glass-pointer-y,0%),var(--glass-pointer-light,transparent),transparent),
+        linear-gradient(145deg,var(--edge-light),transparent 24%,var(--edge-shade) 60%,var(--edge-light) 99%);
+    }
+  }
+  @media (prefers-contrast:more) {
+    :where(.local-header,.local-nav,.local-tabs,.welcome-footer) { --glass-fill:92%; }
+  }
+  @media (prefers-reduced-transparency:reduce), (forced-colors:active) {
+    :where(.local-header,.local-nav,.local-tabs,.welcome-footer) {
+      background-color:var(--surface);
+      box-shadow:0 0 0 1px var(--line),var(--nav-glass-shadow);
+      -webkit-backdrop-filter:none;
+      backdrop-filter:none;
+    }
+    :where(.local-header,.local-nav,.local-tabs,.welcome-footer)::before,
+    :where(.local-header,.local-nav,.local-tabs,.welcome-footer)::after { display:none; }
+  }
+}
+@media (forced-colors:active) {
+  :where(.local-header,.local-nav,.local-tabs,.welcome-footer) { outline:1px solid CanvasText; }
+  :is(.local-nav,.local-tabs) a.active { text-decoration:underline; }
+  .local-header .local-menu[aria-expanded="true"]:not(:focus-visible),
+  html[data-study-fullscreen] .local-header .study-fullscreen-toggle:not(:focus-visible) {
+    outline:1px solid Highlight;
+    outline-offset:-3px;
+  }
+}
+
+/* The temporary capsule sits under the labels. Its resting counterpart is
+   painted on the real link, including when scripts or animation are off. */
+.local-nav-content { position:relative; }
+.local-tabs { touch-action:pan-y pinch-zoom; }
+.local-tabs a.active,.local-nav a.active { transition-property:color,transform; }
+.local-tabs a { -webkit-user-select:none; user-select:none; }
+.navigation-capsule {
+  position:absolute;
+  border-radius:13px;
+  pointer-events:none;
+  background:var(--nav-control-selected);
+}
+.local-tabs .navigation-capsule { border-radius:999px; }
+:is(.local-nav-content,.local-tabs):has(> .navigation-capsule) a.navigation-control {
+  position:relative;
+  z-index:1;
+  background:transparent;
+  box-shadow:none;
+  transition:none;
+}
+@media not (prefers-reduced-transparency:reduce) {
+  .navigation-capsule::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    background:radial-gradient(ellipse 34% 50% at var(--glint,50% 0%),var(--pill-glint),transparent);
+  }
+  :is(.local-tabs,.local-nav) a.active,.navigation-capsule {
+    background:linear-gradient(150deg,color-mix(in srgb,var(--pill-glint) 60%,transparent),transparent 40%),
+      radial-gradient(ellipse 70% 100% at 45% 115%,color-mix(in srgb,var(--accent) 15%,transparent),transparent),
+      radial-gradient(ellipse 60% 26% at 68% 100%,var(--nav-control-sheen),transparent),
+      var(--pill-tint);
+    box-shadow:inset 0 1px 1px var(--pill-glint),
+      inset 0 -1px 1px color-mix(in srgb,var(--accent) 26%,transparent),
+      inset 0 0 0 1px var(--nav-control-sheen),0 2px 5px #102b511c;
+  }
+}
+
+@media (forced-colors:active) {
+  :is(.local-tabs,.local-nav) a.active { background:Highlight; color:HighlightText; }
+}
+
+.glass-setting label,#glass-scale { display:flex; justify-content:space-between; gap:8px; }
+.glass-setting output { color:var(--accent); font-variant-numeric:tabular-nums; }
+#display-glass { width:100%; height:24px; margin:0; accent-color:var(--accent); cursor:pointer; }
+#glass-scale { font-size:12px; color:var(--muted); }
+@media (prefers-reduced-transparency:reduce), (forced-colors:active), (prefers-contrast:more) {
+  .display-settings .glass-setting { display:none; }
+}
+
+/* GPU light sits behind the controls and the CSS rim. */
+.glass-optics {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border-radius:inherit;
+  pointer-events:none;
+  z-index:-1;
+  opacity:clamp(0%,calc(125% - var(--glass-fill)),100%);
+}
+/* Engines without SVG backdrop sampling need extra contrast behind tab
+   captions. Keep the upper and lower edges open to reflected light. */
+html:not([data-glass-refraction]) .local-tabs[data-over-content] {
+  --shield:color-mix(in srgb,var(--surface) 76%,transparent);
+  --caption-shield:linear-gradient(transparent,var(--shield) 24% 78%,transparent);
+}
+html:not([data-glass-refraction]) .local-tabs[data-over-content] a:not(.active) span {
+  text-shadow:0 0 2px var(--surface),0 0 4px var(--surface),0 1px 2px var(--surface);
+}
+@media (prefers-reduced-transparency:reduce), (forced-colors:active), (prefers-contrast:more) {
+  .glass-optics { display:none; }
+}

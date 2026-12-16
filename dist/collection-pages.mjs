@@ -89,7 +89,7 @@ export function createCollectionPages({ getBank, getState, getFilters, route, su
       : isWrong ? `<p class="review-page-summary">${summary}</p>${reviewChapterCards(chapters, page)}${pagination}`
       : `<section class="card"><div class="collection-item">${summary}</div>${page.items.map((q, i) => collectionRow(q, page.offset + i, mode)).join("")}${pagination}</section>`;
     const subtitle = isWrong ? '错题按大章分组，每页最多 30 题，可从当前页开始复习。' : '按复习优先级排列，每页 30 题，可从当前页开始练习。';
-    return `${head(isWrong ? '回头看，是为了走得更远。' : '好题，值得再见。', subtitle, questions.length ? button(isWrong ? '开始复习' : '练习收藏题', 'start-collection', `data-mode="${mode}"`, 'btn primary') : '')}
+    return `${head(isWrong ? '错题本' : '我的收藏', subtitle, questions.length ? button(isWrong ? '开始复习' : '练习收藏题', 'start-collection', `data-mode="${mode}"`, 'btn primary') : '')}
       ${filtersHTML(filters)}
       <section class="card collection-filter-extra">
         <div class="field"><label for="collection-reason">错因</label><select id="collection-reason" data-filter="reason"><option value="">全部错因</option>${mistakeReasons.map(([id, label]) => `<option value="${id}" ${filters.reason === id ? 'selected' : ''}>${label}</option>`).join('')}</select></div>

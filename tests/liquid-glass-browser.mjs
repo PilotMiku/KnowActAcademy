@@ -63,7 +63,9 @@ async function assertNavigationGlass(surface, refracts) {
   assert.equal(border, '0px');
   assert.notEqual(shadow, 'none');
   const open = await surface.evaluate(el => el.classList.contains('open'));
-  assert.ok(lens.startsWith(open ? 'blur(4px) saturate(' : 'blur(2.75px) saturate('), lens);
+  const coversContent = await surface.evaluate(el => el.hasAttribute('data-over-content'));
+  const blur = open ? 10 : coversContent ? 7 : 2.25;
+  assert.ok(lens.startsWith('blur(' + blur + 'px) saturate('), lens);
   assert.equal(lens.includes('#glass-lens-'), refracts);
 }
 async function assertCurvedRefraction(page, toolbar) {
@@ -71,7 +73,7 @@ async function assertCurvedRefraction(page, toolbar) {
   const clip = { x, y, width, height };
   const pattern = await page.addStyleTag({ content:
     `/* Compare the sampled pixels before the rim and tint alter their brightness. */
-    .local-header::before,.local-header::after { visibility:hidden; }
+    .local-header::before,.local-header::after,.local-header .glass-optics { visibility:hidden; }
     body { background:
       linear-gradient(90deg,#222 calc(100% - ${x + 8}px),#eee 0) right top / 20% 100% no-repeat,
       linear-gradient(#222 ${y + 7}px,#eee 0) !important; }`,
@@ -154,13 +156,54 @@ for (const [engine, options] of engines) {
       await assertNavigationGlass(toolbar, engine === chromium);
       await assertControlFill(selected);
       await page.evaluate(() => scrollTo({ top:280, behavior:'instant' }));
-      await page.waitForFunction(() => scrollY >= 280);
+      await page.waitForFunction(() => scrollY >= 280 && document.querySelector('.local-header[data-over-content]'));
       await assertNavigationGlass(toolbar, engine === chromium);
       await assertTransparent(search);
       assert.deepEqual(await toolbar.boundingBox(), bounds);
       await page.evaluate(() => scrollTo({ top:0, behavior:'instant' }));
+      await page.waitForFunction(() => !document.querySelector('.local-header[data-over-content]'));
     }
 
+    await page.evaluate(() => {
+      window.capsuleStates = [];
+      new MutationObserver(() => {
+        const pill = document.querySelector('.local-nav .navigation-capsule');
+        if (!pill) return;
+        window.capsuleStates.push({
+          animated: pill.getAnimations().length > 0,
+          active: getComputedStyle(document.querySelector('.local-nav a.active')).backgroundColor,
+          pointer: getComputedStyle(pill).pointerEvents,
+        });
+      }).observe(document.body, { childList:true, subtree:true });
+    });
+    await sidebar.locator('a[href="#/calendar"]').click();
+    await page.locator('#revision-plan-form').waitFor();
+    await page.waitForFunction(() => window.capsuleStates.length > 0);
+    assert.deepEqual(await page.evaluate(() => window.capsuleStates[0]),
+      { animated:true, active:'rgba(0, 0, 0, 0)', pointer:'none' });
+    await sidebar.locator('.navigation-capsule').waitFor({state:'detached'});
+    await assertControlFill(sidebar.locator('a.active'));
+    await page.goto(baseURL + '/#/');
+    await page.locator('.dashboard-heading').waitFor();
+    await toolbar.locator('[data-action="display-settings"]').click();
+    const tint = page.locator('#display-glass');
+    assert.equal(await tint.inputValue(), '20');
+    const coat = () => toolbar.evaluate(el => getComputedStyle(el, '::after').backgroundColor);
+    const light = await coat();
+    await tint.press('End');
+    assert.equal(await page.locator('#glass-value').textContent(), '100%');
+    assert.notEqual(await coat(), light);
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(async () => (await (await import('./storage.mjs')).readSavedState()).studySettings.glassTint === 100);
+    await page.reload();
+    await page.locator('.dashboard-heading').waitFor();
+    await toolbar.locator('[data-action="display-settings"]').click();
+    assert.equal(await tint.inputValue(), '100');
+    await tint.press('Home');
+    assert.equal(await page.locator('#glass-value').textContent(), '0%');
+    assert.notEqual(await coat(), light);
+    await page.keyboard.press('Escape');
+    await page.locator('#dialog').waitFor({state:'hidden'});
     const press = await search.boundingBox();
     await page.mouse.move(press.x + press.width / 2, press.y + press.height / 2);
     await toolbar.locator('xpath=self::*[@data-glass-hover]').waitFor();
@@ -205,6 +248,7 @@ for (const [engine, options] of engines) {
     assert.ok(height >= 44 && y > tabBar.y && y + height < tabBar.y + tabBar.height);
     await tabs.getByRole('link', { name:'我的' }).click();
     await page.getByRole('heading', { name:'我的', exact:true }).waitFor();
+    assert.equal(await tabs.locator('.navigation-capsule').count(), 0);
     assert.equal(await page.locator('.account-group a[href="#/data"]').isVisible(), true);
     await tabs.getByRole('link', { name:'练习', exact:true }).click();
     await page.locator('.practice-start').waitFor();
@@ -271,6 +315,42 @@ for (const [engine, options] of engines) {
       await touchPage.locator('.welcome-footer a[data-glass-press]').waitFor({state:'detached'});
       await session.send('Input.dispatchTouchEvent', { type:'touchCancel', touchPoints:[] });
       assert.ok(touchPage.url().endsWith('#/welcome'));
+      await touchPage.goto(baseURL + '/#/');
+      const tabs = touchPage.locator('.local-tabs');
+      const start = await tabs.locator('a').first().boundingBox();
+      const end = await tabs.locator('a').last().boundingBox();
+      const y = start.y + start.height/2;
+      const send = (type, x, top=y) => session.send('Input.dispatchTouchEvent', {
+        type, touchPoints: x === undefined ? [] : [{ x, y:top }],
+      });
+      const drag = async () => {
+        await send('touchStart', start.x+start.width/2);
+        await send('touchMove', end.x + end.width/2);
+        await tabs.locator('.navigation-capsule').waitFor();
+      };
+      await drag();
+      await send('touchCancel');
+      await tabs.locator('.navigation-capsule').waitFor({state:'detached'});
+      await drag();
+      await send('touchMove',end.x,y-70);
+      await send('touchEnd');
+      assert.ok(touchPage.url().endsWith('#/'));
+      await drag();
+      await send('touchEnd');
+      await touchPage.waitForURL('**/#/account');
+      await touchPage.locator('.account-groups').waitFor();
+      assert.equal(await tabs.locator('.navigation-capsule').count(),0);
+      await tabs.locator('a').first().tap();
+      await touchPage.waitForURL('**/#/');
+      await touchPage.locator('.dashboard-heading').waitFor();
+      await session.send('Emulation.setEmulatedMedia', {
+        features:[{name:'prefers-reduced-transparency', value:'reduce'}],
+      });
+      await touchPage.waitForFunction(() => getComputedStyle(document.querySelector('.local-tabs')).backdropFilter === 'none');
+      await tabs.locator('.navigation-capsule').waitFor({state:'detached'});
+      await touchPage.locator('.glass-optics').first().waitFor({state:'detached'});
+      await assertControlFill(tabs.locator('a.active'));
+      assert.notEqual(await tabs.evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)');
       await touchPage.close();
     }
     await shortcuts.getByRole('link', { name:'知识复习' }).click();

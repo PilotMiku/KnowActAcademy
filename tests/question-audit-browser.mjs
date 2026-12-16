@@ -40,7 +40,34 @@ try{
  await page.screenshot({path:'artifacts/question-audit-mobile.png',fullPage:true,animations:'disabled'});
  await page.goto(baseURL+'/#/quality?issue=answer');await page.locator('#quality-issue').waitFor();
  assert.equal((await page.locator('.big-stat b').allTextContents())[0],'45');
+ assert.equal(await page.locator('#quality-evidence').inputValue(),'all');
+ assert.equal(await page.locator('.evidence-chip').count(),6);
+ assert.match(await page.locator('.quality-evidence').innerText(),/独立复算/);
+ await page.goto(baseURL+'/#/quality');await page.locator('#quality-evidence').waitFor();
+ await page.locator('#quality-evidence').selectOption('independently-reviewed-derivation');
+ await page.waitForURL(url=>url.hash.includes('evidence=independently-reviewed-derivation'));
+ assert.match(await page.locator('.question-pagination').innerText(),/共 146 题/);
+ assert.match(await page.locator('.collection-meta').first().innerText(),/独立复算/);
+ await page.locator('#quality-evidence').selectOption('not-independently-recomputed');
+ await page.waitForURL(url=>url.hash.includes('evidence=not-independently-recomputed'));
+ assert.match(await page.locator('.question-pagination').innerText(),/共 8177 题/);
+ await page.setViewportSize({width:320,height:568});
+ await page.goto(baseURL+'/#/quality');await page.locator('.quality-evidence').waitFor();
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ const calibrationStars=await page.evaluate(async()=>{
+  const storage=await import('./storage.mjs'),{estimatedDifficulty}=await import('./question-difficulty.mjs');
+  const {bank,state}=await storage.readSavedData(),picks=new Map();
+  for(const q of bank.questions){const estimate=estimatedDifficulty(q);if(estimate&&!picks.has(estimate.stars))picks.set(estimate.stars,q.id)}
+  const now=Date.now();
+  state.attempts=[...picks].map(([stars,questionId],index)=>({id:'calibration-'+index,questionId,subjectId:'',chapterId:'',answer:'',correct:stars<=3,at:now+index,durationMs:stars*1000,mode:'practice',examId:null,manual:false}));
+  await storage.saveStorage(bank,state);
+  return [...picks.keys()].sort();
+ });
+ await page.goto(baseURL+'/#/quality');await page.locator('.quality-calibration').waitFor();
+ assert.deepEqual(calibrationStars,[1,2,3,4,5]);
+ assert.equal(await page.locator('.calibration-row').count(),5);
+ assert.match(await page.locator('.quality-calibration').innerText(),/不改变练习排序/);
  assert.deepEqual(errors,[]);
- await writeFile('artifacts/question-audit-browser-report.json',JSON.stringify({rendered:ids.length,eligible:eligible.length,excluded:ids.length-eligible.length,pageErrors:errors},null,2));
+ await writeFile('artifacts/question-audit-browser-report.json',JSON.stringify({rendered:ids.length,eligible:eligible.length,excluded:ids.length-eligible.length,evidenceFilter:true,localCalibration:true,pageErrors:errors},null,2));
  console.log(`All ${ids.length} editorial reviews render; ${eligible.length} eligible and ${ids.length-eligible.length} excluded answers verified.`);
 }finally{await browser.close();}

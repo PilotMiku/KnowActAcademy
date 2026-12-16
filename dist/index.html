@@ -32,11 +32,10 @@
     <link rel="stylesheet" href="./components.css" />
     <link rel="stylesheet" href="./welcome.css" />
     <link rel="stylesheet" href="./learning-experience.css" />
+    <link rel="stylesheet" href="./navigation-glass.css" />
     <link rel="stylesheet" href="./improvements.css" />
     <link rel="stylesheet" href="./revision-learning.css" />
     <link rel="stylesheet" href="./cet.css" />
-    <script defer src="./vendor/katex/katex.min.js"></script>
-    <script defer src="./vendor/katex/auto-render.min.js"></script>
     <script type="module" src="./app.mjs"></script>
   </head>
   <body>
@@ -45,8 +44,9 @@
         <filter id="glass-lens-template" filterUnits="userSpaceOnUse"
           color-interpolation-filters="sRGB">
           <feImage x="0" y="0" preserveAspectRatio="none" result="lens-field" />
-          <feDisplacementMap in="SourceGraphic" in2="lens-field" scale="44"
+          <feDisplacementMap in="SourceGraphic" in2="lens-field" scale="60"
             xChannelSelector="R" yChannelSelector="G" />
+          <feGaussianBlur stdDeviation="1.5" />
         </filter>
         <filter id="glass-edge-refraction" x="-8%" y="-12%" width="116%" height="124%"
           color-interpolation-filters="sRGB">

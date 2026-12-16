@@ -89,3 +89,70 @@ test('knowledge aids distinguish concept annotations from broad chapter associat
   assert.deepEqual(questionLearningCards(bank.questions[8], bank, state), []);
   assert.equal(JSON.stringify(bank), original);
 });
+
+test('seven-day plan prioritizes current repeat errors over overdue passes and defers today’s misses', () => {
+  const { bank, state } = fixture(), now = at('2026-03-08');
+  Object.assign(state.revisionPlan, { examDate:'2026-03-15', skippedDates:['2026-03-09'] });
+  const answer = (i, date, correct) => recordAttempt(state,bank.questions[i],correct ? 'A' : 'B',correct,
+    {at:at(date), durationMs:420000});
+  answer(0,'2026-02-12',true);
+  answer(1,'2026-03-07',false);
+  answer(3,'2026-03-07',false);
+  answer(3,'2026-03-05',false);
+  answer(8,'2026-03-04',false);
+  answer(8,'2026-03-05',false);
+  answer(4,'2026-03-25',false);
+  let plan = revisionSchedule(bank,state,now);
+  assert.equal(plan.days.length,7);
+  assert.deepEqual(plan.days.map(d=>d.questionIds[0]).slice(0,4),['q3',undefined,'q1','q0']);
+  assert.deepEqual(plan.repeated.map(r=>r.id),['q3']);
+  assert.ok(plan.days.every(d=>d.minutes<=d.budget));
+  answer(3,'2026-03-08',false);
+  plan = revisionSchedule(bank,state,now);
+  assert.equal(plan.days[0].questionIds.length,0);
+  assert.deepEqual(plan.days[2].questionIds,['q3']);
+  answer(3,'2026-03-08',true);
+  assert.equal(revisionSchedule(bank,state,now).repeated.length,0);
+});
+
+test('mastery requires enough different questions, cross-day confirmation and no open weakness', () => {
+  const { bank, state } = fixture(), now = at('2026-03-08');
+  for (const q of bank.questions.slice(0,2)) {
+    state.questionAnnotations[q.id] = { concepts:['极限'] };
+    for (let i=0;i<2;i++) recordAttempt(state,q,'A',true,{at:at('2026-03-06')+i});
+  }
+  const mastered = () => revisionSchedule(bank,state,now).mastered.map(s=>s.name);
+  assert.deepEqual(mastered(),[]);
+  for (const q of bank.questions.slice(0,2)) recordAttempt(state,q,'A',true,{at:at('2026-03-07')});
+  assert.deepEqual(mastered(),['极限']);
+  recordAttempt(state,bank.questions[1],'A',true,{at:now, uncertain:true});
+  assert.deepEqual(mastered(),[]);
+});
+
+test('new practice rotates across sections, starting in the weak section', () => {
+  const { bank, state } = fixture(), now = at('2026-03-08');
+  bank.subjects[0].chapters.push({id:'extra',name:'另一节',parentId:'chapter-1'});
+  for (const q of bank.questions.slice(4,8)) q.chapterId='extra';
+  recordAttempt(state,bank.questions[7],'B',false,{at:at('2026-03-07')});
+  const plan = revisionSchedule(bank,state,now);
+  assert.deepEqual(plan.days[0].questionIds,['q7','q4','q0','q5','q1']);
+  assert.equal(plan.sections[0].id,'extra');
+});
+
+test('final week rotates concentrated new practice and respects very short weekend budgets', () => {
+  const { bank, state } = fixture(), now = at('2026-03-08');
+  for (let i=0;i<4;i++) {
+    const id = 'section'+i;
+    bank.subjects[0].chapters.push({id,name:id,parentId:'chapter-1'});
+    for (const q of bank.questions.slice(i*2,i*2+2)) q.chapterId = id;
+  }
+  const plan = revisionSchedule(bank,state,now);
+  assert.deepEqual(plan.days[0].newIds,['q0','q2','q4','q1','q3']);
+  assert.equal(plan.days[1].newIds[0],'q6');
+  assert.equal(new Set(plan.days.flatMap(d=>d.newIds)).size,8);
+  state.revisionPlan.weekendMinutes=1;
+  const short = revisionSchedule(bank,state,now);
+  assert.equal(short.days[0].minutes,0);
+  assert.equal(short.days[0].budget,1);
+  assert.equal(short.days[1].newIds.length,5);
+});

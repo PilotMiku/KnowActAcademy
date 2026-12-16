@@ -1,10 +1,12 @@
 # 题库逐题扫描报告
 
-审计记录更新于 2026-11-21。题库版本 `pdf-8b725f83ff6497f2`。
+审计记录更新于 2026-11-21。题库版本 `pdf-210ba6a0e9f763a0`。
 
 已扫描全部 **8,425 道题**，逐题结果保存在 `data/question-audit.json`。
 
 **全量扫描不等于全部数学答案已经独立证明正确。** 历史参考字母匹配、公式可渲染、未触发规则，均不能作为数学正确性的证明。尚未独立复算的题目在逐题记录中明确标为 `not-independently-recomputed`。
+
+> 本轮符号筛查快照版本滞后，已跳过符号结果匹配；相关题目保留 `not-independently-recomputed`。站点证据索引由 `scripts/question_evidence.py` 按当前题库、编辑核对与补充解析独立生成，统计口径以 8,177 题未独立复算为准。
 
 | 检查 / 处理 | 数量 |
 | --- | ---: |
@@ -62,14 +64,13 @@
 | 证据状态 | 题量 |
 | --- | ---: |
 | `independently-reviewed-derivation` | 146 |
-| `not-independently-recomputed` | 8130 |
+| `not-independently-recomputed` | 8177 |
 | `confirmed-source-defect` | 30 |
 | `previous-authored-derivation` | 57 |
-| `symbolic-result-matches-draft` | 47 |
 | `prior-review-only` | 15 |
 
 其中 `symbolic-result-matches-draft` 只表示受限符号计算与文字候选一致，仍可能需要核对原图。`previous-authored-derivation` 指此前保存的补充推导，和本轮重新求解分开统计。
 
-重新执行：`python3 scripts/audit_questions.py`。符号筛查需本地 SymPy 和 ANTLR4 环境，运行 `experiments/pdf-documents/audit_math.py`；来源文字比对使用本机保留的原图分割与转写证据。普通静态构建只校验已发布的编辑记录，无需 OCR 环境。
+重新执行：`python3 scripts/audit_questions.py`。符号筛查需本地 SymPy 和 ANTLR4 环境，运行 `experiments/pdf-documents/audit_math.py`；若筛查快照尚未更新到当前题库版本，可先使用 `python3 scripts/audit_questions.py --skip-stale-symbolic` 生成不含符号匹配的审计快照。来源文字比对使用本机保留的原图分割与转写证据。普通静态构建只校验已发布的编辑记录，无需 OCR 环境。
 
 人工核对与更正依据保存在 `data/question-reviews.json`。`scripts/question_reviews.py` 将更正写入正式题库，网站构建检查两者一致；Markdown 导出和 OCR 重建也使用同一份编辑记录。

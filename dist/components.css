@@ -1,7 +1,5 @@
 /* Shared component primitives. Tokens come from theme.css. */
-.ui-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg,20px);box-shadow:var(--shadow);padding:1rem 1.25rem}
-.ui-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:36px;padding:.5rem .9rem;border:1px solid var(--line);border-radius:var(--radius-sm,8px);background:var(--surface);color:var(--ink);font-size:var(--fs-sm,13px);cursor:pointer}
-.ui-btn:hover{border-color:var(--accent);color:var(--accent)}
+.ui-card{padding:1rem 1.25rem}
 .ui-btn.primary{border-color:var(--primary-fill);background:var(--primary-fill);color:#fff}
 .ui-btn.small{min-height:30px;padding:.3rem .6rem;font-size:var(--fs-xs,12px)}
 .ui-chip{display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .55rem;border-radius:99px;background:var(--side);color:var(--muted);font-size:var(--fs-xs,12px)}
@@ -31,7 +29,14 @@
 
 /* Shared primitives: legacy .btn/.card adopt the same token-based base.
    Variant rules such as .btn.primary keep their higher specificity. */
-:is(.btn,.ui-btn){display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:var(--radius-sm,8px);background:var(--surface);color:var(--ink);min-height:38px;padding:9px 16px;font-size:var(--fs-sm,13px);font-weight:500;transition:transform .15s,border-color .15s,background .15s}
+:is(.btn,.ui-btn){display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:var(--radius-sm,8px);background:var(--surface);color:var(--ink);min-height:40px;padding:9px 16px;cursor:pointer;font-size:var(--fs-sm,13px);font-weight:500;transition:transform .15s,border-color .15s,background .15s}
 :is(.btn,.ui-btn):hover:not(:disabled){border-color:var(--accent);transform:translateY(-1px)}
 :is(.card,.ui-card){border:1px solid var(--line);border-radius:var(--radius-lg,20px);background:var(--surface);box-shadow:var(--shadow)}
 :is(.card,.ui-card):focus-within{border-color:var(--accent)}
+
+:is(.btn,.ui-btn):not(.primary,.soft):hover:not(:disabled){background:var(--side)}
+:is(.btn,.ui-btn,.text-btn,.focus-preview):focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:600px){
+  .page-head{gap:var(--space-3);margin-bottom:var(--space-4);flex-wrap:wrap}
+  .page-head .btn{min-height:44px}
+}

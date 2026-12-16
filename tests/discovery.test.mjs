@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { filterQuestions, normalizeBank } from '../dist/core.mjs';
-import { questionExcerpt, highlightedText, paginationHTML } from '../dist/question-discovery.mjs';
+import { questionExcerpt, highlightedText, paginationHTML, questionPage } from '../dist/question-discovery.mjs';
 
 test('preview preserves a complete formula and removes repeated source metadata', () => {
   const formula = '\\(\\frac{x^2+1}{x-1}\\)';
@@ -28,5 +28,18 @@ test('bundled question search resolves compact source numbers, IDs and course te
   for (const [alias, name] of [['函数最值', '函数的最值'], ['变上限积分', '积分上限'], ['罗尔定理', 'Roll定理']]) {
     assert.ok(ids(alias).length > 0, alias);
     assert.deepEqual(ids(alias), ids(name), alias);
+  }
+});
+
+test('practice and quality lists share compact pages and preserve filters', () => {
+  const questions = Array.from({length:25}, (_,i)=>i);
+  for (const route of ['practice','quality']) {
+    const query = new URLSearchParams('issue=open&page=2');
+    const second = questionPage(questions, query, route);
+    assert.equal(second.offset,12);
+    assert.deepEqual(second.rows,questions.slice(12,24));
+    assert.ok(second.pagination.includes('#/'+route+'?issue=open&page=3'));
+    query.set('page','999');
+    assert.deepEqual(questionPage(questions,query,route).rows,[24]);
   }
 });

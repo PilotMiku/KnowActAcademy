@@ -1,4 +1,5 @@
 """Build a lightweight question catalog and immutable section content chunks."""
+import gzip
 import hashlib
 import json
 import re
@@ -53,4 +54,5 @@ def pack_questions(bank, destination, target_bytes=128 * 1024):
     digest = hashlib.sha256(payload).hexdigest()
     path = 'data/question-catalog-' + digest[:16] + '.json'
     (destination / path).write_bytes(payload)
-    return {'path': path, 'sha256': digest, 'bytes': len(payload), 'chunks': count}
+    (destination / (path + '.gz')).write_bytes(gzip.compress(payload, compresslevel=6, mtime=0))
+    return {'gzip': True, 'path': path, 'sha256': digest, 'bytes': len(payload), 'chunks': count}
