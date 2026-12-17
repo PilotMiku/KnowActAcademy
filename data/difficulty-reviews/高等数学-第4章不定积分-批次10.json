@@ -1,0 +1,2083 @@
+{
+  "subject": "高等数学",
+  "chapter": "第4章 不定积分",
+  "reviewer": "agent-01",
+  "batch": "batch-10",
+  "scope": "4.4.2 第二类换元积分法、4.4.3 分部积分法、4.5.1 含无穷积分限的反常积分、4.5.2 无界函数的反常积分（s-7f5535efc30a/s-a6e01a165c34/s-6cccc78ecc73/s-db036868f61c，共148题）",
+  "ratings": [
+    {
+      "id": "s-7f5535efc30a-q0001",
+      "stars": 3,
+      "reason": "令根号3x加1为t作根式代换，化为t的多项式积分，再换上下限求值。",
+      "concepts": [
+        "根式代换",
+        "定积分换元",
+        "多项式积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f5535efc30a-q0002",
+      "stars": 2,
+      "reason": "被积函数为半圆方程，可由几何意义用圆面积求积分，也可用正弦代换计算。",
+      "concepts": [
+        "几何意义",
+        "三角代换",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f5535efc30a-q0003",
+      "stars": 3,
+      "reason": "在零到一区间内比较三个被积函数的大小，注意把根式化为乘积形式再比较。",
+      "concepts": [
+        "定积分比较",
+        "不等式",
+        "三角函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f5535efc30a-q0004",
+      "stars": 3,
+      "reason": "设变限积分函数，用零点定理与导数恒正证明方程在区间内恰有一个实根。",
+      "concepts": [
+        "变限积分求导",
+        "零点定理",
+        "单调性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f5535efc30a-q0005",
+      "stars": 2,
+      "reason": "被积函数为假分式，先做多项式除法或配凑降次，再逐项积分。",
+      "concepts": [
+        "假分式",
+        "多项式除法",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f5535efc30a-q0006",
+      "stars": 3,
+      "reason": "令根号1减x为t作代换，化为t的幂函数积分后代入上下限。",
+      "concepts": [
+        "根式代换",
+        "幂函数积分",
+        "定积分换元"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f5535efc30a-q0007",
+      "stars": 3,
+      "reason": "被积式含根号a平方减x平方，用正弦代换后化为sin与cos的高次积分。",
+      "concepts": [
+        "三角代换",
+        "三角积分",
+        "定积分换元"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f5535efc30a-q0008",
+      "stars": 3,
+      "reason": "分母根号内配方成圆的形式，用正弦代换或直接化为反正弦型积分。",
+      "concepts": [
+        "配方",
+        "三角代换",
+        "定积分换元"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f5535efc30a-q0009",
+      "stars": 2,
+      "reason": "令根号1减x平方为t或作正弦代换，化为幂函数积分后求值。",
+      "concepts": [
+        "三角代换",
+        "根式代换",
+        "幂函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f5535efc30a-q0010",
+      "stars": 3,
+      "reason": "被积函数含x的二分之三次与二次根式，令x的六次根为u化为有理式积分。",
+      "concepts": [
+        "根式代换",
+        "有理式积分",
+        "定积分换元"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f5535efc30a-q0011",
+      "stars": 4,
+      "reason": "把分母化为根号二乘cos的差角形式，再作正切代换化为有理式积分。",
+      "concepts": [
+        "三角恒等变形",
+        "三角代换",
+        "有理式积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f5535efc30a-q0012",
+      "stars": 3,
+      "reason": "由函数方程作伸缩代换，把零到二区间积分化为零到一区间积分的倍数，比较系数定出常数。",
+      "concepts": [
+        "定积分换元",
+        "函数方程",
+        "伸缩变换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "解析含未定义LaTeX命令导致乱码"
+      ]
+    },
+    {
+      "id": "s-7f5535efc30a-q0013",
+      "stars": 3,
+      "reason": "把已知积分与所求积分都凑成f(u)du形式，利用u在两端的值相同使全微分为零。",
+      "concepts": [
+        "凑微分",
+        "定积分性质",
+        "换元"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f5535efc30a-q0014",
+      "stars": 3,
+      "reason": "令根号2x减1为t作根式代换，化为含t平方加常数的有理式积分，结果含反正切。",
+      "concepts": [
+        "根式代换",
+        "有理式积分",
+        "反正切"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f5535efc30a-q0015",
+      "stars": 2,
+      "reason": "令根号2x减1为t作代换，化为t的幂函数积分后代入上下限。",
+      "concepts": [
+        "根式代换",
+        "幂函数积分",
+        "定积分换元"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f5535efc30a-q0016",
+      "stars": 3,
+      "reason": "被积式含根号1减x平方与x，作正弦代换后化为正割型或凑微分型积分。",
+      "concepts": [
+        "三角代换",
+        "凑微分",
+        "定积分换元"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "解析含未定义LaTeX命令导致乱码"
+      ]
+    },
+    {
+      "id": "s-7f5535efc30a-q0017",
+      "stars": 4,
+      "reason": "被积式含x与f(x−t)，令u=x−t换元后化为变上限积分等式，两边求导得f的积分值。",
+      "concepts": [
+        "变量代换",
+        "变限积分求导",
+        "函数方程"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f5535efc30a-q0018",
+      "stars": 2,
+      "reason": "被积函数为假分式，先做多项式除法降次，再逐项积分并代入上下限。",
+      "concepts": [
+        "假分式",
+        "多项式除法",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f5535efc30a-q0019",
+      "stars": 4,
+      "reason": "观察复合函数中内层函数的微分结构，把已知积分与所求积分组合成全微分积分归零。",
+      "concepts": [
+        "凑微分",
+        "定积分性质",
+        "换元"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f5535efc30a-q0020",
+      "stars": 4,
+      "reason": "令根号x加1加1为t作代换，化为分式与多项式的积分，再代入换元后的上下限计算。",
+      "concepts": [
+        "根式代换",
+        "有理式积分",
+        "定积分换元"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f5535efc30a-q0021",
+      "stars": 4,
+      "reason": "由内层函数的微分关系，把已知积分与所求积分联立，利用全微分为零解出待求积分。",
+      "concepts": [
+        "凑微分",
+        "定积分性质",
+        "换元"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f5535efc30a-q0022",
+      "stars": 3,
+      "reason": "令根号3x加1为t作代换，化为有理式积分，结果含对数并代入上下限。",
+      "concepts": [
+        "根式代换",
+        "有理式积分",
+        "对数运算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a6e01a165c34-q0001",
+      "stars": 3,
+      "reason": "被积函数为反三角函数平方，连续两次分部积分后化为根式积分并求值。",
+      "concepts": [
+        "分部积分",
+        "反三角函数",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a6e01a165c34-q0002",
+      "stars": 2,
+      "reason": "被积函数为反三角函数，用一次分部积分把反三角化为根式分式积分。",
+      "concepts": [
+        "分部积分",
+        "反三角函数",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a6e01a165c34-q0003",
+      "stars": 2,
+      "reason": "被积函数为幂函数乘指数函数，用一次分部积分后代入上下限。",
+      "concepts": [
+        "分部积分",
+        "指数函数",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a6e01a165c34-q0004",
+      "stars": 3,
+      "reason": "被积函数含绝对值，按sin x的零点分段去掉绝对值，再分别用分部积分计算。",
+      "concepts": [
+        "绝对值积分",
+        "分部积分",
+        "分段积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a6e01a165c34-q0005",
+      "stars": 4,
+      "reason": "利用被积函数的周期性与偶对称性把积分化为固定区间，再用分部积分判断符号为正。",
+      "concepts": [
+        "周期性",
+        "对称性",
+        "分部积分",
+        "定积分性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a6e01a165c34-q0006",
+      "stars": 1,
+      "reason": "曲线为sin x在零到π上，直接由定积分几何意义求曲边梯形面积。",
+      "concepts": [
+        "定积分几何意义",
+        "面积",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a6e01a165c34-q0007",
+      "stars": 2,
+      "reason": "由旋转体体积的柱壳公式写出积分，再用一次分部积分计算。",
+      "concepts": [
+        "旋转体体积",
+        "分部积分",
+        "柱壳法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a6e01a165c34-q0008",
+      "stars": 2,
+      "reason": "被积函数分母可因式分解，拆成部分分式后逐项积分求对数。",
+      "concepts": [
+        "部分分式",
+        "定积分计算",
+        "对数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a6e01a165c34-q0009",
+      "stars": 3,
+      "reason": "被积函数为反三角函数平方，连续两次分部积分后化为根式积分并代入上下限。",
+      "concepts": [
+        "分部积分",
+        "反三角函数",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a6e01a165c34-q0010",
+      "stars": 2,
+      "reason": "被积函数为反三角函数，一次分部积分后化为根式分式积分并代入上下限。",
+      "concepts": [
+        "分部积分",
+        "反三角函数",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a6e01a165c34-q0011",
+      "stars": 2,
+      "reason": "被积函数为幂函数乘指数函数，两次分部积分后代入上下限。",
+      "concepts": [
+        "分部积分",
+        "指数函数",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a6e01a165c34-q0012",
+      "stars": 2,
+      "reason": "被积函数为奇函数乘偶函数，利用对称区间积分性质化为半区间两倍，再分部积分。",
+      "concepts": [
+        "对称区间积分",
+        "奇偶性",
+        "分部积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a6e01a165c34-q0013",
+      "stars": 2,
+      "reason": "由原函数关系求出f及其二阶导，再用分部积分或直接计算积分。",
+      "concepts": [
+        "原函数",
+        "分部积分",
+        "指数函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a6e01a165c34-q0014",
+      "stars": 2,
+      "reason": "被积函数为幂函数乘余弦，用一次分部积分后代入上下限。",
+      "concepts": [
+        "分部积分",
+        "三角函数",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a6e01a165c34-q0015",
+      "stars": 3,
+      "reason": "被积函数含指数与分母平方，把分母平方看作导数导数关系，用分部积分消去分母。",
+      "concepts": [
+        "分部积分",
+        "指数函数",
+        "导数关系"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a6e01a165c34-q0016",
+      "stars": 3,
+      "reason": "根号内配方成完全平方，再按绝对值分段积分求值。",
+      "concepts": [
+        "配方",
+        "绝对值积分",
+        "分段积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a6e01a165c34-q0017",
+      "stars": 3,
+      "reason": "把积分凑成x乘f乘df形式后分部积分，利用端点函数值为零消去边界项。",
+      "concepts": [
+        "分部积分",
+        "凑微分",
+        "边界条件"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a6e01a165c34-q0018",
+      "stars": 2,
+      "reason": "被积函数为幂函数乘反正切，用一次分部积分后化为有理式积分。",
+      "concepts": [
+        "分部积分",
+        "反三角函数",
+        "有理式积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a6e01a165c34-q0019",
+      "stars": 3,
+      "reason": "令x平方为t作代换，把积分化为带根号的积分，再用分部积分判断其值为正。",
+      "concepts": [
+        "变量代换",
+        "分部积分",
+        "积分估值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a6e01a165c34-q0020",
+      "stars": 3,
+      "reason": "把积分拆成两项，其中含二阶导的项连续两次分部积分后与原积分相消，解出f在零点的值。",
+      "concepts": [
+        "分部积分",
+        "二阶导数",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a6e01a165c34-q0021",
+      "stars": 3,
+      "reason": "被积函数为幂函数乘反正弦，用分部积分化为根式分式积分，再用三角代换求值。",
+      "concepts": [
+        "分部积分",
+        "反三角函数",
+        "三角代换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a6e01a165c34-q0022",
+      "stars": 4,
+      "reason": "先对积分作分部积分估计其阶，再由夹逼与已知极限求数列极限。",
+      "concepts": [
+        "分部积分",
+        "数列极限",
+        "夹逼准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a6e01a165c34-q0023",
+      "stars": 4,
+      "reason": "被积函数为周期函数，用周期性化为固定区间积分，再分部积分并判断其值为正。",
+      "concepts": [
+        "周期性",
+        "分部积分",
+        "定积分性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a6e01a165c34-q0024",
+      "stars": 2,
+      "reason": "被积函数为幂函数乘反余弦，作反三角代换后化为幂函数乘三角函数的积分。",
+      "concepts": [
+        "变量代换",
+        "反三角函数",
+        "分部积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a6e01a165c34-q0025",
+      "stars": 2,
+      "reason": "被积函数为对数函数，用一次分部积分并代入上下限计算。",
+      "concepts": [
+        "分部积分",
+        "对数函数",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a6e01a165c34-q0026",
+      "stars": 2,
+      "reason": "被积函数为幂函数乘反正切，用一次分部积分后化为有理式积分。",
+      "concepts": [
+        "分部积分",
+        "反三角函数",
+        "有理式积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-a6e01a165c34-q0018 题干相同、选项顺序不同，属重复题"
+      ]
+    },
+    {
+      "id": "s-6cccc78ecc73-q0001",
+      "stars": 2,
+      "reason": "用比较判别法，将被积函数绝对值放大为x平方分之一，由已知p积分收敛得绝对收敛。",
+      "concepts": [
+        "反常积分",
+        "比较判别法",
+        "绝对收敛"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6cccc78ecc73-q0002",
+      "stars": 2,
+      "reason": "被积函数为幂函数乘指数，用一次分部积分并取上限的极限得p平方分之一。",
+      "concepts": [
+        "反常积分",
+        "分部积分",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6cccc78ecc73-q0003",
+      "stars": 3,
+      "reason": "分子分母同乘指数因子后配方，化为反正切型反常积分并取极限求值。",
+      "concepts": [
+        "反常积分",
+        "配方",
+        "反正切"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6cccc78ecc73-q0004",
+      "stars": 2,
+      "reason": "被积函数为1加x平方分之一，原函数为反正切，分两段取极限求值。",
+      "concepts": [
+        "反常积分",
+        "反正切",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6cccc78ecc73-q0005",
+      "stars": 3,
+      "reason": "用不等式把被积函数绝对值放大为平方和的一半，由两个已知收敛积分得绝对收敛。",
+      "concepts": [
+        "反常积分",
+        "比较判别法",
+        "不等式",
+        "绝对收敛"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6cccc78ecc73-q0006",
+      "stars": 3,
+      "reason": "用分部积分得到递推关系，反复递推归结到指数函数的积分，得阶乘结果。",
+      "concepts": [
+        "反常积分",
+        "分部积分",
+        "递推关系"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6cccc78ecc73-q0007",
+      "stars": 3,
+      "reason": "左边用重要极限化为指数，右边用分部积分求反常积分，两边相等解出常数。",
+      "concepts": [
+        "反常积分",
+        "重要极限",
+        "分部积分",
+        "方程"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6cccc78ecc73-q0008",
+      "stars": 1,
+      "reason": "被积函数为指数函数，直接取原函数并代入无穷上限求值。",
+      "concepts": [
+        "反常积分",
+        "指数函数",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6cccc78ecc73-q0009",
+      "stars": 2,
+      "reason": "利用标准正态积分公式，作线性代换后得积分为一。",
+      "concepts": [
+        "反常积分",
+        "正态分布",
+        "变量代换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6cccc78ecc73-q0010",
+      "stars": 3,
+      "reason": "用比较判别法，把被积函数绝对值放大为x平方分之一，得绝对收敛。",
+      "concepts": [
+        "反常积分",
+        "比较判别法",
+        "绝对收敛"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6cccc78ecc73-q0011",
+      "stars": 2,
+      "reason": "先求原函数，再由上限趋于负无穷的极限存在确定参数符号。",
+      "concepts": [
+        "反常积分",
+        "指数函数",
+        "收敛条件"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6cccc78ecc73-q0012",
+      "stars": 2,
+      "reason": "逐项判断：对数比x型发散、平方分母收敛、指数型收敛、配方反正切收敛。",
+      "concepts": [
+        "反常积分",
+        "比较判别法",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6cccc78ecc73-q0013",
+      "stars": 2,
+      "reason": "用分部积分或比较判别法，由对数增长慢于幂函数得q大于一时收敛。",
+      "concepts": [
+        "反常积分",
+        "比较判别法",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6cccc78ecc73-q0014",
+      "stars": 2,
+      "reason": "对积分作代换化为f的端点差，由上限的极限存在确定收敛条件。",
+      "concepts": [
+        "反常积分",
+        "变量代换",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6cccc78ecc73-q0015",
+      "stars": 2,
+      "reason": "作代换把积分化为对数幂的积分，分k等于一与不等两种情况讨论收敛条件。",
+      "concepts": [
+        "反常积分",
+        "变量代换",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6cccc78ecc73-q0016",
+      "stars": 2,
+      "reason": "比较各被积函数与x平方分之一的大小，由p积分收敛性判断哪项收敛。",
+      "concepts": [
+        "反常积分",
+        "比较判别法",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6cccc78ecc73-q0017",
+      "stars": 2,
+      "reason": "用比较判别法，把被积函数绝对值放大为x平方分之一，得绝对收敛。",
+      "concepts": [
+        "反常积分",
+        "比较判别法",
+        "绝对收敛"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6cccc78ecc73-q0018",
+      "stars": 3,
+      "reason": "逐项用比较判别法与极限形式判断敛散性，注意下限为零处也需考察。",
+      "concepts": [
+        "反常积分",
+        "比较判别法",
+        "极限形式",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6cccc78ecc73-q0019",
+      "stars": null,
+      "reason": "需要分别分析零点附近和无穷远处的收敛性。复算后发现选项缺少充要条件。",
+      "concepts": [
+        "反常积分",
+        "等价无穷小",
+        "比较判别法",
+        "收敛条件"
+      ],
+      "confidence": "low",
+      "status": "needs_review",
+      "issues": [
+        "当 α 非零时，充要条件为 1<λ<2，四个选项均不满足。当 α=0 时，被积函数恒为零。"
+      ]
+    },
+    {
+      "id": "s-6cccc78ecc73-q0020",
+      "stars": 3,
+      "reason": "逐项判断：根式分母用比较判别法收敛，其余各项或发散或需变形判断。",
+      "concepts": [
+        "反常积分",
+        "比较判别法",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-db036868f61c-q0001",
+      "stars": 2,
+      "reason": "逐项检查积分是否为瑕积分或无穷积分，指出在瑕点处发散的一项。",
+      "concepts": [
+        "瑕积分",
+        "敛散性",
+        "牛顿-莱布尼兹公式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-db036868f61c-q0002",
+      "stars": 2,
+      "reason": "分母因式分解后拆项，注意区间内含有瑕点，判断其发散。",
+      "concepts": [
+        "瑕积分",
+        "部分分式",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-db036868f61c-q0003",
+      "stars": 2,
+      "reason": "比较被积函数在无穷远处的阶，指出其不趋于零故积分发散。",
+      "concepts": [
+        "反常积分",
+        "比较判别法",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-db036868f61c-q0004",
+      "stars": 2,
+      "reason": "把被积函数放大为x分之一，由调和型积分发散得原积分发散。",
+      "concepts": [
+        "反常积分",
+        "比较判别法",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-db036868f61c-q0005",
+      "stars": 3,
+      "reason": "观察被积式恰为反正弦平方的导数，凑微分后直接得结果。",
+      "concepts": [
+        "凑微分",
+        "瑕积分",
+        "导数关系"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-db036868f61c-q0006",
+      "stars": 2,
+      "reason": "分母因式分解后拆项，注意区间内含有瑕点，判断其发散。",
+      "concepts": [
+        "瑕积分",
+        "部分分式",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-db036868f61c-q0007",
+      "stars": 3,
+      "reason": "先由函数方程求出f的表达式，再换元把积分化为含瑕点的积分并判断其发散。",
+      "concepts": [
+        "函数方程",
+        "变量代换",
+        "瑕积分",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-db036868f61c-q0008",
+      "stars": 1,
+      "reason": "识别有限端点处的瑕点，用幂函数反常积分的判别条件讨论参数。",
+      "concepts": [
+        "瑕积分",
+        "p积分",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-db036868f61c-q0009",
+      "stars": 1,
+      "reason": "由p积分在零到一区间的敛散结论，直接判断其敛散性与q有关。",
+      "concepts": [
+        "瑕积分",
+        "p积分",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-db036868f61c-q0010",
+      "stars": 2,
+      "reason": "被积函数为根号a平方减x平方分之一，原函数为反正弦，代入上限得常数。",
+      "concepts": [
+        "瑕积分",
+        "反正弦",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-db036868f61c-q0011",
+      "stars": 2,
+      "reason": "指出被积函数在区间内负一处为瑕点，分两段判断两个积分均发散。",
+      "concepts": [
+        "瑕积分",
+        "瑕点",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-db036868f61c-q0012",
+      "stars": 1,
+      "reason": "被积函数为根号1减x分之一，直接求原函数并代入上下限。",
+      "concepts": [
+        "瑕积分",
+        "根式积分",
+        "牛顿-莱布尼兹公式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-db036868f61c-q0013",
+      "stars": 2,
+      "reason": "找出被积函数在积分区间内的瑕点，求原函数后检查端点极限。",
+      "concepts": [
+        "瑕积分",
+        "对数函数",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "答案以∞表示发散，与题干“值为”的表述略不匹配"
+      ]
+    },
+    {
+      "id": "s-db036868f61c-q0014",
+      "stars": 1,
+      "reason": "由p积分在零到一区间的敛散结论，直接判断q小于一时收敛。",
+      "concepts": [
+        "瑕积分",
+        "p积分",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-db036868f61c-q0015",
+      "stars": 2,
+      "reason": "用等价无穷小判断瑕点处被积函数的阶，得收敛与发散的m范围。",
+      "concepts": [
+        "瑕积分",
+        "等价无穷小",
+        "收敛条件"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-db036868f61c-q0016",
+      "stars": 3,
+      "reason": "逐项判断：在瑕点处用等价无穷小与比较判别法，注意对数与幂函数的阶。",
+      "concepts": [
+        "瑕积分",
+        "比较判别法",
+        "等价无穷小",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-db036868f61c-q0017",
+      "stars": 3,
+      "reason": "逐项判断：在零处用等价无穷小定阶，其余各项在瑕点处比较得发散。",
+      "concepts": [
+        "瑕积分",
+        "比较判别法",
+        "等价无穷小",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-db036868f61c-q0018",
+      "stars": 3,
+      "reason": "找出积分区间中的瑕点，将其邻域内的被积函数与标准反常积分比较。",
+      "concepts": [
+        "瑕积分",
+        "比较判别法",
+        "等价无穷小",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-30bad11860251630",
+      "stars": 3,
+      "reason": "令根号3x加1为t作根式代换，化为t的多项式积分，再换上下限求值。",
+      "concepts": [
+        "根式代换",
+        "定积分换元",
+        "多项式积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-7f5535efc30a-q0001 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-0786f9c05962fc12",
+      "stars": 3,
+      "reason": "被积式含根号a平方减x平方，用正弦代换后化为sin与cos的高次积分。",
+      "concepts": [
+        "三角代换",
+        "三角积分",
+        "定积分换元"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-7f5535efc30a-q0007 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-08071705e68adc63",
+      "stars": 2,
+      "reason": "令根号1减x平方为t或作正弦代换，化为幂函数积分后求值。",
+      "concepts": [
+        "三角代换",
+        "根式代换",
+        "幂函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-7f5535efc30a-q0009 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-9093cfcf26cedd4e",
+      "stars": 3,
+      "reason": "在零到一区间内比较三个被积函数的大小，注意把根式化为乘积形式再比较。",
+      "concepts": [
+        "定积分比较",
+        "不等式",
+        "三角函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-7f5535efc30a-q0003 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-3b180a81dec3ef45",
+      "stars": 4,
+      "reason": "把分母化为根号二乘cos的差角形式，再作正切代换化为有理式积分。",
+      "concepts": [
+        "三角恒等变形",
+        "三角代换",
+        "有理式积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-7f5535efc30a-q0011 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-cd93ed1ddd56b296",
+      "stars": 3,
+      "reason": "由函数方程作伸缩代换，把零到二区间积分化为零到一区间积分的倍数，比较系数定出常数。",
+      "concepts": [
+        "定积分换元",
+        "函数方程",
+        "伸缩变换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-7f5535efc30a-q0012 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-369000057d3a7f92",
+      "stars": 3,
+      "reason": "把已知积分与所求积分都凑成f(u)du形式，利用u在两端的值相同使全微分为零。",
+      "concepts": [
+        "凑微分",
+        "定积分性质",
+        "换元"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-7f5535efc30a-q0013 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-e7f0f7dc65fe9b9f",
+      "stars": 2,
+      "reason": "令根号2x减1为t作代换，化为t的幂函数积分后代入上下限。",
+      "concepts": [
+        "根式代换",
+        "幂函数积分",
+        "定积分换元"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-7f5535efc30a-q0015 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-4f2cbced6a242188",
+      "stars": 3,
+      "reason": "令根号3x加1为t作代换，化为有理式积分，结果含对数并代入上下限。",
+      "concepts": [
+        "根式代换",
+        "有理式积分",
+        "对数运算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-7f5535efc30a-q0022 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-efaf62aa738071a5",
+      "stars": 4,
+      "reason": "由内层函数的微分关系，把已知积分与所求积分联立，利用全微分为零解出待求积分。",
+      "concepts": [
+        "凑微分",
+        "定积分性质",
+        "换元"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-7f5535efc30a-q0021 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-fef69ce72b265268",
+      "stars": 4,
+      "reason": "观察复合函数中内层函数的微分结构，把已知积分与所求积分组合成全微分积分归零。",
+      "concepts": [
+        "凑微分",
+        "定积分性质",
+        "换元"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-7f5535efc30a-q0019 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-883eec03c2dc61f0",
+      "stars": 2,
+      "reason": "被积函数为幂函数乘反正切，用一次分部积分后化为有理式积分。",
+      "concepts": [
+        "分部积分",
+        "反三角函数",
+        "有理式积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a6e01a165c34-q0018 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-82ccb30bb40c6d6a",
+      "stars": 3,
+      "reason": "把积分凑成x乘f乘df形式后分部积分，利用端点函数值为零消去边界项。",
+      "concepts": [
+        "分部积分",
+        "凑微分",
+        "边界条件"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a6e01a165c34-q0017 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-df320c001c1dbc9d",
+      "stars": 2,
+      "reason": "被积函数为幂函数乘反余弦，作反三角代换后化为幂函数乘三角函数的积分。",
+      "concepts": [
+        "变量代换",
+        "反三角函数",
+        "分部积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a6e01a165c34-q0024 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-8ca0fd0e1f22749d",
+      "stars": 3,
+      "reason": "被积函数为幂函数乘反正弦，用分部积分化为根式分式积分，再用三角代换求值。",
+      "concepts": [
+        "分部积分",
+        "反三角函数",
+        "三角代换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a6e01a165c34-q0021 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-dfac418599c6ee08",
+      "stars": 2,
+      "reason": "被积函数为幂函数乘反正切，用一次分部积分后化为有理式积分。",
+      "concepts": [
+        "分部积分",
+        "反三角函数",
+        "有理式积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a6e01a165c34-q0018 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-a4998e54cdfbb09d",
+      "stars": 1,
+      "reason": "曲线为sin x在零到π上，直接由定积分几何意义求曲边梯形面积。",
+      "concepts": [
+        "定积分几何意义",
+        "面积",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a6e01a165c34-q0006 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-ef9f8a5742574095",
+      "stars": 2,
+      "reason": "由旋转体体积的柱壳公式写出积分，再用一次分部积分计算。",
+      "concepts": [
+        "旋转体体积",
+        "分部积分",
+        "柱壳法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a6e01a165c34-q0007 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-85e2184b61e2be5e",
+      "stars": 2,
+      "reason": "被积函数为对数函数，用一次分部积分并代入上下限计算。",
+      "concepts": [
+        "分部积分",
+        "对数函数",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a6e01a165c34-q0025 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-14fcbf1df9cadef3",
+      "stars": 2,
+      "reason": "被积函数为反三角函数，一次分部积分后化为根式分式积分并代入上下限。",
+      "concepts": [
+        "分部积分",
+        "反三角函数",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a6e01a165c34-q0010 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-972a53919442ba40",
+      "stars": 2,
+      "reason": "被积函数为幂函数乘指数函数，两次分部积分后代入上下限。",
+      "concepts": [
+        "分部积分",
+        "指数函数",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a6e01a165c34-q0011 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-5ae3af197a131504",
+      "stars": 2,
+      "reason": "被积函数为奇函数乘偶函数，利用对称区间积分性质化为半区间两倍，再分部积分。",
+      "concepts": [
+        "对称区间积分",
+        "奇偶性",
+        "分部积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a6e01a165c34-q0012 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-2152c792af981fab",
+      "stars": 2,
+      "reason": "由原函数关系求出f及其二阶导，再用分部积分或直接计算积分。",
+      "concepts": [
+        "原函数",
+        "分部积分",
+        "指数函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a6e01a165c34-q0013 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-46f6e3ccc06378cd",
+      "stars": 4,
+      "reason": "被积函数为周期函数，用周期性化为固定区间积分，再分部积分并判断其值为正。",
+      "concepts": [
+        "周期性",
+        "分部积分",
+        "定积分性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a6e01a165c34-q0023 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-da1c60b04c59313b",
+      "stars": 3,
+      "reason": "被积函数含指数与分母平方，把分母平方看作导数导数关系，用分部积分消去分母。",
+      "concepts": [
+        "分部积分",
+        "指数函数",
+        "导数关系"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a6e01a165c34-q0015 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-395808cd57a38955",
+      "stars": 3,
+      "reason": "把积分拆成两项，其中含二阶导的项连续两次分部积分后与原积分相消，解出f在零点的值。",
+      "concepts": [
+        "分部积分",
+        "二阶导数",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a6e01a165c34-q0020 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-420e795022f2809a",
+      "stars": 3,
+      "reason": "用比较判别法，把被积函数绝对值放大为x平方分之一，得绝对收敛。",
+      "concepts": [
+        "反常积分",
+        "比较判别法",
+        "绝对收敛"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6cccc78ecc73-q0010 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-ae41ca07eb861c55",
+      "stars": 3,
+      "reason": "逐项判断：根式分母用比较判别法收敛，其余各项或发散或需变形判断。",
+      "concepts": [
+        "反常积分",
+        "比较判别法",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6cccc78ecc73-q0020 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-01acde685a9dc690",
+      "stars": 2,
+      "reason": "先求原函数，再由上限趋于负无穷的极限存在确定参数符号。",
+      "concepts": [
+        "反常积分",
+        "指数函数",
+        "收敛条件"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6cccc78ecc73-q0011 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-b82015bca5475403",
+      "stars": 2,
+      "reason": "对积分作代换化为f的端点差，由上限的极限存在确定收敛条件。",
+      "concepts": [
+        "反常积分",
+        "变量代换",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6cccc78ecc73-q0014 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-ae9ab2354c3d6135",
+      "stars": 2,
+      "reason": "用比较判别法，把被积函数绝对值放大为x平方分之一，得绝对收敛。",
+      "concepts": [
+        "反常积分",
+        "比较判别法",
+        "绝对收敛"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6cccc78ecc73-q0017 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-12d63b89c650fe15",
+      "stars": 2,
+      "reason": "被积函数为幂函数乘指数，用一次分部积分并取上限的极限得p平方分之一。",
+      "concepts": [
+        "反常积分",
+        "分部积分",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6cccc78ecc73-q0002 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-72e77b28d98ae2f6",
+      "stars": 3,
+      "reason": "分子分母同乘指数因子后配方，化为反正切型反常积分并取极限求值。",
+      "concepts": [
+        "反常积分",
+        "配方",
+        "反正切"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6cccc78ecc73-q0003 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-183c7eb71ca2cdb0",
+      "stars": 2,
+      "reason": "被积函数为1加x平方分之一，原函数为反正切，分两段取极限求值。",
+      "concepts": [
+        "反常积分",
+        "反正切",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6cccc78ecc73-q0004 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-70715a8374b0acdb",
+      "stars": 2,
+      "reason": "用分部积分或比较判别法，由对数增长慢于幂函数得q大于一时收敛。",
+      "concepts": [
+        "反常积分",
+        "比较判别法",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6cccc78ecc73-q0013 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-8d2985330f8ddd33",
+      "stars": 2,
+      "reason": "逐项判断：对数比x型发散、平方分母收敛、指数型收敛、配方反正切收敛。",
+      "concepts": [
+        "反常积分",
+        "比较判别法",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6cccc78ecc73-q0012 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-79db6310de720b44",
+      "stars": 3,
+      "reason": "用分部积分得到递推关系，反复递推归结到指数函数的积分，得阶乘结果。",
+      "concepts": [
+        "反常积分",
+        "分部积分",
+        "递推关系"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6cccc78ecc73-q0006 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-9d9af52b1e9b77a2",
+      "stars": 2,
+      "reason": "用比较判别法，把被积函数绝对值放大为x平方分之一，得绝对收敛。",
+      "concepts": [
+        "反常积分",
+        "比较判别法",
+        "绝对收敛"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6cccc78ecc73-q0017 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-b30c7bbce07dd075",
+      "stars": 3,
+      "reason": "左边用重要极限化为指数，右边用分部积分求反常积分，两边相等解出常数。",
+      "concepts": [
+        "反常积分",
+        "重要极限",
+        "分部积分",
+        "方程"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6cccc78ecc73-q0007 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-123def8e8ee0c79e",
+      "stars": 2,
+      "reason": "利用标准正态积分公式，作线性代换后得积分为一。",
+      "concepts": [
+        "反常积分",
+        "正态分布",
+        "变量代换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6cccc78ecc73-q0009 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-72fbb44f1b92b8c2",
+      "stars": 2,
+      "reason": "比较各被积函数与x平方分之一的大小，由p积分收敛性判断哪项收敛。",
+      "concepts": [
+        "反常积分",
+        "比较判别法",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6cccc78ecc73-q0016 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-fdbecdfaa83e887f",
+      "stars": null,
+      "reason": "需要分别分析零点附近和无穷远处的收敛性。复算后发现选项缺少充要条件。",
+      "concepts": [
+        "反常积分",
+        "等价无穷小",
+        "比较判别法",
+        "收敛条件"
+      ],
+      "confidence": "low",
+      "status": "needs_review",
+      "issues": [
+        "与 s-6cccc78ecc73-q0019 内容重复",
+        "当 α 非零时，充要条件为 1<λ<2，四个选项均不满足。当 α=0 时，被积函数恒为零。"
+      ]
+    },
+    {
+      "id": "u-calculus-34fc9bb882e74f31",
+      "stars": 2,
+      "reason": "作代换把积分化为对数幂的积分，分k等于一与不等两种情况讨论收敛条件。",
+      "concepts": [
+        "反常积分",
+        "变量代换",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6cccc78ecc73-q0015 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-2d0d043650454224",
+      "stars": 1,
+      "reason": "被积函数为指数函数，直接取原函数并代入无穷上限求值。",
+      "concepts": [
+        "反常积分",
+        "指数函数",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6cccc78ecc73-q0008 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-1677f750bee64a7d",
+      "stars": 3,
+      "reason": "逐项用比较判别法与极限形式判断敛散性，注意下限为零处也需考察。",
+      "concepts": [
+        "反常积分",
+        "比较判别法",
+        "极限形式",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6cccc78ecc73-q0018 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-c1a48afa5135d9e2",
+      "stars": 2,
+      "reason": "逐项检查积分是否为瑕积分或无穷积分，指出在瑕点处发散的一项。",
+      "concepts": [
+        "瑕积分",
+        "敛散性",
+        "牛顿-莱布尼兹公式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-db036868f61c-q0001 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-e803604c6d626e26",
+      "stars": 2,
+      "reason": "找出被积函数在积分区间内的瑕点，求原函数后检查端点极限。",
+      "concepts": [
+        "瑕积分",
+        "对数函数",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-db036868f61c-q0013 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-36e7bd5fd18b1abc",
+      "stars": 2,
+      "reason": "分母因式分解后拆项，注意区间内含有瑕点，判断其发散。",
+      "concepts": [
+        "瑕积分",
+        "部分分式",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-db036868f61c-q0002 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-2a7f15ab8d14e588",
+      "stars": 2,
+      "reason": "比较被积函数在无穷远处的阶，指出其不趋于零故积分发散。",
+      "concepts": [
+        "反常积分",
+        "比较判别法",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-db036868f61c-q0003 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-2fcdb4e44f05be87",
+      "stars": 3,
+      "reason": "逐项判断：在瑕点处用等价无穷小与比较判别法，注意对数与幂函数的阶。",
+      "concepts": [
+        "瑕积分",
+        "比较判别法",
+        "等价无穷小",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-db036868f61c-q0016 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-6af073ae50c0422a",
+      "stars": 2,
+      "reason": "把被积函数放大为x分之一，由调和型积分发散得原积分发散。",
+      "concepts": [
+        "反常积分",
+        "比较判别法",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-db036868f61c-q0004 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-84c9f180397ad809",
+      "stars": 1,
+      "reason": "由p积分在零到一区间的敛散结论，直接判断q小于一时收敛。",
+      "concepts": [
+        "瑕积分",
+        "p积分",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-db036868f61c-q0014 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-446abb127e70b692",
+      "stars": 2,
+      "reason": "用等价无穷小判断瑕点处被积函数的阶，得收敛与发散的m范围。",
+      "concepts": [
+        "瑕积分",
+        "等价无穷小",
+        "收敛条件"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-db036868f61c-q0015 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-e8c6efef703dc1f8",
+      "stars": 3,
+      "reason": "观察被积式恰为反正弦平方的导数，凑微分后直接得结果。",
+      "concepts": [
+        "凑微分",
+        "瑕积分",
+        "导数关系"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-db036868f61c-q0005 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-342c401772ce217a",
+      "stars": 2,
+      "reason": "分母因式分解后拆项，注意区间内含有瑕点，判断其发散。",
+      "concepts": [
+        "瑕积分",
+        "部分分式",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-db036868f61c-q0006 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-deb348aa2bd5631d",
+      "stars": 3,
+      "reason": "先由函数方程求出f的表达式，再换元把积分化为含瑕点的积分并判断其发散。",
+      "concepts": [
+        "函数方程",
+        "变量代换",
+        "瑕积分",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-db036868f61c-q0007 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-2f4f6618eedd312b",
+      "stars": 3,
+      "reason": "逐项判断：在零处用等价无穷小定阶，其余各项在瑕点处比较得发散。",
+      "concepts": [
+        "瑕积分",
+        "比较判别法",
+        "等价无穷小",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-db036868f61c-q0017 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-6991f2f307e6457c",
+      "stars": 1,
+      "reason": "识别有限端点处的瑕点，用幂函数反常积分的判别条件讨论参数。",
+      "concepts": [
+        "瑕积分",
+        "p积分",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-db036868f61c-q0008 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-500ac153119dc788",
+      "stars": 1,
+      "reason": "由p积分在零到一区间的敛散结论，直接判断其敛散性与q有关。",
+      "concepts": [
+        "瑕积分",
+        "p积分",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-db036868f61c-q0009 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-2b3b7a8da1718800",
+      "stars": 2,
+      "reason": "被积函数为根号a平方减x平方分之一，原函数为反正弦，代入上限得常数。",
+      "concepts": [
+        "瑕积分",
+        "反正弦",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-db036868f61c-q0010 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-0d294fb3f9d12d1a",
+      "stars": 2,
+      "reason": "指出被积函数在区间内负一处为瑕点，分两段判断两个积分均发散。",
+      "concepts": [
+        "瑕积分",
+        "瑕点",
+        "敛散性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-db036868f61c-q0011 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-be12008f620a7bfb",
+      "stars": 1,
+      "reason": "被积函数为根号1减x分之一，直接求原函数并代入上下限。",
+      "concepts": [
+        "瑕积分",
+        "根式积分",
+        "牛顿-莱布尼兹公式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-db036868f61c-q0012 内容重复"
+      ]
+    }
+  ]
+}

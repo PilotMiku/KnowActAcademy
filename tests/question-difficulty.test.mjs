@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {normalizeBank, emptyState, validateBackup, BACKUP_FORMAT} from '../dist/core.mjs';
-import {questionGuidance, normalizeQuestionAnnotations, difficultyBadge} from '../dist/question-guidance.mjs';
+import {questionGuidance, normalizeQuestionAnnotations, difficultyBadge, difficultyDetails, editorialGuidance} from '../dist/question-guidance.mjs';
 import {estimatedDifficulty} from '../dist/question-difficulty.mjs';
 import {practicePool, collectionQueue} from '../dist/study-planning.mjs';
 import {readableFormulas, readableFormula} from '../dist/readable-formulas.mjs';
@@ -62,4 +62,17 @@ test('favorite controls have explicit persistent state and visible labels',()=>{
   assert.match(favoriteButton('x',true),/已收藏/);
   assert.match(favoriteButton('x'),/aria-pressed="false"/);
   assert.doesNotMatch(favoriteButton('x'),/is-favorite/);
+});
+
+test('difficulty disclosure excludes solutions and leaves unknown questions unrated',()=>{
+  const id = 's-f3c2285366b2-q0001';
+  for (const render of [difficultyBadge, difficultyDetails]) {
+    const html = render({id});
+    assert.match(html,/编辑标注/);
+    assert.ok(!html.includes(editorialGuidance[id].evidence));
+    assert.ok(!html.includes(editorialGuidance[id].method));
+  }
+  const unknown = difficultyDetails({id:'unknown',source:{format:'pdf'}});
+  assert.match(unknown,/待标注/);
+  assert.doesNotMatch(unknown,/aria-current|data-difficulty-stars/);
 });

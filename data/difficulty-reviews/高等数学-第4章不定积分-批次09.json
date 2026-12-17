@@ -1,0 +1,2196 @@
+{
+  "subject": "高等数学",
+  "chapter": "第4章 不定积分",
+  "reviewer": "agent-01",
+  "batch": "batch-09",
+  "scope": "4.3 微积分基本公式与4.4.1 第一类换元积分法（4.3.1/4.3.2/4.4.1，s-5cc65edb6428/s-92307195b6c8/s-35914e93a3d7，共159题）",
+  "ratings": [
+    {
+      "id": "s-5cc65edb6428-q0001",
+      "stars": 2,
+      "reason": "分母用等价无穷小化为负x方，分子对变限积分求导后为ln(1+x)，再用等价无穷小得常数。",
+      "concepts": [
+        "变限积分求导",
+        "等价无穷小",
+        "洛必达法则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0002",
+      "stars": 3,
+      "reason": "积分上限x又出现在被积函数中，需先按x立方拆开提出，再对两项分别求导合并。",
+      "concepts": [
+        "变限积分求导",
+        "含参变量积分",
+        "乘积求导"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0003",
+      "stars": 2,
+      "reason": "上限为x平方，直接用变限积分求导公式结合链式法则，代入即得根式结果。",
+      "concepts": [
+        "变限积分求导",
+        "链式法则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0004",
+      "stars": 3,
+      "reason": "上下限均为x的函数，需对两个变限分别用链式法则求导，再乘以dx写成微分。",
+      "concepts": [
+        "变限积分求导",
+        "链式法则",
+        "微分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0005",
+      "stars": 2,
+      "reason": "先由变限积分求导得f的一阶与二阶导数，令二阶导为零定拐点横坐标，再代回原积分求纵坐标。",
+      "concepts": [
+        "变限积分求导",
+        "拐点",
+        "二阶导数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0006",
+      "stars": 3,
+      "reason": "两边求导求出f的表达式，再积分回代比较两端常数，由下限处的值定出a。",
+      "concepts": [
+        "变限积分求导",
+        "原函数",
+        "待定常数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0007",
+      "stars": 2,
+      "reason": "先区分积分上限与哑变量，再判断两个积分的关系并求导。",
+      "concepts": [
+        "变限积分",
+        "积分变量无关性"
+      ],
+      "confidence": "medium",
+      "status": "reviewed",
+      "issues": [
+        "题干中积分变量与上限同记为x，记号不规范，按哑变量理解方得所给选项",
+        "原始资料未提供解析"
+      ]
+    },
+    {
+      "id": "s-5cc65edb6428-q0008",
+      "stars": 3,
+      "reason": "被积函数含x，需先作变量代换或把sin(t−x)展开为两项，分离出x后再求导。",
+      "concepts": [
+        "变限积分求导",
+        "变量代换",
+        "三角恒等变形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0009",
+      "stars": 2,
+      "reason": "分母上限为常数、下限为cos x，求导后得sin x乘指数函数，再用等价无穷小化简求极限。",
+      "concepts": [
+        "变限积分求导",
+        "洛必达法则",
+        "等价无穷小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0010",
+      "stars": 2,
+      "reason": "求导得被积函数本身，判断唯一驻点处二阶导符号为正，从而确定为极小值。",
+      "concepts": [
+        "变限积分求导",
+        "极值判别",
+        "二阶导数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0011",
+      "stars": 2,
+      "reason": "注意被积式中t是参数、积分变量为u，先对u积分提出t的式子，再对t求导。",
+      "concepts": [
+        "变限积分",
+        "含参变量积分",
+        "参数求导"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0012",
+      "stars": 2,
+      "reason": "被积函数为t乘偶函数，整体是奇函数，连续奇函数的变上限积分必为偶函数。",
+      "concepts": [
+        "变限积分",
+        "奇偶性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0013",
+      "stars": 3,
+      "reason": "分子用等价无穷小替换被积函数后得x六次方量级，与分母相比知同阶但系数不为1。",
+      "concepts": [
+        "变限积分求导",
+        "等价无穷小",
+        "无穷小比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0014",
+      "stars": 1,
+      "reason": "可导必连续、连续必可积，反之不成立，直接按充分必要条件概念判断。",
+      "concepts": [
+        "可积性",
+        "连续与可导",
+        "充分必要条件"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0015",
+      "stars": 4,
+      "reason": "先令u=t−x换元去掉被积函数中的x，再对含参变上限求导，并用奇函数反函数的奇偶性与关系化简。",
+      "concepts": [
+        "变量代换",
+        "含参变量积分",
+        "反函数",
+        "奇偶性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0016",
+      "stars": 2,
+      "reason": "对分子和分母分别求导，化简后考察比值极限，以判断两个无穷小的阶。",
+      "concepts": [
+        "变限积分求导",
+        "洛必达法则",
+        "无穷小比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0017",
+      "stars": 2,
+      "reason": "把和式写成n分之一乘求和1/(1+k/n)，识别为定积分定义，再算得对数结果。",
+      "concepts": [
+        "定积分定义",
+        "黎曼和",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0018",
+      "stars": 3,
+      "reason": "由极限存在且非零先定一次项系数，再比较三次项得另一参数，属待定系数综合题。",
+      "concepts": [
+        "变限积分求导",
+        "洛必达法则",
+        "待定系数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0019",
+      "stars": 2,
+      "reason": "先把变限积分算成初等函数，再对方程两边隐函数求导，代入初始点得导数值。",
+      "concepts": [
+        "变限积分",
+        "隐函数求导",
+        "初始条件"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0020",
+      "stars": 2,
+      "reason": "参数方程中x、y分别由变限积分与复合函数给出，分别对t求导后相除即得。",
+      "concepts": [
+        "参数方程求导",
+        "变限积分求导",
+        "链式法则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0021",
+      "stars": 1,
+      "reason": "参数方程两分量均为变上限积分，直接求导相除即得余切形式。",
+      "concepts": [
+        "参数方程求导",
+        "变限积分求导"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0022",
+      "stars": 3,
+      "reason": "x既在上限又作为被积式的因子，需先提出x再用乘积法则及上下限均变化的求导公式。",
+      "concepts": [
+        "变限积分求导",
+        "含参变量积分",
+        "乘积求导"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0023",
+      "stars": 3,
+      "reason": "连续两次对变上限积分求导得二阶导表达式，再按x的符号判断凹凸区间。",
+      "concepts": [
+        "变限积分求导",
+        "凹凸性",
+        "二阶导数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0024",
+      "stars": 1,
+      "reason": "辨识定积分是常数、变上限积分是函数，而含参积分中t为哑变量，不构成二元函数。",
+      "concepts": [
+        "定积分",
+        "变限积分",
+        "积分变量"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "原始资料未提供解析"
+      ]
+    },
+    {
+      "id": "s-5cc65edb6428-q0025",
+      "stars": 2,
+      "reason": "分母为下限含x的变限积分，求导得复合指数函数，再用一次洛必达代入求值。",
+      "concepts": [
+        "变限积分求导",
+        "洛必达法则",
+        "复合函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0026",
+      "stars": 3,
+      "reason": "先由变限积分求导得f的导数，再对复合函数用链式法则，结合已知展开式读出函数值与导数值。",
+      "concepts": [
+        "变限积分求导",
+        "复合函数求导",
+        "链式法则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0027",
+      "stars": 3,
+      "reason": "分段点处导数需用定义作差，化为变限积分与x立方的极限，再用洛必达与等价无穷小。",
+      "concepts": [
+        "导数定义",
+        "变限积分求导",
+        "洛必达法则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0028",
+      "stars": 1,
+      "reason": "直接用一次洛必达，分母导数替换为等价无穷小，分子求导后代入即得。",
+      "concepts": [
+        "变限积分求导",
+        "洛必达法则",
+        "等价无穷小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0029",
+      "stars": 3,
+      "reason": "先算出积分得数列通项关系，再取n+1次方根并用夹逼或已知极限求数列极限。",
+      "concepts": [
+        "定积分计算",
+        "数列极限",
+        "夹逼准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0030",
+      "stars": 2,
+      "reason": "把积分化为指数与正弦初等函数，再隐函数求导并代入x为零处的函数值。",
+      "concepts": [
+        "变限积分",
+        "隐函数求导",
+        "初始条件"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0031",
+      "stars": 4,
+      "reason": "先对含y−x上限的变限积分方程隐函数求导，再对所得式继续求导并代入初始点求二阶导。",
+      "concepts": [
+        "变限积分求导",
+        "隐函数求导",
+        "二阶导数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0032",
+      "stars": 2,
+      "reason": "先算出积分为幂函数，再求导分析其单调性与极值点，注意无驻点但仍有极小值。",
+      "concepts": [
+        "定积分计算",
+        "极值",
+        "幂函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0033",
+      "stars": 3,
+      "reason": "分子分母均求导后化为幂式与差式之比，需两次洛必达并用t−sin t的三阶等价无穷小。",
+      "concepts": [
+        "变限积分求导",
+        "洛必达法则",
+        "等价无穷小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0034",
+      "stars": 3,
+      "reason": "在给定区间比较sin、cos、cot的大小，再由对数函数单调性比较三个积分的大小。",
+      "concepts": [
+        "定积分比较",
+        "单调性",
+        "三角函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0035",
+      "stars": 3,
+      "reason": "先判断分段函数在分段点处是否连续或跳跃，再用变上限积分在跳跃点连续但不可导的结论。",
+      "concepts": [
+        "变限积分",
+        "连续性",
+        "可导性",
+        "分段函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0036",
+      "stars": 3,
+      "reason": "逐条判断：求导后用均值不等式、由单调性与端点异号得唯一零点、指出导数恒正故无驻点。",
+      "concepts": [
+        "变限积分求导",
+        "单调性",
+        "零点定理",
+        "最值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0037",
+      "stars": 2,
+      "reason": "观察被积函数在零点处左右极限不同为跳跃间断点，故其变上限积分连续但不可导。",
+      "concepts": [
+        "变限积分",
+        "连续性",
+        "可导性",
+        "间断点"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0038",
+      "stars": 3,
+      "reason": "上下限分别含x平方与x，求导后约去公因子，再用t−tan t的三阶等价无穷小求极限。",
+      "concepts": [
+        "变限积分求导",
+        "洛必达法则",
+        "等价无穷小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0039",
+      "stars": 2,
+      "reason": "求出一阶导与二阶导，由两者在正半轴均为正判断曲线单调递增且向上凹。",
+      "concepts": [
+        "变限积分求导",
+        "单调性",
+        "凹凸性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0040",
+      "stars": 2,
+      "reason": "结合变限积分求导与洛必达法则，再用等价无穷小判断比值的极限。",
+      "concepts": [
+        "变限积分求导",
+        "洛必达法则",
+        "等价无穷小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0041",
+      "stars": 2,
+      "reason": "被积函数为偶函数，其变上限积分从零起必为奇函数，其余选项起点不为零可排除。",
+      "concepts": [
+        "变限积分",
+        "奇偶性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "解析含未定义LaTeX命令导致乱码"
+      ]
+    },
+    {
+      "id": "s-5cc65edb6428-q0042",
+      "stars": 2,
+      "reason": "被积函数含绝对值，在1处连续但不可导，需分段写出积分表达式再判断左右导数。",
+      "concepts": [
+        "变限积分",
+        "分段函数",
+        "左右导数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0043",
+      "stars": 1,
+      "reason": "被积函数为奇函数，从零起的变上限积分必为偶函数，直接由奇偶性结论得出。",
+      "concepts": [
+        "变限积分",
+        "奇偶性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0044",
+      "stars": 2,
+      "reason": "比较区间内被积函数ln t与ln t²的大小，注意符号随x与e的大小关系改变。",
+      "concepts": [
+        "定积分比较",
+        "单调性",
+        "对数函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0045",
+      "stars": 3,
+      "reason": "上下限为x平方，求导后需对指数差与根式分别用等价无穷小，再约去x的幂次。",
+      "concepts": [
+        "变限积分求导",
+        "洛必达法则",
+        "等价无穷小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0046",
+      "stars": 2,
+      "reason": "先验证分段函数在分界点连续，再由变上限积分可导且导数等于被积函数得结论。",
+      "concepts": [
+        "变限积分",
+        "连续性",
+        "可导性",
+        "分段函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5cc65edb6428-q0047",
+      "stars": 2,
+      "reason": "被积变量与上限同记为x、被积式中t为参数，按参数处理先积分再对x求导。",
+      "concepts": [
+        "变限积分",
+        "含参变量积分",
+        "参数求导"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "题干积分变量与上限同记为x，记号不规范"
+      ]
+    },
+    {
+      "id": "s-92307195b6c8-q0001",
+      "stars": 2,
+      "reason": "在零到一区间内比较sin x与x的大小，由被积函数大小直接比较两积分。",
+      "concepts": [
+        "定积分比较",
+        "单调性",
+        "三角函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-92307195b6c8-q0002",
+      "stars": 3,
+      "reason": "先按含参变限积分求导得f的表达式，再用牛顿-莱布尼兹公式计算定积分。",
+      "concepts": [
+        "变限积分求导",
+        "三角恒等变形",
+        "牛顿-莱布尼兹公式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-92307195b6c8-q0003",
+      "stars": 3,
+      "reason": "被积式含x的因子g(x)可提出积分号外，再用乘积求导法则展开得两项。",
+      "concepts": [
+        "变限积分求导",
+        "乘积求导"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-92307195b6c8-q0004",
+      "stars": 1,
+      "reason": "检查积分限和被积函数对求导变量的依赖关系，应用基本求导规则。",
+      "concepts": [
+        "定积分",
+        "常数求导"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-92307195b6c8-q0005",
+      "stars": 1,
+      "reason": "辨析牛顿-莱布尼兹公式形式，定积分是常数，被积函数与原函数之差需区分。",
+      "concepts": [
+        "牛顿-莱布尼兹公式",
+        "定积分概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-92307195b6c8-q0006",
+      "stars": 2,
+      "reason": "对积分作线性代换u=tx，把积分化为与t无关的形式，判断其只依赖上限s。",
+      "concepts": [
+        "定积分换元",
+        "积分与变量无关"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-92307195b6c8-q0007",
+      "stars": 4,
+      "reason": "设变上限积分为F，用反证法讨论最大值点，结合已知微分方程推出二阶导为正与极大值矛盾。",
+      "concepts": [
+        "变限积分",
+        "反证法",
+        "最值",
+        "微分方程"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-92307195b6c8-q0008",
+      "stars": 3,
+      "reason": "被积函数含x平方，先作平移代换化为变上限积分，再用复合函数求导与上下限相减。",
+      "concepts": [
+        "定积分换元",
+        "变限积分求导",
+        "链式法则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0001",
+      "stars": 2,
+      "reason": "先算出左端积分得f立方的表达式，再取x为2代入开立方求值。",
+      "concepts": [
+        "变限积分",
+        "定积分计算",
+        "开方"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0002",
+      "stars": 2,
+      "reason": "分段函数在分界点两侧表达式不同，按区间拆成两段定积分分别计算再相加。",
+      "concepts": [
+        "分段函数积分",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "原始资料未提供解析"
+      ]
+    },
+    {
+      "id": "s-35914e93a3d7-q0003",
+      "stars": 2,
+      "reason": "被积函数形如根号下常数减平方，直接套反正弦原函数并代入上下限。",
+      "concepts": [
+        "反正弦积分",
+        "牛顿-莱布尼兹公式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0004",
+      "stars": 3,
+      "reason": "在区间内比较sin x与x的大小关系，再通过被积函数比较及中间值一判断两个积分大小。",
+      "concepts": [
+        "定积分比较",
+        "单调性",
+        "积分估值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0005",
+      "stars": 3,
+      "reason": "先把x平方提出积分号外，求导后得x乘变上限积分，再用导数定义与已知展开式定阶。",
+      "concepts": [
+        "含参变量积分",
+        "变限积分求导",
+        "无穷小阶"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0006",
+      "stars": 3,
+      "reason": "被积函数分母为1加cos平方，分子分母同除cos平方化为tan的积分，再用反正切公式。",
+      "concepts": [
+        "三角有理式积分",
+        "凑微分",
+        "反正切"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0007",
+      "stars": 2,
+      "reason": "被积式含x与根号a平方减x平方，凑成微分后直接用幂函数积分公式。",
+      "concepts": [
+        "凑微分",
+        "根式积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0008",
+      "stars": 3,
+      "reason": "用半角公式把分母化为sin与cos的和平方形式，再凑成tan(x/2)的有理式积分。",
+      "concepts": [
+        "半角代换",
+        "凑微分",
+        "有理式积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0009",
+      "stars": 2,
+      "reason": "按奇偶性把积分拆成偶函数部分与奇函数部分，奇函数部分积分为零。",
+      "concepts": [
+        "对称区间积分",
+        "奇偶性",
+        "反正切"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0010",
+      "stars": 2,
+      "reason": "用二倍角降幂公式化为常数与cos2x之和，再逐项积分。",
+      "concepts": [
+        "降幂公式",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0011",
+      "stars": 2,
+      "reason": "用降幂公式把sin平方化为一次式，分项积分后代入上下限。",
+      "concepts": [
+        "降幂公式",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0012",
+      "stars": 3,
+      "reason": "观察分子恰为x sin x的导数，凑成d(x sin x)后化为幂函数积分。",
+      "concepts": [
+        "凑微分",
+        "三角积分",
+        "导数关系"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0013",
+      "stars": 3,
+      "reason": "把不等式两边化为同区间积分，移项后用被积函数恒正判断积分上限小于下限。",
+      "concepts": [
+        "定积分比较",
+        "变限积分",
+        "单调性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0014",
+      "stars": 2,
+      "reason": "把cos立方拆成cos乘(1−sin平方)，凑d(sin x)后按幂函数积分。",
+      "concepts": [
+        "凑微分",
+        "三角积分",
+        "降幂"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0015",
+      "stars": 3,
+      "reason": "被积函数分母含x平方与四次方，拆成两项部分分式再分别积分。",
+      "concepts": [
+        "部分分式",
+        "凑微分",
+        "反正切"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0016",
+      "stars": 2,
+      "reason": "用sec平方等于tan平方加一的关系把tan平方化为sec平方减一，再积分。",
+      "concepts": [
+        "三角恒等变形",
+        "凑微分",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0017",
+      "stars": 4,
+      "reason": "利用区间代换把积分化为自身对称形式，相加后利用对数运算化简为常数积分。",
+      "concepts": [
+        "定积分换元",
+        "对称性",
+        "对数运算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0018",
+      "stars": 2,
+      "reason": "把sin x dx凑成负d(cos x)，化为1加cos平方的倒数积分，得反正切。",
+      "concepts": [
+        "凑微分",
+        "三角积分",
+        "反正切"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0019",
+      "stars": 2,
+      "reason": "先由偶函数性质化为半区间两倍，再用积化和差公式降次积分。",
+      "concepts": [
+        "对称区间积分",
+        "偶函数",
+        "积化和差"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0020",
+      "stars": 4,
+      "reason": "作根式代换把积分化为有理函数，再拆项积分并代入换元上下限，结果含对数。",
+      "concepts": [
+        "根式代换",
+        "有理式积分",
+        "对数运算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0021",
+      "stars": 2,
+      "reason": "把sin立方拆成sin乘(1−cos平方)，凑d(cos x)后积分。",
+      "concepts": [
+        "凑微分",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0022",
+      "stars": 3,
+      "reason": "先用半角公式把根式化为根号二乘cos绝对值，再利用周期性把积分化为整周期数乘半周期积分。",
+      "concepts": [
+        "三角恒等变形",
+        "绝对值积分",
+        "周期性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0023",
+      "stars": 1,
+      "reason": "先看取整函数在积分区间内的取值，再应用基本定积分公式。",
+      "concepts": [
+        "取整函数",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0024",
+      "stars": 3,
+      "reason": "先作平移代换把积分区间化为负一到一，再按分段点拆成两段，其中一段用变形技巧化为对数。",
+      "concepts": [
+        "定积分换元",
+        "分段函数积分",
+        "凑微分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0025",
+      "stars": 2,
+      "reason": "比较1与x四次方大小确定分段点为正负一，分三段分别积分后求和。",
+      "concepts": [
+        "分段函数积分",
+        "最值函数",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0026",
+      "stars": 3,
+      "reason": "提出sin立方后用sin平方加cos平方化去根式，按绝对值分段并凑微分求值。",
+      "concepts": [
+        "三角恒等变形",
+        "绝对值积分",
+        "凑微分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0027",
+      "stars": 3,
+      "reason": "令根号5减4x为t作根式代换，把被积式化为多项式并换上下限积分。",
+      "concepts": [
+        "根式代换",
+        "定积分换元",
+        "多项式积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0028",
+      "stars": 2,
+      "reason": "分段函数按分界点拆成两段，分别用一次函数积分公式求值再相加。",
+      "concepts": [
+        "分段函数积分",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0029",
+      "stars": 4,
+      "reason": "观察被积式与d(x cos x)的关系，把已知积分与所求积分相减得全微分积分，用原函数归零得相等。",
+      "concepts": [
+        "凑微分",
+        "原函数",
+        "定积分性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0030",
+      "stars": 2,
+      "reason": "被积函数是e^{sin t}乘cos t，恰为e^{sin t}的导数，用周期性与端点值相等得零。",
+      "concepts": [
+        "凑微分",
+        "周期性",
+        "牛顿-莱布尼兹公式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0031",
+      "stars": 2,
+      "reason": "把和式写成n分之一乘(k/n)的九次方求和，识别为定积分定义再计算。",
+      "concepts": [
+        "定积分定义",
+        "黎曼和",
+        "幂函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0032",
+      "stars": 3,
+      "reason": "把根式化为cos x减sin x的绝对值，按零点分段去掉绝对值再分别积分。",
+      "concepts": [
+        "三角恒等变形",
+        "绝对值积分",
+        "分段积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0033",
+      "stars": 2,
+      "reason": "利用sin x绝对值以π为周期，分两段去绝对值后分别积分。",
+      "concepts": [
+        "绝对值积分",
+        "周期性",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0034",
+      "stars": 2,
+      "reason": "用半角公式把根式化为cos x的绝对值，分段去绝对值后积分。",
+      "concepts": [
+        "三角恒等变形",
+        "绝对值积分",
+        "分段积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0035",
+      "stars": 3,
+      "reason": "分子分母同乘e的负x次方后配对成对称形式，用对称区间性质化为半区间积分。",
+      "concepts": [
+        "对称区间积分",
+        "凑微分",
+        "奇偶性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0036",
+      "stars": 3,
+      "reason": "利用对称区间积分公式把正负x两项合并化简，再凑微分得反正切积分。",
+      "concepts": [
+        "对称区间积分",
+        "凑微分",
+        "三角有理式积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0037",
+      "stars": 2,
+      "reason": "令根号x为t作代换，被积式化为有理式，拆项积分后回代。",
+      "concepts": [
+        "根式代换",
+        "有理式积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0038",
+      "stars": 3,
+      "reason": "逐项判断奇偶性与周期性：奇函数对称区间积分为零，偶函数或非零函数积分不为零。",
+      "concepts": [
+        "奇偶性",
+        "周期性",
+        "定积分性质"
+      ],
+      "confidence": "medium",
+      "status": "reviewed",
+      "issues": [
+        "选项C为图片且解析对选项的说明与答案对应关系不清"
+      ]
+    },
+    {
+      "id": "s-35914e93a3d7-q0039",
+      "stars": 3,
+      "reason": "观察x四次方乘arccos x的微分结构，把已知积分与所求积分组合成全微分积分归零。",
+      "concepts": [
+        "凑微分",
+        "原函数",
+        "定积分性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0040",
+      "stars": 4,
+      "reason": "令根号1−x为t换元后化为二次分母有理式，需配方拆项再用对数公式并化简。",
+      "concepts": [
+        "根式代换",
+        "有理式积分",
+        "配方"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-35914e93a3d7-q0041",
+      "stars": 2,
+      "reason": "逐条判断：用变上限积分求导证恒零、非负连续函数积分零推恒零、举反例否定子区间不等式。",
+      "concepts": [
+        "定积分性质",
+        "反例",
+        "连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-57c5ef2ad2a50db0",
+      "stars": 2,
+      "reason": "分母用等价无穷小化为负x方，分子对变限积分求导后为ln(1+x)，再用等价无穷小得常数。",
+      "concepts": [
+        "变限积分求导",
+        "等价无穷小",
+        "洛必达法则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0001 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-5bdefd74f6eda6fd",
+      "stars": 3,
+      "reason": "先由变限积分求导得f的导数，再对复合函数用链式法则，结合已知展开式读出函数值与导数值。",
+      "concepts": [
+        "变限积分求导",
+        "复合函数求导",
+        "链式法则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0026 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-fc8e98197b66e820",
+      "stars": 3,
+      "reason": "在给定区间比较sin、cos、cot的大小，再由对数函数单调性比较三个积分的大小。",
+      "concepts": [
+        "定积分比较",
+        "单调性",
+        "三角函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0034 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-8f55841d36a73959",
+      "stars": 2,
+      "reason": "上限为x平方，直接用变限积分求导公式结合链式法则，代入即得根式结果。",
+      "concepts": [
+        "变限积分求导",
+        "链式法则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0003 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-f3c486122db68aef",
+      "stars": 3,
+      "reason": "上下限均为x的函数，需对两个变限分别用链式法则求导，再乘以dx写成微分。",
+      "concepts": [
+        "变限积分求导",
+        "链式法则",
+        "微分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0004 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-44b7d0a9b520c0a6",
+      "stars": 3,
+      "reason": "两边求导求出f的表达式，再积分回代比较两端常数，由下限处的值定出a。",
+      "concepts": [
+        "变限积分求导",
+        "原函数",
+        "待定常数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0006 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-16ab778060948af5",
+      "stars": 2,
+      "reason": "先区分积分上限与哑变量，再判断两个积分的关系并求导。",
+      "concepts": [
+        "变限积分",
+        "积分变量无关性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0007 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-db7c1a3e97c90c66",
+      "stars": 4,
+      "reason": "先对含y−x上限的变限积分方程隐函数求导，再对所得式继续求导并代入初始点求二阶导。",
+      "concepts": [
+        "变限积分求导",
+        "隐函数求导",
+        "二阶导数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0031 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-278a0e1f019739ad",
+      "stars": 3,
+      "reason": "被积函数含x，需先作变量代换或把sin(t−x)展开为两项，分离出x后再求导。",
+      "concepts": [
+        "变限积分求导",
+        "变量代换",
+        "三角恒等变形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0008 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-603365cf9dc2476f",
+      "stars": 3,
+      "reason": "先判断分段函数在分段点处是否连续或跳跃，再用变上限积分在跳跃点连续但不可导的结论。",
+      "concepts": [
+        "变限积分",
+        "连续性",
+        "可导性",
+        "分段函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0035 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-9523f51c8399af52",
+      "stars": 2,
+      "reason": "分母上限为常数、下限为cos x，求导后得sin x乘指数函数，再用等价无穷小化简求极限。",
+      "concepts": [
+        "变限积分求导",
+        "洛必达法则",
+        "等价无穷小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0009 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-5350666ca2a63387",
+      "stars": 2,
+      "reason": "分母为下限含x的变限积分，求导得复合指数函数，再用一次洛必达代入求值。",
+      "concepts": [
+        "变限积分求导",
+        "洛必达法则",
+        "复合函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0025 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-5a7ee702bf74905f",
+      "stars": 2,
+      "reason": "观察被积函数在零点处左右极限不同为跳跃间断点，故其变上限积分连续但不可导。",
+      "concepts": [
+        "变限积分",
+        "连续性",
+        "可导性",
+        "间断点"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0037 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-024c803aa503b0e2",
+      "stars": 3,
+      "reason": "分段点处导数需用定义作差，化为变限积分与x立方的极限，再用洛必达与等价无穷小。",
+      "concepts": [
+        "导数定义",
+        "变限积分求导",
+        "洛必达法则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0027 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-71a254b59db45ff0",
+      "stars": 3,
+      "reason": "上下限分别含x平方与x，求导后约去公因子，再用t−tan t的三阶等价无穷小求极限。",
+      "concepts": [
+        "变限积分求导",
+        "洛必达法则",
+        "等价无穷小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0038 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-75c7b7379145f056",
+      "stars": 2,
+      "reason": "注意被积式中t是参数、积分变量为u，先对u积分提出t的式子，再对t求导。",
+      "concepts": [
+        "变限积分",
+        "含参变量积分",
+        "参数求导"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0011 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-b2568c8924190d51",
+      "stars": 2,
+      "reason": "把积分化为指数与正弦初等函数，再隐函数求导并代入x为零处的函数值。",
+      "concepts": [
+        "变限积分",
+        "隐函数求导",
+        "初始条件"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0030 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-7a5a8dd8cca6e2a0",
+      "stars": 2,
+      "reason": "被积函数为t乘偶函数，整体是奇函数，连续奇函数的变上限积分必为偶函数。",
+      "concepts": [
+        "变限积分",
+        "奇偶性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0012 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-ffa138898c3f9610",
+      "stars": 2,
+      "reason": "先算出积分为幂函数，再求导分析其单调性与极值点，注意无驻点但仍有极小值。",
+      "concepts": [
+        "定积分计算",
+        "极值",
+        "幂函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0032 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-0f7693183f0d9b91",
+      "stars": 3,
+      "reason": "逐条判断：求导后用均值不等式、由单调性与端点异号得唯一零点、指出导数恒正故无驻点。",
+      "concepts": [
+        "变限积分求导",
+        "单调性",
+        "零点定理",
+        "最值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0036 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-7f37ff27c657167b",
+      "stars": 2,
+      "reason": "参数方程中x、y分别由变限积分与复合函数给出，分别对t求导后相除即得。",
+      "concepts": [
+        "参数方程求导",
+        "变限积分求导",
+        "链式法则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0020 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-f77a200ececf7001",
+      "stars": 2,
+      "reason": "先验证分段函数在分界点连续，再由变上限积分可导且导数等于被积函数得结论。",
+      "concepts": [
+        "变限积分",
+        "连续性",
+        "可导性",
+        "分段函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0046 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-c6d97b7345a90462",
+      "stars": 4,
+      "reason": "先令u=t−x换元去掉被积函数中的x，再对含参变上限求导，并用奇函数反函数的奇偶性与关系化简。",
+      "concepts": [
+        "变量代换",
+        "含参变量积分",
+        "反函数",
+        "奇偶性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0015 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-8991fc5cba69c6e9",
+      "stars": 3,
+      "reason": "先算出积分得数列通项关系，再取n+1次方根并用夹逼或已知极限求数列极限。",
+      "concepts": [
+        "定积分计算",
+        "数列极限",
+        "夹逼准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0029 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-e5ab9c025513bf1a",
+      "stars": 1,
+      "reason": "直接用一次洛必达，分母导数替换为等价无穷小，分子求导后代入即得。",
+      "concepts": [
+        "变限积分求导",
+        "洛必达法则",
+        "等价无穷小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0028 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-387c1830f2e677cd",
+      "stars": 2,
+      "reason": "比较区间内被积函数ln t与ln t²的大小，注意符号随x与e的大小关系改变。",
+      "concepts": [
+        "定积分比较",
+        "单调性",
+        "对数函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0044 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-fae4941d497dc2bb",
+      "stars": 2,
+      "reason": "求出一阶导与二阶导，由两者在正半轴均为正判断曲线单调递增且向上凹。",
+      "concepts": [
+        "变限积分求导",
+        "单调性",
+        "凹凸性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0039 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-5fca796adcd5dca5",
+      "stars": 2,
+      "reason": "对分子和分母分别求导，化简后考察比值极限，以判断两个无穷小的阶。",
+      "concepts": [
+        "变限积分求导",
+        "洛必达法则",
+        "无穷小比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0016 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-ecf55fc4804b5134",
+      "stars": 2,
+      "reason": "把和式写成n分之一乘求和1/(1+k/n)，识别为定积分定义，再算得对数结果。",
+      "concepts": [
+        "定积分定义",
+        "黎曼和",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0017 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-5a842bf0f96b2a7f",
+      "stars": 3,
+      "reason": "由极限存在且非零先定一次项系数，再比较三次项得另一参数，属待定系数综合题。",
+      "concepts": [
+        "变限积分求导",
+        "洛必达法则",
+        "待定系数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0018 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-81eb0e0fa1450bc3",
+      "stars": 2,
+      "reason": "先把变限积分算成初等函数，再对方程两边隐函数求导，代入初始点得导数值。",
+      "concepts": [
+        "变限积分",
+        "隐函数求导",
+        "初始条件"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0019 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-0ed67ce0a085a03e",
+      "stars": 2,
+      "reason": "参数方程中x、y分别由变限积分与复合函数给出，分别对t求导后相除即得。",
+      "concepts": [
+        "参数方程求导",
+        "变限积分求导",
+        "链式法则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0020 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-20d86798ed381144",
+      "stars": 3,
+      "reason": "上下限分别含x平方与x，求导后约去公因子，再用t−tan t的三阶等价无穷小求极限。",
+      "concepts": [
+        "变限积分求导",
+        "洛必达法则",
+        "等价无穷小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0038 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-aa87a2adc631f77b",
+      "stars": 1,
+      "reason": "参数方程两分量均为变上限积分，直接求导相除即得余切形式。",
+      "concepts": [
+        "参数方程求导",
+        "变限积分求导"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0021 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-3dca56b2d2e1c56a",
+      "stars": 2,
+      "reason": "被积函数含绝对值，在1处连续但不可导，需分段写出积分表达式再判断左右导数。",
+      "concepts": [
+        "变限积分",
+        "分段函数",
+        "左右导数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0042 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-2418a78f2d8ef0f0",
+      "stars": 2,
+      "reason": "被积变量与上限同记为x、被积式中t为参数，按参数处理先积分再对x求导。",
+      "concepts": [
+        "变限积分",
+        "含参变量积分",
+        "参数求导"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0047 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-31ed0d2a55b3b193",
+      "stars": 3,
+      "reason": "连续两次对变上限积分求导得二阶导表达式，再按x的符号判断凹凸区间。",
+      "concepts": [
+        "变限积分求导",
+        "凹凸性",
+        "二阶导数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0023 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-6196be51861a557d",
+      "stars": 2,
+      "reason": "结合变限积分求导与洛必达法则，再用等价无穷小判断比值的极限。",
+      "concepts": [
+        "变限积分求导",
+        "洛必达法则",
+        "等价无穷小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0040 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-3198187eb546a65c",
+      "stars": 1,
+      "reason": "辨识定积分是常数、变上限积分是函数，而含参积分中t为哑变量，不构成二元函数。",
+      "concepts": [
+        "定积分",
+        "变限积分",
+        "积分变量"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-5cc65edb6428-q0024 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-73ae3476e75f4b01",
+      "stars": 4,
+      "reason": "设变上限积分为F，用反证法讨论最大值点，结合已知微分方程推出二阶导为正与极大值矛盾。",
+      "concepts": [
+        "变限积分",
+        "反证法",
+        "最值",
+        "微分方程"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-92307195b6c8-q0007 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-66e40f5fd2ca0e86",
+      "stars": 2,
+      "reason": "在零到一区间内比较sin x与x的大小，由被积函数大小直接比较两积分。",
+      "concepts": [
+        "定积分比较",
+        "单调性",
+        "三角函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-92307195b6c8-q0001 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-dab854da28567d45",
+      "stars": 3,
+      "reason": "先按含参变限积分求导得f的表达式，再用牛顿-莱布尼兹公式计算定积分。",
+      "concepts": [
+        "变限积分求导",
+        "三角恒等变形",
+        "牛顿-莱布尼兹公式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-92307195b6c8-q0002 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-5d073192d229c871",
+      "stars": 2,
+      "reason": "对积分作线性代换u=tx，把积分化为与t无关的形式，判断其只依赖上限s。",
+      "concepts": [
+        "定积分换元",
+        "积分与变量无关"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-92307195b6c8-q0006 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-a5d2b2236d867621",
+      "stars": 3,
+      "reason": "被积式含x的因子g(x)可提出积分号外，再用乘积求导法则展开得两项。",
+      "concepts": [
+        "变限积分求导",
+        "乘积求导"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-92307195b6c8-q0003 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-7c2cbf7dbcf0ed1d",
+      "stars": 1,
+      "reason": "检查积分限和被积函数对求导变量的依赖关系，应用基本求导规则。",
+      "concepts": [
+        "定积分",
+        "常数求导"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-92307195b6c8-q0004 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-fc4e1aa4e368be2f",
+      "stars": 3,
+      "reason": "被积函数含x平方，先作平移代换化为变上限积分，再用复合函数求导与上下限相减。",
+      "concepts": [
+        "定积分换元",
+        "变限积分求导",
+        "链式法则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-92307195b6c8-q0008 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-9fad1d1022bf16e4",
+      "stars": 2,
+      "reason": "分段函数在分界点两侧表达式不同，按区间拆成两段定积分分别计算再相加。",
+      "concepts": [
+        "分段函数积分",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-35914e93a3d7-q0002 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-63e2a754aab84c97",
+      "stars": 2,
+      "reason": "先算出左端积分得f立方的表达式，再取x为2代入开立方求值。",
+      "concepts": [
+        "变限积分",
+        "定积分计算",
+        "开方"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-35914e93a3d7-q0001 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-a8bf7298f697cbb9",
+      "stars": 2,
+      "reason": "分段函数按分界点拆成两段，分别用一次函数积分公式求值再相加。",
+      "concepts": [
+        "分段函数积分",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-35914e93a3d7-q0028 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-06c38e4a4ebeca61",
+      "stars": 2,
+      "reason": "用二倍角降幂公式化为常数与cos2x之和，再逐项积分。",
+      "concepts": [
+        "降幂公式",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-35914e93a3d7-q0010 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-3650611843009ffb",
+      "stars": 3,
+      "reason": "被积函数分母为1加cos平方，分子分母同除cos平方化为tan的积分，再用反正切公式。",
+      "concepts": [
+        "三角有理式积分",
+        "凑微分",
+        "反正切"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-35914e93a3d7-q0006 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-47b846c418183b16",
+      "stars": 2,
+      "reason": "被积式含x与根号a平方减x平方，凑成微分后直接用幂函数积分公式。",
+      "concepts": [
+        "凑微分",
+        "根式积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-35914e93a3d7-q0007 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-0515ca67724bed5f",
+      "stars": 4,
+      "reason": "观察被积式与d(x cos x)的关系，把已知积分与所求积分相减得全微分积分，用原函数归零得相等。",
+      "concepts": [
+        "凑微分",
+        "原函数",
+        "定积分性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-35914e93a3d7-q0029 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-73712edcfb993fbe",
+      "stars": 2,
+      "reason": "被积函数是e^{sin t}乘cos t，恰为e^{sin t}的导数，用周期性与端点值相等得零。",
+      "concepts": [
+        "凑微分",
+        "周期性",
+        "牛顿-莱布尼兹公式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-35914e93a3d7-q0030 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-3e945aef327358ad",
+      "stars": 3,
+      "reason": "把不等式两边化为同区间积分，移项后用被积函数恒正判断积分上限小于下限。",
+      "concepts": [
+        "定积分比较",
+        "变限积分",
+        "单调性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-35914e93a3d7-q0013 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-d85afe71d48b06f1",
+      "stars": 2,
+      "reason": "把和式写成n分之一乘(k/n)的九次方求和，识别为定积分定义再计算。",
+      "concepts": [
+        "定积分定义",
+        "黎曼和",
+        "幂函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-35914e93a3d7-q0031 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-58104c2c9041cf30",
+      "stars": 1,
+      "reason": "先看取整函数在积分区间内的取值，再应用基本定积分公式。",
+      "concepts": [
+        "取整函数",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-35914e93a3d7-q0023 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-bfa064fbc3ee3bcd",
+      "stars": 3,
+      "reason": "先作平移代换把积分区间化为负一到一，再按分段点拆成两段，其中一段用变形技巧化为对数。",
+      "concepts": [
+        "定积分换元",
+        "分段函数积分",
+        "凑微分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-35914e93a3d7-q0024 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-c732445d47cdd9d4",
+      "stars": 2,
+      "reason": "逐条判断：用变上限积分求导证恒零、非负连续函数积分零推恒零、举反例否定子区间不等式。",
+      "concepts": [
+        "定积分性质",
+        "反例",
+        "连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-35914e93a3d7-q0041 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-669674cd5502a19d",
+      "stars": 2,
+      "reason": "比较1与x四次方大小确定分段点为正负一，分三段分别积分后求和。",
+      "concepts": [
+        "分段函数积分",
+        "最值函数",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-35914e93a3d7-q0025 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-278acec7995fc6a8",
+      "stars": 2,
+      "reason": "利用sin x绝对值以π为周期，分两段去绝对值后分别积分。",
+      "concepts": [
+        "绝对值积分",
+        "周期性",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-35914e93a3d7-q0033 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-839019e870b3575b",
+      "stars": 3,
+      "reason": "观察x四次方乘arccos x的微分结构，把已知积分与所求积分组合成全微分积分归零。",
+      "concepts": [
+        "凑微分",
+        "原函数",
+        "定积分性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-35914e93a3d7-q0039 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-0b7af9810e139d41",
+      "stars": 3,
+      "reason": "逐项判断奇偶性与周期性：奇函数对称区间积分为零，偶函数或非零函数积分不为零。",
+      "concepts": [
+        "奇偶性",
+        "周期性",
+        "定积分性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-35914e93a3d7-q0038 内容重复"
+      ]
+    }
+  ]
+}

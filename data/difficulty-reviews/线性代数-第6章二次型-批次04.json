@@ -1,0 +1,2411 @@
+{
+  "subject": "线性代数",
+  "chapter": "第6章 二次型",
+  "reviewer": "agent-01",
+  "batch": "batch-04",
+  "scope": "6.1 二次型概念、惯性定理、正定二次型（s-84552c1954bb，90题）+ 6.2 矩阵合同，化二次型为标准形（s-0364a819e85d，93题），共183题",
+  "ratings": [
+    {
+      "id": "s-84552c1954bb-q0001",
+      "stars": 3,
+      "reason": "配方后含参数项决定负惯性指数，需对参数边界分类讨论才能定范围。",
+      "concepts": [
+        "配方法",
+        "惯性指数",
+        "参数讨论"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0002",
+      "stars": 2,
+      "reason": "需由行和与不可逆条件确定三个特征值，再由全负判断负定性。",
+      "concepts": [
+        "特征值",
+        "正定性判定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0003",
+      "stars": 3,
+      "reason": "写出二次型矩阵后需计算含参数的三阶顺序主子式并解不等式。",
+      "concepts": [
+        "正定判定",
+        "顺序主子式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0004",
+      "stars": 2,
+      "reason": "写出矩阵求特征值或顺序主子式，判断二次型是否正定或负定。",
+      "concepts": [
+        "正定判定",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0005",
+      "stars": 2,
+      "reason": "平方和形式且系数不全为零，可直接判断矩阵的秩为一。",
+      "concepts": [
+        "二次型矩阵",
+        "秩"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0006",
+      "stars": 2,
+      "reason": "用配方法化为标准形，由负平方项个数确定负惯性指数。",
+      "concepts": [
+        "配方法",
+        "惯性指数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0007",
+      "stars": 3,
+      "reason": "需由矩阵特征值推出平方后矩阵的特征值，再由正定条件定参数。",
+      "concepts": [
+        "特征值",
+        "正定判定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0008",
+      "stars": 3,
+      "reason": "写出矩阵后由秩为二得行列式为零，解方程确定参数。",
+      "concepts": [
+        "二次型矩阵",
+        "秩",
+        "参数确定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0009",
+      "stars": 2,
+      "reason": "用配方法把二次型化为平方和，由系数大于零确定参数范围。",
+      "concepts": [
+        "配方法",
+        "正定判定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0010",
+      "stars": 3,
+      "reason": "写出矩阵并计算含参数的顺序主子式，按负定条件解不等式组。",
+      "concepts": [
+        "顺序主子式",
+        "负定判定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0011",
+      "stars": 2,
+      "reason": "由特征值平移后全为正的条件，直接得参数小于最小特征值。",
+      "concepts": [
+        "特征值",
+        "正定判定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0012",
+      "stars": 2,
+      "reason": "需用行列式与对称性判断乘积矩阵，说明其必可逆。",
+      "concepts": [
+        "正定矩阵性质",
+        "可逆性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0013",
+      "stars": 3,
+      "reason": "条件极值归结为求矩阵最小特征值，需解二阶特征方程。",
+      "concepts": [
+        "条件极值",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0014",
+      "stars": 2,
+      "reason": "配方化为标准形后统计正平方项个数，得正惯性指数。",
+      "concepts": [
+        "配方法",
+        "惯性指数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0015",
+      "stars": 2,
+      "reason": "把平方和展开写成向量乘积形式，即可读出二次型矩阵。",
+      "concepts": [
+        "二次型矩阵",
+        "外积表示"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0016",
+      "stars": 3,
+      "reason": "题干矩阵非对称，需先取对称部分再求秩，属概念易错点。",
+      "concepts": [
+        "对称化",
+        "二次型矩阵",
+        "秩"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0017",
+      "stars": 3,
+      "reason": "需由特征值变换判断逆矩阵差的正定性，兼顾对称性说明。",
+      "concepts": [
+        "特征值",
+        "正定判定",
+        "矩阵运算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0018",
+      "stars": 3,
+      "reason": "利用单位正交向量的外积特征值，确定正负惯性指数与规范形。",
+      "concepts": [
+        "外积",
+        "特征值",
+        "规范形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0019",
+      "stars": 2,
+      "reason": "辨析正定的等价条件，注意负惯性指数为零还需矩阵满秩。",
+      "concepts": [
+        "正定判定",
+        "概念辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0020",
+      "stars": 3,
+      "reason": "将正定转化为齐次方程组只有零解，由系数行列式不为零定条件。",
+      "concepts": [
+        "正定判定",
+        "齐次方程组",
+        "行列式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0021",
+      "stars": 2,
+      "reason": "写出矩阵后作初等变换求秩，属基础计算题。",
+      "concepts": [
+        "二次型矩阵",
+        "秩"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0022",
+      "stars": 2,
+      "reason": "由规范形读正负惯性指数，再筛选具有相同惯性指数的标准形。",
+      "concepts": [
+        "惯性定理",
+        "标准形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0023",
+      "stars": 2,
+      "reason": "配方化标准形后统计正负平方项个数，得正负惯性指数。",
+      "concepts": [
+        "配方法",
+        "惯性指数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0024",
+      "stars": 2,
+      "reason": "对角矩阵正定即各对角元为正，解三个不等式取交集。",
+      "concepts": [
+        "正定判定",
+        "不等式组"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0025",
+      "stars": 2,
+      "reason": "由特征值平移后乘积大于一，判断行列式与一的大小关系。",
+      "concepts": [
+        "特征值",
+        "行列式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0026",
+      "stars": 2,
+      "reason": "需理解正定矩阵与单位矩阵合同的充要条件，属概念题。",
+      "concepts": [
+        "合同",
+        "正定判定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0027",
+      "stars": 3,
+      "reason": "按顺序主子式列不等式组，发现三阶主子式恒负导致无解。",
+      "concepts": [
+        "顺序主子式",
+        "正定判定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0028",
+      "stars": 3,
+      "reason": "由秩为二定参数并求特征值符号，再判断二次曲面类型。",
+      "concepts": [
+        "特征值",
+        "二次曲面",
+        "秩"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0029",
+      "stars": 2,
+      "reason": "对角矩阵正定要求各对角元为正，取不等式交集即可。",
+      "concepts": [
+        "正定判定",
+        "不等式组"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0030",
+      "stars": 3,
+      "reason": "先写出二次型矩阵，再用顺序主子式检验正定性和参数限制。",
+      "concepts": [
+        "顺序主子式",
+        "正定判定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0031",
+      "stars": 2,
+      "reason": "由各阶顺序主子式大于零列不等式，注意三阶含参数需开方。",
+      "concepts": [
+        "顺序主子式",
+        "正定判定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0032",
+      "stars": 2,
+      "reason": "相似保持行列式非零，由此判断矩阵必可逆，属概念推理。",
+      "concepts": [
+        "相似",
+        "可逆性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0033",
+      "stars": 3,
+      "reason": "利用外积矩阵与向量内积简化二次型取值，再代入计算。",
+      "concepts": [
+        "外积",
+        "二次型求值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0034",
+      "stars": 3,
+      "reason": "需把矩阵拆成单位阵与外积之和，用外积特征值判断正定性。",
+      "concepts": [
+        "外积",
+        "特征值",
+        "正定判定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0035",
+      "stars": 3,
+      "reason": "配方后由正惯性指数为二得第三个系数非正，注意等号可取。",
+      "concepts": [
+        "配方法",
+        "惯性指数",
+        "参数讨论"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0036",
+      "stars": 3,
+      "reason": "由矩阵方程与秩确定特征值，再由平移后全正定出参数范围。",
+      "concepts": [
+        "特征值",
+        "正定判定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0037",
+      "stars": 3,
+      "reason": "由正交变换前后特征值相同，比较迹与行列式解出两个参数。",
+      "concepts": [
+        "特征值",
+        "正交变换",
+        "参数确定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0038",
+      "stars": 2,
+      "reason": "需用定义说明和保持正定，并举例说明乘积不一定正定。",
+      "concepts": [
+        "正定矩阵性质",
+        "概念辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0039",
+      "stars": 2,
+      "reason": "配方化标准形后统计正平方项与总项数，得正惯性指数与秩。",
+      "concepts": [
+        "配方法",
+        "惯性指数",
+        "秩"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0040",
+      "stars": 3,
+      "reason": "写出四阶矩阵求特征值，注意零特征值与负特征值个数。",
+      "concepts": [
+        "特征值",
+        "惯性指数",
+        "秩"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0041",
+      "stars": 3,
+      "reason": "由正交变换后标准形得特征值，用迹或行列式反求参数。",
+      "concepts": [
+        "特征值",
+        "正交变换",
+        "参数确定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0042",
+      "stars": 2,
+      "reason": "由顺序主子式符号判断二次型既不正定也不负定。",
+      "concepts": [
+        "顺序主子式",
+        "正定判定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0043",
+      "stars": 2,
+      "reason": "辨析正定的等价条件，注意负惯性指数为零还需满秩。",
+      "concepts": [
+        "正定判定",
+        "概念辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0044",
+      "stars": 3,
+      "reason": "需把可逆变换矩阵代入二次型并计算三个矩阵乘积得新标准形。",
+      "concepts": [
+        "可逆变换",
+        "矩阵乘法",
+        "标准形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0045",
+      "stars": 3,
+      "reason": "由正交与正定推特征值全为一，再由对称性得矩阵为单位阵。",
+      "concepts": [
+        "特征值",
+        "正交矩阵",
+        "正定判定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0046",
+      "stars": 2,
+      "reason": "把二次型写成向量内积平方和，即可读出矩阵为外积的线性组合。",
+      "concepts": [
+        "二次型矩阵",
+        "外积"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0047",
+      "stars": 2,
+      "reason": "验证行向量正交且长度为一，即可判断矩阵为正交矩阵。",
+      "concepts": [
+        "正交矩阵",
+        "矩阵乘法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0048",
+      "stars": 2,
+      "reason": "把变换代入二次型，利用对称矩阵转置关系得逆矩阵型二次型。",
+      "concepts": [
+        "合同变换",
+        "逆矩阵"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0049",
+      "stars": 2,
+      "reason": "需用逆矩阵与伴随矩阵的正定性，判断其和的相反数为负定。",
+      "concepts": [
+        "正定矩阵性质",
+        "伴随矩阵"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0050",
+      "stars": 3,
+      "reason": "由正交变换后特征值比较迹与行列式，解出两个参数。",
+      "concepts": [
+        "特征值",
+        "正交变换",
+        "参数确定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0051",
+      "stars": 2,
+      "reason": "配方后出现正负平方项，判断二次型既不正定也不负定。",
+      "concepts": [
+        "配方法",
+        "正定判定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0052",
+      "stars": 3,
+      "reason": "由矩阵方程分解因式，再用秩不等式夹逼得等号成立。",
+      "concepts": [
+        "矩阵方程",
+        "秩不等式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84552c1954bb-q0053",
+      "stars": 2,
+      "reason": "需理解合同保持正定性，逐项辨析相似与合同的概念。",
+      "concepts": [
+        "合同",
+        "正定判定",
+        "概念辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-linear-17c62efe1383eef2",
+      "stars": 2,
+      "reason": "需用逆矩阵与伴随矩阵的正定性，判断其和的相反数为负定。",
+      "concepts": [
+        "正定矩阵性质",
+        "伴随矩阵"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0049 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-dc93c01904166cc4",
+      "stars": 2,
+      "reason": "需由行和与不可逆条件确定三个特征值，再由全负判断负定性。",
+      "concepts": [
+        "特征值",
+        "正定性判定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0002 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-387d2f1fb6b62510",
+      "stars": 3,
+      "reason": "由正交变换后特征值比较迹与行列式，解出两个参数。",
+      "concepts": [
+        "特征值",
+        "正交变换",
+        "参数确定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0050 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-818351fc180fe75d",
+      "stars": 3,
+      "reason": "条件极值归结为求矩阵最小特征值，需解二阶特征方程。",
+      "concepts": [
+        "条件极值",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0013 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-26ba3945e1c3aa1a",
+      "stars": 2,
+      "reason": "平方和形式且系数不全为零，可直接判断矩阵的秩为一。",
+      "concepts": [
+        "二次型矩阵",
+        "秩"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0005 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-317d786f9a6c9cbb",
+      "stars": 2,
+      "reason": "用配方法化为标准形，由负平方项个数确定负惯性指数。",
+      "concepts": [
+        "配方法",
+        "惯性指数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0006 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-ff1c02999cf278a9",
+      "stars": 3,
+      "reason": "写出矩阵后由秩为二得行列式为零，解方程确定参数。",
+      "concepts": [
+        "二次型矩阵",
+        "秩",
+        "参数确定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0008 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-ef81a32023430026",
+      "stars": 2,
+      "reason": "由特征值平移后全为正的条件，直接得参数小于最小特征值。",
+      "concepts": [
+        "特征值",
+        "正定判定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0011 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-684552ab83e8fc8f",
+      "stars": 2,
+      "reason": "需用行列式与对称性判断乘积矩阵，说明其必可逆。",
+      "concepts": [
+        "正定矩阵性质",
+        "可逆性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0012 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-d1f23d521283bc23",
+      "stars": 3,
+      "reason": "需用秩不等式与单位向量条件，证明二次型矩阵秩为n减一。",
+      "concepts": [
+        "秩",
+        "外积",
+        "二次型矩阵"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-linear-a5cd05b089516f4a",
+      "stars": 2,
+      "reason": "配方化为标准形后统计正平方项个数，得正惯性指数。",
+      "concepts": [
+        "配方法",
+        "惯性指数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0014 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-3057b99977129d62",
+      "stars": 2,
+      "reason": "把平方和展开写成向量乘积形式，即可读出二次型矩阵。",
+      "concepts": [
+        "二次型矩阵",
+        "外积表示"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0015 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-42e7c1cc3babe3e3",
+      "stars": 3,
+      "reason": "需由特征值变换判断逆矩阵差的正定性，兼顾对称性说明。",
+      "concepts": [
+        "特征值",
+        "正定判定",
+        "矩阵运算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0017 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-c35161270e226082",
+      "stars": 3,
+      "reason": "利用单位正交向量的外积特征值，确定正负惯性指数与规范形。",
+      "concepts": [
+        "外积",
+        "特征值",
+        "规范形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0018 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-faf422daac7205dd",
+      "stars": 2,
+      "reason": "求特征值判断正负惯性指数，再按正项个数写出规范形。",
+      "concepts": [
+        "特征值",
+        "规范形",
+        "惯性指数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-linear-52359181b2c767d6",
+      "stars": 3,
+      "reason": "需辨析A转置乘A正定与矩阵列满秩的等价关系，属概念推理。",
+      "concepts": [
+        "正定判定",
+        "秩",
+        "概念辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-linear-a7321a1b82c7fd34",
+      "stars": 3,
+      "reason": "将正定转化为齐次方程组只有零解，由系数行列式不为零定条件。",
+      "concepts": [
+        "正定判定",
+        "齐次方程组",
+        "行列式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0020 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-daf0ff845f6410fd",
+      "stars": 2,
+      "reason": "由规范形读正负惯性指数，再筛选具有相同惯性指数的标准形。",
+      "concepts": [
+        "惯性定理",
+        "标准形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0022 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-df8cf522af3bb4e7",
+      "stars": 2,
+      "reason": "配方化标准形后统计正负平方项个数，得正负惯性指数。",
+      "concepts": [
+        "配方法",
+        "惯性指数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0023 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-ad9e9b08390d4578",
+      "stars": 2,
+      "reason": "对角矩阵正定即各对角元为正，解三个不等式取交集。",
+      "concepts": [
+        "正定判定",
+        "不等式组"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0024 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-c0ca6b2bc6308001",
+      "stars": 2,
+      "reason": "由特征值平移后乘积大于一，判断行列式与一的大小关系。",
+      "concepts": [
+        "特征值",
+        "行列式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0025 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-4feb08acc27e04a1",
+      "stars": 2,
+      "reason": "配方后出现正负平方项，判断二次型既不正定也不负定。",
+      "concepts": [
+        "配方法",
+        "正定判定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0051 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-f5b80787130f0399",
+      "stars": 2,
+      "reason": "需理解正定矩阵与单位矩阵合同的充要条件，属概念题。",
+      "concepts": [
+        "合同",
+        "正定判定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0026 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-a3f15810c4b98d77",
+      "stars": 3,
+      "reason": "条件极值转化为求三阶矩阵最大特征值，需解特征方程。",
+      "concepts": [
+        "条件极值",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-linear-15160f2f7f6c57c2",
+      "stars": 3,
+      "reason": "按顺序主子式列不等式组，发现三阶主子式恒负导致无解。",
+      "concepts": [
+        "顺序主子式",
+        "正定判定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0027 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-8f6550076a251c77",
+      "stars": 2,
+      "reason": "相似保持行列式非零，由此判断矩阵必可逆，属概念推理。",
+      "concepts": [
+        "相似",
+        "可逆性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0032 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-494f3ba37e784927",
+      "stars": 3,
+      "reason": "利用外积矩阵与向量内积简化二次型取值，再代入计算。",
+      "concepts": [
+        "外积",
+        "二次型求值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0033 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-7b1893c2d67df67e",
+      "stars": 3,
+      "reason": "需把矩阵拆成单位阵与外积之和，用外积特征值判断正定性。",
+      "concepts": [
+        "外积",
+        "特征值",
+        "正定判定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0034 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-9035135ea40c9ad6",
+      "stars": 2,
+      "reason": "需用定义说明和保持正定，并举例说明乘积不一定正定。",
+      "concepts": [
+        "正定矩阵性质",
+        "概念辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0038 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-b39ed5b5decea7f2",
+      "stars": 3,
+      "reason": "由正交变换前后特征值相同，比较迹与行列式解出两个参数。",
+      "concepts": [
+        "特征值",
+        "正交变换",
+        "参数确定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0037 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-1af75a3c7087b30d",
+      "stars": 2,
+      "reason": "配方化标准形后统计正平方项与总项数，得正惯性指数与秩。",
+      "concepts": [
+        "配方法",
+        "惯性指数",
+        "秩"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0039 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-6463d163ed9aecb9",
+      "stars": 3,
+      "reason": "写出四阶矩阵求特征值，注意零特征值与负特征值个数。",
+      "concepts": [
+        "特征值",
+        "惯性指数",
+        "秩"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0040 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-c4f02a80056ac4ce",
+      "stars": 3,
+      "reason": "由正交变换后标准形得特征值，用迹或行列式反求参数。",
+      "concepts": [
+        "特征值",
+        "正交变换",
+        "参数确定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0041 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-734d77fc604b3807",
+      "stars": 2,
+      "reason": "辨析正定的等价条件，注意负惯性指数为零还需满秩。",
+      "concepts": [
+        "正定判定",
+        "概念辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0043 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-519adee300d448ba",
+      "stars": 2,
+      "reason": "需理解合同保持正定性，逐项辨析相似与合同的概念。",
+      "concepts": [
+        "合同",
+        "正定判定",
+        "概念辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0053 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-41edfbde2704853f",
+      "stars": 3,
+      "reason": "需把可逆变换矩阵代入二次型并计算三个矩阵乘积得新标准形。",
+      "concepts": [
+        "可逆变换",
+        "矩阵乘法",
+        "标准形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0044 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-507888bc43de7774",
+      "stars": 2,
+      "reason": "把二次型写成向量内积平方和，即可读出矩阵为外积的线性组合。",
+      "concepts": [
+        "二次型矩阵",
+        "外积"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84552c1954bb-q0046 内容重复"
+      ]
+    },
+    {
+      "id": "s-0364a819e85d-q0001",
+      "stars": 4,
+      "reason": "需由矩阵方程因式分解推出特征值全相等，再由实对称性写标准形。",
+      "concepts": [
+        "矩阵方程",
+        "特征值",
+        "正交对角化"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0002",
+      "stars": 2,
+      "reason": "按特征向量排列顺序写出对角矩阵，注意对角元与向量的对应。",
+      "concepts": [
+        "相似对角化",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0003",
+      "stars": 2,
+      "reason": "实对称矩阵可用正交矩阵对角化，正交相似同时给出相似与合同。",
+      "concepts": [
+        "正交对角化",
+        "相似",
+        "合同"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0004",
+      "stars": 2,
+      "reason": "配方化为标准形后，统计正平方项的个数即可确定标准形。",
+      "concepts": [
+        "配方法",
+        "标准形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0005",
+      "stars": 3,
+      "reason": "写出矩阵求特征值或配方，确定正负惯性指数后选标准形。",
+      "concepts": [
+        "特征值",
+        "标准形",
+        "惯性指数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0006",
+      "stars": 3,
+      "reason": "条件极值归结为求二阶矩阵最大特征值，需解特征方程。",
+      "concepts": [
+        "条件极值",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0007",
+      "stars": 3,
+      "reason": "写出矩阵求特征值，最大值即最大特征值，需解特征方程。",
+      "concepts": [
+        "条件极值",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0008",
+      "stars": 3,
+      "reason": "由对称性判断不合同，再用可逆矩阵验证相似关系。",
+      "concepts": [
+        "合同",
+        "相似",
+        "矩阵乘法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0009",
+      "stars": 3,
+      "reason": "条件极值归结为求矩阵最小特征值，需解特征方程。",
+      "concepts": [
+        "条件极值",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0010",
+      "stars": 2,
+      "reason": "相似矩阵迹与行列式相等，列两个方程解出参数。",
+      "concepts": [
+        "相似",
+        "迹",
+        "行列式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0011",
+      "stars": 3,
+      "reason": "写出矩阵求特征值，最大值即最大特征值，需算三阶特征方程。",
+      "concepts": [
+        "条件极值",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0012",
+      "stars": 2,
+      "reason": "配方化为平方和形式，按各平方项系数直接读出标准形。",
+      "concepts": [
+        "配方法",
+        "标准形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0013",
+      "stars": 3,
+      "reason": "写出矩阵由各阶顺序主子式大于零列不等式组求范围。",
+      "concepts": [
+        "顺序主子式",
+        "正定判定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0014",
+      "stars": 2,
+      "reason": "配方化为平方和，按平方项系数写出标准形。",
+      "concepts": [
+        "配方法",
+        "标准形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0015",
+      "stars": 2,
+      "reason": "写出二次型对应矩阵并作初等变换求秩，属基础计算题。",
+      "concepts": [
+        "二次型矩阵",
+        "秩"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0016",
+      "stars": 2,
+      "reason": "由正交变换保持特征值，比较标准形系数确定参数。",
+      "concepts": [
+        "特征值",
+        "正交变换",
+        "参数确定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0017",
+      "stars": 3,
+      "reason": "需由正交矩阵逆等于转置构造相似与合同关系，属概念推理。",
+      "concepts": [
+        "正交矩阵",
+        "相似",
+        "合同"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0018",
+      "stars": 3,
+      "reason": "写出二次型矩阵求特征值，条件最大值即最大特征值。",
+      "concepts": [
+        "条件极值",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0019",
+      "stars": 2,
+      "reason": "配方化为平方和，按系数直接写出二次型的标准形。",
+      "concepts": [
+        "配方法",
+        "标准形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0020",
+      "stars": 3,
+      "reason": "由正交变换后特征值比较迹与行列式，解方程组定参数。",
+      "concepts": [
+        "特征值",
+        "正交变换",
+        "参数确定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0021",
+      "stars": 3,
+      "reason": "写出二次型矩阵并求最小特征值，即条件最小值。",
+      "concepts": [
+        "条件极值",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0022",
+      "stars": 3,
+      "reason": "由标准形系数得特征值，用行列式或迹反求参数。",
+      "concepts": [
+        "特征值",
+        "行列式",
+        "参数确定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0023",
+      "stars": 3,
+      "reason": "条件极值归结为求二阶矩阵的最小特征值，属常规题。",
+      "concepts": [
+        "条件极值",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0024",
+      "stars": 3,
+      "reason": "写出二次型矩阵并求最小特征值，即条件最小值。",
+      "concepts": [
+        "条件极值",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0025",
+      "stars": 2,
+      "reason": "令交叉项变量代换化为平方差形式，得标准形。",
+      "concepts": [
+        "配方法",
+        "标准形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0026",
+      "stars": 2,
+      "reason": "配方化为平方和形式，按系数直接得到标准形。",
+      "concepts": [
+        "配方法",
+        "标准形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0027",
+      "stars": 3,
+      "reason": "写出矩阵求最小特征值，含零特征值需注意。",
+      "concepts": [
+        "条件极值",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0028",
+      "stars": 3,
+      "reason": "写出矩阵求特征值，得二次型在单位球面上的取值范围。",
+      "concepts": [
+        "特征值",
+        "条件极值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0029",
+      "stars": 3,
+      "reason": "由特征值判断相似，由实对称性判断可用正交矩阵合同。",
+      "concepts": [
+        "特征值",
+        "相似",
+        "合同"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0030",
+      "stars": 3,
+      "reason": "注意变量顺序与矩阵乘法次序，按二次型系数对应写出矩阵。",
+      "concepts": [
+        "二次型矩阵",
+        "矩阵乘法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0031",
+      "stars": 2,
+      "reason": "配方化为完全平方形式，按平方项系数得标准形。",
+      "concepts": [
+        "配方法",
+        "标准形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0032",
+      "stars": 2,
+      "reason": "配方化为平方和形式，按系数直接得到标准形。",
+      "concepts": [
+        "配方法",
+        "标准形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0033",
+      "stars": 2,
+      "reason": "由标准形系数全非负且缺一项判断矩阵半正定。",
+      "concepts": [
+        "标准形",
+        "半正定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0034",
+      "stars": 2,
+      "reason": "写出矩阵求特征值或配方，确定正负惯性指数与标准形。",
+      "concepts": [
+        "特征值",
+        "标准形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0035",
+      "stars": 2,
+      "reason": "由正惯性指数与不可逆推秩为二且无负项，得半正定。",
+      "concepts": [
+        "惯性指数",
+        "半正定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0036",
+      "stars": 2,
+      "reason": "配方化为平方和形式，按系数直接得到标准形。",
+      "concepts": [
+        "配方法",
+        "标准形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0037",
+      "stars": 3,
+      "reason": "写出二次型矩阵求最大特征值，即条件最大值。",
+      "concepts": [
+        "条件极值",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0038",
+      "stars": 3,
+      "reason": "由正交变换后特征值相同，用迹或行列式反求参数。",
+      "concepts": [
+        "特征值",
+        "参数确定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0039",
+      "stars": 3,
+      "reason": "验证对称性与乘积为单位矩阵，判断反射矩阵为正交矩阵。",
+      "concepts": [
+        "正交矩阵",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0040",
+      "stars": 3,
+      "reason": "缺少实对称条件与特征向量信息，不能确定相似与合同关系。",
+      "concepts": [
+        "相似",
+        "合同",
+        "概念辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0041",
+      "stars": 2,
+      "reason": "写出矩阵求特征值，统计正特征值个数得正惯性指数。",
+      "concepts": [
+        "特征值",
+        "惯性指数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0042",
+      "stars": 2,
+      "reason": "配方化为平方和，按各系数符号写出标准形。",
+      "concepts": [
+        "配方法",
+        "标准形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0043",
+      "stars": 3,
+      "reason": "写出二次型矩阵求特征值，条件最小值即最小特征值。",
+      "concepts": [
+        "条件极值",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0044",
+      "stars": 3,
+      "reason": "分别求两矩阵特征值判断不相似，再由正定性判断合同。",
+      "concepts": [
+        "特征值",
+        "相似",
+        "合同"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0045",
+      "stars": 2,
+      "reason": "二次型已是标准形，可直接由系数判断条件最大值。",
+      "concepts": [
+        "标准形",
+        "条件极值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0046",
+      "stars": 3,
+      "reason": "求特征值判断不相似，由对称性判断不合同。",
+      "concepts": [
+        "特征值",
+        "相似",
+        "合同"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0047",
+      "stars": 3,
+      "reason": "需分别把两组可逆变换代入二次型并计算矩阵乘积。",
+      "concepts": [
+        "可逆变换",
+        "矩阵乘法",
+        "标准形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0048",
+      "stars": 3,
+      "reason": "由特征值判断相似，由实对称性判断正交合同。",
+      "concepts": [
+        "特征值",
+        "相似",
+        "合同"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0049",
+      "stars": 3,
+      "reason": "把变换写成矩阵代入二次型，计算矩阵乘积得新标准形。",
+      "concepts": [
+        "可逆变换",
+        "矩阵乘法",
+        "标准形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0050",
+      "stars": 4,
+      "reason": "需由标准形与第三列特征向量确定矩阵谱分解，再判断平移矩阵正定性。",
+      "concepts": [
+        "谱分解",
+        "特征值",
+        "正定判定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0051",
+      "stars": 3,
+      "reason": "写出二次型矩阵求特征值，条件最大值即最大特征值。",
+      "concepts": [
+        "条件极值",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0052",
+      "stars": 3,
+      "reason": "写出二次型矩阵求特征值，条件最小值即最小特征值。",
+      "concepts": [
+        "条件极值",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0364a819e85d-q0053",
+      "stars": 3,
+      "reason": "由正交变换后特征值比较迹与行列式，联立确定两个参数。",
+      "concepts": [
+        "特征值",
+        "正交变换",
+        "参数确定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-linear-eaeca007f43b59c9",
+      "stars": 4,
+      "reason": "需由矩阵方程因式分解推出特征值全相等，再由实对称性写标准形。",
+      "concepts": [
+        "矩阵方程",
+        "特征值",
+        "正交对角化"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0001 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-4120a56037288c48",
+      "stars": 2,
+      "reason": "按特征向量排列顺序写出对角矩阵，注意对角元与向量的对应。",
+      "concepts": [
+        "相似对角化",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0002 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-8aeae194cf65b6ee",
+      "stars": 2,
+      "reason": "实对称矩阵可用正交矩阵对角化，正交相似同时给出相似与合同。",
+      "concepts": [
+        "正交对角化",
+        "相似",
+        "合同"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0003 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-0d519f1c1809ecd2",
+      "stars": 2,
+      "reason": "配方化为标准形后，统计正平方项的个数即可确定标准形。",
+      "concepts": [
+        "配方法",
+        "标准形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0004 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-51c753617ab413f4",
+      "stars": 3,
+      "reason": "条件极值归结为求二阶矩阵最大特征值，需解特征方程。",
+      "concepts": [
+        "条件极值",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0006 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-404836bfb75e994d",
+      "stars": 3,
+      "reason": "写出矩阵求特征值或配方，确定正负惯性指数后选标准形。",
+      "concepts": [
+        "特征值",
+        "标准形",
+        "惯性指数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0005 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-77cdc51ea1a9f6da",
+      "stars": 3,
+      "reason": "由对称性判断不合同，再用可逆矩阵验证相似关系。",
+      "concepts": [
+        "合同",
+        "相似",
+        "矩阵乘法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0008 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-3078effcbdf407f3",
+      "stars": 3,
+      "reason": "写出矩阵求特征值，最大值即最大特征值，需解特征方程。",
+      "concepts": [
+        "条件极值",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0007 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-3080ac34eed8f272",
+      "stars": 3,
+      "reason": "分别求两矩阵特征值判断不相似，再由正定性判断合同。",
+      "concepts": [
+        "特征值",
+        "相似",
+        "合同"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0044 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-12855e3fb3dddbb5",
+      "stars": 3,
+      "reason": "需分别把两组可逆变换代入二次型并计算矩阵乘积。",
+      "concepts": [
+        "可逆变换",
+        "矩阵乘法",
+        "标准形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0047 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-db6ef46457d47d46",
+      "stars": 2,
+      "reason": "相似矩阵迹与行列式相等，列两个方程解出参数。",
+      "concepts": [
+        "相似",
+        "迹",
+        "行列式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0010 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-e434c8bb68d71d89",
+      "stars": 3,
+      "reason": "写出矩阵求特征值，最大值即最大特征值，需算三阶特征方程。",
+      "concepts": [
+        "条件极值",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0011 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-61b79c3585a5c1d7",
+      "stars": 2,
+      "reason": "配方化为平方和形式，按各平方项系数直接读出标准形。",
+      "concepts": [
+        "配方法",
+        "标准形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0012 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-9bacb42f5196aa27",
+      "stars": 3,
+      "reason": "写出矩阵由各阶顺序主子式大于零列不等式组求范围。",
+      "concepts": [
+        "顺序主子式",
+        "正定判定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0013 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-b91ca3a192d83a82",
+      "stars": 4,
+      "reason": "需由标准形与第三列特征向量确定矩阵谱分解，再判断平移矩阵正定性。",
+      "concepts": [
+        "谱分解",
+        "特征值",
+        "正定判定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0050 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-3b5df510bbe0ab6e",
+      "stars": 2,
+      "reason": "写出二次型对应矩阵并作初等变换求秩，属基础计算题。",
+      "concepts": [
+        "二次型矩阵",
+        "秩"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0015 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-89745bdc8bbcdc7c",
+      "stars": 2,
+      "reason": "由正交变换保持特征值，比较标准形系数确定参数。",
+      "concepts": [
+        "特征值",
+        "正交变换",
+        "参数确定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0016 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-68776a4094eaf37d",
+      "stars": 2,
+      "reason": "二次型已是标准形，可直接由系数判断条件最大值。",
+      "concepts": [
+        "标准形",
+        "条件极值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0045 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-e9a332b24e26e2f4",
+      "stars": 3,
+      "reason": "由正交变换后特征值比较迹与行列式，联立确定两个参数。",
+      "concepts": [
+        "特征值",
+        "正交变换",
+        "参数确定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0053 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-fdbc9fadebf5bc52",
+      "stars": 3,
+      "reason": "求特征值判断不相似，由对称性判断不合同。",
+      "concepts": [
+        "特征值",
+        "相似",
+        "合同"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0046 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-7da53e1891698e9e",
+      "stars": 3,
+      "reason": "把变换写成矩阵代入二次型，计算矩阵乘积得新标准形。",
+      "concepts": [
+        "可逆变换",
+        "矩阵乘法",
+        "标准形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0049 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-cbb96716c6b561b0",
+      "stars": 2,
+      "reason": "配方化为平方和，按系数直接写出二次型的标准形。",
+      "concepts": [
+        "配方法",
+        "标准形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0019 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-48519552427cd57b",
+      "stars": 3,
+      "reason": "由标准形系数得特征值，用行列式或迹反求参数。",
+      "concepts": [
+        "特征值",
+        "行列式",
+        "参数确定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0022 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-9be05a0f9bd07b0b",
+      "stars": 3,
+      "reason": "写出二次型矩阵求特征值，条件最大值即最大特征值。",
+      "concepts": [
+        "条件极值",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0018 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-de7a175692368d93",
+      "stars": 3,
+      "reason": "写出矩阵求最小特征值，含零特征值需注意。",
+      "concepts": [
+        "条件极值",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0027 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-3b91975b99394cfd",
+      "stars": 3,
+      "reason": "由特征值判断相似，由实对称性判断可用正交矩阵合同。",
+      "concepts": [
+        "特征值",
+        "相似",
+        "合同"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0029 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-62b140ce311e4326",
+      "stars": 2,
+      "reason": "配方化为平方和形式，按系数直接得到标准形。",
+      "concepts": [
+        "配方法",
+        "标准形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0032 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-8a75eeee29d99fdd",
+      "stars": 3,
+      "reason": "由特征值判断相似，由实对称性判断正交合同。",
+      "concepts": [
+        "特征值",
+        "相似",
+        "合同"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0048 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-1eff416880675992",
+      "stars": 3,
+      "reason": "写出二次型矩阵求最大特征值，即条件最大值。",
+      "concepts": [
+        "条件极值",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0037 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-abb72936461fdd01",
+      "stars": 3,
+      "reason": "由矩阵特征值全为正判定方程表示椭球面，需先求特征值。",
+      "concepts": [
+        "特征值",
+        "二次曲面"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-linear-3ecd8c57976a7964",
+      "stars": 3,
+      "reason": "写出三阶矩阵求特征值，按特征值写出标准形。",
+      "concepts": [
+        "特征值",
+        "标准形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-linear-b6b9994a82852715",
+      "stars": 3,
+      "reason": "由正交变换后特征值相同，用迹或行列式反求参数。",
+      "concepts": [
+        "特征值",
+        "参数确定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0038 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-8b173f60bb14eba2",
+      "stars": 3,
+      "reason": "缺少实对称条件与特征向量信息，不能确定相似与合同关系。",
+      "concepts": [
+        "相似",
+        "合同",
+        "概念辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0040 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-af6458455dfbfe5f",
+      "stars": 2,
+      "reason": "写出矩阵求特征值，统计正特征值个数得正惯性指数。",
+      "concepts": [
+        "特征值",
+        "惯性指数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0041 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-a35792c6db18e53c",
+      "stars": 3,
+      "reason": "写出二次型矩阵求特征值，条件最大值即最大特征值。",
+      "concepts": [
+        "条件极值",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0051 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-8679afe3e1f313bc",
+      "stars": 3,
+      "reason": "写出二次型矩阵求特征值，条件最小值即最小特征值。",
+      "concepts": [
+        "条件极值",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0052 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-e88521ad4562c2d2",
+      "stars": 3,
+      "reason": "写出二次型矩阵求特征值，条件最小值即最小特征值。",
+      "concepts": [
+        "条件极值",
+        "特征值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0043 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-1d972db7194a59d9",
+      "stars": 3,
+      "reason": "写出矩阵求特征值，得二次型在单位球面上的取值范围。",
+      "concepts": [
+        "特征值",
+        "条件极值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0028 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-fd57ab7aa3f109b1",
+      "stars": 2,
+      "reason": "配方化二次型为标准形，注意惯性指数与秩一致。",
+      "concepts": [
+        "配方法",
+        "标准形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-linear-69ec9733950505bf",
+      "stars": 3,
+      "reason": "写出矩阵求特征值，得二次型在单位球面上的取值范围。",
+      "concepts": [
+        "特征值",
+        "条件极值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0364a819e85d-q0028 内容重复"
+      ]
+    }
+  ]
+}

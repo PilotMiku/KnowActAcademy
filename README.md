@@ -88,7 +88,7 @@ npm run test:browser
 
 补充 HTML 题的文字与公式默认至少使用 18px，长原图可横向滚动，公式图片去除彩色边缘；369 个按原图核对的公式与符号另以数学排版呈现，覆盖 685 题中的 1,255 处使用，包括方程组、行列式、分段函数和积分推导。“放大题图”同时收录清晰公式，支持 50%–300% 无损缩放与原图对照；选项公式通过此入口查看，不影响答案选择。其余图片保留原图，放大不能恢复源文件中已经缺失的细节。收藏按钮以空心 / 实心星与文字表示状态，新增收藏播放短动画，并遵循减少动态效果设置。
 
-难度初评由 `python3 scripts/question_difficulty.py` 生成。清晰公式校对记录位于 `data/readable-formulas.json`，修改后运行 `python3 scripts/readable_formulas.py`。静态构建校验两份生成文件，原题库与答案独立保留。
+[题目难度评级与展示规则](docs/QUESTION_DIFFICULTY.md)列出了各星级的判断依据与示例。难度初评由 `python3 scripts/question_difficulty.py` 生成。清晰公式校对记录位于 `data/readable-formulas.json`，修改后运行 `python3 scripts/readable_formulas.py`。静态构建校验两份生成文件，原题库与答案独立保留。
 
 ## 项目文档
 

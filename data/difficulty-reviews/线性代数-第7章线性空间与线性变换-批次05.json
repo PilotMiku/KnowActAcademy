@@ -1,0 +1,1043 @@
+{
+  "subject": "线性代数",
+  "chapter": "第7章 线性空间与线性变换",
+  "reviewer": "agent-01",
+  "batch": "batch-05",
+  "scope": "7.1 线性空间（s-b95f0205c67d，76题）",
+  "ratings": [
+    {
+      "id": "s-b95f0205c67d-q0001",
+      "stars": 3,
+      "reason": "需先由基向量关系求过渡矩阵，再求其逆矩阵乘坐标得新坐标。",
+      "concepts": [
+        "过渡矩阵",
+        "坐标变换",
+        "矩阵求逆"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0002",
+      "stars": 2,
+      "reason": "需验证集合对线性运算封闭，并找出四个线性无关的生成矩阵。",
+      "concepts": [
+        "向量空间判定",
+        "维数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0003",
+      "stars": 2,
+      "reason": "根据集合中元素的限制条件，检验集合对向量运算的封闭性。",
+      "concepts": [
+        "向量空间判定",
+        "封闭性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0004",
+      "stars": 2,
+      "reason": "集合由两个参数决定且对运算封闭，可直接判断为二维向量空间。",
+      "concepts": [
+        "向量空间判定",
+        "维数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0005",
+      "stars": 2,
+      "reason": "观察第三个多项式可由前两个线性表示，故生成空间维数为二。",
+      "concepts": [
+        "生成空间",
+        "维数",
+        "线性表示"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0006",
+      "stars": 2,
+      "reason": "把矩阵按元素排成向量，判断其中三个矩阵线性相关、两个无关。",
+      "concepts": [
+        "生成空间",
+        "维数",
+        "线性相关"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0007",
+      "stars": 2,
+      "reason": "集合元素都是同一矩阵的数乘，对运算封闭且为一维空间。",
+      "concepts": [
+        "向量空间判定",
+        "维数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0008",
+      "stars": 2,
+      "reason": "把四个矩阵按分量排成向量组求秩，确定生成空间的维数。",
+      "concepts": [
+        "生成空间",
+        "维数",
+        "矩阵的秩"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0009",
+      "stars": 2,
+      "reason": "按坐标把基矩阵线性组合相加，直接求出目标矩阵。",
+      "concepts": [
+        "坐标",
+        "基",
+        "矩阵线性组合"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0010",
+      "stars": 2,
+      "reason": "判断三个多项式线性无关，故生成空间维数为三。",
+      "concepts": [
+        "生成空间",
+        "维数",
+        "线性无关"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0011",
+      "stars": 2,
+      "reason": "集合由两个线性无关多项式生成且对运算封闭，为二维空间。",
+      "concepts": [
+        "向量空间判定",
+        "维数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0012",
+      "stars": 2,
+      "reason": "建立基之间的过渡矩阵并求逆，再作用到给定坐标上。",
+      "concepts": [
+        "过渡矩阵",
+        "坐标变换",
+        "矩阵求逆"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0013",
+      "stars": 3,
+      "reason": "需把新基向量逐个用旧基表示，再按列排成过渡矩阵。",
+      "concepts": [
+        "过渡矩阵",
+        "基变换",
+        "矩阵表示"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0014",
+      "stars": 3,
+      "reason": "已知新基下坐标，需用过渡矩阵左乘坐标向量得旧基下坐标。",
+      "concepts": [
+        "过渡矩阵",
+        "坐标变换",
+        "矩阵乘法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0015",
+      "stars": 3,
+      "reason": "已知旧基下坐标，需先求过渡矩阵的逆再乘坐标向量。",
+      "concepts": [
+        "过渡矩阵",
+        "坐标变换",
+        "矩阵求逆"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0016",
+      "stars": 2,
+      "reason": "根据集合中元素的限制条件，检验集合对向量运算的封闭性。",
+      "concepts": [
+        "向量空间判定",
+        "封闭性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0017",
+      "stars": 2,
+      "reason": "集合由两个线性无关多项式生成且对运算封闭，为二维空间。",
+      "concepts": [
+        "向量空间判定",
+        "维数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0018",
+      "stars": 2,
+      "reason": "按给定坐标把三个基多项式线性组合相加即可。",
+      "concepts": [
+        "坐标",
+        "基",
+        "多项式线性组合"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0019",
+      "stars": 2,
+      "reason": "把目标矩阵分解为三个基矩阵的线性组合，读出组合系数。",
+      "concepts": [
+        "坐标",
+        "基",
+        "矩阵线性组合"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0020",
+      "stars": 3,
+      "reason": "已知新基下坐标，需用过渡矩阵直接左乘坐标向量。",
+      "concepts": [
+        "过渡矩阵",
+        "坐标变换",
+        "矩阵乘法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0021",
+      "stars": 2,
+      "reason": "按坐标把三个基矩阵线性组合相加，注意对应位置。",
+      "concepts": [
+        "坐标",
+        "基",
+        "矩阵线性组合"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0022",
+      "stars": 3,
+      "reason": "需把旧基向量用新基逐个表示，按列排成过渡矩阵。",
+      "concepts": [
+        "过渡矩阵",
+        "基变换",
+        "多项式表示"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0023",
+      "stars": 2,
+      "reason": "三个多项式线性无关，故生成空间维数为三。",
+      "concepts": [
+        "生成空间",
+        "维数",
+        "线性无关"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0024",
+      "stars": 3,
+      "reason": "需把新基向量用旧基逐个表示，按列排成过渡矩阵。",
+      "concepts": [
+        "过渡矩阵",
+        "基变换",
+        "多项式表示"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0025",
+      "stars": 2,
+      "reason": "把多项式用基向量表示，解线性方程组得坐标。",
+      "concepts": [
+        "坐标",
+        "基",
+        "线性方程组"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0026",
+      "stars": 2,
+      "reason": "集合由两个参数决定，找出两个线性无关的生成矩阵得维数。",
+      "concepts": [
+        "向量空间判定",
+        "维数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0027",
+      "stars": 3,
+      "reason": "需把旧基向量用新基逐个表示，按列排成过渡矩阵。",
+      "concepts": [
+        "过渡矩阵",
+        "基变换",
+        "矩阵表示"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0028",
+      "stars": 2,
+      "reason": "逐类验证对角、上三角与反对称矩阵对运算是否封闭。",
+      "concepts": [
+        "线性空间判定",
+        "封闭性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0029",
+      "stars": 3,
+      "reason": "先写出过渡矩阵，再把新基下坐标左乘过渡矩阵得旧坐标。",
+      "concepts": [
+        "过渡矩阵",
+        "坐标变换",
+        "矩阵乘法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0030",
+      "stars": 2,
+      "reason": "正交、满秩与非奇异矩阵集合对加法或数乘不封闭，均非子空间。",
+      "concepts": [
+        "子空间判定",
+        "封闭性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0031",
+      "stars": 2,
+      "reason": "逐类判断可逆、不可逆与对称矩阵集合对运算是否封闭。",
+      "concepts": [
+        "线性空间判定",
+        "封闭性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0032",
+      "stars": 3,
+      "reason": "需把两组基用标准基表示后作矩阵求逆与相乘，得过渡矩阵。",
+      "concepts": [
+        "过渡矩阵",
+        "基变换",
+        "矩阵求逆"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0033",
+      "stars": 2,
+      "reason": "逐项判断四个多项式集合对加法与数乘是否封闭。",
+      "concepts": [
+        "线性空间判定",
+        "封闭性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0034",
+      "stars": 2,
+      "reason": "逐项判断二次多项式集合是否对加法与数乘封闭。",
+      "concepts": [
+        "线性空间判定",
+        "封闭性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0035",
+      "stars": 2,
+      "reason": "把目标矩阵分解为三个基矩阵的线性组合，读出系数。",
+      "concepts": [
+        "坐标",
+        "基",
+        "矩阵线性组合"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0036",
+      "stars": 2,
+      "reason": "把多项式用基向量线性表示，解线性方程组得坐标。",
+      "concepts": [
+        "坐标",
+        "基",
+        "线性方程组"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0037",
+      "stars": 3,
+      "reason": "已知旧基下坐标，需先求过渡矩阵的逆再左乘坐标向量。",
+      "concepts": [
+        "过渡矩阵",
+        "坐标变换",
+        "矩阵求逆"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0038",
+      "stars": 2,
+      "reason": "逐条判断多项式空间包含关系、齐次方程解集与上三角矩阵封闭性。",
+      "concepts": [
+        "子空间判定",
+        "封闭性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-b95f0205c67d-q0039",
+      "stars": 3,
+      "reason": "需把旧基向量用新基逐个表示，按列排成过渡矩阵。",
+      "concepts": [
+        "过渡矩阵",
+        "基变换",
+        "多项式表示"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-linear-aed6ded3f295a84b",
+      "stars": 3,
+      "reason": "需先由基向量关系求过渡矩阵，再求其逆矩阵乘坐标得新坐标。",
+      "concepts": [
+        "过渡矩阵",
+        "坐标变换",
+        "矩阵求逆"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0001 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-2051fee4ad7029c9",
+      "stars": 2,
+      "reason": "逐类判断可逆、不可逆与对称矩阵集合对运算是否封闭。",
+      "concepts": [
+        "线性空间判定",
+        "封闭性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0031 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-b9f9691be8e4fa73",
+      "stars": 2,
+      "reason": "需验证集合对线性运算封闭，并找出四个线性无关的生成矩阵。",
+      "concepts": [
+        "向量空间判定",
+        "维数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0002 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-3e49b7c10a534c5e",
+      "stars": 2,
+      "reason": "需把元素改写为两个线性无关多项式的组合，判断封闭性与维数。",
+      "concepts": [
+        "向量空间判定",
+        "维数",
+        "线性表示"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-linear-ee4152a9322c98f6",
+      "stars": 3,
+      "reason": "需把两组基用标准基表示后作矩阵求逆与相乘，得过渡矩阵。",
+      "concepts": [
+        "过渡矩阵",
+        "基变换",
+        "矩阵求逆"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0032 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-dd6d299b9a84534f",
+      "stars": 2,
+      "reason": "集合由两个参数决定且对运算封闭，可直接判断为二维向量空间。",
+      "concepts": [
+        "向量空间判定",
+        "维数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0004 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-c14913a6a051ea41",
+      "stars": 2,
+      "reason": "根据集合中元素的限制条件，检验集合对向量运算的封闭性。",
+      "concepts": [
+        "向量空间判定",
+        "封闭性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0003 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-f3d32e4bfeede6e7",
+      "stars": 2,
+      "reason": "观察第三个多项式可由前两个线性表示，故生成空间维数为二。",
+      "concepts": [
+        "生成空间",
+        "维数",
+        "线性表示"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0005 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-75b91049f7851a12",
+      "stars": 2,
+      "reason": "逐类验证对角、上三角与反对称矩阵对运算是否封闭。",
+      "concepts": [
+        "线性空间判定",
+        "封闭性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0028 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-ab4bfdccb42746ac",
+      "stars": 2,
+      "reason": "把矩阵按元素排成向量，判断其中三个矩阵线性相关、两个无关。",
+      "concepts": [
+        "生成空间",
+        "维数",
+        "线性相关"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0006 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-d504aa3226e85ba3",
+      "stars": 3,
+      "reason": "先写出过渡矩阵，再把新基下坐标左乘过渡矩阵得旧坐标。",
+      "concepts": [
+        "过渡矩阵",
+        "坐标变换",
+        "矩阵乘法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0029 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-929c3df28bcc5fe5",
+      "stars": 2,
+      "reason": "集合元素都是同一矩阵的数乘，对运算封闭且为一维空间。",
+      "concepts": [
+        "向量空间判定",
+        "维数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0007 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-20c5aad0f65fdb7d",
+      "stars": 2,
+      "reason": "判断三个多项式线性无关，故生成空间维数为三。",
+      "concepts": [
+        "生成空间",
+        "维数",
+        "线性无关"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0010 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-bd80e1cebaedff2d",
+      "stars": 2,
+      "reason": "按坐标把基矩阵线性组合相加，直接求出目标矩阵。",
+      "concepts": [
+        "坐标",
+        "基",
+        "矩阵线性组合"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0009 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-80e2346e37c6500c",
+      "stars": 2,
+      "reason": "集合由两个线性无关多项式生成且对运算封闭，为二维空间。",
+      "concepts": [
+        "向量空间判定",
+        "维数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0011 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-efa4681d9848b0ac",
+      "stars": 2,
+      "reason": "逐项判断二次多项式集合是否对加法与数乘封闭。",
+      "concepts": [
+        "线性空间判定",
+        "封闭性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0034 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-c1bf18cd0fbd7725",
+      "stars": 2,
+      "reason": "建立基之间的过渡矩阵并求逆，再作用到给定坐标上。",
+      "concepts": [
+        "过渡矩阵",
+        "坐标变换",
+        "矩阵求逆"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0012 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-532a2c7e5d7ecd57",
+      "stars": 3,
+      "reason": "需把旧基向量用新基逐个表示，按列排成过渡矩阵。",
+      "concepts": [
+        "过渡矩阵",
+        "基变换",
+        "矩阵表示"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0027 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-669baa4645a45828",
+      "stars": 3,
+      "reason": "需把新基向量逐个用旧基表示，再按列排成过渡矩阵。",
+      "concepts": [
+        "过渡矩阵",
+        "基变换",
+        "矩阵表示"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0013 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-6c5c2578b2968b55",
+      "stars": 3,
+      "reason": "已知旧基下坐标，需先求过渡矩阵的逆再乘坐标向量。",
+      "concepts": [
+        "过渡矩阵",
+        "坐标变换",
+        "矩阵求逆"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0015 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-52754d961a1dc371",
+      "stars": 2,
+      "reason": "逐项判断四个多项式集合对加法与数乘是否封闭。",
+      "concepts": [
+        "线性空间判定",
+        "封闭性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0033 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-3b8d54cb66fccd2f",
+      "stars": 3,
+      "reason": "需把旧基向量用新基逐个表示，按列排成过渡矩阵。",
+      "concepts": [
+        "过渡矩阵",
+        "基变换",
+        "多项式表示"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0039 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-b06f2b44ec25b04f",
+      "stars": 2,
+      "reason": "把目标矩阵分解为三个基矩阵的线性组合，读出组合系数。",
+      "concepts": [
+        "坐标",
+        "基",
+        "矩阵线性组合"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0019 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-a2dbde1c78b1e3ff",
+      "stars": 2,
+      "reason": "按给定坐标把三个基多项式线性组合相加即可。",
+      "concepts": [
+        "坐标",
+        "基",
+        "多项式线性组合"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0018 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-af3ff48736c4017e",
+      "stars": 2,
+      "reason": "正交、满秩与非奇异矩阵集合对加法或数乘不封闭，均非子空间。",
+      "concepts": [
+        "子空间判定",
+        "封闭性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0030 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-7d6432af4d415b7b",
+      "stars": 3,
+      "reason": "已知新基下坐标，需用过渡矩阵直接左乘坐标向量。",
+      "concepts": [
+        "过渡矩阵",
+        "坐标变换",
+        "矩阵乘法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0020 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-1a6d111310b6eacc",
+      "stars": 2,
+      "reason": "按坐标把三个基矩阵线性组合相加，注意对应位置。",
+      "concepts": [
+        "坐标",
+        "基",
+        "矩阵线性组合"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0021 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-1d98e8e7a961746a",
+      "stars": 2,
+      "reason": "把多项式用基向量线性表示，解线性方程组得坐标。",
+      "concepts": [
+        "坐标",
+        "基",
+        "线性方程组"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0036 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-2e5127347be96cc9",
+      "stars": 3,
+      "reason": "已知旧基下坐标，需先求过渡矩阵的逆再左乘坐标向量。",
+      "concepts": [
+        "过渡矩阵",
+        "坐标变换",
+        "矩阵求逆"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0037 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-1344bb15bf101bc6",
+      "stars": 3,
+      "reason": "需把旧基向量用新基逐个表示，按列排成过渡矩阵。",
+      "concepts": [
+        "过渡矩阵",
+        "基变换",
+        "多项式表示"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0022 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-251c4f62c07cfff8",
+      "stars": 2,
+      "reason": "三个多项式线性无关，故生成空间维数为三。",
+      "concepts": [
+        "生成空间",
+        "维数",
+        "线性无关"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0023 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-92d168057e19d145",
+      "stars": 2,
+      "reason": "逐条判断多项式空间包含关系、齐次方程解集与上三角矩阵封闭性。",
+      "concepts": [
+        "子空间判定",
+        "封闭性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0038 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-5e59ef208fea556c",
+      "stars": 3,
+      "reason": "需把新基向量用旧基逐个表示，按列排成过渡矩阵。",
+      "concepts": [
+        "过渡矩阵",
+        "基变换",
+        "多项式表示"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0024 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-ebf958c4fcf312fd",
+      "stars": 2,
+      "reason": "把目标矩阵分解为三个基矩阵的线性组合，读出系数。",
+      "concepts": [
+        "坐标",
+        "基",
+        "矩阵线性组合"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0035 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-5b2986991f4526a7",
+      "stars": 2,
+      "reason": "集合由两个参数决定，找出两个线性无关的生成矩阵得维数。",
+      "concepts": [
+        "向量空间判定",
+        "维数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0026 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-a62f4df70ccd4b9c",
+      "stars": 2,
+      "reason": "把多项式用基向量表示，解线性方程组得坐标。",
+      "concepts": [
+        "坐标",
+        "基",
+        "线性方程组"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0025 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-2e6fd060e093dd16",
+      "stars": 3,
+      "reason": "需把旧基向量用新基逐个表示，按列排成过渡矩阵。",
+      "concepts": [
+        "过渡矩阵",
+        "基变换",
+        "矩阵表示"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-b95f0205c67d-q0027 内容重复"
+      ]
+    }
+  ]
+}

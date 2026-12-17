@@ -1,0 +1,1594 @@
+{
+  "subject": "线性代数",
+  "chapter": "第7章 线性空间与线性变换",
+  "reviewer": "agent-01",
+  "batch": "batch-06",
+  "scope": "7.2 线性变换、欧几里得空间（s-3f9ab53c7f4d，119题）",
+  "ratings": [
+    {
+      "id": "s-3f9ab53c7f4d-q0001",
+      "stars": 2,
+      "reason": "由正交与单位长度列两个积分方程求a，属内积定义与规范正交基的基本计算，步骤常规。",
+      "concepts": [
+        "内积",
+        "规范正交基"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0002",
+      "stars": 2,
+      "reason": "考查内积正定性的基本结论，注意零向量使内积为零，属概念辨析的基础题。",
+      "concepts": [
+        "内积",
+        "正定性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0003",
+      "stars": 2,
+      "reason": "分别求各基向量的微分并用该基线性表示，按列排成矩阵，计算量适中，方法常规。",
+      "concepts": [
+        "线性变换的矩阵",
+        "微分变换",
+        "基"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0004",
+      "stars": 2,
+      "reason": "逐项检验线性变换的加法与数乘保持，指出平方映射不满足可加性，属基本概念判断。",
+      "concepts": [
+        "线性变换判定",
+        "可加性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0005",
+      "stars": 2,
+      "reason": "由与1、x正交列两个积分方程解出a与b，属内积正交条件的常规计算。",
+      "concepts": [
+        "内积",
+        "正交",
+        "待定系数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0006",
+      "stars": 2,
+      "reason": "逐个检验对称性、线性与正定性，排除不满足正定或线性的选项，考查内积公理。",
+      "concepts": [
+        "内积判定",
+        "内积公理"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0007",
+      "stars": 2,
+      "reason": "将目标多项式线性表示为已知三个多项式的组合，再用线性性求像，属常规技巧。",
+      "concepts": [
+        "线性变换",
+        "线性性",
+        "多项式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0008",
+      "stars": 2,
+      "reason": "利用正交矩阵转置乘自身为单位阵推导范数不变，属正交矩阵基本性质的直接应用。",
+      "concepts": [
+        "正交矩阵",
+        "向量范数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0009",
+      "stars": 2,
+      "reason": "把各基向量的像用该基线性表出，按列写出矩阵，属线性变换矩阵的基本求法。",
+      "concepts": [
+        "线性变换的矩阵",
+        "基"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0010",
+      "stars": 1,
+      "reason": "辨析线性变换矩阵的唯一性、可逆性等基本性质，只需举零变换反例即可判断。",
+      "concepts": [
+        "线性变换的矩阵",
+        "基本性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0011",
+      "stars": 2,
+      "reason": "检验含权积分是否满足对称性、线性与正定性，注意权函数需非负且不恒零。",
+      "concepts": [
+        "内积判定",
+        "积分内积"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0012",
+      "stars": 2,
+      "reason": "由正定性知内积为零当且仅当向量为零向量，据此逐一排除错误选项，属概念题。",
+      "concepts": [
+        "内积",
+        "正定性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0013",
+      "stars": 2,
+      "reason": "检验把第一行元素置1的变换是否保持加法与数乘，发现不满足可加性，属概念判断。",
+      "concepts": [
+        "线性变换判定",
+        "可加性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0014",
+      "stars": 2,
+      "reason": "把矩阵内积写成加权分量形式，逐项检验内积公理，注意系数全为正，属基础判断。",
+      "concepts": [
+        "内积判定",
+        "内积公理"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0015",
+      "stars": 2,
+      "reason": "由范数为1列积分方程解出a，注意a不等于0舍去零解，属内积基本计算。",
+      "concepts": [
+        "内积",
+        "向量范数",
+        "单位向量"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0016",
+      "stars": 2,
+      "reason": "将α线性表示为三个已知向量的组合，再用线性性求像，属常规的向量分解计算。",
+      "concepts": [
+        "线性变换",
+        "线性性",
+        "向量分解"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0017",
+      "stars": 2,
+      "reason": "验证各选项中多项式两两正交且个数为3，属正交基概念的验证题。",
+      "concepts": [
+        "内积",
+        "正交基"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0018",
+      "stars": 3,
+      "reason": "由原矩阵读出基向量的像，再按新基重新表示并注意伸缩系数，步骤易错，属进阶计算。",
+      "concepts": [
+        "线性变换的矩阵",
+        "基变换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0019",
+      "stars": 2,
+      "reason": "逐个检验三条映射是否保持加法与数乘，平方与平移均破坏线性，属概念判断。",
+      "concepts": [
+        "线性变换判定",
+        "可加性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0020",
+      "stars": 2,
+      "reason": "逐项验证基向量长度为1且两两正交，属规范正交基定义的基本验证。",
+      "concepts": [
+        "内积",
+        "规范正交基"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0021",
+      "stars": 2,
+      "reason": "计算基向量在变换下的像，再用该基线性表出并按列排成矩阵，步骤常规。",
+      "concepts": [
+        "线性变换的矩阵",
+        "基"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0022",
+      "stars": 2,
+      "reason": "由与1、x正交列两个积分方程求a，计算简单，属内积正交条件的基本应用。",
+      "concepts": [
+        "内积",
+        "正交",
+        "待定系数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0023",
+      "stars": 2,
+      "reason": "计算基多项式的差分并写成基的线性组合，按列得矩阵，属常规计算。",
+      "concepts": [
+        "线性变换的矩阵",
+        "差分变换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0024",
+      "stars": 2,
+      "reason": "判断初等列变换对应的映射是否保持加法与数乘，需借助初等矩阵表示，属概念辨析。",
+      "concepts": [
+        "线性变换判定",
+        "初等变换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0025",
+      "stars": 2,
+      "reason": "逐项验证三条映射的线性性，注意含常数项的映射不保持加法，属基础概念判断题。",
+      "concepts": [
+        "线性变换判定",
+        "可加性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0026",
+      "stars": 2,
+      "reason": "检验乘积映射是否保持加法与数乘，指出转置乘积不满足可加性，属概念判断题。",
+      "concepts": [
+        "线性变换判定",
+        "可加性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0027",
+      "stars": 2,
+      "reason": "由相似矩阵秩相等得R(A)=n，从而齐次方程组只有零解，属秩与解空间关系。",
+      "concepts": [
+        "相似矩阵",
+        "矩阵的秩",
+        "齐次方程组"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0028",
+      "stars": 2,
+      "reason": "先用线性性把像化为P与组合向量的乘积，再进行矩阵乘法，步骤短而常规。",
+      "concepts": [
+        "线性变换",
+        "线性性",
+        "矩阵乘法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0029",
+      "stars": 2,
+      "reason": "分别计算基多项式的定积分并用基表示，注意常数项只落在第一列，属基本计算。",
+      "concepts": [
+        "线性变换的矩阵",
+        "积分变换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0030",
+      "stars": 3,
+      "reason": "求过渡矩阵并计算C的逆与乘积，运算量较大且需按列对应，属进阶矩阵计算。",
+      "concepts": [
+        "线性变换的矩阵",
+        "过渡矩阵",
+        "基变换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0031",
+      "stars": 3,
+      "reason": "逐项检验线性性，关键是伴随矩阵在三阶时不满足可加性，属较易错的判断。",
+      "concepts": [
+        "线性变换判定",
+        "伴随矩阵"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0032",
+      "stars": 2,
+      "reason": "辨析内积正定性与正交向量组性质，用反例否定错误说法，属概念辨析题。",
+      "concepts": [
+        "内积",
+        "正交向量组",
+        "正定性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0033",
+      "stars": 2,
+      "reason": "直接应用线性变换的线性组合与对应矩阵运算之间的关系。",
+      "concepts": [
+        "线性变换的运算",
+        "线性变换的矩阵"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0034",
+      "stars": 2,
+      "reason": "验证各选项中基向量是否单位化且两两正交，属规范正交基定义的常规验证。",
+      "concepts": [
+        "内积",
+        "规范正交基"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0035",
+      "stars": 2,
+      "reason": "依据柯西不等式及欧氏空间基本性质逐项判断，属基础概念辨析。",
+      "concepts": [
+        "欧氏空间",
+        "柯西不等式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0036",
+      "stars": 2,
+      "reason": "由线性变换乘法与矩阵乘法的对应关系直接得AB，属基本性质应用。",
+      "concepts": [
+        "线性变换的运算",
+        "线性变换的矩阵"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0037",
+      "stars": 2,
+      "reason": "检验含常数项的线性函数是否保持加法与数乘，发现平移项破坏线性，属概念题。",
+      "concepts": [
+        "线性变换判定",
+        "可加性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0038",
+      "stars": 2,
+      "reason": "由相似矩阵秩相等得基础解系只含一个向量，故任意两解线性相关。",
+      "concepts": [
+        "相似矩阵",
+        "矩阵的秩",
+        "基础解系"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0039",
+      "stars": 2,
+      "reason": "识别恒等、零变换为线性变换，常向量映射不保持线性，属基础判断。",
+      "concepts": [
+        "线性变换判定",
+        "恒等变换",
+        "零变换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0040",
+      "stars": 2,
+      "reason": "由B=C^{-1}AC知A与B相似，可逆性相同，属相似矩阵基本性质应用。",
+      "concepts": [
+        "相似矩阵",
+        "可逆矩阵"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0041",
+      "stars": 2,
+      "reason": "按标准基分解α并利用线性性组合像向量，直接写出结果，属基础计算。",
+      "concepts": [
+        "线性变换",
+        "线性性",
+        "坐标"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0042",
+      "stars": 2,
+      "reason": "求基向量的像并用该基表出，按列写出矩阵，步骤常规。",
+      "concepts": [
+        "线性变换的矩阵",
+        "基"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0043",
+      "stars": 2,
+      "reason": "检验迹平方映射是否保持加法与数乘，指出其不满足可加性，属概念判断。",
+      "concepts": [
+        "线性变换判定",
+        "迹",
+        "可加性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0044",
+      "stars": 3,
+      "reason": "逐个求基矩阵的转置并用该基表出，注意基向量为对称矩阵组合，属进阶计算。",
+      "concepts": [
+        "线性变换的矩阵",
+        "转置变换",
+        "基"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0045",
+      "stars": 2,
+      "reason": "由相似矩阵秩相等得R(A)=2，再用n减秩得基础解系向量个数。",
+      "concepts": [
+        "相似矩阵",
+        "矩阵的秩",
+        "基础解系"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0046",
+      "stars": 2,
+      "reason": "求各基多项式的导数并用基表示，按列得矩阵，属常规计算。",
+      "concepts": [
+        "线性变换的矩阵",
+        "微分变换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0047",
+      "stars": 3,
+      "reason": "逐项验证线性性，需判断变上限积分是否仍属于R[x]_3，属较易错的判断。",
+      "concepts": [
+        "线性变换判定",
+        "积分变换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0048",
+      "stars": 2,
+      "reason": "由内积为零列方程直接解出a，计算简单，属正交条件的基本应用。",
+      "concepts": [
+        "内积",
+        "正交"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0049",
+      "stars": 3,
+      "reason": "按给定内积计算向量范数并列方程解λ，需正确代入内积公式，属进阶计算。",
+      "concepts": [
+        "内积",
+        "向量范数",
+        "单位向量"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0050",
+      "stars": 3,
+      "reason": "逐项检验线性性，注意求导与系数和映射的线性，平移映射非线性。",
+      "concepts": [
+        "线性变换判定",
+        "微分变换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0051",
+      "stars": 3,
+      "reason": "判断秩、行列式、常矩阵映射的线性性，注意像空间类型不匹配，属进阶辨析。",
+      "concepts": [
+        "线性变换判定",
+        "矩阵的秩",
+        "行列式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0052",
+      "stars": 3,
+      "reason": "按给定内积验证B1、B2的单位性与正交性，需逐项代入计算，属进阶验证。",
+      "concepts": [
+        "内积",
+        "规范正交基",
+        "矩阵内积"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0053",
+      "stars": 3,
+      "reason": "逐项检验线性性，关键是否定平方映射的可加性，属多步判断。",
+      "concepts": [
+        "线性变换判定",
+        "可加性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0054",
+      "stars": 2,
+      "reason": "理解内积空间由线性空间与内积共同决定，判断两空间关系，属概念辨析。",
+      "concepts": [
+        "内积空间",
+        "欧氏空间"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0055",
+      "stars": 2,
+      "reason": "验证各选项中三个多项式两两正交，属正交基定义的常规验证。",
+      "concepts": [
+        "内积",
+        "正交基"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0056",
+      "stars": 3,
+      "reason": "按给定内积计算B1与B2的内积并列方程解λ，属进阶计算。",
+      "concepts": [
+        "内积",
+        "正交",
+        "矩阵内积"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0057",
+      "stars": 4,
+      "reason": "需判断伴随矩阵变换的线性性，二阶时线性而三阶一般不成立，需构造反例，较难。",
+      "concepts": [
+        "伴随矩阵",
+        "线性变换判定",
+        "反例"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0058",
+      "stars": 1,
+      "reason": "识别线性变换必把零向量映为零向量等基本性质，用简单反例排除错误项。",
+      "concepts": [
+        "线性变换",
+        "基本性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0059",
+      "stars": 3,
+      "reason": "逐项检验线性性，注意转置后矩阵类型变化不属于原空间，属易错判断。",
+      "concepts": [
+        "线性变换判定",
+        "转置",
+        "零变换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0060",
+      "stars": 2,
+      "reason": "验证基向量的单位性与两两正交性，注意勒让德多项式归一化系数，属基础验证。",
+      "concepts": [
+        "内积",
+        "规范正交基"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-linear-2eba0415dfc30628",
+      "stars": 3,
+      "reason": "需先把向量用基α1、α2表示，再借变换矩阵求像，考查基与矩阵的对应，属进阶计算。",
+      "concepts": [
+        "线性变换",
+        "基",
+        "坐标",
+        "线性变换的矩阵"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-linear-d7c0c3ae11dcbaec",
+      "stars": 2,
+      "reason": "考查内积正定性的基本结论，注意零向量使内积为零，属概念辨析的基础题。",
+      "concepts": [
+        "内积",
+        "正定性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0002 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-bdce4e57cb582ac7",
+      "stars": 2,
+      "reason": "分别求各基向量的微分并用该基线性表示，按列排成矩阵，计算量适中，方法常规。",
+      "concepts": [
+        "线性变换的矩阵",
+        "微分变换",
+        "基"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0003 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-eafa0934e95b98f9",
+      "stars": 2,
+      "reason": "逐项检验线性变换的加法与数乘保持，指出平方映射不满足可加性，属基本概念判断。",
+      "concepts": [
+        "线性变换判定",
+        "可加性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0004 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-c8e4d2886c4f168a",
+      "stars": 2,
+      "reason": "检验迹平方映射是否保持加法与数乘，指出其不满足可加性，属概念判断。",
+      "concepts": [
+        "线性变换判定",
+        "迹",
+        "可加性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0043 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-e3f3132fc1fa8347",
+      "stars": 2,
+      "reason": "按加权内积逐项验证各选项向量的长度与两两正交性，属规范正交基的基础验证。",
+      "concepts": [
+        "内积",
+        "规范正交基",
+        "加权内积"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-linear-2db88ef18e37ea05",
+      "stars": 2,
+      "reason": "由与1、x正交列两个积分方程解出a与b，属内积正交条件的常规计算。",
+      "concepts": [
+        "内积",
+        "正交",
+        "待定系数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0005 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-79d59d31acd3162a",
+      "stars": 2,
+      "reason": "逐个检验对称性、线性与正定性，排除不满足正定或线性的选项，考查内积公理。",
+      "concepts": [
+        "内积判定",
+        "内积公理"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0006 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-c7ff0fa413cf9c77",
+      "stars": 2,
+      "reason": "将目标多项式线性表示为已知三个多项式的组合，再用线性性求像，属常规技巧。",
+      "concepts": [
+        "线性变换",
+        "线性性",
+        "多项式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0007 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-5f70292b5a73b4cc",
+      "stars": 3,
+      "reason": "逐项检验线性性，注意求导与系数和映射的线性，平移映射非线性。",
+      "concepts": [
+        "线性变换判定",
+        "微分变换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0050 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-5715b01024430c39",
+      "stars": 2,
+      "reason": "利用正交矩阵转置乘自身为单位阵推导范数不变，属正交矩阵基本性质的直接应用。",
+      "concepts": [
+        "正交矩阵",
+        "向量范数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0008 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-69adbb10eb57784c",
+      "stars": 2,
+      "reason": "把各基向量的像用该基线性表出，按列写出矩阵，属线性变换矩阵的基本求法。",
+      "concepts": [
+        "线性变换的矩阵",
+        "基"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0009 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-93e70f129090ee44",
+      "stars": 3,
+      "reason": "逐项验证线性性，需判断变上限积分是否仍属于R[x]_3，属较易错的判断。",
+      "concepts": [
+        "线性变换判定",
+        "积分变换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0047 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-08cbb6b0ea9b459b",
+      "stars": 2,
+      "reason": "检验含权积分是否满足对称性、线性与正定性，注意权函数需非负且不恒零。",
+      "concepts": [
+        "内积判定",
+        "积分内积"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0011 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-ac6b4c48bf0ab5c8",
+      "stars": 2,
+      "reason": "由正定性知内积为零当且仅当向量为零向量，据此逐一排除错误选项，属概念题。",
+      "concepts": [
+        "内积",
+        "正定性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0012 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-ca2b7831f9238f21",
+      "stars": 2,
+      "reason": "检验把第一行元素置1的变换是否保持加法与数乘，发现不满足可加性，属概念判断。",
+      "concepts": [
+        "线性变换判定",
+        "可加性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0013 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-7c804bd4cab40312",
+      "stars": 2,
+      "reason": "把矩阵内积写成加权分量形式，逐项检验内积公理，注意系数全为正，属基础判断。",
+      "concepts": [
+        "内积判定",
+        "内积公理"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0014 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-3e1c916c2cfb5ba4",
+      "stars": 3,
+      "reason": "需分别求三个基矩阵的伴随矩阵并用该基表出坐标，步骤多且易错，属较难计算。",
+      "concepts": [
+        "线性变换的矩阵",
+        "伴随矩阵",
+        "基"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-linear-597a4cf773954bea",
+      "stars": 3,
+      "reason": "按给定内积验证B1、B2的单位性与正交性，需逐项代入计算，属进阶验证。",
+      "concepts": [
+        "内积",
+        "规范正交基",
+        "矩阵内积"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0052 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-cb3ac7eff8a22b3c",
+      "stars": 2,
+      "reason": "由范数为1列积分方程解出a，注意a不等于0舍去零解，属内积基本计算。",
+      "concepts": [
+        "内积",
+        "向量范数",
+        "单位向量"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0015 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-a8b4b27253d1f5f7",
+      "stars": 2,
+      "reason": "将α线性表示为三个已知向量的组合，再用线性性求像，属常规的向量分解计算。",
+      "concepts": [
+        "线性变换",
+        "线性性",
+        "向量分解"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0016 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-e6f410bbf39d91ed",
+      "stars": 3,
+      "reason": "按给定内积计算向量范数并列方程解λ，需正确代入内积公式，属进阶计算。",
+      "concepts": [
+        "内积",
+        "向量范数",
+        "单位向量"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0049 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-798c8e00bd4d3cb9",
+      "stars": 2,
+      "reason": "验证各选项中多项式两两正交且个数为3，属正交基概念的验证题。",
+      "concepts": [
+        "内积",
+        "正交基"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0017 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-8bfacb454dae8efd",
+      "stars": 3,
+      "reason": "逐个求基矩阵的转置并用该基表出，注意基向量为对称矩阵组合，属进阶计算。",
+      "concepts": [
+        "线性变换的矩阵",
+        "转置变换",
+        "基"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0044 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-f6bee8144281bd76",
+      "stars": 2,
+      "reason": "逐个检验三条映射是否保持加法与数乘，平方与平移均破坏线性，属概念判断。",
+      "concepts": [
+        "线性变换判定",
+        "可加性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0019 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-82d7a0356b16e78c",
+      "stars": 3,
+      "reason": "由原矩阵读出基向量的像，再按新基重新表示并注意伸缩系数，步骤易错，属进阶计算。",
+      "concepts": [
+        "线性变换的矩阵",
+        "基变换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0018 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-e069118da66fa16a",
+      "stars": 2,
+      "reason": "逐项验证基向量长度为1且两两正交，属规范正交基定义的基本验证。",
+      "concepts": [
+        "内积",
+        "规范正交基"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0020 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-8b2ba9da58174444",
+      "stars": 3,
+      "reason": "逐项检验线性性，关键是二阶伴随矩阵变换保持线性，需写出元素表达式判断。",
+      "concepts": [
+        "线性变换判定",
+        "伴随矩阵",
+        "转置"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-linear-e0e47ba3dbc6206c",
+      "stars": 2,
+      "reason": "计算基向量在变换下的像，再用该基线性表出并按列排成矩阵，步骤常规。",
+      "concepts": [
+        "线性变换的矩阵",
+        "基"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0021 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-9d6ae119f7d391a9",
+      "stars": 2,
+      "reason": "由与1、x正交列两个积分方程求a，计算简单，属内积正交条件的基本应用。",
+      "concepts": [
+        "内积",
+        "正交",
+        "待定系数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0022 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-1c28225f2443136a",
+      "stars": 2,
+      "reason": "由相似矩阵秩相等得R(A)=2，再用n减秩得基础解系向量个数。",
+      "concepts": [
+        "相似矩阵",
+        "矩阵的秩",
+        "基础解系"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0045 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-36e99e4bbb62894b",
+      "stars": 2,
+      "reason": "计算基多项式的差分并写成基的线性组合，按列得矩阵，属常规计算。",
+      "concepts": [
+        "线性变换的矩阵",
+        "差分变换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0023 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-475196f67aef258f",
+      "stars": 2,
+      "reason": "判断初等列变换对应的映射是否保持加法与数乘，需借助初等矩阵表示，属概念辨析。",
+      "concepts": [
+        "线性变换判定",
+        "初等变换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0024 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-5ac9b510acadcf0a",
+      "stars": 2,
+      "reason": "检验乘积映射是否保持加法与数乘，指出转置乘积不满足可加性，属概念判断题。",
+      "concepts": [
+        "线性变换判定",
+        "可加性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0026 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-4f735e82b606c6a2",
+      "stars": 2,
+      "reason": "由相似矩阵秩相等得R(A)=n，从而齐次方程组只有零解，属秩与解空间关系。",
+      "concepts": [
+        "相似矩阵",
+        "矩阵的秩",
+        "齐次方程组"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0027 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-d063cff98a49dee0",
+      "stars": 2,
+      "reason": "逐项验证三条映射的线性性，注意含常数项的映射不保持加法，属基础概念判断题。",
+      "concepts": [
+        "线性变换判定",
+        "可加性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0025 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-c06674cf4c3374d2",
+      "stars": 2,
+      "reason": "先用线性性把像化为P与组合向量的乘积，再进行矩阵乘法，步骤短而常规。",
+      "concepts": [
+        "线性变换",
+        "线性性",
+        "矩阵乘法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0028 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-c0e0129dfba95edc",
+      "stars": 3,
+      "reason": "判断秩、行列式、常矩阵映射的线性性，注意像空间类型不匹配，属进阶辨析。",
+      "concepts": [
+        "线性变换判定",
+        "矩阵的秩",
+        "行列式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0051 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-d49c9c811c57d234",
+      "stars": 2,
+      "reason": "求各基多项式的导数并用基表示，按列得矩阵，属常规计算。",
+      "concepts": [
+        "线性变换的矩阵",
+        "微分变换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0046 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-88ee543cba54bbed",
+      "stars": 2,
+      "reason": "由内积为零列方程直接解出a，计算简单，属正交条件的基本应用。",
+      "concepts": [
+        "内积",
+        "正交"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0048 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-a070244f81b9563d",
+      "stars": 2,
+      "reason": "分别计算基多项式的定积分并用基表示，注意常数项只落在第一列，属基本计算。",
+      "concepts": [
+        "线性变换的矩阵",
+        "积分变换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0029 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-651b254cc23104ba",
+      "stars": 3,
+      "reason": "逐项检验线性性，关键是否定平方映射的可加性，属多步判断。",
+      "concepts": [
+        "线性变换判定",
+        "可加性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0053 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-b352f0d5e9e47df4",
+      "stars": 2,
+      "reason": "理解内积空间由线性空间与内积共同决定，判断两空间关系，属概念辨析。",
+      "concepts": [
+        "内积空间",
+        "欧氏空间"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0054 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-4a8e8ba38c27e94a",
+      "stars": 3,
+      "reason": "求过渡矩阵并计算C的逆与乘积，运算量较大且需按列对应，属进阶矩阵计算。",
+      "concepts": [
+        "线性变换的矩阵",
+        "过渡矩阵",
+        "基变换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0030 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-02820f7bcb038b68",
+      "stars": 2,
+      "reason": "验证各选项中三个多项式两两正交，属正交基定义的常规验证。",
+      "concepts": [
+        "内积",
+        "正交基"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0055 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-07e3ce6c1e943bd1",
+      "stars": 3,
+      "reason": "逐项检验线性性，关键是伴随矩阵在三阶时不满足可加性，属较易错的判断。",
+      "concepts": [
+        "线性变换判定",
+        "伴随矩阵"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0031 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-c0d448c669490e61",
+      "stars": 2,
+      "reason": "验证基向量的单位性与两两正交性，注意勒让德多项式归一化系数，属基础验证。",
+      "concepts": [
+        "内积",
+        "规范正交基"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0060 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-ceff14d6e6e9175d",
+      "stars": 2,
+      "reason": "直接应用线性变换的线性组合与对应矩阵运算之间的关系。",
+      "concepts": [
+        "线性变换的运算",
+        "线性变换的矩阵"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0033 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-65cd507003984f87",
+      "stars": 2,
+      "reason": "由线性变换乘法与矩阵乘法的对应关系直接得AB，属基本性质应用。",
+      "concepts": [
+        "线性变换的运算",
+        "线性变换的矩阵"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0036 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-8c0c3dcb138c70a7",
+      "stars": 2,
+      "reason": "检验含常数项的线性函数是否保持加法与数乘，发现平移项破坏线性，属概念题。",
+      "concepts": [
+        "线性变换判定",
+        "可加性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0037 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-9e649be116b8f931",
+      "stars": 3,
+      "reason": "按给定内积计算B1与B2的内积并列方程解λ，属进阶计算。",
+      "concepts": [
+        "内积",
+        "正交",
+        "矩阵内积"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0056 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-99d442cc091b3415",
+      "stars": 2,
+      "reason": "由相似矩阵秩相等得基础解系只含一个向量，故任意两解线性相关。",
+      "concepts": [
+        "相似矩阵",
+        "矩阵的秩",
+        "基础解系"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0038 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-daec14b64f11d164",
+      "stars": 2,
+      "reason": "识别恒等、零变换为线性变换，常向量映射不保持线性，属基础判断。",
+      "concepts": [
+        "线性变换判定",
+        "恒等变换",
+        "零变换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0039 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-2227bfaf98e6850c",
+      "stars": 3,
+      "reason": "逐项检验线性性，注意转置后矩阵类型变化不属于原空间，属易错判断。",
+      "concepts": [
+        "线性变换判定",
+        "转置",
+        "零变换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0059 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-aefadc8ea7bb9b6a",
+      "stars": 2,
+      "reason": "由B=C^{-1}AC知A与B相似，可逆性相同，属相似矩阵基本性质应用。",
+      "concepts": [
+        "相似矩阵",
+        "可逆矩阵"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0040 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-7c63963b5f267f27",
+      "stars": 2,
+      "reason": "按标准基分解α并利用线性性组合像向量，直接写出结果，属基础计算。",
+      "concepts": [
+        "线性变换",
+        "线性性",
+        "坐标"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0041 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-e5af604558c075a1",
+      "stars": 4,
+      "reason": "需判断伴随矩阵变换的线性性，二阶时线性而三阶一般不成立，需构造反例，较难。",
+      "concepts": [
+        "伴随矩阵",
+        "线性变换判定",
+        "反例"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0057 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-c2d78b324bd74dc8",
+      "stars": 2,
+      "reason": "求基向量的像并用该基表出，按列写出矩阵，步骤常规。",
+      "concepts": [
+        "线性变换的矩阵",
+        "基"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3f9ab53c7f4d-q0042 内容重复"
+      ]
+    },
+    {
+      "id": "u-linear-f9dbc8cf28b1425f",
+      "stars": 2,
+      "reason": "考查线性变换的加法与复合运算是否仍保持线性，按定义逐项验证即可，属基础题。",
+      "concepts": [
+        "线性变换的运算",
+        "复合变换",
+        "线性变换判定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    }
+  ]
+}

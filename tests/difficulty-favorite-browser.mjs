@@ -28,11 +28,20 @@ try {
   await page.locator('.index-btn[data-index="1"]').click();
   await page.locator(`.question-main[data-question-id="${ids[1]}"] .readable-formula .katex`).first().waitFor();
   await page.waitForFunction(()=>[...document.querySelectorAll('.question-main img')].every(img=>!img.dataset.figureLoading && img.complete && img.naturalWidth>0));
+  const rating = page.locator('.practice-question-meta .difficulty-details');
+  assert.ok(await rating.isVisible());
   await revealQuestionTools(page);
   assert.match(await page.locator('.difficulty-badge').getAttribute('aria-label'),/自动初评/);
   assert.equal(await page.locator('.question-main .katex-error').count(),0);
   for(const width of [1360,390,320]){
     await page.setViewportSize({width,height:1000});
+    await rating.locator('summary').click();
+    assert.equal(await rating.locator('li').count(),5);
+    assert.ok(await rating.locator('li[aria-current]').isVisible());
+    assert.match(await rating.innerText(),/初评依据/);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await rating.locator('summary').press('Enter');
+    assert.equal(await rating.locator('ol').isVisible(),false);
     for(const theme of ['light','dark']){
       if(await page.locator('html').getAttribute('data-theme')!==theme)await page.locator('[data-action="toggle-theme"]').click();
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
@@ -47,6 +56,9 @@ try {
   await page.locator('[data-action="save-annotation"]').click();
   await page.locator('.difficulty-badge[data-difficulty-stars="5"]').waitFor();
   assert.match(await page.locator('.difficulty-badge').getAttribute('aria-label'),/个人标注/);
+  await rating.locator('summary').click();
+  assert.match(await rating.innerText(),/原题参考.*自动初评/);
+  assert.match(await rating.locator('li[aria-current]').innerText(),/挑战/);
   await favorite.click();await page.locator('.favorite-button.is-favorite').waitFor();
   await page.setViewportSize({width:390,height:1000});
   await page.screenshot({path:'artifacts/favorite-selected-mobile.png',fullPage:true,animations:'disabled'});

@@ -1,0 +1,1873 @@
+{
+  "subject": "高等数学",
+  "chapter": "第4章 不定积分",
+  "reviewer": "agent-01",
+  "batch": "batch-07",
+  "scope": "4.1 不定积分的概念与基本积分法（4.1.1–4.1.5，s-85dbedd0155c/s-6dbdf44fd58a/s-d28f19b9bca8/s-9ec99f1bbaaa/s-4633fad6d3f4，共141题）",
+  "ratings": [
+    {
+      "id": "s-85dbedd0155c-q0001",
+      "stars": 2,
+      "reason": "令t=e^x化为有理函数积分，再用部分分式分解求出结果，属常规换元计算。",
+      "concepts": [
+        "不定积分",
+        "凑微分",
+        "部分分式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-85dbedd0155c-q0002",
+      "stars": 1,
+      "reason": "根据原函数定义与不定积分表示法，直接判断哪个等式恒成立，属基础概念题。",
+      "concepts": [
+        "原函数",
+        "不定积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-85dbedd0155c-q0003",
+      "stars": 1,
+      "reason": "由换底公式化简Φ后求导，验证f是Φ的导数，属导数与积分关系的基础题。",
+      "concepts": [
+        "原函数",
+        "导数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-85dbedd0155c-q0004",
+      "stars": 1,
+      "reason": "同一区间上两个原函数之差为常数，据此直接判断等式，属原函数性质基础题。",
+      "concepts": [
+        "原函数",
+        "基本性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-85dbedd0155c-q0005",
+      "stars": 3,
+      "reason": "需用跳跃间断点必无原函数、连续函数必有原函数的定理逐段判断，属概念辨析。",
+      "concepts": [
+        "原函数存在性",
+        "间断点"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-85dbedd0155c-q0006",
+      "stars": 2,
+      "reason": "令t=sin²x换元得f'(x)=1−x，再积分求f(x)，属换元与基本积分计算。",
+      "concepts": [
+        "原函数",
+        "换元",
+        "不定积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-85dbedd0155c-q0007",
+      "stars": 3,
+      "reason": "对F=xf(x)+x²求导并结合F'=f得微分关系，再由连续性定出常数，步骤较巧。",
+      "concepts": [
+        "原函数",
+        "求导",
+        "连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6dbdf44fd58a-q0001",
+      "stars": 2,
+      "reason": "凑微分把x dx写成−½d(a²−x²)，按幂函数积分公式计算，步骤常规。",
+      "concepts": [
+        "凑微分",
+        "幂函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6dbdf44fd58a-q0002",
+      "stars": 2,
+      "reason": "用降幂公式把cos²x化为一次式，再逐项积分，属基本三角积分。",
+      "concepts": [
+        "凑微分",
+        "三角积分",
+        "降幂"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6dbdf44fd58a-q0003",
+      "stars": 1,
+      "reason": "把e^{3x}写成⅓d(e^{3x})凑微分，直接套用指数函数积分公式即可。",
+      "concepts": [
+        "凑微分",
+        "指数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6dbdf44fd58a-q0004",
+      "stars": 3,
+      "reason": "把cos⁵x拆成cos⁴x·cosx凑微分，展开(1−sin²x)²后逐项积分，多步计算。",
+      "concepts": [
+        "凑微分",
+        "三角积分",
+        "幂函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6dbdf44fd58a-q0005",
+      "stars": 3,
+      "reason": "先展开平方并利用tan²x=sec²x−1化简，再凑微分逐项积分，步骤较多。",
+      "concepts": [
+        "凑微分",
+        "三角积分",
+        "三角恒等变形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6dbdf44fd58a-q0006",
+      "stars": 2,
+      "reason": "将被积函数配成(6x−2)/2形式凑微分，按幂函数积分，注意系数¼。",
+      "concepts": [
+        "凑微分",
+        "幂函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6dbdf44fd58a-q0007",
+      "stars": 2,
+      "reason": "识别分子恰为分母导数的1/lna倍，凑微分得对数函数，属常规技巧。",
+      "concepts": [
+        "凑微分",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6dbdf44fd58a-q0008",
+      "stars": 2,
+      "reason": "识别对数函数与其导数相乘的结构，一次凑微分后应用幂函数积分公式。",
+      "concepts": [
+        "凑微分",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6dbdf44fd58a-q0009",
+      "stars": 2,
+      "reason": "把tanx写成sinx/cosx，凑微分−d(cosx)/cosx得ln|secx|，属基本公式推导。",
+      "concepts": [
+        "凑微分",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6dbdf44fd58a-q0010",
+      "stars": 3,
+      "reason": "识别分母导数为(a²−b²)sin2x，凑微分得对数，需注意系数与符号。",
+      "concepts": [
+        "凑微分",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6dbdf44fd58a-q0011",
+      "stars": 2,
+      "reason": "提取a²后凑微分d(x/a)，套用arctan公式并注意系数1/a。",
+      "concepts": [
+        "凑微分",
+        "arctan积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6dbdf44fd58a-q0012",
+      "stars": 3,
+      "reason": "先配方成平方差形式，再用对数积分公式，需处理系数与常数，运算较多。",
+      "concepts": [
+        "凑微分",
+        "配方",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6dbdf44fd58a-q0013",
+      "stars": 2,
+      "reason": "适当拆分分子，把被积函数拆为可直接积分和可凑微分的两项。",
+      "concepts": [
+        "凑微分",
+        "拆项",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6dbdf44fd58a-q0014",
+      "stars": 3,
+      "reason": "凑出2d(arctan√x)把积分化为2∫u du，需识别导数结构，属进阶凑微分。",
+      "concepts": [
+        "凑微分",
+        "复合函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6dbdf44fd58a-q0015",
+      "stars": 2,
+      "reason": "把分子写成x+1−1拆项，再对(1+x)的幂凑微分积分，步骤常规。",
+      "concepts": [
+        "凑微分",
+        "拆项",
+        "幂函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6dbdf44fd58a-q0016",
+      "stars": 1,
+      "reason": "直接凑微分d(3+2x)并乘系数½，套用对数积分公式即可。",
+      "concepts": [
+        "凑微分",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6dbdf44fd58a-q0017",
+      "stars": 1,
+      "reason": "识别三角函数与其导数相乘的结构，一次凑微分后应用幂函数积分公式。",
+      "concepts": [
+        "凑微分",
+        "幂函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6dbdf44fd58a-q0018",
+      "stars": 2,
+      "reason": "用部分分式把1/(x²−a²)拆成两项，再分别积分得对数差。",
+      "concepts": [
+        "部分分式",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6dbdf44fd58a-q0019",
+      "stars": 3,
+      "reason": "识别(xlnx)'=lnx+1，把分子凑成分母导数，直接得对数结果，需观察结构。",
+      "concepts": [
+        "凑微分",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6dbdf44fd58a-q0020",
+      "stars": 2,
+      "reason": "把dx/x凑成d(lnx)，再凑d(1+2lnx)并乘系数½，得对数结果。",
+      "concepts": [
+        "凑微分",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6dbdf44fd58a-q0021",
+      "stars": 3,
+      "reason": "先配方成完全平方，再套用含√(u²±a²)的对数公式，需处理系数与常数。",
+      "concepts": [
+        "配方",
+        "根式积分",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6dbdf44fd58a-q0022",
+      "stars": 1,
+      "reason": "凑微分d(2x+3)并乘系数½，对五次幂积分得(2x+3)^6/12。",
+      "concepts": [
+        "凑微分",
+        "幂函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6dbdf44fd58a-q0023",
+      "stars": 1,
+      "reason": "凑微分x dx=½d(x²)，直接对e^{x²}积分得½e^{x²}+C。",
+      "concepts": [
+        "凑微分",
+        "指数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-d28f19b9bca8-q0001",
+      "stars": 3,
+      "reason": "令x=sint化为三角有理式，再用半角代换与tan(t/2)化简，技巧性较强。",
+      "concepts": [
+        "三角代换",
+        "半角公式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-d28f19b9bca8-q0002",
+      "stars": 2,
+      "reason": "令t=√x把根式有理化，再对被积函数作多项式除法并逐项积分，步骤常规。",
+      "concepts": [
+        "根式代换",
+        "有理函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-d28f19b9bca8-q0003",
+      "stars": 2,
+      "reason": "通过根式代换约去分母，化成基本三角函数积分，再还原积分变量。",
+      "concepts": [
+        "根式代换",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-d28f19b9bca8-q0004",
+      "stars": 2,
+      "reason": "令t=√(x+1)换元后拆成1−1/(t+1)积分，属常规根式代换。",
+      "concepts": [
+        "根式代换",
+        "拆项"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-d28f19b9bca8-q0005",
+      "stars": 2,
+      "reason": "通过根式代换约去分母，化成基本三角函数积分，再还原积分变量。",
+      "concepts": [
+        "根式代换",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-d28f19b9bca8-q0006",
+      "stars": 3,
+      "reason": "用倒代换x=1/u消去高次根式，再配方凑微分，步骤较多且需化简。",
+      "concepts": [
+        "倒代换",
+        "凑微分",
+        "幂函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-d28f19b9bca8-q0007",
+      "stars": 2,
+      "reason": "令x=atant作三角代换，化简后对cos t积分，属标准三角代换题。",
+      "concepts": [
+        "三角代换",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-d28f19b9bca8-q0008",
+      "stars": 2,
+      "reason": "令x=asint三角代换，用降幂公式与倍角公式积分，属常规计算。",
+      "concepts": [
+        "三角代换",
+        "降幂",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-d28f19b9bca8-q0009",
+      "stars": 2,
+      "reason": "令x=2sint三角代换，化简为4sin²t再降幂积分，步骤常规。",
+      "concepts": [
+        "三角代换",
+        "降幂",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-d28f19b9bca8-q0010",
+      "stars": 2,
+      "reason": "令x=asect三角代换，化为∫sec t dt得对数，属标准公式应用。",
+      "concepts": [
+        "三角代换",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-d28f19b9bca8-q0011",
+      "stars": 2,
+      "reason": "令x=atant三角代换，化简为∫sec t dt，直接得对数结果。",
+      "concepts": [
+        "三角代换",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-d28f19b9bca8-q0012",
+      "stars": 2,
+      "reason": "令t=x+1换元，展开分子后逐项积分，属常规有理式积分。",
+      "concepts": [
+        "根式代换",
+        "有理函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-d28f19b9bca8-q0013",
+      "stars": 2,
+      "reason": "令x=tant三角代换，化简为∫cos t dt，得x/√(x²+1)+C。",
+      "concepts": [
+        "三角代换",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-d28f19b9bca8-q0014",
+      "stars": 2,
+      "reason": "令t=1+√(2x)换元，化为(t−1)/t积分，得含对数的结果，步骤常规。",
+      "concepts": [
+        "根式代换",
+        "拆项"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "解析中出现 LaTeX 转写错误 Missing \\begin{aligned}"
+      ]
+    },
+    {
+      "id": "s-d28f19b9bca8-q0015",
+      "stars": 3,
+      "reason": "令t=√(1+e^x)换元，化为有理分式并部分分式分解，步骤较多。",
+      "concepts": [
+        "根式代换",
+        "部分分式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-d28f19b9bca8-q0016",
+      "stars": 3,
+      "reason": "令t=1−x²换元，把x⁵dx化为多项式并逐项积分，需展开二项式。",
+      "concepts": [
+        "凑微分",
+        "幂函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-d28f19b9bca8-q0017",
+      "stars": 3,
+      "reason": "令x=sint三角代换，再用拆项技巧把分式化为两项，技巧性较强。",
+      "concepts": [
+        "三角代换",
+        "拆项",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-d28f19b9bca8-q0018",
+      "stars": 3,
+      "reason": "令x=sect换元并讨论x的符号得arccos(1/|x|)，需注意绝对值处理。",
+      "concepts": [
+        "三角代换",
+        "反三角函数",
+        "分类讨论"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-9ec99f1bbaaa-q0001",
+      "stars": 3,
+      "reason": "对x²cosx连续两次分部积分，注意符号与循环整理，属常规多步计算。",
+      "concepts": [
+        "分部积分",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-9ec99f1bbaaa-q0002",
+      "stars": 1,
+      "reason": "识别对数函数的常规积分题型，选取合适的因子做一次分部积分。",
+      "concepts": [
+        "分部积分",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-9ec99f1bbaaa-q0003",
+      "stars": 3,
+      "reason": "对e^x sinx两次分部积分后移项解出积分，需注意符号与循环。",
+      "concepts": [
+        "分部积分",
+        "循环积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-9ec99f1bbaaa-q0004",
+      "stars": 2,
+      "reason": "取u=lnx，dv=x²dx作分部积分，再对幂函数积分，步骤常规。",
+      "concepts": [
+        "分部积分",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-9ec99f1bbaaa-q0005",
+      "stars": 2,
+      "reason": "取u=x，dv=cosx dx作一次分部积分，得xsinx+cosx+C。",
+      "concepts": [
+        "分部积分",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-9ec99f1bbaaa-q0006",
+      "stars": 4,
+      "reason": "需先分部积分再作三角代换，并把所得积分用部分分式分解，步骤多且技巧强。",
+      "concepts": [
+        "分部积分",
+        "三角代换",
+        "部分分式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "解析中出现 LaTeX 转写错误 Undefined control sequence \\xlongequal"
+      ]
+    },
+    {
+      "id": "s-9ec99f1bbaaa-q0007",
+      "stars": 4,
+      "reason": "需先拆项再两次分部积分，并对剩余积分作部分分式分解，计算复杂。",
+      "concepts": [
+        "分部积分",
+        "拆项",
+        "部分分式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-9ec99f1bbaaa-q0008",
+      "stars": 3,
+      "reason": "连续两次分部积分并整理符号，注意每次对ln²x求导降次，属进阶计算。",
+      "concepts": [
+        "分部积分",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-9ec99f1bbaaa-q0009",
+      "stars": 3,
+      "reason": "把x e^x/(x+1)²凑成−e^x d(1/(x+1))分部积分，需观察构造。",
+      "concepts": [
+        "分部积分",
+        "凑微分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-9ec99f1bbaaa-q0010",
+      "stars": 2,
+      "reason": "对x²e^x连续两次分部积分，逐次降幂，属常规计算。",
+      "concepts": [
+        "分部积分",
+        "指数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-9ec99f1bbaaa-q0011",
+      "stars": 3,
+      "reason": "先令t=√x换元，再对t e^t分部积分，属换元与分部结合。",
+      "concepts": [
+        "根式代换",
+        "分部积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-9ec99f1bbaaa-q0012",
+      "stars": 3,
+      "reason": "对sinlnx与coslnx两次分部积分后移项解出，需换元意识与符号整理。",
+      "concepts": [
+        "分部积分",
+        "循环积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-9ec99f1bbaaa-q0013",
+      "stars": 3,
+      "reason": "先分部积分，再对余项令t=√x换元并拆项积分，步骤较多。",
+      "concepts": [
+        "分部积分",
+        "根式代换",
+        "拆项"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-9ec99f1bbaaa-q0014",
+      "stars": 4,
+      "reason": "先令t=√(x+1)换元并分解对数，再逐项分部积分，运算量大且易错。",
+      "concepts": [
+        "根式代换",
+        "分部积分",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-9ec99f1bbaaa-q0015",
+      "stars": 1,
+      "reason": "对x e^x用一次分部积分，直接得x e^x−e^x+C。",
+      "concepts": [
+        "分部积分",
+        "指数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-4633fad6d3f4-q0001",
+      "stars": 3,
+      "reason": "先配方成完全平方并拆项，再分别用幂函数积分与arcsin公式，步骤较多。",
+      "concepts": [
+        "配方",
+        "凑微分",
+        "arcsin积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-4633fad6d3f4-q0002",
+      "stars": 3,
+      "reason": "令x=t⁶消去不同次根式，化为有理函数积分，需正确化简与换元。",
+      "concepts": [
+        "根式代换",
+        "有理函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-4633fad6d3f4-q0003",
+      "stars": 1,
+      "reason": "分子恰为分母的导数，直接凑微分得ln|x²+3x−10|+C，属基本公式。",
+      "concepts": [
+        "凑微分",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-4633fad6d3f4-q0004",
+      "stars": 3,
+      "reason": "把sin⁵x拆成sin⁴x·sinx并凑d(cosx)，展开后逐项积分，步骤较多。",
+      "concepts": [
+        "凑微分",
+        "三角积分",
+        "幂函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-4633fad6d3f4-q0005",
+      "stars": 2,
+      "reason": "用部分分式把被积函数拆成三项，分别积分得对数与分式结果。",
+      "concepts": [
+        "部分分式",
+        "有理函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-4633fad6d3f4-q0006",
+      "stars": 2,
+      "reason": "配方为(x−4)²+9后套用arctan公式，注意系数1/3，属常规计算。",
+      "concepts": [
+        "配方",
+        "arctan积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-4633fad6d3f4-q0007",
+      "stars": 3,
+      "reason": "先作多项式除法，再把余式部分分式分解为三项，积分得对数组合，运算较多。",
+      "concepts": [
+        "有理函数积分",
+        "部分分式",
+        "多项式除法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-4633fad6d3f4-q0008",
+      "stars": 3,
+      "reason": "把被积函数作部分分式分解为三项，再逐项积分，需解待定系数。",
+      "concepts": [
+        "部分分式",
+        "有理函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-4633fad6d3f4-q0009",
+      "stars": 1,
+      "reason": "直接套用∫dx/√(x²+a²)=ln(x+√(x²+a²))+C的基本公式。",
+      "concepts": [
+        "根式积分",
+        "基本公式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-4633fad6d3f4-q0010",
+      "stars": 2,
+      "reason": "把1/(x(x²+1))拆成1/x−x/(x²+1)，分别积分后合并得对数。",
+      "concepts": [
+        "部分分式",
+        "有理函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-4633fad6d3f4-q0011",
+      "stars": 2,
+      "reason": "令t=⁴√x换元，化为t²/(t+1)的有理积分，再拆项积分。",
+      "concepts": [
+        "根式代换",
+        "有理函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-4633fad6d3f4-q0012",
+      "stars": 3,
+      "reason": "令x=tant三角代换，化为−∫cos t/sin²t dt，再凑微分求解。",
+      "concepts": [
+        "三角代换",
+        "凑微分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-4633fad6d3f4-q0013",
+      "stars": 2,
+      "reason": "配方后拆成(x+2)/((x+2)²+1)与常数项两部分，分别积分。",
+      "concepts": [
+        "配方",
+        "拆项",
+        "arctan积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-4633fad6d3f4-q0014",
+      "stars": 3,
+      "reason": "设部分分式含ax+b项与常数项，解待定系数后逐项积分，步骤较多。",
+      "concepts": [
+        "部分分式",
+        "有理函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-4633fad6d3f4-q0015",
+      "stars": 3,
+      "reason": "令x=3sec u三角代换，化简为3tan²u积分，需处理根号与反三角函数。",
+      "concepts": [
+        "三角代换",
+        "三角积分",
+        "反三角函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-69d13f2668fb111e",
+      "stars": 2,
+      "reason": "令t=e^x化为有理函数积分，再用部分分式分解求出结果，属常规换元计算。",
+      "concepts": [
+        "不定积分",
+        "凑微分",
+        "部分分式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-85dbedd0155c-q0001 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-1679bc0509b847fc",
+      "stars": 3,
+      "reason": "需用跳跃间断点必无原函数、连续函数必有原函数的定理逐段判断，属概念辨析。",
+      "concepts": [
+        "原函数存在性",
+        "间断点"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-85dbedd0155c-q0005 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-48382fa2d8b35e25",
+      "stars": 1,
+      "reason": "由换底公式化简Φ后求导，验证f是Φ的导数，属导数与积分关系的基础题。",
+      "concepts": [
+        "原函数",
+        "导数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-85dbedd0155c-q0003 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-6a16a97c81942e7f",
+      "stars": 2,
+      "reason": "令t=sin²x换元得f'(x)=1−x，再积分求f(x)，属换元与基本积分计算。",
+      "concepts": [
+        "原函数",
+        "换元",
+        "不定积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-85dbedd0155c-q0006 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-6de750dbcdc0dca6",
+      "stars": 1,
+      "reason": "被积函数恰为√x的导数，直接写出原函数√x+C，属最基本积分公式。",
+      "concepts": [
+        "原函数",
+        "基本积分公式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-f9585ae14c511c88",
+      "stars": 1,
+      "reason": "根据原函数定义与不定积分表示法，直接判断哪个等式恒成立，属基础概念题。",
+      "concepts": [
+        "原函数",
+        "不定积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-85dbedd0155c-q0002 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-7c17d28df37c751a",
+      "stars": 1,
+      "reason": "由换底公式化简Φ后求导，验证f是Φ的导数，属导数与积分关系的基础题。",
+      "concepts": [
+        "原函数",
+        "导数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-85dbedd0155c-q0003 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-5b0df02a0f88a9f6",
+      "stars": 3,
+      "reason": "对F=xf(x)+x²求导并结合F'=f得微分关系，再由连续性定出常数，步骤较巧。",
+      "concepts": [
+        "原函数",
+        "求导",
+        "连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-85dbedd0155c-q0007 内容重复",
+        "选项A与C均为-2x+1，单选题选项重复"
+      ]
+    },
+    {
+      "id": "u-calculus-c3836a90cfda2ba5",
+      "stars": 1,
+      "reason": "同一区间上两个原函数之差为常数，据此直接判断等式，属原函数性质基础题。",
+      "concepts": [
+        "原函数",
+        "基本性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-85dbedd0155c-q0004 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-245290efb6bb50ef",
+      "stars": 2,
+      "reason": "令t=sin²x换元得f'(x)=1−x，再积分求f(x)，属换元与基本积分计算。",
+      "concepts": [
+        "原函数",
+        "换元",
+        "不定积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-85dbedd0155c-q0006 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-95991c08a745ef4f",
+      "stars": 2,
+      "reason": "凑微分把x dx写成−½d(a²−x²)，按幂函数积分公式计算，步骤常规。",
+      "concepts": [
+        "凑微分",
+        "幂函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6dbdf44fd58a-q0001 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-0079159c9885839d",
+      "stars": 1,
+      "reason": "识别三角函数与其导数相乘的结构，一次凑微分后应用幂函数积分公式。",
+      "concepts": [
+        "凑微分",
+        "幂函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6dbdf44fd58a-q0017 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-085ff2a74a608059",
+      "stars": 1,
+      "reason": "凑微分x dx=½d(x²)，直接对e^{x²}积分得½e^{x²}+C。",
+      "concepts": [
+        "凑微分",
+        "指数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6dbdf44fd58a-q0023 内容重复",
+        "选项B与C均为(1/2)e^{x²}+C，选项重复"
+      ]
+    },
+    {
+      "id": "u-calculus-29fdb1a56a651776",
+      "stars": 2,
+      "reason": "用降幂公式把cos²x化为一次式，再逐项积分，属基本三角积分。",
+      "concepts": [
+        "凑微分",
+        "三角积分",
+        "降幂"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6dbdf44fd58a-q0002 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-468668c6a0f374fb",
+      "stars": 3,
+      "reason": "把cos⁵x拆成cos⁴x·cosx凑微分，展开(1−sin²x)²后逐项积分，多步计算。",
+      "concepts": [
+        "凑微分",
+        "三角积分",
+        "幂函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6dbdf44fd58a-q0004 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-c0d9e19dc725fed7",
+      "stars": 3,
+      "reason": "先展开平方并利用tan²x=sec²x−1化简，再凑微分逐项积分，步骤较多。",
+      "concepts": [
+        "凑微分",
+        "三角积分",
+        "三角恒等变形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6dbdf44fd58a-q0005 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-8bb5fde86f90f102",
+      "stars": 2,
+      "reason": "将被积函数配成(6x−2)/2形式凑微分，按幂函数积分，注意系数¼。",
+      "concepts": [
+        "凑微分",
+        "幂函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6dbdf44fd58a-q0006 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-f0100d733f18939f",
+      "stars": 2,
+      "reason": "识别分子恰为分母导数的1/lna倍，凑微分得对数函数，属常规技巧。",
+      "concepts": [
+        "凑微分",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6dbdf44fd58a-q0007 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-9aaa093c69a9ed94",
+      "stars": 1,
+      "reason": "凑微分d(2x+3)并乘系数½，对五次幂积分得(2x+3)^6/12。",
+      "concepts": [
+        "凑微分",
+        "幂函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6dbdf44fd58a-q0022 内容重复",
+        "选项B与C均为(2x+3)^6/12+C，选项重复"
+      ]
+    },
+    {
+      "id": "u-calculus-f3ac703e25c4e473",
+      "stars": 3,
+      "reason": "识别(xlnx)'=lnx+1，把分子凑成分母导数，直接得对数结果，需观察结构。",
+      "concepts": [
+        "凑微分",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6dbdf44fd58a-q0019 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-318482a74bb864df",
+      "stars": 2,
+      "reason": "识别对数函数与其导数相乘的结构，一次凑微分后应用幂函数积分公式。",
+      "concepts": [
+        "凑微分",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6dbdf44fd58a-q0008 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-b9cf67fd378d19ff",
+      "stars": 3,
+      "reason": "识别分母导数为(a²−b²)sin2x，凑微分得对数，需注意系数与符号。",
+      "concepts": [
+        "凑微分",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6dbdf44fd58a-q0010 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-18fe3cfb1679cb58",
+      "stars": 2,
+      "reason": "提取a²后凑微分d(x/a)，套用arctan公式并注意系数1/a。",
+      "concepts": [
+        "凑微分",
+        "arctan积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6dbdf44fd58a-q0011 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-0edfc33bc2543367",
+      "stars": 3,
+      "reason": "先配方成平方差形式，再用对数积分公式，需处理系数与常数，运算较多。",
+      "concepts": [
+        "凑微分",
+        "配方",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6dbdf44fd58a-q0012 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-84fde05b219fa1e6",
+      "stars": 2,
+      "reason": "适当拆分分子，把被积函数拆为可直接积分和可凑微分的两项。",
+      "concepts": [
+        "凑微分",
+        "拆项",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6dbdf44fd58a-q0013 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-a892e7dcc52b441a",
+      "stars": 3,
+      "reason": "凑出2d(arctan√x)把积分化为2∫u du，需识别导数结构，属进阶凑微分。",
+      "concepts": [
+        "凑微分",
+        "复合函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6dbdf44fd58a-q0014 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-3f4d66c80045fc8a",
+      "stars": 2,
+      "reason": "把分子写成x+1−1拆项，再对(1+x)的幂凑微分积分，步骤常规。",
+      "concepts": [
+        "凑微分",
+        "拆项",
+        "幂函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-6dbdf44fd58a-q0015 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-cbbce562b8214586",
+      "stars": 3,
+      "reason": "令x=sint化为三角有理式，再用半角代换与tan(t/2)化简，技巧性较强。",
+      "concepts": [
+        "三角代换",
+        "半角公式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-d28f19b9bca8-q0001 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-0d55a406167a4bd3",
+      "stars": 2,
+      "reason": "令t=x+1换元，展开分子后逐项积分，属常规有理式积分。",
+      "concepts": [
+        "根式代换",
+        "有理函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-d28f19b9bca8-q0012 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-d40c1b0c74027b6a",
+      "stars": 2,
+      "reason": "通过根式代换约去分母，化成基本三角函数积分，再还原积分变量。",
+      "concepts": [
+        "根式代换",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-d28f19b9bca8-q0003 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-ccf142bd15eca4fd",
+      "stars": 3,
+      "reason": "令x=sect换元并讨论x的符号得arccos(1/|x|)，需注意绝对值处理。",
+      "concepts": [
+        "三角代换",
+        "反三角函数",
+        "分类讨论"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-d28f19b9bca8-q0018 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-26d32d549766d9c3",
+      "stars": 2,
+      "reason": "令t=√(x+1)换元后拆成1−1/(t+1)积分，属常规根式代换。",
+      "concepts": [
+        "根式代换",
+        "拆项"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-d28f19b9bca8-q0004 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-ae557a3f0851e3d8",
+      "stars": 3,
+      "reason": "用倒代换x=1/u消去高次根式，再配方凑微分，步骤较多且需化简。",
+      "concepts": [
+        "倒代换",
+        "凑微分",
+        "幂函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-d28f19b9bca8-q0006 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-b22d0d6c2fe507b2",
+      "stars": 2,
+      "reason": "令x=atant作三角代换，化简后对cos t积分，属标准三角代换题。",
+      "concepts": [
+        "三角代换",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-d28f19b9bca8-q0007 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-4a729f2d6848f9b4",
+      "stars": 2,
+      "reason": "令x=tant三角代换，化简为∫cos t dt，得x/√(x²+1)+C。",
+      "concepts": [
+        "三角代换",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-d28f19b9bca8-q0013 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-acd365e1647b4e41",
+      "stars": 2,
+      "reason": "令t=1+√(2x)换元，化为(t−1)/t积分，得含对数的结果，步骤常规。",
+      "concepts": [
+        "根式代换",
+        "拆项"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-d28f19b9bca8-q0014 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-001ee68980124a4d",
+      "stars": 2,
+      "reason": "令x=asint三角代换，用降幂公式与倍角公式积分，属常规计算。",
+      "concepts": [
+        "三角代换",
+        "降幂",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-d28f19b9bca8-q0008 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-ff580e2c7a6d01f0",
+      "stars": 2,
+      "reason": "令x=2sint三角代换，化简为4sin²t再降幂积分，步骤常规。",
+      "concepts": [
+        "三角代换",
+        "降幂",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-d28f19b9bca8-q0009 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-7f5113df710cc16b",
+      "stars": 2,
+      "reason": "令x=asect三角代换，化为∫sec t dt得对数，属标准公式应用。",
+      "concepts": [
+        "三角代换",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-d28f19b9bca8-q0010 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-f8234b26e7640721",
+      "stars": 2,
+      "reason": "令x=atant三角代换，化简为∫sec t dt，直接得对数结果。",
+      "concepts": [
+        "三角代换",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-d28f19b9bca8-q0011 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-bb0b68d54861eade",
+      "stars": 3,
+      "reason": "令x=sint三角代换，再用拆项技巧把分式化为两项，技巧性较强。",
+      "concepts": [
+        "三角代换",
+        "拆项",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-d28f19b9bca8-q0017 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-ebd1b010e3e98a58",
+      "stars": 3,
+      "reason": "令t=1−x²换元，把x⁵dx化为多项式并逐项积分，需展开二项式。",
+      "concepts": [
+        "凑微分",
+        "幂函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-d28f19b9bca8-q0016 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-f1d85bb2a2f2007f",
+      "stars": 1,
+      "reason": "识别对数函数的常规积分题型，选取合适的因子做一次分部积分。",
+      "concepts": [
+        "分部积分",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-9ec99f1bbaaa-q0002 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-3d89798218fa8ddb",
+      "stars": 4,
+      "reason": "需先分部积分再作三角代换，并把所得积分用部分分式分解，步骤多且技巧强。",
+      "concepts": [
+        "分部积分",
+        "三角代换",
+        "部分分式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-9ec99f1bbaaa-q0006 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-c47273398d7da936",
+      "stars": 3,
+      "reason": "先令t=√x换元，再对t e^t分部积分，属换元与分部结合。",
+      "concepts": [
+        "根式代换",
+        "分部积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-9ec99f1bbaaa-q0011 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-6e5df5909f90cfea",
+      "stars": 4,
+      "reason": "需先拆项再两次分部积分，并对剩余积分作部分分式分解，计算复杂。",
+      "concepts": [
+        "分部积分",
+        "拆项",
+        "部分分式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-9ec99f1bbaaa-q0007 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-0bf6bf093f027fba",
+      "stars": 4,
+      "reason": "先令t=√(x+1)换元并分解对数，再逐项分部积分，运算量大且易错。",
+      "concepts": [
+        "根式代换",
+        "分部积分",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-9ec99f1bbaaa-q0014 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-274d1b8a29cef9b5",
+      "stars": 3,
+      "reason": "连续两次分部积分并整理符号，注意每次对ln²x求导降次，属进阶计算。",
+      "concepts": [
+        "分部积分",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-9ec99f1bbaaa-q0008 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-c30376f68d0ed284",
+      "stars": 3,
+      "reason": "把x e^x/(x+1)²凑成−e^x d(1/(x+1))分部积分，需观察构造。",
+      "concepts": [
+        "分部积分",
+        "凑微分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-9ec99f1bbaaa-q0009 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-d4b8c614d9bba647",
+      "stars": 3,
+      "reason": "对sinlnx与coslnx两次分部积分后移项解出，需换元意识与符号整理。",
+      "concepts": [
+        "分部积分",
+        "循环积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-9ec99f1bbaaa-q0012 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-71f489850eab4ece",
+      "stars": 3,
+      "reason": "令x=tant三角代换，化为−∫cos t/sin²t dt，再凑微分求解。",
+      "concepts": [
+        "三角代换",
+        "凑微分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-4633fad6d3f4-q0012 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-462acd8d0b644b84",
+      "stars": 3,
+      "reason": "令x=t⁶消去不同次根式，化为有理函数积分，需正确化简与换元。",
+      "concepts": [
+        "根式代换",
+        "有理函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-4633fad6d3f4-q0002 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-34e83b1b27f8f96b",
+      "stars": 1,
+      "reason": "分子恰为分母的导数，直接凑微分得ln|x²+3x−10|+C，属基本公式。",
+      "concepts": [
+        "凑微分",
+        "对数函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-4633fad6d3f4-q0003 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-3b9a3f88e2267894",
+      "stars": 2,
+      "reason": "配方后拆成(x+2)/((x+2)²+1)与常数项两部分，分别积分。",
+      "concepts": [
+        "配方",
+        "拆项",
+        "arctan积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-4633fad6d3f4-q0013 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-c0f8d717f1cecdbc",
+      "stars": 2,
+      "reason": "令t=⁴√x换元，化为t²/(t+1)的有理积分，再拆项积分。",
+      "concepts": [
+        "根式代换",
+        "有理函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-4633fad6d3f4-q0011 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-468e9eb5a00db19a",
+      "stars": 3,
+      "reason": "把sin⁵x拆成sin⁴x·sinx并凑d(cosx)，展开后逐项积分，步骤较多。",
+      "concepts": [
+        "凑微分",
+        "三角积分",
+        "幂函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-4633fad6d3f4-q0004 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-c3cee1bbd002abe8",
+      "stars": 2,
+      "reason": "用部分分式把被积函数拆成三项，分别积分得对数与分式结果。",
+      "concepts": [
+        "部分分式",
+        "有理函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-4633fad6d3f4-q0005 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-f99ac15cc0f4bf04",
+      "stars": 3,
+      "reason": "令x=asec t作三角代换，需讨论t的范围与符号，再化为sin t积分。",
+      "concepts": [
+        "三角代换",
+        "分类讨论",
+        "反三角函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "解析结果含sgn x，选项未讨论x的符号，表述略欠严谨"
+      ]
+    },
+    {
+      "id": "u-calculus-160142de5be44eba",
+      "stars": 3,
+      "reason": "设含二次因式的部分分式并解待定系数，再逐项积分，运算较多。",
+      "concepts": [
+        "部分分式",
+        "有理函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-a2c01cd4d9b7a706",
+      "stars": 3,
+      "reason": "把被积函数作部分分式分解为三项，再逐项积分，需解待定系数。",
+      "concepts": [
+        "部分分式",
+        "有理函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-4633fad6d3f4-q0008 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-f3a91f467eb1e2a8",
+      "stars": 3,
+      "reason": "令t=√((1−x)/(1+x))有理化换元，化为有理分式并分解积分，技巧性较强。",
+      "concepts": [
+        "根式代换",
+        "部分分式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-7402650f6276dc4b",
+      "stars": 1,
+      "reason": "直接套用∫dx/√(x²+a²)=ln(x+√(x²+a²))+C的基本公式。",
+      "concepts": [
+        "根式积分",
+        "基本公式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-4633fad6d3f4-q0009 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-b1f42d8423e5cfcd",
+      "stars": 3,
+      "reason": "设部分分式含ax+b项与常数项，解待定系数后逐项积分，步骤较多。",
+      "concepts": [
+        "部分分式",
+        "有理函数积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-4633fad6d3f4-q0014 内容重复"
+      ]
+    }
+  ]
+}

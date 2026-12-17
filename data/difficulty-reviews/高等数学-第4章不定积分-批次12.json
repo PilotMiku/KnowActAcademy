@@ -1,0 +1,1743 @@
+{
+  "subject": "高等数学",
+  "chapter": "第4章 不定积分",
+  "reviewer": "agent-01",
+  "batch": "batch-12",
+  "scope": "4.8.1 直角坐标系下平面曲线的弧长、4.8.2 参数方程情况下平面曲线的弧长、4.8.3 极坐标情况下平面曲线的弧长、4.9.1 变力沿直线所做的功、4.9.2 水压力、4.9.3 引力、4.10 定积分求平均值（s-98c1b4bdba53/s-cbfff2add336/s-be1e86f6a61f/s-84aefb2c6fa0/s-1a9622e69962/s-f31bfb7ac1b6/s-0cf298b76641，共126题）",
+  "ratings": [
+    {
+      "id": "s-98c1b4bdba53-q0001",
+      "stars": 2,
+      "reason": "以y为积分变量，由y²=2px化x=y²/2p，代入弧长公式积分得结果。",
+      "concepts": [
+        "平面曲线弧长",
+        "积分变量选择",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-98c1b4bdba53-q0002",
+      "stars": 2,
+      "reason": "由弧长公式写根号下1加y导平方，化简为(1+x²)/(1−x²)后对照选项。",
+      "concepts": [
+        "平面曲线弧长",
+        "弧长表达式",
+        "代数化简"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-98c1b4bdba53-q0003",
+      "stars": 3,
+      "reason": "对x关于y求导并化简根号内为完全平方，再积分得弧长。",
+      "concepts": [
+        "平面曲线弧长",
+        "导数化简",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-98c1b4bdba53-q0004",
+      "stars": 2,
+      "reason": "以y为积分变量写弧长积分，代入抛物线方程化简后积分得一般表达式。",
+      "concepts": [
+        "平面曲线弧长",
+        "积分变量选择",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "选项A、C、D的公式文本被截断显示不完整"
+      ]
+    },
+    {
+      "id": "s-98c1b4bdba53-q0005",
+      "stars": 3,
+      "reason": "参数方程下分别求x导与y导，化简根号内为完全平方后积分。",
+      "concepts": [
+        "参数方程弧长",
+        "导数计算",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-98c1b4bdba53-q0006",
+      "stars": 2,
+      "reason": "求导后利用双曲函数恒等式化简根号，积分得悬链线弧长。",
+      "concepts": [
+        "平面曲线弧长",
+        "双曲函数",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-98c1b4bdba53-q0007",
+      "stars": 2,
+      "reason": "从隐式关系写出显函数，再求导并将起止点代入直角坐标弧长公式。",
+      "concepts": [
+        "平面曲线弧长",
+        "弧长表达式",
+        "双曲线"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-98c1b4bdba53-q0008",
+      "stars": 2,
+      "reason": "求导得y导等于根号x，代入弧长公式化为根号下1加x的积分后求值。",
+      "concepts": [
+        "平面曲线弧长",
+        "幂函数",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-98c1b4bdba53-q0009",
+      "stars": 3,
+      "reason": "由变上限积分求导得y导等于根号cos x，代入弧长公式化简为根号下1加cos x的积分。",
+      "concepts": [
+        "平面曲线弧长",
+        "变上限积分求导",
+        "三角恒等变形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-98c1b4bdba53-q0010",
+      "stars": 2,
+      "reason": "写出线密度微元并取零到正无穷的反常积分，求得总质量。",
+      "concepts": [
+        "反常积分",
+        "微元法",
+        "质量计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-98c1b4bdba53-q0011",
+      "stars": 2,
+      "reason": "求导得y导等于1/x，代入弧长公式化简根号并积分得含对数的结果。",
+      "concepts": [
+        "平面曲线弧长",
+        "对数函数",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-cbfff2add336-q0001",
+      "stars": 1,
+      "reason": "化圆的参数方程，代入参数方程弧长公式积分得周长。",
+      "concepts": [
+        "参数方程弧长",
+        "圆的参数方程",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-cbfff2add336-q0002",
+      "stars": 2,
+      "reason": "求x导与y导并化简平方和为2e的2t次方，开方后积分求弧长。",
+      "concepts": [
+        "参数方程弧长",
+        "指数函数",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-cbfff2add336-q0003",
+      "stars": 2,
+      "reason": "利用对称性算第一象限四倍，求导化简后积分得全长6a。",
+      "concepts": [
+        "参数方程弧长",
+        "对称性",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-cbfff2add336-q0004",
+      "stars": 3,
+      "reason": "先求摆线弧长函数，按比例定弧长后解三角方程求对应参数与坐标。",
+      "concepts": [
+        "参数方程弧长",
+        "比例分点",
+        "三角方程"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-cbfff2add336-q0005",
+      "stars": 2,
+      "reason": "利用对称性缩小积分区间，再用双曲函数恒等式化简弧长微元。",
+      "concepts": [
+        "参数方程弧长",
+        "双曲函数",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-cbfff2add336-q0006",
+      "stars": 2,
+      "reason": "求x导与y导化简平方和为a²t²，代入弧长公式写出积分式。",
+      "concepts": [
+        "参数方程弧长",
+        "导数化简",
+        "定积分表达式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-be1e86f6a61f-q0001",
+      "stars": 2,
+      "reason": "用极坐标弧长公式化简微元，再计算常规指数函数积分。",
+      "concepts": [
+        "极坐标弧长",
+        "指数函数",
+        "定积分表达式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "选项中的通式要求参数 a 非零，a=0 时可单独计算圆弧长。"
+      ]
+    },
+    {
+      "id": "s-be1e86f6a61f-q0002",
+      "stars": 2,
+      "reason": "对极径求导后套用极坐标弧长公式，只需识别化简后的积分表达式。",
+      "concepts": [
+        "极坐标弧长",
+        "指数函数",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "原题未写出 a>0，选项按 a 为正的通常设定给出。"
+      ]
+    },
+    {
+      "id": "s-be1e86f6a61f-q0003",
+      "stars": 3,
+      "reason": "用极坐标弧长公式建立积分，再化简根式并完成积分求值。",
+      "concepts": [
+        "极坐标弧长",
+        "定积分计算",
+        "代数化简"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-be1e86f6a61f-q0004",
+      "stars": 2,
+      "reason": "求导并化简弧长微元，再用心形线的对称性确定积分区间。",
+      "concepts": [
+        "极坐标弧长",
+        "对称性",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-be1e86f6a61f-q0005",
+      "stars": 2,
+      "reason": "由r=e的θ次方求导，弧长微元为根号2倍e的θ次方，积分得结果。",
+      "concepts": [
+        "极坐标弧长",
+        "指数函数",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-be1e86f6a61f-q0006",
+      "stars": 2,
+      "reason": "求极径的导数并代入极坐标弧长公式，化简后识别相应的定积分。",
+      "concepts": [
+        "极坐标弧长",
+        "定积分计算",
+        "代数化简"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84aefb2c6fa0-q0001",
+      "stars": 3,
+      "reason": "设阻力F=kx，由两次做功相等列积分方程，解出第二次击入深度。",
+      "concepts": [
+        "变力做功",
+        "阻力与深度成正比",
+        "定积分方程"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84aefb2c6fa0-q0002",
+      "stars": 2,
+      "reason": "按球冠截面写出水层体积微元，乘以提升高度积分求功。",
+      "concepts": [
+        "变力做功",
+        "微元法",
+        "球冠体积"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84aefb2c6fa0-q0003",
+      "stars": 2,
+      "reason": "由胡克定律求劲度系数，再用变力做功积分求拉长6cm的功。",
+      "concepts": [
+        "变力做功",
+        "胡克定律",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84aefb2c6fa0-q0004",
+      "stars": 2,
+      "reason": "按压缩量写弹力，用变力做功积分等于0.03焦解出劲度系数。",
+      "concepts": [
+        "变力做功",
+        "胡克定律",
+        "定积分方程"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84aefb2c6fa0-q0005",
+      "stars": 2,
+      "reason": "取水平薄层写体积与提升高度，积分得抽尽水槽的功。",
+      "concepts": [
+        "变力做功",
+        "微元法",
+        "等腰三角形截面"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84aefb2c6fa0-q0006",
+      "stars": 2,
+      "reason": "按分段力分两段积分求功，注意第二段力的表达式不同。",
+      "concepts": [
+        "变力做功",
+        "分段积分",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84aefb2c6fa0-q0007",
+      "stars": 2,
+      "reason": "以半球顶面为原点取水平薄层，写出提升高度与截面积后积分。",
+      "concepts": [
+        "变力做功",
+        "微元法",
+        "半球水池"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "选项省略密度因子ρ，解析按单位密度约定说明"
+      ]
+    },
+    {
+      "id": "s-84aefb2c6fa0-q0008",
+      "stars": 2,
+      "reason": "把总功分成抓斗自重、缆绳重和漏失污泥三部分分别积分求和。",
+      "concepts": [
+        "变力做功",
+        "微元法",
+        "分段求和"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84aefb2c6fa0-q0009",
+      "stars": 2,
+      "reason": "以池口为原点写截面圆半径与提升高度，积分求抽尽水的功。",
+      "concepts": [
+        "变力做功",
+        "微元法",
+        "半球水池"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84aefb2c6fa0-q0010",
+      "stars": 2,
+      "reason": "取深度x处圆截面，写出水层重力与提升高度后积分得功。",
+      "concepts": [
+        "变力做功",
+        "微元法",
+        "半球水池"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84aefb2c6fa0-q0011",
+      "stars": 3,
+      "reason": "由等温过程压强与体积关系写出推力，再对活塞位移积分求功。",
+      "concepts": [
+        "变力做功",
+        "等温膨胀",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "题干开头残留符号“/”"
+      ]
+    },
+    {
+      "id": "s-84aefb2c6fa0-q0012",
+      "stars": 2,
+      "reason": "以开口平面为原点取水平薄层，写出体积微元与提升高度后积分。",
+      "concepts": [
+        "变力做功",
+        "微元法",
+        "半球水池"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84aefb2c6fa0-q0013",
+      "stars": 2,
+      "reason": "以池口为原点取水平薄层，写出水层重力与提升高度后积分。",
+      "concepts": [
+        "变力做功",
+        "微元法",
+        "圆柱水池"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84aefb2c6fa0-q0014",
+      "stars": 3,
+      "reason": "由x=t³求速度与阻力，把功化为对t的积分后计算。",
+      "concepts": [
+        "变力做功",
+        "参数代换",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84aefb2c6fa0-q0015",
+      "stars": 2,
+      "reason": "取距顶端x处链条微元，写出重力与提升距离后积分求功。",
+      "concepts": [
+        "变力做功",
+        "微元法",
+        "链条提升"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84aefb2c6fa0-q0016",
+      "stars": 3,
+      "reason": "由胡克定律定劲度系数，按压缩量区间积分求压缩过程做功。",
+      "concepts": [
+        "变力做功",
+        "胡克定律",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84aefb2c6fa0-q0017",
+      "stars": 1,
+      "reason": "用胡克定律表示弹力，按位移对变力积分。",
+      "concepts": [
+        "变力做功",
+        "胡克定律",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84aefb2c6fa0-q0018",
+      "stars": 4,
+      "reason": "设阻力与深度成正比，用总功等于n次单次功建立方程求第n次击入量。",
+      "concepts": [
+        "变力做功",
+        "阻力与深度成正比",
+        "定积分方程"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84aefb2c6fa0-q0019",
+      "stars": 2,
+      "reason": "按圆锥相似关系写水平截面半径，取薄层积分求抽尽水的功。",
+      "concepts": [
+        "变力做功",
+        "微元法",
+        "圆锥水池"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84aefb2c6fa0-q0020",
+      "stars": 2,
+      "reason": "由库仑力写变力表达式，从a到b积分求电场力做功。",
+      "concepts": [
+        "变力做功",
+        "点电荷电场",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84aefb2c6fa0-q0021",
+      "stars": 3,
+      "reason": "由等温过程压强与体积成反比写推力，对活塞位移积分求功。",
+      "concepts": [
+        "变力做功",
+        "等温膨胀",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "解析注明原图“成正比”与公式矛盾，已更正为“成反比”"
+      ]
+    },
+    {
+      "id": "s-84aefb2c6fa0-q0022",
+      "stars": 3,
+      "reason": "由胡克定律定劲度系数，用功与伸长量关系解出拉伸长度。",
+      "concepts": [
+        "变力做功",
+        "胡克定律",
+        "定积分方程"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84aefb2c6fa0-q0023",
+      "stars": 4,
+      "reason": "建立坐标系写抽水功函数，令其等于总功一半解出水面下降高度。",
+      "concepts": [
+        "变力做功",
+        "微元法",
+        "方程求解"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84aefb2c6fa0-q0024",
+      "stars": 3,
+      "reason": "由x=ct³求速度，阻力与速度平方成正比，换元积分求功。",
+      "concepts": [
+        "变力做功",
+        "参数代换",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-84aefb2c6fa0-q0025",
+      "stars": 4,
+      "reason": "分水中提升与出水后两阶段写功微元，利用对称性积分求总功。",
+      "concepts": [
+        "变力做功",
+        "浮力",
+        "分段积分",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-1a9622e69962-q0001",
+      "stars": 2,
+      "reason": "按三角形相似写薄层宽度与深度，取微元积分求侧压力。",
+      "concepts": [
+        "液体侧压力",
+        "微元法",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "选项B写作9/3未化简"
+      ]
+    },
+    {
+      "id": "s-1a9622e69962-q0002",
+      "stars": 2,
+      "reason": "取深度x处小矩形微元，写压强与面积后积分求端面压力。",
+      "concepts": [
+        "液体侧压力",
+        "微元法",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-1a9622e69962-q0003",
+      "stars": 2,
+      "reason": "按椭圆方程写半椭圆的宽度函数，取水平薄层积分求压力。",
+      "concepts": [
+        "液体侧压力",
+        "微元法",
+        "椭圆"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-1a9622e69962-q0004",
+      "stars": 4,
+      "reason": "写出压力关于角度的表达式，求导令其为零解出最优角。",
+      "concepts": [
+        "液体侧压力",
+        "最值",
+        "导数应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-1a9622e69962-q0005",
+      "stars": 2,
+      "reason": "按梯形写深度x处宽度，取薄层积分求闸门所受水压力。",
+      "concepts": [
+        "液体侧压力",
+        "微元法",
+        "梯形"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-1a9622e69962-q0006",
+      "stars": 2,
+      "reason": "分别写出上下两部分压力积分，比较后判断两者相等。",
+      "concepts": [
+        "液体侧压力",
+        "微元法",
+        "比较大小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-1a9622e69962-q0007",
+      "stars": 3,
+      "reason": "写出原压力积分，再列压力加倍后的方程解出水面升高量。",
+      "concepts": [
+        "液体侧压力",
+        "定积分方程",
+        "矩形闸门"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-1a9622e69962-q0008",
+      "stars": 2,
+      "reason": "按相似三角形写宽度，取深度微元积分得压力。",
+      "concepts": [
+        "液体侧压力",
+        "微元法",
+        "三角形薄板"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-1a9622e69962-q0009",
+      "stars": 2,
+      "reason": "按倾角写深度与面积微元，积分得含sinα的压力表达式。",
+      "concepts": [
+        "液体侧压力",
+        "微元法",
+        "斜置薄板"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-1a9622e69962-q0010",
+      "stars": 2,
+      "reason": "取深度x处水平窄条，写压强与面积后积分求压力。",
+      "concepts": [
+        "液体侧压力",
+        "微元法",
+        "矩形闸门"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-1a9622e69962-q0011",
+      "stars": 2,
+      "reason": "写出深度x处宽度为常数的压力积分，直接计算得结果。",
+      "concepts": [
+        "液体侧压力",
+        "微元法",
+        "矩形闸门"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-1a9622e69962-q0012",
+      "stars": 3,
+      "reason": "用球面带面积微元与压强表达式积分，利用对称性求总压力。",
+      "concepts": [
+        "液体侧压力",
+        "球面面积微元",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-1a9622e69962-q0013",
+      "stars": 3,
+      "reason": "写半圆截面的水平窄条面积，取深度积分求一侧压力。",
+      "concepts": [
+        "液体侧压力",
+        "微元法",
+        "半圆形闸门"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-1a9622e69962-q0014",
+      "stars": 2,
+      "reason": "按椭圆方程写半椭圆宽度，取深度微元积分求每面压力。",
+      "concepts": [
+        "液体侧压力",
+        "微元法",
+        "椭圆薄板"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-1a9622e69962-q0015",
+      "stars": 2,
+      "reason": "按相似三角形写薄层宽度，积分得压力表达式。",
+      "concepts": [
+        "液体侧压力",
+        "微元法",
+        "三角形闸门"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-1a9622e69962-q0008 题干与选项重复"
+      ]
+    },
+    {
+      "id": "s-1a9622e69962-q0016",
+      "stars": 2,
+      "reason": "按顶与水面齐平写相似三角形宽度，取深度微元积分求压力。",
+      "concepts": [
+        "液体侧压力",
+        "微元法",
+        "三角形薄板"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-f31bfb7ac1b6-q0001",
+      "stars": 2,
+      "reason": "取角微元写引力微元，由对称性只留x分量并积分。",
+      "concepts": [
+        "引力计算",
+        "微元法",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-f31bfb7ac1b6-q0002",
+      "stars": 3,
+      "reason": "写出线密度与弧长微元，投影后积分求两方向引力分量。",
+      "concepts": [
+        "引力计算",
+        "参数方程",
+        "微元法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-f31bfb7ac1b6-q0003",
+      "stars": 2,
+      "reason": "写引力随距离变化规律，从R到无穷积分求克服引力功，由动能定初速。",
+      "concepts": [
+        "引力做功",
+        "反常积分",
+        "能量守恒"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-f31bfb7ac1b6-q0004",
+      "stars": 3,
+      "reason": "建立细棒微元的引力模型，用对称性简化分量，再沿细棒积分。",
+      "concepts": [
+        "引力计算",
+        "微元法",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-f31bfb7ac1b6-q0005",
+      "stars": 2,
+      "reason": "取微元积分后令棒长趋于无穷，求极限得引力。",
+      "concepts": [
+        "引力计算",
+        "微元法",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0cf298b76641-q0001",
+      "stars": 1,
+      "reason": "由平均值公式直接积分1/(1+x²)得四分之π。",
+      "concepts": [
+        "函数平均值",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0cf298b76641-q0002",
+      "stars": 1,
+      "reason": "由平均值公式积分sin x后除以π得结果。",
+      "concepts": [
+        "函数平均值",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0cf298b76641-q0003",
+      "stars": 1,
+      "reason": "由平均值公式对二次函数积分后除以区间长度求值。",
+      "concepts": [
+        "函数平均值",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0cf298b76641-q0004",
+      "stars": 2,
+      "reason": "由变化率积分求总产量，注意区分总产量与平均值。",
+      "concepts": [
+        "定积分应用",
+        "总产量",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0cf298b76641-q0005",
+      "stars": 1,
+      "reason": "由平均值公式对密度函数积分后除以棒的长度求值。",
+      "concepts": [
+        "函数平均值",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0cf298b76641-q0006",
+      "stars": 2,
+      "reason": "由平均值公式化为半圆面积积分，得四分之πa。",
+      "concepts": [
+        "函数平均值",
+        "定积分计算",
+        "几何意义"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0cf298b76641-q0007",
+      "stars": 2,
+      "reason": "用凑微分法积分x/(1+x²)后除以区间长度。",
+      "concepts": [
+        "函数平均值",
+        "凑微分",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0cf298b76641-q0008",
+      "stars": 3,
+      "reason": "由平均值公式对被积函数作三角代换后积分求值。",
+      "concepts": [
+        "函数平均值",
+        "三角代换",
+        "定积分计算"
+      ],
+      "confidence": "medium",
+      "status": "reviewed",
+      "issues": [
+        "题干函数与解析为图片，无法确认被积函数"
+      ]
+    },
+    {
+      "id": "s-0cf298b76641-q0009",
+      "stars": 3,
+      "reason": "由注水量等于球缺体积求导得水面上升速度。",
+      "concepts": [
+        "相关变化率",
+        "球缺体积",
+        "变上限积分求导"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0cf298b76641-q0010",
+      "stars": 2,
+      "reason": "由平均值公式用分部积分求2xe的负x次方的积分。",
+      "concepts": [
+        "函数平均值",
+        "分部积分",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0cf298b76641-q0011",
+      "stars": 3,
+      "reason": "由f导(ln x)=x换元求f导(x)，积分定常数后再求平均值。",
+      "concepts": [
+        "函数平均值",
+        "换元法",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0cf298b76641-q0012",
+      "stars": 1,
+      "reason": "由平均速度公式积分gt后除以时间T求平均速度。",
+      "concepts": [
+        "平均速度",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0cf298b76641-q0013",
+      "stars": 1,
+      "reason": "由平均速度公式积分速度函数后除以时间间隔。",
+      "concepts": [
+        "平均速度",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-65499c580dc3d6fc",
+      "stars": 3,
+      "reason": "与同节 s-0cf298b76641-q0008 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "函数平均值",
+        "三角代换",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0cf298b76641-q0008 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-7aef48a37fca7d8c",
+      "stars": 1,
+      "reason": "与同节 s-0cf298b76641-q0013 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "平均速度",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0cf298b76641-q0013 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-03ef63c5fa5932cc",
+      "stars": 1,
+      "reason": "与同节 s-0cf298b76641-q0012 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "平均速度",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0cf298b76641-q0012 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-66a947390071c73a",
+      "stars": 1,
+      "reason": "与同节 s-0cf298b76641-q0002 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "函数平均值",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0cf298b76641-q0002 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-6dd58120cb83bb7b",
+      "stars": 2,
+      "reason": "与同节 s-0cf298b76641-q0004 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "定积分应用",
+        "总产量",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0cf298b76641-q0004 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-ca5b536258cfcb34",
+      "stars": 1,
+      "reason": "与同节 s-0cf298b76641-q0005 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "函数平均值",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0cf298b76641-q0005 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-0d228dff7efd901b",
+      "stars": 2,
+      "reason": "与同节 s-0cf298b76641-q0006 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "函数平均值",
+        "定积分计算",
+        "几何意义"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0cf298b76641-q0006 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-2eb6141c20d32642",
+      "stars": 2,
+      "reason": "与同节 s-0cf298b76641-q0007 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "函数平均值",
+        "凑微分",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0cf298b76641-q0007 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-9c38cb419869c739",
+      "stars": 1,
+      "reason": "与同节 s-0cf298b76641-q0001 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "函数平均值",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0cf298b76641-q0001 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-750fc3036e366a30",
+      "stars": 3,
+      "reason": "与同节 s-0cf298b76641-q0009 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "相关变化率",
+        "球缺体积",
+        "变上限积分求导"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0cf298b76641-q0009 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-eb40b457ee9eecfa",
+      "stars": 3,
+      "reason": "与同节 s-0cf298b76641-q0011 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "函数平均值",
+        "换元法",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-0cf298b76641-q0011 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-2c5a71f402e25649",
+      "stars": 2,
+      "reason": "与同节 s-84aefb2c6fa0-q0005 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "变力做功",
+        "微元法",
+        "等腰三角形截面"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84aefb2c6fa0-q0005 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-bfa42fa2f870dbd0",
+      "stars": 2,
+      "reason": "与同节 s-84aefb2c6fa0-q0004 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "变力做功",
+        "胡克定律",
+        "定积分方程"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84aefb2c6fa0-q0004 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-f07d496c982171f0",
+      "stars": 2,
+      "reason": "与同节 s-84aefb2c6fa0-q0006 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "变力做功",
+        "分段积分",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84aefb2c6fa0-q0006 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-2a9769fbe9bbf0dd",
+      "stars": 2,
+      "reason": "与同节 s-84aefb2c6fa0-q0008 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "变力做功",
+        "微元法",
+        "分段求和"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84aefb2c6fa0-q0008 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-aeabdba76b27462c",
+      "stars": 2,
+      "reason": "与同节 s-84aefb2c6fa0-q0003 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "变力做功",
+        "胡克定律",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84aefb2c6fa0-q0003 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-126b76b8e26ff80c",
+      "stars": 2,
+      "reason": "与同节 s-84aefb2c6fa0-q0009 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "变力做功",
+        "微元法",
+        "半球水池"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84aefb2c6fa0-q0009 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-36c06a69c7a5cd64",
+      "stars": 2,
+      "reason": "与同节 s-84aefb2c6fa0-q0013 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "变力做功",
+        "微元法",
+        "圆柱水池"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84aefb2c6fa0-q0013 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-bf629ccaaba6572a",
+      "stars": 2,
+      "reason": "与同节 s-84aefb2c6fa0-q0010 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "变力做功",
+        "微元法",
+        "半球水池"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84aefb2c6fa0-q0010 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-7a13b91f19fe3a33",
+      "stars": 2,
+      "reason": "与同节 s-84aefb2c6fa0-q0012 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "变力做功",
+        "微元法",
+        "半球水池"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84aefb2c6fa0-q0012 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-4010dd11084e024c",
+      "stars": 1,
+      "reason": "与同节 s-84aefb2c6fa0-q0017 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "变力做功",
+        "胡克定律",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84aefb2c6fa0-q0017 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-7349b7f4565b8b6c",
+      "stars": null,
+      "reason": "已核对题图和原解析。按水平薄层建立抽水功积分，复算值与原选项不符。",
+      "concepts": [
+        "变力做功",
+        "微元法",
+        "圆柱水池"
+      ],
+      "confidence": "low",
+      "status": "needs_review",
+      "issues": [
+        "按原解析的常量代入积分，结果为 29541.12 J，原参考选项为 29956 J。"
+      ]
+    },
+    {
+      "id": "u-calculus-567f153396888a63",
+      "stars": 3,
+      "reason": "与同节 s-84aefb2c6fa0-q0014 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "变力做功",
+        "参数代换",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84aefb2c6fa0-q0014 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-0df10563e6867262",
+      "stars": 3,
+      "reason": "与同节 s-84aefb2c6fa0-q0016 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "变力做功",
+        "胡克定律",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84aefb2c6fa0-q0016 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-0b84b1f366e40ebb",
+      "stars": 4,
+      "reason": "与同节 s-84aefb2c6fa0-q0018 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "变力做功",
+        "阻力与深度成正比",
+        "定积分方程"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84aefb2c6fa0-q0018 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-8b5cf4fd7b4ac874",
+      "stars": 2,
+      "reason": "与同节 s-84aefb2c6fa0-q0020 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "变力做功",
+        "点电荷电场",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84aefb2c6fa0-q0020 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-12b81ec88a724e5e",
+      "stars": 3,
+      "reason": "与同节 s-84aefb2c6fa0-q0011 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "变力做功",
+        "等温膨胀",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84aefb2c6fa0-q0011 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-b40e99a669658995",
+      "stars": 4,
+      "reason": "与同节 s-84aefb2c6fa0-q0023 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "变力做功",
+        "微元法",
+        "方程求解"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84aefb2c6fa0-q0023 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-d5aa31597fe8a3e4",
+      "stars": 3,
+      "reason": "与同节 s-84aefb2c6fa0-q0024 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "变力做功",
+        "参数代换",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84aefb2c6fa0-q0024 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-346adf6fbffa25f3",
+      "stars": 3,
+      "reason": "与同节 s-84aefb2c6fa0-q0022 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "变力做功",
+        "胡克定律",
+        "定积分方程"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-84aefb2c6fa0-q0022 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-d69c7ed1d71d980f",
+      "stars": 2,
+      "reason": "与同节 s-1a9622e69962-q0014 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "液体侧压力",
+        "微元法",
+        "椭圆薄板"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-1a9622e69962-q0014 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-5a5b323a82d65e6a",
+      "stars": 2,
+      "reason": "与同节 s-1a9622e69962-q0008 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "液体侧压力",
+        "微元法",
+        "三角形薄板"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-1a9622e69962-q0008 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-4b0db69f34b4fc2c",
+      "stars": 2,
+      "reason": "与同节 s-1a9622e69962-q0015 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "液体侧压力",
+        "微元法",
+        "三角形闸门"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-1a9622e69962-q0015 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-e113b5c837932a44",
+      "stars": 2,
+      "reason": "与同节 s-1a9622e69962-q0010 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "液体侧压力",
+        "微元法",
+        "矩形闸门"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-1a9622e69962-q0010 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-97c7b89edbcd5da0",
+      "stars": 2,
+      "reason": "与同节 s-1a9622e69962-q0009 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "液体侧压力",
+        "微元法",
+        "斜置薄板"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-1a9622e69962-q0009 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-520caae463f5a637",
+      "stars": 2,
+      "reason": "与同节 s-1a9622e69962-q0006 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "液体侧压力",
+        "微元法",
+        "比较大小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-1a9622e69962-q0006 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-16e8491431b00d3c",
+      "stars": 3,
+      "reason": "与同节 s-1a9622e69962-q0007 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "液体侧压力",
+        "定积分方程",
+        "矩形闸门"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-1a9622e69962-q0007 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-9dc4a8af20d5b4ae",
+      "stars": 3,
+      "reason": "与同节 s-1a9622e69962-q0013 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "液体侧压力",
+        "微元法",
+        "半圆形闸门"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-1a9622e69962-q0013 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-e38375e019401c12",
+      "stars": 2,
+      "reason": "与同节 s-1a9622e69962-q0016 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "液体侧压力",
+        "微元法",
+        "三角形薄板"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-1a9622e69962-q0016 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-d80c864ada55112d",
+      "stars": 2,
+      "reason": "与同节 s-f31bfb7ac1b6-q0001 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "引力计算",
+        "微元法",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-f31bfb7ac1b6-q0001 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-655079bd0a5813be",
+      "stars": 3,
+      "reason": "与同节 s-f31bfb7ac1b6-q0002 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "引力计算",
+        "参数方程",
+        "微元法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-f31bfb7ac1b6-q0002 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-1b0627116e86137a",
+      "stars": 2,
+      "reason": "与同节 s-f31bfb7ac1b6-q0003 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "引力做功",
+        "反常积分",
+        "能量守恒"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-f31bfb7ac1b6-q0003 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-1d4c8730f05d5af0",
+      "stars": 2,
+      "reason": "与同节 s-f31bfb7ac1b6-q0005 题干与选项重复，复用该题评级。",
+      "concepts": [
+        "引力计算",
+        "微元法",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-f31bfb7ac1b6-q0005 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-9b9b8fac4ef031de",
+      "stars": 3,
+      "reason": "建立细棒微元的引力模型，用对称性简化分量，再沿细棒积分。",
+      "concepts": [
+        "引力计算",
+        "微元法",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-f31bfb7ac1b6-q0004 内容重复"
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "format": "zhixing.question-audit.v1",
   "updated": "2026-11-21",
   "revision": "pdf-210ba6a0e9f763a0",
-  "bankSha256": "6998e8c09bfaa98a55f6aab623bffa6ae1aa357649c78c576d9dcf2594679c6c",
+  "bankSha256": "d2083895ac613471e119ef9ad3ec433a8bf6c4ad010faf6997671f3a08cf0dfc",
   "symbolicSkipped": true,
   "scope": "All question IDs scanned for stem/option structure, recorded primary-source answer keys, source prose loss, answer/analysis letter conflicts and draft duplicate options; supported scalar limits/integrals additionally recomputed.",
   "limitations": [

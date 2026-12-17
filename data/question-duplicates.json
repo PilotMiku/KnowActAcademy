@@ -1,0 +1,4056 @@
+{
+  "format": "zhixing.question-duplicates.v1",
+  "revision": "pdf-210ba6a0e9f763a0",
+  "bankSha256": "d2083895ac613471e119ef9ad3ec433a8bf6c4ad010faf6997671f3a08cf0dfc",
+  "scope": "Review-only duplicate index derived from the 1666 difficulty reviews; original questions are kept unchanged.",
+  "summary": {
+    "groups": 569,
+    "duplicateQuestions": 615,
+    "optionDefects": 3
+  },
+  "groups": [
+    {
+      "target": "s-0364a819e85d-q0001",
+      "duplicates": [
+        "u-linear-eaeca007f43b59c9"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0002",
+      "duplicates": [
+        "u-linear-4120a56037288c48"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0003",
+      "duplicates": [
+        "u-linear-8aeae194cf65b6ee"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0004",
+      "duplicates": [
+        "u-linear-0d519f1c1809ecd2"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0005",
+      "duplicates": [
+        "u-linear-404836bfb75e994d"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0006",
+      "duplicates": [
+        "u-linear-51c753617ab413f4"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0007",
+      "duplicates": [
+        "u-linear-3078effcbdf407f3"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0008",
+      "duplicates": [
+        "u-linear-77cdc51ea1a9f6da"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0010",
+      "duplicates": [
+        "u-linear-db6ef46457d47d46"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0011",
+      "duplicates": [
+        "u-linear-e434c8bb68d71d89"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0012",
+      "duplicates": [
+        "u-linear-61b79c3585a5c1d7"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0013",
+      "duplicates": [
+        "u-linear-9bacb42f5196aa27"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0015",
+      "duplicates": [
+        "u-linear-3b5df510bbe0ab6e"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0016",
+      "duplicates": [
+        "u-linear-89745bdc8bbcdc7c"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0018",
+      "duplicates": [
+        "u-linear-9be05a0f9bd07b0b"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0019",
+      "duplicates": [
+        "u-linear-cbb96716c6b561b0"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0022",
+      "duplicates": [
+        "u-linear-48519552427cd57b"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0027",
+      "duplicates": [
+        "u-linear-de7a175692368d93"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0028",
+      "duplicates": [
+        "u-linear-1d972db7194a59d9",
+        "u-linear-69ec9733950505bf"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0029",
+      "duplicates": [
+        "u-linear-3b91975b99394cfd"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0032",
+      "duplicates": [
+        "u-linear-62b140ce311e4326"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0037",
+      "duplicates": [
+        "u-linear-1eff416880675992"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0038",
+      "duplicates": [
+        "u-linear-b6b9994a82852715"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0040",
+      "duplicates": [
+        "u-linear-8b173f60bb14eba2"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0041",
+      "duplicates": [
+        "u-linear-af6458455dfbfe5f"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0043",
+      "duplicates": [
+        "u-linear-e88521ad4562c2d2"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0044",
+      "duplicates": [
+        "u-linear-3080ac34eed8f272"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0045",
+      "duplicates": [
+        "u-linear-68776a4094eaf37d"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0046",
+      "duplicates": [
+        "u-linear-fdbc9fadebf5bc52"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0047",
+      "duplicates": [
+        "u-linear-12855e3fb3dddbb5"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0048",
+      "duplicates": [
+        "u-linear-8a75eeee29d99fdd"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0049",
+      "duplicates": [
+        "u-linear-7da53e1891698e9e"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0050",
+      "duplicates": [
+        "u-linear-b91ca3a192d83a82"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0051",
+      "duplicates": [
+        "u-linear-a35792c6db18e53c"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0052",
+      "duplicates": [
+        "u-linear-8679afe3e1f313bc"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0364a819e85d-q0053",
+      "duplicates": [
+        "u-linear-e9a332b24e26e2f4"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0cf298b76641-q0001",
+      "duplicates": [
+        "u-calculus-9c38cb419869c739"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0cf298b76641-q0002",
+      "duplicates": [
+        "u-calculus-66a947390071c73a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0cf298b76641-q0004",
+      "duplicates": [
+        "u-calculus-6dd58120cb83bb7b"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0cf298b76641-q0005",
+      "duplicates": [
+        "u-calculus-ca5b536258cfcb34"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0cf298b76641-q0006",
+      "duplicates": [
+        "u-calculus-0d228dff7efd901b"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0cf298b76641-q0007",
+      "duplicates": [
+        "u-calculus-2eb6141c20d32642"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0cf298b76641-q0008",
+      "duplicates": [
+        "u-calculus-65499c580dc3d6fc"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0cf298b76641-q0009",
+      "duplicates": [
+        "u-calculus-750fc3036e366a30"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0cf298b76641-q0011",
+      "duplicates": [
+        "u-calculus-eb40b457ee9eecfa"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0cf298b76641-q0012",
+      "duplicates": [
+        "u-calculus-03ef63c5fa5932cc"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-0cf298b76641-q0013",
+      "duplicates": [
+        "u-calculus-7aef48a37fca7d8c"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-1a9622e69962-q0006",
+      "duplicates": [
+        "u-calculus-520caae463f5a637"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-1a9622e69962-q0007",
+      "duplicates": [
+        "u-calculus-16e8491431b00d3c"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-1a9622e69962-q0008",
+      "duplicates": [
+        "s-1a9622e69962-q0015",
+        "u-calculus-5a5b323a82d65e6a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-1a9622e69962-q0009",
+      "duplicates": [
+        "u-calculus-97c7b89edbcd5da0"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-1a9622e69962-q0010",
+      "duplicates": [
+        "u-calculus-e113b5c837932a44"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-1a9622e69962-q0013",
+      "duplicates": [
+        "u-calculus-9dc4a8af20d5b4ae"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-1a9622e69962-q0014",
+      "duplicates": [
+        "u-calculus-d69c7ed1d71d980f"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-1a9622e69962-q0015",
+      "duplicates": [
+        "u-calculus-4b0db69f34b4fc2c"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-1a9622e69962-q0016",
+      "duplicates": [
+        "u-calculus-e38375e019401c12"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0001",
+      "duplicates": [
+        "u-calculus-2298f06a6ecf0599"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0002",
+      "duplicates": [
+        "u-calculus-c949a433f42054ec"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0003",
+      "duplicates": [
+        "u-calculus-29f2db3f7e05b5cc"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0004",
+      "duplicates": [
+        "u-calculus-f977216cc887f60f"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0005",
+      "duplicates": [
+        "u-calculus-c7f8afa361eee5e5"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0007",
+      "duplicates": [
+        "u-calculus-530d35f0c7418688"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0008",
+      "duplicates": [
+        "u-calculus-4de4803f0ccf21ec"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0009",
+      "duplicates": [
+        "u-calculus-3fcb9f295ff9aee4"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0010",
+      "duplicates": [
+        "u-calculus-b946e7543d181fed"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0012",
+      "duplicates": [
+        "u-calculus-c8753a9506eb7837"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0013",
+      "duplicates": [
+        "u-calculus-a8aae87567fe1cbe"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0014",
+      "duplicates": [
+        "u-calculus-7556161ca02cdf11"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0015",
+      "duplicates": [
+        "u-calculus-94e5da4412b95cd0"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0016",
+      "duplicates": [
+        "u-calculus-a497f90e410dc637"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0017",
+      "duplicates": [
+        "u-calculus-e9eb400ceac76e42"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0018",
+      "duplicates": [
+        "u-calculus-1e3f0291b4642806",
+        "u-calculus-72edd003bc1ab7ae"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0019",
+      "duplicates": [
+        "u-calculus-4e65ece19e655469"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0020",
+      "duplicates": [
+        "u-calculus-da32452470a32393"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0021",
+      "duplicates": [
+        "u-calculus-4dba9d966340ff3e",
+        "u-calculus-6d996fbc39d64de9"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0022",
+      "duplicates": [
+        "u-calculus-522f193d9a764f96"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0023",
+      "duplicates": [
+        "u-calculus-1a9cfa2a27e7cd87"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0025",
+      "duplicates": [
+        "u-calculus-73f12fc7d8392109"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0027",
+      "duplicates": [
+        "u-calculus-fa80b73b17332411"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0029",
+      "duplicates": [
+        "u-calculus-5985b0aa3b1518f8"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0030",
+      "duplicates": [
+        "u-calculus-1910cf36c58b3989"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0032",
+      "duplicates": [
+        "u-calculus-5bb61736a0abf547"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0034",
+      "duplicates": [
+        "u-calculus-cc90fde42981c883"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0035",
+      "duplicates": [
+        "u-calculus-412f9ebf32392865"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0036",
+      "duplicates": [
+        "u-calculus-39aaf937aaea3135"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0037",
+      "duplicates": [
+        "u-calculus-6226c28f3b5a31f4",
+        "u-calculus-b319392e5995e1e8"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0038",
+      "duplicates": [
+        "u-calculus-ef79c62bb2afca9b"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0039",
+      "duplicates": [
+        "u-calculus-16724850cb1470cd"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0040",
+      "duplicates": [
+        "u-calculus-aef848d177bedda6"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0041",
+      "duplicates": [
+        "u-calculus-65cf01ca364c23c6"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0042",
+      "duplicates": [
+        "u-calculus-09e2d80f01ae352a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0043",
+      "duplicates": [
+        "u-calculus-93afc3914c5fc4ac",
+        "u-calculus-d81b514e6d47a049"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0044",
+      "duplicates": [
+        "u-calculus-862c138c28488bbf"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-28375703e59c-q0046",
+      "duplicates": [
+        "u-calculus-4d65575ed13047d3"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-35914e93a3d7-q0001",
+      "duplicates": [
+        "u-calculus-63e2a754aab84c97"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-35914e93a3d7-q0002",
+      "duplicates": [
+        "u-calculus-9fad1d1022bf16e4"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-35914e93a3d7-q0006",
+      "duplicates": [
+        "u-calculus-3650611843009ffb"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-35914e93a3d7-q0007",
+      "duplicates": [
+        "u-calculus-47b846c418183b16"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-35914e93a3d7-q0010",
+      "duplicates": [
+        "u-calculus-06c38e4a4ebeca61"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-35914e93a3d7-q0013",
+      "duplicates": [
+        "u-calculus-3e945aef327358ad"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-35914e93a3d7-q0023",
+      "duplicates": [
+        "u-calculus-58104c2c9041cf30"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-35914e93a3d7-q0024",
+      "duplicates": [
+        "u-calculus-bfa064fbc3ee3bcd"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-35914e93a3d7-q0025",
+      "duplicates": [
+        "u-calculus-669674cd5502a19d"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-35914e93a3d7-q0028",
+      "duplicates": [
+        "u-calculus-a8bf7298f697cbb9"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-35914e93a3d7-q0029",
+      "duplicates": [
+        "u-calculus-0515ca67724bed5f"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-35914e93a3d7-q0030",
+      "duplicates": [
+        "u-calculus-73712edcfb993fbe"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-35914e93a3d7-q0031",
+      "duplicates": [
+        "u-calculus-d85afe71d48b06f1"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-35914e93a3d7-q0033",
+      "duplicates": [
+        "u-calculus-278acec7995fc6a8"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-35914e93a3d7-q0038",
+      "duplicates": [
+        "u-calculus-0b7af9810e139d41"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-35914e93a3d7-q0039",
+      "duplicates": [
+        "u-calculus-839019e870b3575b"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-35914e93a3d7-q0041",
+      "duplicates": [
+        "u-calculus-c732445d47cdd9d4"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-381a88a83f16-q0001",
+      "duplicates": [
+        "u-calculus-e2fd6c9aad1f26d2"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-381a88a83f16-q0002",
+      "duplicates": [
+        "u-calculus-4d7f20bf71e27d61"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-381a88a83f16-q0004",
+      "duplicates": [
+        "u-calculus-1c6d2c44b67febe0",
+        "u-calculus-26f654543fd0a44e"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-381a88a83f16-q0005",
+      "duplicates": [
+        "u-calculus-0166d75e6b23ef6d"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-381a88a83f16-q0006",
+      "duplicates": [
+        "u-calculus-92217c03a33d59f3"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-381a88a83f16-q0008",
+      "duplicates": [
+        "u-calculus-67154e9abf199a16"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-381a88a83f16-q0009",
+      "duplicates": [
+        "u-calculus-be8f10bdb1675712"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-381a88a83f16-q0010",
+      "duplicates": [
+        "u-calculus-9bf48d01a5a84b1f"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-381a88a83f16-q0011",
+      "duplicates": [
+        "u-calculus-f299b852bd5366db"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0001",
+      "duplicates": [
+        "u-calculus-ab40c7db5359fac8"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0002",
+      "duplicates": [
+        "u-calculus-c1e9b7e5096a3f46"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0003",
+      "duplicates": [
+        "u-calculus-3114f055c4bea93e"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0005",
+      "duplicates": [
+        "u-calculus-5a28e2825c1b0caf"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0006",
+      "duplicates": [
+        "u-calculus-3ce65bd13e45d311"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0007",
+      "duplicates": [
+        "u-calculus-72ae9abb16e2c16a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0008",
+      "duplicates": [
+        "u-calculus-cb9c65482bbdff80"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0009",
+      "duplicates": [
+        "u-calculus-31131442189221b1"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0011",
+      "duplicates": [
+        "u-calculus-fb163c74715bd281"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0012",
+      "duplicates": [
+        "u-calculus-a084d11216491a10"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0013",
+      "duplicates": [
+        "u-calculus-184eeca3eb205f2b"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0014",
+      "duplicates": [
+        "u-calculus-437874b8815738a2"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0015",
+      "duplicates": [
+        "u-calculus-4b74c5ee8fde7a2c"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0016",
+      "duplicates": [
+        "u-calculus-a683a6891f953a29"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0017",
+      "duplicates": [
+        "u-calculus-812a659711b4dcbb"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0018",
+      "duplicates": [
+        "u-calculus-b46c99c42fd8301d"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0019",
+      "duplicates": [
+        "u-calculus-f3db1b00cda3720a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0020",
+      "duplicates": [
+        "u-calculus-1db21aaa486d0643"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0021",
+      "duplicates": [
+        "u-calculus-469c9c8717a0f1c2"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0022",
+      "duplicates": [
+        "u-calculus-326ddc7c40a715b8"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0023",
+      "duplicates": [
+        "u-calculus-c591fa65b5c845fc"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0024",
+      "duplicates": [
+        "u-calculus-6848f9443e4ad2fd"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0025",
+      "duplicates": [
+        "u-calculus-baa6aeb29f81d9a8"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0026",
+      "duplicates": [
+        "u-calculus-083cddc12cf4cdc8"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0027",
+      "duplicates": [
+        "u-calculus-1135f43d49cad6d8"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0028",
+      "duplicates": [
+        "u-calculus-4824739d7e25b975"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0029",
+      "duplicates": [
+        "u-calculus-676cd70a7f548faa"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0030",
+      "duplicates": [
+        "u-calculus-ca6105037b9bb346"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0031",
+      "duplicates": [
+        "u-calculus-9927f5d3bf417b1d"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0032",
+      "duplicates": [
+        "u-calculus-0e8cbe95b3e74a77"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0033",
+      "duplicates": [
+        "u-calculus-ba8f09e179d427d6"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0034",
+      "duplicates": [
+        "u-calculus-5c3eb743114c3964"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0035",
+      "duplicates": [
+        "u-calculus-2469c03a9d4120cb"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0037",
+      "duplicates": [
+        "u-calculus-7948d4a91215f8bc"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0038",
+      "duplicates": [
+        "u-calculus-2c021ac6a0054f0a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0039",
+      "duplicates": [
+        "u-calculus-bde8980ae3c88cc7"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0040",
+      "duplicates": [
+        "u-calculus-8e6052d530019d61"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0041",
+      "duplicates": [
+        "u-calculus-e1ac5387d9a585a4"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0042",
+      "duplicates": [
+        "u-calculus-3663a548ec85068e"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0043",
+      "duplicates": [
+        "u-calculus-2b05f26e5204f742"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0044",
+      "duplicates": [
+        "u-calculus-a581ab4a5ad2114d"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0045",
+      "duplicates": [
+        "u-calculus-70241ea5072b89ba"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0046",
+      "duplicates": [
+        "u-calculus-4d32989d51eeb2e6"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0047",
+      "duplicates": [
+        "u-calculus-be7ba497008f24ba"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0048",
+      "duplicates": [
+        "u-calculus-3f82640858f341ac"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0050",
+      "duplicates": [
+        "u-calculus-3790ebd0ad56a53a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0052",
+      "duplicates": [
+        "u-calculus-ab08607da8a7f295"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0053",
+      "duplicates": [
+        "u-calculus-26bfce9b56737709"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0054",
+      "duplicates": [
+        "u-calculus-c33f4ccf26d9a30b"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0055",
+      "duplicates": [
+        "u-calculus-01299353b4dd6ba6"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0056",
+      "duplicates": [
+        "u-calculus-32d84b69d8e4514e"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0057",
+      "duplicates": [
+        "u-calculus-d7aa709bfa9b9502"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3b18eecdd531-q0059",
+      "duplicates": [
+        "u-calculus-98a8df070ee64720"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3ccdff3355c4-q0002",
+      "duplicates": [
+        "u-calculus-f05a798e15a1cb9d"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3ccdff3355c4-q0003",
+      "duplicates": [
+        "u-calculus-c7e71c9377a42929"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3ccdff3355c4-q0004",
+      "duplicates": [
+        "u-calculus-52e8938f42ce17f7"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3ccdff3355c4-q0007",
+      "duplicates": [
+        "u-calculus-95ddd7058a4d5a20",
+        "u-calculus-e05af3bb2bc76897"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3ccdff3355c4-q0008",
+      "duplicates": [
+        "u-calculus-80fee03fd91d16bd"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3ccdff3355c4-q0010",
+      "duplicates": [
+        "u-calculus-c483af4ef9fbffc6",
+        "u-calculus-ea40d4608b707355"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3ccdff3355c4-q0011",
+      "duplicates": [
+        "u-calculus-eba8a5fe7814b860"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3ccdff3355c4-q0013",
+      "duplicates": [
+        "u-calculus-80c5d0bb454355a2"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3ccdff3355c4-q0014",
+      "duplicates": [
+        "u-calculus-b77736e362870904"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3ccdff3355c4-q0015",
+      "duplicates": [
+        "u-calculus-72946cf079eb9fcb"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3ccdff3355c4-q0016",
+      "duplicates": [
+        "u-calculus-7ac491ced01920ff"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3ccdff3355c4-q0017",
+      "duplicates": [
+        "u-calculus-2dcd8b7210258303",
+        "u-calculus-f9ca020cbd7df4eb"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3ccdff3355c4-q0019",
+      "duplicates": [
+        "u-calculus-6cd3cd410e3da4d8"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3ccdff3355c4-q0020",
+      "duplicates": [
+        "u-calculus-a3484f47dbc1b994"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3ccdff3355c4-q0021",
+      "duplicates": [
+        "u-calculus-60f61238a59ffb80"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3ccdff3355c4-q0022",
+      "duplicates": [
+        "u-calculus-15fe4cfa4fb7700b"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3ccdff3355c4-q0023",
+      "duplicates": [
+        "u-calculus-a67597551b1fede2"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3ccdff3355c4-q0024",
+      "duplicates": [
+        "u-calculus-f19741723181230d"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3ccdff3355c4-q0025",
+      "duplicates": [
+        "u-calculus-cc39afb1bd9314fe"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0002",
+      "duplicates": [
+        "u-linear-d7c0c3ae11dcbaec"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0003",
+      "duplicates": [
+        "u-linear-bdce4e57cb582ac7"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0004",
+      "duplicates": [
+        "u-linear-eafa0934e95b98f9"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0005",
+      "duplicates": [
+        "u-linear-2db88ef18e37ea05"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0006",
+      "duplicates": [
+        "u-linear-79d59d31acd3162a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0007",
+      "duplicates": [
+        "u-linear-c7ff0fa413cf9c77"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0008",
+      "duplicates": [
+        "u-linear-5715b01024430c39"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0009",
+      "duplicates": [
+        "u-linear-69adbb10eb57784c"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0011",
+      "duplicates": [
+        "u-linear-08cbb6b0ea9b459b"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0012",
+      "duplicates": [
+        "u-linear-ac6b4c48bf0ab5c8"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0013",
+      "duplicates": [
+        "u-linear-ca2b7831f9238f21"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0014",
+      "duplicates": [
+        "u-linear-7c804bd4cab40312"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0015",
+      "duplicates": [
+        "u-linear-cb3ac7eff8a22b3c"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0016",
+      "duplicates": [
+        "u-linear-a8b4b27253d1f5f7"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0017",
+      "duplicates": [
+        "u-linear-798c8e00bd4d3cb9"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0018",
+      "duplicates": [
+        "u-linear-82d7a0356b16e78c"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0019",
+      "duplicates": [
+        "u-linear-f6bee8144281bd76"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0020",
+      "duplicates": [
+        "u-linear-e069118da66fa16a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0021",
+      "duplicates": [
+        "u-linear-e0e47ba3dbc6206c"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0022",
+      "duplicates": [
+        "u-linear-9d6ae119f7d391a9"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0023",
+      "duplicates": [
+        "u-linear-36e99e4bbb62894b"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0024",
+      "duplicates": [
+        "u-linear-475196f67aef258f"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0025",
+      "duplicates": [
+        "u-linear-d063cff98a49dee0"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0026",
+      "duplicates": [
+        "u-linear-5ac9b510acadcf0a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0027",
+      "duplicates": [
+        "u-linear-4f735e82b606c6a2"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0028",
+      "duplicates": [
+        "u-linear-c06674cf4c3374d2"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0029",
+      "duplicates": [
+        "u-linear-a070244f81b9563d"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0030",
+      "duplicates": [
+        "u-linear-4a8e8ba38c27e94a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0031",
+      "duplicates": [
+        "u-linear-07e3ce6c1e943bd1"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0033",
+      "duplicates": [
+        "u-linear-ceff14d6e6e9175d"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0036",
+      "duplicates": [
+        "u-linear-65cd507003984f87"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0037",
+      "duplicates": [
+        "u-linear-8c0c3dcb138c70a7"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0038",
+      "duplicates": [
+        "u-linear-99d442cc091b3415"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0039",
+      "duplicates": [
+        "u-linear-daec14b64f11d164"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0040",
+      "duplicates": [
+        "u-linear-aefadc8ea7bb9b6a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0041",
+      "duplicates": [
+        "u-linear-7c63963b5f267f27"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0042",
+      "duplicates": [
+        "u-linear-c2d78b324bd74dc8"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0043",
+      "duplicates": [
+        "u-linear-c8e4d2886c4f168a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0044",
+      "duplicates": [
+        "u-linear-8bfacb454dae8efd"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0045",
+      "duplicates": [
+        "u-linear-1c28225f2443136a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0046",
+      "duplicates": [
+        "u-linear-d49c9c811c57d234"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0047",
+      "duplicates": [
+        "u-linear-93e70f129090ee44"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0048",
+      "duplicates": [
+        "u-linear-88ee543cba54bbed"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0049",
+      "duplicates": [
+        "u-linear-e6f410bbf39d91ed"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0050",
+      "duplicates": [
+        "u-linear-5f70292b5a73b4cc"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0051",
+      "duplicates": [
+        "u-linear-c0e0129dfba95edc"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0052",
+      "duplicates": [
+        "u-linear-597a4cf773954bea"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0053",
+      "duplicates": [
+        "u-linear-651b254cc23104ba"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0054",
+      "duplicates": [
+        "u-linear-b352f0d5e9e47df4"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0055",
+      "duplicates": [
+        "u-linear-02820f7bcb038b68"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0056",
+      "duplicates": [
+        "u-linear-9e649be116b8f931"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0057",
+      "duplicates": [
+        "u-linear-e5af604558c075a1"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0059",
+      "duplicates": [
+        "u-linear-2227bfaf98e6850c"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-3f9ab53c7f4d-q0060",
+      "duplicates": [
+        "u-linear-c0d448c669490e61"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-4633fad6d3f4-q0002",
+      "duplicates": [
+        "u-calculus-462acd8d0b644b84"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-4633fad6d3f4-q0003",
+      "duplicates": [
+        "u-calculus-34e83b1b27f8f96b"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-4633fad6d3f4-q0004",
+      "duplicates": [
+        "u-calculus-468e9eb5a00db19a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-4633fad6d3f4-q0005",
+      "duplicates": [
+        "u-calculus-c3cee1bbd002abe8"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-4633fad6d3f4-q0008",
+      "duplicates": [
+        "u-calculus-a2c01cd4d9b7a706"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-4633fad6d3f4-q0009",
+      "duplicates": [
+        "u-calculus-7402650f6276dc4b"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-4633fad6d3f4-q0011",
+      "duplicates": [
+        "u-calculus-c0f8d717f1cecdbc"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-4633fad6d3f4-q0012",
+      "duplicates": [
+        "u-calculus-71f489850eab4ece"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-4633fad6d3f4-q0013",
+      "duplicates": [
+        "u-calculus-3b9a3f88e2267894"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-4633fad6d3f4-q0014",
+      "duplicates": [
+        "u-calculus-b1f42d8423e5cfcd"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0001",
+      "duplicates": [
+        "u-calculus-57c5ef2ad2a50db0"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0003",
+      "duplicates": [
+        "u-calculus-8f55841d36a73959"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0004",
+      "duplicates": [
+        "u-calculus-f3c486122db68aef"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0006",
+      "duplicates": [
+        "u-calculus-44b7d0a9b520c0a6"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0007",
+      "duplicates": [
+        "u-calculus-16ab778060948af5"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0008",
+      "duplicates": [
+        "u-calculus-278a0e1f019739ad"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0009",
+      "duplicates": [
+        "u-calculus-9523f51c8399af52"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0011",
+      "duplicates": [
+        "u-calculus-75c7b7379145f056"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0012",
+      "duplicates": [
+        "u-calculus-7a5a8dd8cca6e2a0"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0015",
+      "duplicates": [
+        "u-calculus-c6d97b7345a90462"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0016",
+      "duplicates": [
+        "u-calculus-5fca796adcd5dca5"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0017",
+      "duplicates": [
+        "u-calculus-ecf55fc4804b5134"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0018",
+      "duplicates": [
+        "u-calculus-5a842bf0f96b2a7f"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0019",
+      "duplicates": [
+        "u-calculus-81eb0e0fa1450bc3"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0020",
+      "duplicates": [
+        "u-calculus-0ed67ce0a085a03e",
+        "u-calculus-7f37ff27c657167b"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0021",
+      "duplicates": [
+        "u-calculus-aa87a2adc631f77b"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0023",
+      "duplicates": [
+        "u-calculus-31ed0d2a55b3b193"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0024",
+      "duplicates": [
+        "u-calculus-3198187eb546a65c"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0025",
+      "duplicates": [
+        "u-calculus-5350666ca2a63387"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0026",
+      "duplicates": [
+        "u-calculus-5bdefd74f6eda6fd"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0027",
+      "duplicates": [
+        "u-calculus-024c803aa503b0e2"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0028",
+      "duplicates": [
+        "u-calculus-e5ab9c025513bf1a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0029",
+      "duplicates": [
+        "u-calculus-8991fc5cba69c6e9"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0030",
+      "duplicates": [
+        "u-calculus-b2568c8924190d51"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0031",
+      "duplicates": [
+        "u-calculus-db7c1a3e97c90c66"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0032",
+      "duplicates": [
+        "u-calculus-ffa138898c3f9610"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0034",
+      "duplicates": [
+        "u-calculus-fc8e98197b66e820"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0035",
+      "duplicates": [
+        "u-calculus-603365cf9dc2476f"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0036",
+      "duplicates": [
+        "u-calculus-0f7693183f0d9b91"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0037",
+      "duplicates": [
+        "u-calculus-5a7ee702bf74905f"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0038",
+      "duplicates": [
+        "u-calculus-20d86798ed381144",
+        "u-calculus-71a254b59db45ff0"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0039",
+      "duplicates": [
+        "u-calculus-fae4941d497dc2bb"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0040",
+      "duplicates": [
+        "u-calculus-6196be51861a557d"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0042",
+      "duplicates": [
+        "u-calculus-3dca56b2d2e1c56a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0044",
+      "duplicates": [
+        "u-calculus-387c1830f2e677cd"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0046",
+      "duplicates": [
+        "u-calculus-f77a200ececf7001"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-5cc65edb6428-q0047",
+      "duplicates": [
+        "u-calculus-2418a78f2d8ef0f0"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6cccc78ecc73-q0002",
+      "duplicates": [
+        "u-calculus-12d63b89c650fe15"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6cccc78ecc73-q0003",
+      "duplicates": [
+        "u-calculus-72e77b28d98ae2f6"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6cccc78ecc73-q0004",
+      "duplicates": [
+        "u-calculus-183c7eb71ca2cdb0"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6cccc78ecc73-q0006",
+      "duplicates": [
+        "u-calculus-79db6310de720b44"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6cccc78ecc73-q0007",
+      "duplicates": [
+        "u-calculus-b30c7bbce07dd075"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6cccc78ecc73-q0008",
+      "duplicates": [
+        "u-calculus-2d0d043650454224"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6cccc78ecc73-q0009",
+      "duplicates": [
+        "u-calculus-123def8e8ee0c79e"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6cccc78ecc73-q0010",
+      "duplicates": [
+        "u-calculus-420e795022f2809a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6cccc78ecc73-q0011",
+      "duplicates": [
+        "u-calculus-01acde685a9dc690"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6cccc78ecc73-q0012",
+      "duplicates": [
+        "u-calculus-8d2985330f8ddd33"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6cccc78ecc73-q0013",
+      "duplicates": [
+        "u-calculus-70715a8374b0acdb"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6cccc78ecc73-q0014",
+      "duplicates": [
+        "u-calculus-b82015bca5475403"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6cccc78ecc73-q0015",
+      "duplicates": [
+        "u-calculus-34fc9bb882e74f31"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6cccc78ecc73-q0016",
+      "duplicates": [
+        "u-calculus-72fbb44f1b92b8c2"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6cccc78ecc73-q0017",
+      "duplicates": [
+        "u-calculus-9d9af52b1e9b77a2",
+        "u-calculus-ae9ab2354c3d6135"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6cccc78ecc73-q0018",
+      "duplicates": [
+        "u-calculus-1677f750bee64a7d"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6cccc78ecc73-q0019",
+      "duplicates": [
+        "u-calculus-fdbecdfaa83e887f"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6cccc78ecc73-q0020",
+      "duplicates": [
+        "u-calculus-ae41ca07eb861c55"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6dbdf44fd58a-q0001",
+      "duplicates": [
+        "u-calculus-95991c08a745ef4f"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6dbdf44fd58a-q0002",
+      "duplicates": [
+        "u-calculus-29fdb1a56a651776"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6dbdf44fd58a-q0004",
+      "duplicates": [
+        "u-calculus-468668c6a0f374fb"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6dbdf44fd58a-q0005",
+      "duplicates": [
+        "u-calculus-c0d9e19dc725fed7"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6dbdf44fd58a-q0006",
+      "duplicates": [
+        "u-calculus-8bb5fde86f90f102"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6dbdf44fd58a-q0007",
+      "duplicates": [
+        "u-calculus-f0100d733f18939f"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6dbdf44fd58a-q0008",
+      "duplicates": [
+        "u-calculus-318482a74bb864df"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6dbdf44fd58a-q0010",
+      "duplicates": [
+        "u-calculus-b9cf67fd378d19ff"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6dbdf44fd58a-q0011",
+      "duplicates": [
+        "u-calculus-18fe3cfb1679cb58"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6dbdf44fd58a-q0012",
+      "duplicates": [
+        "u-calculus-0edfc33bc2543367"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6dbdf44fd58a-q0013",
+      "duplicates": [
+        "u-calculus-84fde05b219fa1e6"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6dbdf44fd58a-q0014",
+      "duplicates": [
+        "u-calculus-a892e7dcc52b441a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6dbdf44fd58a-q0015",
+      "duplicates": [
+        "u-calculus-3f4d66c80045fc8a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6dbdf44fd58a-q0017",
+      "duplicates": [
+        "u-calculus-0079159c9885839d"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6dbdf44fd58a-q0019",
+      "duplicates": [
+        "u-calculus-f3ac703e25c4e473"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6dbdf44fd58a-q0022",
+      "duplicates": [
+        "u-calculus-9aaa093c69a9ed94"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-6dbdf44fd58a-q0023",
+      "duplicates": [
+        "u-calculus-085ff2a74a608059"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-7f0c2b8999dd-q0004",
+      "duplicates": [
+        "u-calculus-70865fa0714acd4a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-7f0c2b8999dd-q0005",
+      "duplicates": [
+        "u-calculus-381f8da8aad25c62"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-7f0c2b8999dd-q0011",
+      "duplicates": [
+        "u-calculus-ee77c314cf1482b9"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-7f0c2b8999dd-q0016",
+      "duplicates": [
+        "u-calculus-6e0a1969d9e5c56b"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-7f0c2b8999dd-q0017",
+      "duplicates": [
+        "u-calculus-2da9051a0f2bb802"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-7f0c2b8999dd-q0018",
+      "duplicates": [
+        "u-calculus-d993c40b3f0f217c"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-7f0c2b8999dd-q0021",
+      "duplicates": [
+        "u-calculus-b38f122201fa4468"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-7f0c2b8999dd-q0022",
+      "duplicates": [
+        "u-calculus-7d4fa4eb057db58d"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-7f0c2b8999dd-q0023",
+      "duplicates": [
+        "u-calculus-9aa9047f07d31118"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-7f0c2b8999dd-q0024",
+      "duplicates": [
+        "u-calculus-5b2bd80c72393ed3"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-7f0c2b8999dd-q0026",
+      "duplicates": [
+        "u-calculus-884cc09121e9ff24"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-7f0c2b8999dd-q0028",
+      "duplicates": [
+        "u-calculus-715cfde3a1a83cb5"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-7f0c2b8999dd-q0029",
+      "duplicates": [
+        "u-calculus-26758d80da1ede77"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-7f0c2b8999dd-q0030",
+      "duplicates": [
+        "u-calculus-90a4f05a4e7aee9c"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-7f0c2b8999dd-q0031",
+      "duplicates": [
+        "u-calculus-c84a25a67cb45a60"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-7f5535efc30a-q0001",
+      "duplicates": [
+        "u-calculus-30bad11860251630"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-7f5535efc30a-q0003",
+      "duplicates": [
+        "u-calculus-9093cfcf26cedd4e"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-7f5535efc30a-q0007",
+      "duplicates": [
+        "u-calculus-0786f9c05962fc12"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-7f5535efc30a-q0009",
+      "duplicates": [
+        "u-calculus-08071705e68adc63"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-7f5535efc30a-q0011",
+      "duplicates": [
+        "u-calculus-3b180a81dec3ef45"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-7f5535efc30a-q0012",
+      "duplicates": [
+        "u-calculus-cd93ed1ddd56b296"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-7f5535efc30a-q0013",
+      "duplicates": [
+        "u-calculus-369000057d3a7f92"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-7f5535efc30a-q0015",
+      "duplicates": [
+        "u-calculus-e7f0f7dc65fe9b9f"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-7f5535efc30a-q0019",
+      "duplicates": [
+        "u-calculus-fef69ce72b265268"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-7f5535efc30a-q0021",
+      "duplicates": [
+        "u-calculus-efaf62aa738071a5"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-7f5535efc30a-q0022",
+      "duplicates": [
+        "u-calculus-4f2cbced6a242188"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0002",
+      "duplicates": [
+        "u-linear-dc93c01904166cc4"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0005",
+      "duplicates": [
+        "u-linear-26ba3945e1c3aa1a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0006",
+      "duplicates": [
+        "u-linear-317d786f9a6c9cbb"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0008",
+      "duplicates": [
+        "u-linear-ff1c02999cf278a9"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0011",
+      "duplicates": [
+        "u-linear-ef81a32023430026"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0012",
+      "duplicates": [
+        "u-linear-684552ab83e8fc8f"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0013",
+      "duplicates": [
+        "u-linear-818351fc180fe75d"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0014",
+      "duplicates": [
+        "u-linear-a5cd05b089516f4a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0015",
+      "duplicates": [
+        "u-linear-3057b99977129d62"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0017",
+      "duplicates": [
+        "u-linear-42e7c1cc3babe3e3"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0018",
+      "duplicates": [
+        "u-linear-c35161270e226082"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0020",
+      "duplicates": [
+        "u-linear-a7321a1b82c7fd34"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0022",
+      "duplicates": [
+        "u-linear-daf0ff845f6410fd"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0023",
+      "duplicates": [
+        "u-linear-df8cf522af3bb4e7"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0024",
+      "duplicates": [
+        "u-linear-ad9e9b08390d4578"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0025",
+      "duplicates": [
+        "u-linear-c0ca6b2bc6308001"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0026",
+      "duplicates": [
+        "u-linear-f5b80787130f0399"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0027",
+      "duplicates": [
+        "u-linear-15160f2f7f6c57c2"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0032",
+      "duplicates": [
+        "u-linear-8f6550076a251c77"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0033",
+      "duplicates": [
+        "u-linear-494f3ba37e784927"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0034",
+      "duplicates": [
+        "u-linear-7b1893c2d67df67e"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0037",
+      "duplicates": [
+        "u-linear-b39ed5b5decea7f2"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0038",
+      "duplicates": [
+        "u-linear-9035135ea40c9ad6"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0039",
+      "duplicates": [
+        "u-linear-1af75a3c7087b30d"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0040",
+      "duplicates": [
+        "u-linear-6463d163ed9aecb9"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0041",
+      "duplicates": [
+        "u-linear-c4f02a80056ac4ce"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0043",
+      "duplicates": [
+        "u-linear-734d77fc604b3807"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0044",
+      "duplicates": [
+        "u-linear-41edfbde2704853f"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0046",
+      "duplicates": [
+        "u-linear-507888bc43de7774"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0049",
+      "duplicates": [
+        "u-linear-17c62efe1383eef2"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0050",
+      "duplicates": [
+        "u-linear-387d2f1fb6b62510"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0051",
+      "duplicates": [
+        "u-linear-4feb08acc27e04a1"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84552c1954bb-q0053",
+      "duplicates": [
+        "u-linear-519adee300d448ba"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84aefb2c6fa0-q0003",
+      "duplicates": [
+        "u-calculus-aeabdba76b27462c"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84aefb2c6fa0-q0004",
+      "duplicates": [
+        "u-calculus-bfa42fa2f870dbd0"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84aefb2c6fa0-q0005",
+      "duplicates": [
+        "u-calculus-2c5a71f402e25649"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84aefb2c6fa0-q0006",
+      "duplicates": [
+        "u-calculus-f07d496c982171f0"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84aefb2c6fa0-q0008",
+      "duplicates": [
+        "u-calculus-2a9769fbe9bbf0dd"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84aefb2c6fa0-q0009",
+      "duplicates": [
+        "u-calculus-126b76b8e26ff80c"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84aefb2c6fa0-q0010",
+      "duplicates": [
+        "u-calculus-bf629ccaaba6572a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84aefb2c6fa0-q0011",
+      "duplicates": [
+        "u-calculus-12b81ec88a724e5e"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84aefb2c6fa0-q0012",
+      "duplicates": [
+        "u-calculus-7a13b91f19fe3a33"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84aefb2c6fa0-q0013",
+      "duplicates": [
+        "u-calculus-36c06a69c7a5cd64"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84aefb2c6fa0-q0014",
+      "duplicates": [
+        "u-calculus-567f153396888a63"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84aefb2c6fa0-q0016",
+      "duplicates": [
+        "u-calculus-0df10563e6867262"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84aefb2c6fa0-q0017",
+      "duplicates": [
+        "u-calculus-4010dd11084e024c"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84aefb2c6fa0-q0018",
+      "duplicates": [
+        "u-calculus-0b84b1f366e40ebb"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84aefb2c6fa0-q0020",
+      "duplicates": [
+        "u-calculus-8b5cf4fd7b4ac874"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84aefb2c6fa0-q0022",
+      "duplicates": [
+        "u-calculus-346adf6fbffa25f3"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84aefb2c6fa0-q0023",
+      "duplicates": [
+        "u-calculus-b40e99a669658995"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-84aefb2c6fa0-q0024",
+      "duplicates": [
+        "u-calculus-d5aa31597fe8a3e4"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-85dbedd0155c-q0001",
+      "duplicates": [
+        "u-calculus-69d13f2668fb111e"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-85dbedd0155c-q0002",
+      "duplicates": [
+        "u-calculus-f9585ae14c511c88"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-85dbedd0155c-q0003",
+      "duplicates": [
+        "u-calculus-48382fa2d8b35e25",
+        "u-calculus-7c17d28df37c751a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-85dbedd0155c-q0004",
+      "duplicates": [
+        "u-calculus-c3836a90cfda2ba5"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-85dbedd0155c-q0005",
+      "duplicates": [
+        "u-calculus-1679bc0509b847fc"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-85dbedd0155c-q0006",
+      "duplicates": [
+        "u-calculus-245290efb6bb50ef",
+        "u-calculus-6a16a97c81942e7f"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-85dbedd0155c-q0007",
+      "duplicates": [
+        "u-calculus-5b0df02a0f88a9f6"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-92307195b6c8-q0001",
+      "duplicates": [
+        "u-calculus-66e40f5fd2ca0e86"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-92307195b6c8-q0002",
+      "duplicates": [
+        "u-calculus-dab854da28567d45"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-92307195b6c8-q0003",
+      "duplicates": [
+        "u-calculus-a5d2b2236d867621"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-92307195b6c8-q0004",
+      "duplicates": [
+        "u-calculus-7c2cbf7dbcf0ed1d"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-92307195b6c8-q0006",
+      "duplicates": [
+        "u-calculus-5d073192d229c871"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-92307195b6c8-q0007",
+      "duplicates": [
+        "u-calculus-73ae3476e75f4b01"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-92307195b6c8-q0008",
+      "duplicates": [
+        "u-calculus-fc4e1aa4e368be2f"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-9ec99f1bbaaa-q0002",
+      "duplicates": [
+        "u-calculus-f1d85bb2a2f2007f"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-9ec99f1bbaaa-q0006",
+      "duplicates": [
+        "u-calculus-3d89798218fa8ddb"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-9ec99f1bbaaa-q0007",
+      "duplicates": [
+        "u-calculus-6e5df5909f90cfea"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-9ec99f1bbaaa-q0008",
+      "duplicates": [
+        "u-calculus-274d1b8a29cef9b5"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-9ec99f1bbaaa-q0009",
+      "duplicates": [
+        "u-calculus-c30376f68d0ed284"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-9ec99f1bbaaa-q0011",
+      "duplicates": [
+        "u-calculus-c47273398d7da936"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-9ec99f1bbaaa-q0012",
+      "duplicates": [
+        "u-calculus-d4b8c614d9bba647"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-9ec99f1bbaaa-q0014",
+      "duplicates": [
+        "u-calculus-0bf6bf093f027fba"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a6e01a165c34-q0006",
+      "duplicates": [
+        "u-calculus-a4998e54cdfbb09d"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a6e01a165c34-q0007",
+      "duplicates": [
+        "u-calculus-ef9f8a5742574095"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a6e01a165c34-q0010",
+      "duplicates": [
+        "u-calculus-14fcbf1df9cadef3"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a6e01a165c34-q0011",
+      "duplicates": [
+        "u-calculus-972a53919442ba40"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a6e01a165c34-q0012",
+      "duplicates": [
+        "u-calculus-5ae3af197a131504"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a6e01a165c34-q0013",
+      "duplicates": [
+        "u-calculus-2152c792af981fab"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a6e01a165c34-q0015",
+      "duplicates": [
+        "u-calculus-da1c60b04c59313b"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a6e01a165c34-q0017",
+      "duplicates": [
+        "u-calculus-82ccb30bb40c6d6a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a6e01a165c34-q0018",
+      "duplicates": [
+        "s-a6e01a165c34-q0026",
+        "u-calculus-883eec03c2dc61f0",
+        "u-calculus-dfac418599c6ee08"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a6e01a165c34-q0020",
+      "duplicates": [
+        "u-calculus-395808cd57a38955"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a6e01a165c34-q0021",
+      "duplicates": [
+        "u-calculus-8ca0fd0e1f22749d"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a6e01a165c34-q0023",
+      "duplicates": [
+        "u-calculus-46f6e3ccc06378cd"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a6e01a165c34-q0024",
+      "duplicates": [
+        "u-calculus-df320c001c1dbc9d"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a6e01a165c34-q0025",
+      "duplicates": [
+        "u-calculus-85e2184b61e2be5e"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a8e49a9421ff-q0001",
+      "duplicates": [
+        "s-a8e49a9421ff-q0009"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a8e49a9421ff-q0002",
+      "duplicates": [
+        "s-a8e49a9421ff-q0012"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a8e49a9421ff-q0003",
+      "duplicates": [
+        "s-a8e49a9421ff-q0008",
+        "u-calculus-67ac63ff20c3d72b"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a8e49a9421ff-q0004",
+      "duplicates": [
+        "s-a8e49a9421ff-q0018"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a8e49a9421ff-q0005",
+      "duplicates": [
+        "s-a8e49a9421ff-q0010",
+        "u-calculus-26d49f33a125a502",
+        "u-calculus-d2f99760b72e8733"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a8e49a9421ff-q0006",
+      "duplicates": [
+        "u-calculus-477b0b8be05c2776"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a8e49a9421ff-q0007",
+      "duplicates": [
+        "s-a8e49a9421ff-q0011"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a8e49a9421ff-q0013",
+      "duplicates": [
+        "s-a8e49a9421ff-q0015",
+        "u-calculus-bdc03c89a2cb4123",
+        "u-calculus-ce33ec14bec0f23a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a8e49a9421ff-q0016",
+      "duplicates": [
+        "s-a8e49a9421ff-q0020",
+        "u-calculus-5d4c46e810451e44",
+        "u-calculus-60d1f62afaea1d38"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a8e49a9421ff-q0019",
+      "duplicates": [
+        "s-a8e49a9421ff-q0023",
+        "u-calculus-4ef63092b3ac62b6"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a8e49a9421ff-q0021",
+      "duplicates": [
+        "s-a8e49a9421ff-q0022",
+        "u-calculus-157388cb6ae3e960",
+        "u-calculus-218b5f4f38e68f9a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a8e49a9421ff-q0024",
+      "duplicates": [
+        "s-a8e49a9421ff-q0031",
+        "u-calculus-8497e6c569fab026",
+        "u-calculus-af48eab4b33335df"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a8e49a9421ff-q0025",
+      "duplicates": [
+        "s-a8e49a9421ff-q0030",
+        "u-calculus-02577fc5dcd8f524",
+        "u-calculus-9a0250371394bbb3"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a8e49a9421ff-q0026",
+      "duplicates": [
+        "s-a8e49a9421ff-q0027",
+        "u-calculus-24fbd8ea93d9b351",
+        "u-calculus-3e5b9147bf00c7df"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-a8e49a9421ff-q0028",
+      "duplicates": [
+        "s-a8e49a9421ff-q0029"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0001",
+      "duplicates": [
+        "u-linear-aed6ded3f295a84b"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0002",
+      "duplicates": [
+        "u-linear-b9f9691be8e4fa73"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0003",
+      "duplicates": [
+        "u-linear-c14913a6a051ea41"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0004",
+      "duplicates": [
+        "u-linear-dd6d299b9a84534f"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0005",
+      "duplicates": [
+        "u-linear-f3d32e4bfeede6e7"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0006",
+      "duplicates": [
+        "u-linear-ab4bfdccb42746ac"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0007",
+      "duplicates": [
+        "u-linear-929c3df28bcc5fe5"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0009",
+      "duplicates": [
+        "u-linear-bd80e1cebaedff2d"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0010",
+      "duplicates": [
+        "u-linear-20c5aad0f65fdb7d"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0011",
+      "duplicates": [
+        "u-linear-80e2346e37c6500c"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0012",
+      "duplicates": [
+        "u-linear-c1bf18cd0fbd7725"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0013",
+      "duplicates": [
+        "u-linear-669baa4645a45828"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0015",
+      "duplicates": [
+        "u-linear-6c5c2578b2968b55"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0018",
+      "duplicates": [
+        "u-linear-a2dbde1c78b1e3ff"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0019",
+      "duplicates": [
+        "u-linear-b06f2b44ec25b04f"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0020",
+      "duplicates": [
+        "u-linear-7d6432af4d415b7b"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0021",
+      "duplicates": [
+        "u-linear-1a6d111310b6eacc"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0022",
+      "duplicates": [
+        "u-linear-1344bb15bf101bc6"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0023",
+      "duplicates": [
+        "u-linear-251c4f62c07cfff8"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0024",
+      "duplicates": [
+        "u-linear-5e59ef208fea556c"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0025",
+      "duplicates": [
+        "u-linear-a62f4df70ccd4b9c"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0026",
+      "duplicates": [
+        "u-linear-5b2986991f4526a7"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0027",
+      "duplicates": [
+        "u-linear-2e6fd060e093dd16",
+        "u-linear-532a2c7e5d7ecd57"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0028",
+      "duplicates": [
+        "u-linear-75b91049f7851a12"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0029",
+      "duplicates": [
+        "u-linear-d504aa3226e85ba3"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0030",
+      "duplicates": [
+        "u-linear-af3ff48736c4017e"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0031",
+      "duplicates": [
+        "u-linear-2051fee4ad7029c9"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0032",
+      "duplicates": [
+        "u-linear-ee4152a9322c98f6"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0033",
+      "duplicates": [
+        "u-linear-52754d961a1dc371"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0034",
+      "duplicates": [
+        "u-linear-efa4681d9848b0ac"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0035",
+      "duplicates": [
+        "u-linear-ebf958c4fcf312fd"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0036",
+      "duplicates": [
+        "u-linear-1d98e8e7a961746a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0037",
+      "duplicates": [
+        "u-linear-2e5127347be96cc9"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0038",
+      "duplicates": [
+        "u-linear-92d168057e19d145"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-b95f0205c67d-q0039",
+      "duplicates": [
+        "u-linear-3b8d54cb66fccd2f"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-c13981379316-q0001",
+      "duplicates": [
+        "u-calculus-31d64b0d55f4b024"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-c13981379316-q0002",
+      "duplicates": [
+        "u-calculus-ece24000af90f6f6"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-c13981379316-q0003",
+      "duplicates": [
+        "u-calculus-58de7b96e95b32f6"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-c13981379316-q0004",
+      "duplicates": [
+        "u-calculus-d87d604eb8e797e4"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-c13981379316-q0005",
+      "duplicates": [
+        "u-calculus-05440dc0abf33282"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-d28f19b9bca8-q0001",
+      "duplicates": [
+        "u-calculus-cbbce562b8214586"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-d28f19b9bca8-q0003",
+      "duplicates": [
+        "u-calculus-d40c1b0c74027b6a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-d28f19b9bca8-q0004",
+      "duplicates": [
+        "u-calculus-26d32d549766d9c3"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-d28f19b9bca8-q0006",
+      "duplicates": [
+        "u-calculus-ae557a3f0851e3d8"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-d28f19b9bca8-q0007",
+      "duplicates": [
+        "u-calculus-b22d0d6c2fe507b2"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-d28f19b9bca8-q0008",
+      "duplicates": [
+        "u-calculus-001ee68980124a4d"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-d28f19b9bca8-q0009",
+      "duplicates": [
+        "u-calculus-ff580e2c7a6d01f0"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-d28f19b9bca8-q0010",
+      "duplicates": [
+        "u-calculus-7f5113df710cc16b"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-d28f19b9bca8-q0011",
+      "duplicates": [
+        "u-calculus-f8234b26e7640721"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-d28f19b9bca8-q0012",
+      "duplicates": [
+        "u-calculus-0d55a406167a4bd3"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-d28f19b9bca8-q0013",
+      "duplicates": [
+        "u-calculus-4a729f2d6848f9b4"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-d28f19b9bca8-q0014",
+      "duplicates": [
+        "u-calculus-acd365e1647b4e41"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-d28f19b9bca8-q0016",
+      "duplicates": [
+        "u-calculus-ebd1b010e3e98a58"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-d28f19b9bca8-q0017",
+      "duplicates": [
+        "u-calculus-bb0b68d54861eade"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-d28f19b9bca8-q0018",
+      "duplicates": [
+        "u-calculus-ccf142bd15eca4fd"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-db036868f61c-q0001",
+      "duplicates": [
+        "u-calculus-c1a48afa5135d9e2"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-db036868f61c-q0002",
+      "duplicates": [
+        "u-calculus-36e7bd5fd18b1abc"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-db036868f61c-q0003",
+      "duplicates": [
+        "u-calculus-2a7f15ab8d14e588"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-db036868f61c-q0004",
+      "duplicates": [
+        "u-calculus-6af073ae50c0422a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-db036868f61c-q0005",
+      "duplicates": [
+        "u-calculus-e8c6efef703dc1f8"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-db036868f61c-q0006",
+      "duplicates": [
+        "u-calculus-342c401772ce217a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-db036868f61c-q0007",
+      "duplicates": [
+        "u-calculus-deb348aa2bd5631d"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-db036868f61c-q0008",
+      "duplicates": [
+        "u-calculus-6991f2f307e6457c"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-db036868f61c-q0009",
+      "duplicates": [
+        "u-calculus-500ac153119dc788"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-db036868f61c-q0010",
+      "duplicates": [
+        "u-calculus-2b3b7a8da1718800"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-db036868f61c-q0011",
+      "duplicates": [
+        "u-calculus-0d294fb3f9d12d1a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-db036868f61c-q0012",
+      "duplicates": [
+        "u-calculus-be12008f620a7bfb"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-db036868f61c-q0013",
+      "duplicates": [
+        "u-calculus-e803604c6d626e26"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-db036868f61c-q0014",
+      "duplicates": [
+        "u-calculus-84c9f180397ad809"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-db036868f61c-q0015",
+      "duplicates": [
+        "u-calculus-446abb127e70b692"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-db036868f61c-q0016",
+      "duplicates": [
+        "u-calculus-2fcdb4e44f05be87"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-db036868f61c-q0017",
+      "duplicates": [
+        "u-calculus-2f4f6618eedd312b"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-eca93681b020-q0001",
+      "duplicates": [
+        "u-calculus-495ee4b4b06eaadf"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-eca93681b020-q0002",
+      "duplicates": [
+        "u-calculus-106e12df621aa275"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-eca93681b020-q0003",
+      "duplicates": [
+        "u-calculus-71452799c13c7a55"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-eca93681b020-q0004",
+      "duplicates": [
+        "u-calculus-0fda1dca99d72302"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-eca93681b020-q0005",
+      "duplicates": [
+        "u-calculus-53500f46c992121a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-eca93681b020-q0006",
+      "duplicates": [
+        "u-calculus-7890f70de8fb2e7f"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-eca93681b020-q0007",
+      "duplicates": [
+        "u-calculus-2560edc365a55009"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-eca93681b020-q0008",
+      "duplicates": [
+        "u-calculus-2483638d8c275a2c"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-eca93681b020-q0009",
+      "duplicates": [
+        "u-calculus-7de47090f5887fe8",
+        "u-calculus-aa45e0f0eb6fe9ef"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-eca93681b020-q0010",
+      "duplicates": [
+        "u-calculus-eccc78c15128a069"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-eca93681b020-q0011",
+      "duplicates": [
+        "u-calculus-19ab874815c704a9"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-eca93681b020-q0012",
+      "duplicates": [
+        "u-calculus-7a45bfd5a20403c8"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-eca93681b020-q0013",
+      "duplicates": [
+        "u-calculus-d236fe8038e7692f"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-eca93681b020-q0014",
+      "duplicates": [
+        "u-calculus-85f48c3d6e0544bc"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-eca93681b020-q0015",
+      "duplicates": [
+        "u-calculus-f946cd2e8b311841"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-eca93681b020-q0016",
+      "duplicates": [
+        "u-calculus-9c89b7c35f510d6c"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-eca93681b020-q0017",
+      "duplicates": [
+        "u-calculus-ac651130c244418f"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-eca93681b020-q0018",
+      "duplicates": [
+        "u-calculus-7575b08d80721d31"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-eca93681b020-q0019",
+      "duplicates": [
+        "u-calculus-f9bbfc3940ff0a4a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-eca93681b020-q0020",
+      "duplicates": [
+        "u-calculus-398be57eb59e02a7"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-eca93681b020-q0021",
+      "duplicates": [
+        "u-calculus-d40e7345dc97ffd5"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-f31bfb7ac1b6-q0001",
+      "duplicates": [
+        "u-calculus-d80c864ada55112d"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-f31bfb7ac1b6-q0002",
+      "duplicates": [
+        "u-calculus-655079bd0a5813be"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-f31bfb7ac1b6-q0003",
+      "duplicates": [
+        "u-calculus-1b0627116e86137a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-f31bfb7ac1b6-q0004",
+      "duplicates": [
+        "u-calculus-9b9b8fac4ef031de"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-f31bfb7ac1b6-q0005",
+      "duplicates": [
+        "u-calculus-1d4c8730f05d5af0"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-f566de7e7dcf-q0001",
+      "duplicates": [
+        "s-f566de7e7dcf-q0011",
+        "u-calculus-2066fd1e793e6a01",
+        "u-calculus-c8a31371000fe747"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-f566de7e7dcf-q0002",
+      "duplicates": [
+        "s-f566de7e7dcf-q0013",
+        "u-calculus-497992caebc3369b",
+        "u-calculus-aa757b2de2260ff2"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-f566de7e7dcf-q0003",
+      "duplicates": [
+        "s-f566de7e7dcf-q0023",
+        "u-calculus-fdea727d304d4b0b"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-f566de7e7dcf-q0004",
+      "duplicates": [
+        "s-f566de7e7dcf-q0005"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-f566de7e7dcf-q0006",
+      "duplicates": [
+        "s-f566de7e7dcf-q0010",
+        "u-calculus-366c4b1426b76cd1",
+        "u-calculus-d40855e3bfd61f4a"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-f566de7e7dcf-q0007",
+      "duplicates": [
+        "u-calculus-8711febec4eb5c79"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-f566de7e7dcf-q0008",
+      "duplicates": [
+        "s-f566de7e7dcf-q0018"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-f566de7e7dcf-q0009",
+      "duplicates": [
+        "s-f566de7e7dcf-q0014"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-f566de7e7dcf-q0012",
+      "duplicates": [
+        "s-f566de7e7dcf-q0028"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-f566de7e7dcf-q0015",
+      "duplicates": [
+        "s-f566de7e7dcf-q0016"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-f566de7e7dcf-q0019",
+      "duplicates": [
+        "s-f566de7e7dcf-q0020",
+        "u-calculus-15ddc5a7f1bf1707",
+        "u-calculus-2c4ee56cb8b5f8be",
+        "u-calculus-e770b05a79327754"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-f566de7e7dcf-q0021",
+      "duplicates": [
+        "u-calculus-909a88290e68f8f9"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-f566de7e7dcf-q0022",
+      "duplicates": [
+        "s-f566de7e7dcf-q0027",
+        "u-calculus-6e844ec8b8599949"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-f566de7e7dcf-q0024",
+      "duplicates": [
+        "s-f566de7e7dcf-q0025"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    },
+    {
+      "target": "s-f566de7e7dcf-q0027",
+      "duplicates": [
+        "u-calculus-38c73cb8304060e0"
+      ],
+      "reason": "题干与选项内容与同题重复（难度评审人工核对）"
+    }
+  ],
+  "optionDefects": [
+    {
+      "id": "u-calculus-5b0df02a0f88a9f6",
+      "issue": "选项A与C均为-2x+1，单选题选项重复"
+    },
+    {
+      "id": "u-calculus-085ff2a74a608059",
+      "issue": "选项B与C均为(1/2)e^{x²}+C，选项重复"
+    },
+    {
+      "id": "u-calculus-9aaa093c69a9ed94",
+      "issue": "选项B与C均为(2x+3)^6/12+C，选项重复"
+    }
+  ]
+}

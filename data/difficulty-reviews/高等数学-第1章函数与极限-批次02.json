@@ -1,0 +1,1671 @@
+{
+  "subject": "高等数学",
+  "chapter": "第1章 函数与极限",
+  "reviewer": "agent-01",
+  "batch": "batch-02",
+  "scope": "1.3.1 函数极限的定义、1.3.2 函数极限和性质、1.3.3 无穷小与无穷大的概念关系（含补充题），共 136 题",
+  "ratings": [
+    {
+      "id": "s-18e7b6afee96-q0001",
+      "stars": 2,
+      "reason": "需用有界量与无穷小之积或定义放缩，属常规一步论证。",
+      "concepts": [
+        "函数极限",
+        "夹逼",
+        "无穷小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-18e7b6afee96-q0002",
+      "stars": 1,
+      "reason": "由一次函数直接解绝对值不等式求δ，一步计算。",
+      "concepts": [
+        "函数极限定义",
+        "δ估计"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-18e7b6afee96-q0003",
+      "stars": 2,
+      "reason": "需对分式作放缩估计并反解出X，属常规计算。",
+      "concepts": [
+        "函数极限定义",
+        "放缩"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-18e7b6afee96-q0004",
+      "stars": 1,
+      "reason": "常函数差恒为零，直接由定义判断δ只需为正。",
+      "concepts": [
+        "函数极限定义",
+        "常函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-18e7b6afee96-q0005",
+      "stars": 2,
+      "reason": "需对sinx/x作放缩并注意自变量趋于无穷的双向。",
+      "concepts": [
+        "函数极限定义",
+        "放缩"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-18e7b6afee96-q0006",
+      "stars": 3,
+      "reason": "需先限制x的范围放大|x+2|，再取较小的δ，有技巧性。",
+      "concepts": [
+        "函数极限定义",
+        "δ估计",
+        "放缩"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-18e7b6afee96-q0007",
+      "stars": 1,
+      "reason": "约去公因式后直接代入求极限，思路直接、一步完成。",
+      "concepts": [
+        "函数极限",
+        "代入"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-18e7b6afee96-q0008",
+      "stars": 1,
+      "reason": "恒等函数直接取δ等于ε，由定义一步可得。",
+      "concepts": [
+        "函数极限定义",
+        "δ估计"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-18e7b6afee96-q0009",
+      "stars": 1,
+      "reason": "约分后直接解一次不等式得δ，计算很短且无需变形。",
+      "concepts": [
+        "函数极限定义",
+        "δ估计"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-18e7b6afee96-q0010",
+      "stars": 2,
+      "reason": "需由极限定义得函数落在区间内，再取绝对值最大者。",
+      "concepts": [
+        "函数极限定义",
+        "有界性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-18e7b6afee96-q0011",
+      "stars": 1,
+      "reason": "由一次不等式直接除以系数得δ，一步计算。",
+      "concepts": [
+        "函数极限定义",
+        "δ估计"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-18e7b6afee96-q0012",
+      "stars": 3,
+      "reason": "需有理化放缩并取最小值保证根号有意义，技巧明显。",
+      "concepts": [
+        "函数极限定义",
+        "放缩",
+        "δ估计"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-18e7b6afee96-q0013",
+      "stars": 1,
+      "reason": "直接由对数不等式反解出自变量的范围，一步完成。",
+      "concepts": [
+        "函数极限定义",
+        "对数函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-18e7b6afee96-q0014",
+      "stars": 2,
+      "reason": "需解指数不等式并取对数，步骤常规但有两步变形。",
+      "concepts": [
+        "函数极限定义",
+        "指数函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-18e7b6afee96-q0015",
+      "stars": 2,
+      "reason": "需先通分化简差的表达式，再反解出X的范围。",
+      "concepts": [
+        "函数极限定义",
+        "放缩"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0001",
+      "stars": 2,
+      "reason": "需由极限存在定出分子常数，并辨析函数值不影响极限。",
+      "concepts": [
+        "函数极限",
+        "分段函数",
+        "待定常数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0002",
+      "stars": 2,
+      "reason": "需分别考察正负无穷方向的极限，再判断整体不存在。",
+      "concepts": [
+        "函数极限",
+        "左右方向极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0003",
+      "stars": 1,
+      "reason": "直接取负无穷对应分支代入，观察其趋势即可。",
+      "concepts": [
+        "分段函数",
+        "函数极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0004",
+      "stars": 1,
+      "reason": "直接依据极限存在与函数值无必然联系的概念判断。",
+      "concepts": [
+        "函数极限",
+        "概念辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0005",
+      "stars": 2,
+      "reason": "需分别求左右极限再比较是否相等，步骤常规。",
+      "concepts": [
+        "分段函数",
+        "左右极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0006",
+      "stars": 2,
+      "reason": "需逐项判断，关键在于指数含倒数时左右极限不同。",
+      "concepts": [
+        "左右极限",
+        "指数函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0007",
+      "stars": 2,
+      "reason": "需分别考察正负无穷方向并化为指数同次幂，较常规。",
+      "concepts": [
+        "函数极限",
+        "指数函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0008",
+      "stars": 1,
+      "reason": "右极限直接去绝对值后约分代入，一步完成。",
+      "concepts": [
+        "单侧极限",
+        "绝对值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0009",
+      "stars": 2,
+      "reason": "需借助反余切函数的性质分别求左右极限再比较。",
+      "concepts": [
+        "左右极限",
+        "反三角函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0010",
+      "stars": 2,
+      "reason": "需分别求左右极限，其中一侧用到正割函数的值。",
+      "concepts": [
+        "分段函数",
+        "左右极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0011",
+      "stars": 2,
+      "reason": "需判断其中一项为有界量、另一项为无穷小，再取乘积。",
+      "concepts": [
+        "无穷小",
+        "有界量"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0012",
+      "stars": 1,
+      "reason": "先确定趋向负无穷时使用的分支，再比较分子与分母的增长量级。",
+      "concepts": [
+        "分段函数",
+        "函数极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0013",
+      "stars": 1,
+      "reason": "先确定趋向负无穷时使用的分支，再比较分子与分母的增长量级。",
+      "concepts": [
+        "分段函数",
+        "函数极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0014",
+      "stars": 1,
+      "reason": "分别代入两侧分支求左右极限，计算一步完成。",
+      "concepts": [
+        "分段函数",
+        "左右极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0015",
+      "stars": 2,
+      "reason": "需看出右极限因分母趋于零而发散，从而整体不存在。",
+      "concepts": [
+        "分段函数",
+        "单侧极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0016",
+      "stars": 1,
+      "reason": "两侧分支代入后比较左右极限是否相等，计算很短。",
+      "concepts": [
+        "分段函数",
+        "左右极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0017",
+      "stars": 3,
+      "reason": "需分左右极限讨论指数项的两种趋势，再判断类型。",
+      "concepts": [
+        "左右极限",
+        "指数函数",
+        "分类讨论"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0018",
+      "stars": 1,
+      "reason": "两侧分支分别代入求极限后比较，一步完成。",
+      "concepts": [
+        "分段函数",
+        "左右极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0019",
+      "stars": 1,
+      "reason": "分别代入两侧分支求左右极限，计算很短，无需变形。",
+      "concepts": [
+        "分段函数",
+        "左右极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0020",
+      "stars": 2,
+      "reason": "需判断自变量从左侧趋零时指数部分的趋势。",
+      "concepts": [
+        "单侧极限",
+        "指数函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0021",
+      "stars": 2,
+      "reason": "需由有界量与无穷小之积说明极限存在且为零。",
+      "concepts": [
+        "函数极限",
+        "有界量"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0022",
+      "stars": 2,
+      "reason": "需在左极限下去掉绝对值并变号，再约分代入。",
+      "concepts": [
+        "单侧极限",
+        "绝对值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0023",
+      "stars": 1,
+      "reason": "直接由极限的保号性得出非负结论，无需计算。",
+      "concepts": [
+        "极限性质",
+        "保号性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0024",
+      "stars": 1,
+      "reason": "按x小于负一去掉绝对值后直接求左极限，一步完成。",
+      "concepts": [
+        "单侧极限",
+        "绝对值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0025",
+      "stars": 1,
+      "reason": "由极限存在等价于左右极限存在且相等直接判断。",
+      "concepts": [
+        "左右极限",
+        "必要条件"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0026",
+      "stars": 1,
+      "reason": "按x小于一去掉绝对值后直接求左极限，一步完成。",
+      "concepts": [
+        "单侧极限",
+        "绝对值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0027",
+      "stars": 3,
+      "reason": "需对四个极限逐一在分段点两侧讨论并核对，步骤较多。",
+      "concepts": [
+        "分段函数",
+        "左右极限",
+        "多结论判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0028",
+      "stars": 2,
+      "reason": "需分别考察指数部分在零两侧及无穷处的趋势再判断。",
+      "concepts": [
+        "指数函数",
+        "左右极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "题干与解析中极限符号转写为 xrightarrow 乱码"
+      ]
+    },
+    {
+      "id": "s-c5dfb069c99d-q0029",
+      "stars": 2,
+      "reason": "需分左右极限考察指数项的不同趋势，再比较是否相等。",
+      "concepts": [
+        "左右极限",
+        "指数函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0030",
+      "stars": 2,
+      "reason": "需分别判断左右极限是否存在，并辨析与函数值无关。",
+      "concepts": [
+        "左右极限",
+        "概念辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0031",
+      "stars": 2,
+      "reason": "需在分段点两侧分别求极限并判断相等与否。",
+      "concepts": [
+        "分段函数",
+        "左右极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0032",
+      "stars": 2,
+      "reason": "需分左右极限讨论负指数部分的趋势，计算常规。",
+      "concepts": [
+        "左右极限",
+        "指数函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0033",
+      "stars": 1,
+      "reason": "两侧分支直接代入求左右极限，计算很短，思路直接。",
+      "concepts": [
+        "分段函数",
+        "左右极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c5dfb069c99d-q0034",
+      "stars": 2,
+      "reason": "需就底数大于一分析指数在零两侧的相反趋势。",
+      "concepts": [
+        "左右极限",
+        "指数函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "解析中极限符号转写为 xrightarrow 乱码"
+      ]
+    },
+    {
+      "id": "s-5ab605e621bb-q0001",
+      "stars": 1,
+      "reason": "直接由极限与无穷小的关系判断，属定义应用。",
+      "concepts": [
+        "无穷小",
+        "函数极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5ab605e621bb-q0002",
+      "stars": 1,
+      "reason": "由各因子的极限直接相乘，一步计算得出结果。",
+      "concepts": [
+        "函数极限",
+        "运算法则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5ab605e621bb-q0003",
+      "stars": 1,
+      "reason": "由无穷小与无穷大的倒数关系直接判断，一步完成。",
+      "concepts": [
+        "无穷大",
+        "无穷小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5ab605e621bb-q0004",
+      "stars": 2,
+      "reason": "需通分合并后令分子各次项系数为零，属常规计算。",
+      "concepts": [
+        "无穷小",
+        "待定系数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5ab605e621bb-q0005",
+      "stars": 3,
+      "reason": "需发现根号内余弦会取负值导致函数无定义，较隐蔽。",
+      "concepts": [
+        "函数极限",
+        "定义域",
+        "余弦函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5ab605e621bb-q0006",
+      "stars": 1,
+      "reason": "直接由极限与无穷小的等价关系判断，属定义。",
+      "concepts": [
+        "无穷小",
+        "充分必要条件"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5ab605e621bb-q0007",
+      "stars": 3,
+      "reason": "需区分无界与无穷大，并构造零点与峰值子列说明。",
+      "concepts": [
+        "无穷大",
+        "无界量",
+        "反例"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5ab605e621bb-q0008",
+      "stars": 1,
+      "reason": "直接依据无穷小的定义辨别即可，属纯概念题。",
+      "concepts": [
+        "无穷小",
+        "概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5ab605e621bb-q0009",
+      "stars": 1,
+      "reason": "分母趋于零而分子不为零，由倒数关系直接得无穷大。",
+      "concepts": [
+        "无穷大",
+        "函数极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5ab605e621bb-q0010",
+      "stars": 2,
+      "reason": "需先判断分子极限非零，再由倒数关系得无穷大。",
+      "concepts": [
+        "无穷大",
+        "函数极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5ab605e621bb-q0011",
+      "stars": 1,
+      "reason": "由绝对值与极限的关系直接判断等价性，无需计算。",
+      "concepts": [
+        "无穷小",
+        "绝对值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5ab605e621bb-q0012",
+      "stars": 2,
+      "reason": "需判断分子极限非零，再由无穷小与无穷大关系求解。",
+      "concepts": [
+        "无穷大",
+        "函数极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5ab605e621bb-q0013",
+      "stars": 2,
+      "reason": "需逐项判断极限过程，注意有界无界与无穷大的区别。",
+      "concepts": [
+        "无穷小",
+        "无穷大",
+        "概念辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5ab605e621bb-q0014",
+      "stars": 1,
+      "reason": "用反例与定义逐项排除即可，属概念辨析题。",
+      "concepts": [
+        "无穷小",
+        "无穷大",
+        "反例"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5ab605e621bb-q0015",
+      "stars": 2,
+      "reason": "需分别求四个基本初等函数在零右极限再判断。",
+      "concepts": [
+        "无穷大",
+        "基本初等函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5ab605e621bb-q0016",
+      "stars": 1,
+      "reason": "分母趋于零而分子非零，由倒数关系直接判断。",
+      "concepts": [
+        "无穷大",
+        "函数极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5ab605e621bb-q0017",
+      "stars": 1,
+      "reason": "直接由各分项极限相加，一步计算得出结果。",
+      "concepts": [
+        "函数极限",
+        "运算法则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5ab605e621bb-q0018",
+      "stars": 1,
+      "reason": "直接判断各基本初等函数在零右的极限即可。",
+      "concepts": [
+        "无穷小",
+        "基本初等函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5ab605e621bb-q0019",
+      "stars": 2,
+      "reason": "需说明分母有界且分子趋于无穷，再由倒数关系得结论。",
+      "concepts": [
+        "无穷大",
+        "有界量",
+        "函数极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "分母 sin x+1 在若干点为零使函数无定义，按无穷大定义仍成立，表述略欠严谨"
+      ]
+    },
+    {
+      "id": "s-5ab605e621bb-q0020",
+      "stars": 2,
+      "reason": "需辨析无穷小取倒数时要求其不为零，属概念陷阱。",
+      "concepts": [
+        "无穷小",
+        "无穷大",
+        "概念辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5ab605e621bb-q0021",
+      "stars": 2,
+      "reason": "需先判断余弦部分趋于一，再与趋于无穷的因子相乘。",
+      "concepts": [
+        "无穷大",
+        "函数极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5ab605e621bb-q0022",
+      "stars": 1,
+      "reason": "分母趋于零而分子非零，由倒数关系直接判断。",
+      "concepts": [
+        "无穷大",
+        "函数极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5ab605e621bb-q0023",
+      "stars": 2,
+      "reason": "需逐项判断并构造β等于α平方的反例说明商不一定是无穷小。",
+      "concepts": [
+        "无穷小",
+        "反例",
+        "概念辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-5b4ac43cca6049e4",
+      "stars": 1,
+      "reason": "直接由对数不等式反解自变量范围，一步完成。",
+      "concepts": [
+        "函数极限定义",
+        "对数函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-9c2ec36d1476031b",
+      "stars": 2,
+      "reason": "需对分式作放缩并反解出X的范围，属常规估计。",
+      "concepts": [
+        "函数极限定义",
+        "放缩"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-b8e768915e8dd771",
+      "stars": 1,
+      "reason": "常函数差恒为零，直接由定义判断即可，一步完成。",
+      "concepts": [
+        "函数极限定义",
+        "常函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-634fdaf8880a9ee9",
+      "stars": 2,
+      "reason": "需对sinx/x作放缩并注意自变量的双向范围。",
+      "concepts": [
+        "函数极限定义",
+        "放缩"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-8ef8ed5902f95c2a",
+      "stars": 2,
+      "reason": "需先化简差的表达式，再反解出自变量X的范围。",
+      "concepts": [
+        "函数极限定义",
+        "放缩"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-a791866614af891b",
+      "stars": 3,
+      "reason": "需先限制x的范围放缩分母，再取较小的δ，有技巧。",
+      "concepts": [
+        "函数极限定义",
+        "δ估计",
+        "放缩"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-67207b5c3ca883f2",
+      "stars": 3,
+      "reason": "需有理化放缩并取最小值保证根号有意义，技巧明显。",
+      "concepts": [
+        "函数极限定义",
+        "放缩",
+        "δ估计"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-b112c2973bb90d25",
+      "stars": 3,
+      "reason": "需先限制x在二的邻域内放大分母，再取较小的δ。",
+      "concepts": [
+        "函数极限定义",
+        "δ估计",
+        "放缩"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-fa58baa8ec5b2e6d",
+      "stars": 3,
+      "reason": "需先限制x的范围放大第二个因子，再取较小的δ。",
+      "concepts": [
+        "函数极限定义",
+        "δ估计",
+        "放缩"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-4270b6c637df86c0",
+      "stars": 1,
+      "reason": "约去公因式后直接代入求极限，思路直接、一步完成。",
+      "concepts": [
+        "函数极限",
+        "代入"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-b0f06a062842d9a8",
+      "stars": 2,
+      "reason": "需解指数不等式并取对数，步骤常规但有两步变形。",
+      "concepts": [
+        "函数极限定义",
+        "指数函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-5722295da75f796b",
+      "stars": 1,
+      "reason": "恒等函数直接取δ等于ε，由定义一步可得。",
+      "concepts": [
+        "函数极限定义",
+        "δ估计"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-f77a917d067459f1",
+      "stars": 1,
+      "reason": "约分后直接解一次不等式得δ，计算很短且无需变形。",
+      "concepts": [
+        "函数极限定义",
+        "δ估计"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-acf4382bb5081e44",
+      "stars": 2,
+      "reason": "需由极限定义得函数落在区间内，再取绝对值最大者。",
+      "concepts": [
+        "函数极限定义",
+        "有界性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-d76093f3ad558796",
+      "stars": 1,
+      "reason": "约分后直接解一次不等式得δ，计算很短且无需变形。",
+      "concepts": [
+        "函数极限定义",
+        "δ估计"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-3cc3ea47ea196d21",
+      "stars": 2,
+      "reason": "需由极限存在定出常数，并辨析函数值不影响极限。",
+      "concepts": [
+        "函数极限",
+        "分段函数",
+        "待定常数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-c47adc49453e7946",
+      "stars": 2,
+      "reason": "需分别考察正负无穷方向的极限，再判断整体不存在。",
+      "concepts": [
+        "函数极限",
+        "左右方向极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-e1efc1d93a1428a8",
+      "stars": 1,
+      "reason": "两侧分支直接代入求左右极限，计算很短，一步完成。",
+      "concepts": [
+        "分段函数",
+        "左右极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-5cd8628a7e66b806",
+      "stars": 1,
+      "reason": "直接取负无穷对应的分支，观察其变化趋势即可。",
+      "concepts": [
+        "分段函数",
+        "函数极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-b7cbfa6ab2a89b4a",
+      "stars": 2,
+      "reason": "需由有界量与无穷小之积说明极限存在且为零。",
+      "concepts": [
+        "函数极限",
+        "有界量"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-922524f7e8a77481",
+      "stars": 1,
+      "reason": "直接依据极限存在与函数值无必然联系判断。",
+      "concepts": [
+        "函数极限",
+        "概念辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-20878c292020b7e3",
+      "stars": 2,
+      "reason": "需分别求左右极限再比较是否相等，步骤常规。",
+      "concepts": [
+        "分段函数",
+        "左右极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-9dba69339fed2daf",
+      "stars": 2,
+      "reason": "需分别考察指数部分在零两侧及无穷处的趋势。",
+      "concepts": [
+        "指数函数",
+        "左右极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-90debb550eb1d641",
+      "stars": 2,
+      "reason": "需在左极限下去掉绝对值并变号，再约分代入。",
+      "concepts": [
+        "单侧极限",
+        "绝对值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-e2dca25d7229fba4",
+      "stars": 2,
+      "reason": "需判断自变量从左侧趋零时指数部分的趋势。",
+      "concepts": [
+        "单侧极限",
+        "指数函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-fe22b35fe397f9d7",
+      "stars": 2,
+      "reason": "需逐项判断，关键在于指数含倒数时左右极限不同。",
+      "concepts": [
+        "左右极限",
+        "指数函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-a7985fb85afe7d93",
+      "stars": 2,
+      "reason": "需分别考察正负无穷方向并化为同次幂，较常规。",
+      "concepts": [
+        "函数极限",
+        "指数函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-dfa75c99629a2f58",
+      "stars": 3,
+      "reason": "需对四个极限逐一在分段点两侧讨论并核对，步骤较多。",
+      "concepts": [
+        "分段函数",
+        "左右极限",
+        "多结论判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-04556642e674f73c",
+      "stars": 1,
+      "reason": "右极限直接去绝对值后约分代入，一步完成。",
+      "concepts": [
+        "单侧极限",
+        "绝对值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-72166c8bde891c64",
+      "stars": 2,
+      "reason": "需借助反余切函数的性质分别求左右极限再比较。",
+      "concepts": [
+        "左右极限",
+        "反三角函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-0bbf4a163cb44e39",
+      "stars": 2,
+      "reason": "需在分段点两侧分别求极限并判断相等与否。",
+      "concepts": [
+        "分段函数",
+        "左右极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-552665fe9affb821",
+      "stars": 2,
+      "reason": "需分别求左右极限，其中一侧用到正割函数的值。",
+      "concepts": [
+        "分段函数",
+        "左右极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-8587d9e0b56b6a13",
+      "stars": 1,
+      "reason": "由极限存在等价于左右极限存在且相等直接判断。",
+      "concepts": [
+        "左右极限",
+        "必要条件"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-43047983cbae500d",
+      "stars": 2,
+      "reason": "需分左右极限讨论负指数部分的趋势，计算常规。",
+      "concepts": [
+        "左右极限",
+        "指数函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-01cfee6736ab0a73",
+      "stars": 1,
+      "reason": "先确定趋向负无穷时使用的分支，再比较分子与分母的增长量级。",
+      "concepts": [
+        "分段函数",
+        "函数极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-8a82aa5d38c0d814",
+      "stars": 1,
+      "reason": "取负无穷分支后同样由有界量比无穷大得零。",
+      "concepts": [
+        "分段函数",
+        "函数极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-a5cc53bfba2eac6c",
+      "stars": 1,
+      "reason": "分别代入两侧分支求左右极限，计算一步完成。",
+      "concepts": [
+        "分段函数",
+        "左右极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-441f939f7dc4b39c",
+      "stars": 2,
+      "reason": "需分别判断左右极限是否存在，并辨析与函数值无关。",
+      "concepts": [
+        "左右极限",
+        "概念辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-9d562e35cbc42ca7",
+      "stars": 1,
+      "reason": "按x小于负一去掉绝对值后直接求左极限，一步完成。",
+      "concepts": [
+        "单侧极限",
+        "绝对值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-9a46a253fdddb88f",
+      "stars": 2,
+      "reason": "需分左右极限考察指数项的不同趋势，再比较是否相等。",
+      "concepts": [
+        "左右极限",
+        "指数函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-dbf089b3b92005d2",
+      "stars": 2,
+      "reason": "需看出右极限因分母趋于零而发散，从而整体不存在。",
+      "concepts": [
+        "分段函数",
+        "单侧极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-cbae5abd927b1353",
+      "stars": 1,
+      "reason": "直接由极限的保号性得出非负结论，无需计算。",
+      "concepts": [
+        "极限性质",
+        "保号性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-6132f0053cd36f39",
+      "stars": 1,
+      "reason": "两侧分支直接代入求左右极限，计算很短，一步完成。",
+      "concepts": [
+        "分段函数",
+        "左右极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-22ac5487816c32ef",
+      "stars": 3,
+      "reason": "需分左右极限讨论指数项的两种趋势，再判断类型。",
+      "concepts": [
+        "左右极限",
+        "指数函数",
+        "分类讨论"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-9b6802b5b4865e39",
+      "stars": 2,
+      "reason": "需就底数大于一分析指数在零两侧的相反趋势。",
+      "concepts": [
+        "左右极限",
+        "指数函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-6b98fb7ff164a830",
+      "stars": 1,
+      "reason": "按x小于一去掉绝对值后直接求左极限，一步完成。",
+      "concepts": [
+        "单侧极限",
+        "绝对值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-3db9c46a84f7f90c",
+      "stars": 1,
+      "reason": "两侧分支分别代入求极限后比较，一步完成。",
+      "concepts": [
+        "分段函数",
+        "左右极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-1882070547ffa897",
+      "stars": 1,
+      "reason": "两侧分支直接代入求左右极限，计算很短，一步完成。",
+      "concepts": [
+        "分段函数",
+        "左右极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-5e0debfb74ee2451",
+      "stars": 1,
+      "reason": "直接由极限与无穷小的关系判断，属定义应用。",
+      "concepts": [
+        "无穷小",
+        "函数极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-9f42d7b00facada4",
+      "stars": 2,
+      "reason": "需通分合并后令分子各次项系数为零，属常规计算。",
+      "concepts": [
+        "无穷小",
+        "待定系数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-906846401ad26bea",
+      "stars": 1,
+      "reason": "由无穷小与无穷大的倒数关系直接判断，一步完成。",
+      "concepts": [
+        "无穷大",
+        "无穷小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-964e30e9a6575c65",
+      "stars": 1,
+      "reason": "直接由极限与无穷小的等价关系判断，属定义。",
+      "concepts": [
+        "无穷小",
+        "充分必要条件"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-7ad801847c036e1d",
+      "stars": 3,
+      "reason": "需发现根号内余弦会取负值导致函数无定义，较隐蔽。",
+      "concepts": [
+        "函数极限",
+        "定义域",
+        "余弦函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-18d72cc9c093c49d",
+      "stars": 1,
+      "reason": "分母趋于零而分子不为零，由倒数关系直接得无穷大。",
+      "concepts": [
+        "无穷大",
+        "函数极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-5b154f0116057dd0",
+      "stars": 2,
+      "reason": "需逐项判断并构造β等于α平方的反例说明商不一定是无穷小。",
+      "concepts": [
+        "无穷小",
+        "反例",
+        "概念辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-abd964c5e2cfe77b",
+      "stars": 2,
+      "reason": "需先判断分子极限非零，再由倒数关系得无穷大。",
+      "concepts": [
+        "无穷大",
+        "函数极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-bb77c1778a10d11b",
+      "stars": 1,
+      "reason": "由绝对值与极限的关系直接判断等价性，无需计算。",
+      "concepts": [
+        "无穷小",
+        "绝对值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-634be2c002a893cc",
+      "stars": 2,
+      "reason": "需先判断余弦部分趋于一，再与趋于无穷的因子相乘。",
+      "concepts": [
+        "无穷大",
+        "函数极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-9f014679b43af665",
+      "stars": 1,
+      "reason": "分母趋于零而分子非零，由倒数关系直接判断。",
+      "concepts": [
+        "无穷大",
+        "函数极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-c0ba5b926280e8c5",
+      "stars": 2,
+      "reason": "需逐项判断极限过程，注意有界无界与无穷大的区别。",
+      "concepts": [
+        "无穷小",
+        "无穷大",
+        "概念辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-4d3c9c46fea2b92a",
+      "stars": 1,
+      "reason": "分母趋于零而分子非零，由倒数关系直接判断。",
+      "concepts": [
+        "无穷大",
+        "函数极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-2d349b5d5076f56e",
+      "stars": 1,
+      "reason": "直接由各分项极限相加，一步计算得出结果。",
+      "concepts": [
+        "函数极限",
+        "运算法则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-3c007f4857ccbf91",
+      "stars": 1,
+      "reason": "直接判断各基本初等函数在零右的极限即可。",
+      "concepts": [
+        "无穷小",
+        "基本初等函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-5f5be8bbc318b948",
+      "stars": 2,
+      "reason": "需说明分母有界且分子趋于无穷，再由倒数关系得结论。",
+      "concepts": [
+        "无穷大",
+        "有界量",
+        "函数极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    }
+  ]
+}

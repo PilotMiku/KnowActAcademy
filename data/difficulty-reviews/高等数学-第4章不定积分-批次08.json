@@ -1,0 +1,2204 @@
+{
+  "subject": "高等数学",
+  "chapter": "第4章 不定积分",
+  "reviewer": "agent-01",
+  "batch": "batch-08",
+  "scope": "4.2 定积分的概念、性质与几何应用（4.2.1–4.2.3，s-3ccdff3355c4/s-381a88a83f16/s-28375703e59c，共165题）",
+  "ratings": [
+    {
+      "id": "s-3ccdff3355c4-q0001",
+      "stars": 2,
+      "reason": "将和式写成1/n与f(k/n)乘积的形式，再按定积分定义化为积分，属常规识别。",
+      "concepts": [
+        "定积分定义",
+        "黎曼和"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3ccdff3355c4-q0002",
+      "stars": 2,
+      "reason": "把极限写成1/n乘立方根(k/n)的求和，直接对应积分∫0^1∛x dx，属基础识别。",
+      "concepts": [
+        "定积分定义",
+        "黎曼和"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3ccdff3355c4-q0003",
+      "stars": 1,
+      "reason": "由定积分作为黎曼和极限的定义，判断其与函数及区间有关而与取样点无关。",
+      "concepts": [
+        "定积分定义",
+        "黎曼和"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3ccdff3355c4-q0004",
+      "stars": 2,
+      "reason": "令定积分为常数k，代入后两边积分得到关于k的方程并求解，属常规方法。",
+      "concepts": [
+        "定积分",
+        "待定系数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3ccdff3355c4-q0005",
+      "stars": 3,
+      "reason": "先把通项变形为1/n乘√(1+k/n)，再化为定积分并计算，需先作代数变形。",
+      "concepts": [
+        "定积分定义",
+        "黎曼和",
+        "根式积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3ccdff3355c4-q0006",
+      "stars": 2,
+      "reason": "按x²−x的符号在0、1处分段去掉绝对值，再逐段积分求和。",
+      "concepts": [
+        "绝对值积分",
+        "分段积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3ccdff3355c4-q0007",
+      "stars": 2,
+      "reason": "辨析连续、可导、可积、有界与单调之间的关系，用反例排除错误命题。",
+      "concepts": [
+        "可积性",
+        "连续与可导"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3ccdff3355c4-q0008",
+      "stars": 1,
+      "reason": "定积分与积分变量的记号无关，两个积分表示同一数值，差为零。",
+      "concepts": [
+        "定积分",
+        "积分变量"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3ccdff3355c4-q0009",
+      "stars": 2,
+      "reason": "用连续函数的最值定理与介值定理证明积分中值定理，判断各选项。",
+      "concepts": [
+        "积分中值定理",
+        "介值定理"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3ccdff3355c4-q0010",
+      "stars": 2,
+      "reason": "逐条判断可积性相关命题，注意连续不一定可导、有界不一定可积，需举反例。",
+      "concepts": [
+        "可积性",
+        "反例"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3ccdff3355c4-q0011",
+      "stars": 2,
+      "reason": "把和式配成1/n乘2^{k/n}，注意分母用夹逼处理，化为∫0^1 2^x dx。",
+      "concepts": [
+        "定积分定义",
+        "夹逼准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3ccdff3355c4-q0012",
+      "stars": 2,
+      "reason": "提取1/n后把通项写成1/(1+(k/n)²)，对应积分∫0^1 1/(1+x²)dx。",
+      "concepts": [
+        "定积分定义",
+        "黎曼和"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3ccdff3355c4-q0013",
+      "stars": 1,
+      "reason": "初等函数在定义区间内连续，连续函数必可积，直接得出结论。",
+      "concepts": [
+        "可积性",
+        "初等函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3ccdff3355c4-q0014",
+      "stars": 2,
+      "reason": "把1/(n+k)写成1/n·1/(1+k/n)，求和后对应积分∫0^1 1/(1+x)dx。",
+      "concepts": [
+        "定积分定义",
+        "黎曼和"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3ccdff3355c4-q0015",
+      "stars": 1,
+      "reason": "黎曼可积的必要条件是被积函数在区间上有界，直接选出。",
+      "concepts": [
+        "可积性",
+        "有界性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3ccdff3355c4-q0016",
+      "stars": 2,
+      "reason": "由矩形、曲边梯形与直角梯形面积的几何关系判断函数的增减与凹凸性。",
+      "concepts": [
+        "定积分几何意义",
+        "单调性",
+        "凹凸性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3ccdff3355c4-q0017",
+      "stars": 1,
+      "reason": "可积函数必有界，连续或可导都不是必要条件，直接判断。",
+      "concepts": [
+        "可积性",
+        "有界性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3ccdff3355c4-q0018",
+      "stars": 3,
+      "reason": "先对分母作夹逼化为标准黎曼和，再由定积分定义求sin(πx)的积分。",
+      "concepts": [
+        "定积分定义",
+        "夹逼准则",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3ccdff3355c4-q0019",
+      "stars": 1,
+      "reason": "两函数积分相等不能推出函数大小关系，可由反例直接判断。",
+      "concepts": [
+        "定积分性质",
+        "反例"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3ccdff3355c4-q0020",
+      "stars": 1,
+      "reason": "利用偶函数在对称区间上积分为半区间积分两倍的性质直接计算。",
+      "concepts": [
+        "定积分性质",
+        "偶函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3ccdff3355c4-q0021",
+      "stars": 1,
+      "reason": "近似代替时小区间内函数值可任取，包括左右端点，属概念理解。",
+      "concepts": [
+        "定积分定义",
+        "近似代替"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3ccdff3355c4-q0022",
+      "stars": 3,
+      "reason": "先取对数把ⁿ√(n!)/n化为1/n·Σln(k/n)，再由定积分定义得e^{∫lnx}。",
+      "concepts": [
+        "定积分定义",
+        "对数",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3ccdff3355c4-q0023",
+      "stars": 2,
+      "reason": "结合函数的连续性、非负性和积分为零的条件，逐项判断结论。",
+      "concepts": [
+        "定积分性质",
+        "连续性",
+        "保号性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "原题有两个成立的选项，题库已标为仅供查阅。"
+      ]
+    },
+    {
+      "id": "s-3ccdff3355c4-q0024",
+      "stars": 2,
+      "reason": "由变上限积分求导判断F单调上升与f非负且不恒为零的等价关系。",
+      "concepts": [
+        "变上限积分",
+        "单调性",
+        "充要条件"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3ccdff3355c4-q0025",
+      "stars": 1,
+      "reason": "有界函数未必连续或可导，也未必可积，只能选以上都不对。",
+      "concepts": [
+        "可积性",
+        "有界性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "原始资料未提供解析"
+      ]
+    },
+    {
+      "id": "s-381a88a83f16-q0001",
+      "stars": 1,
+      "reason": "面积应为被积函数绝对值的积分，判断哪一式表示曲线与x轴围成面积。",
+      "concepts": [
+        "定积分应用",
+        "面积"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-381a88a83f16-q0002",
+      "stars": 1,
+      "reason": "求曲线与直线交点确定积分上下限，直接判断积分区间。",
+      "concepts": [
+        "定积分应用",
+        "积分区间"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-381a88a83f16-q0003",
+      "stars": 1,
+      "reason": "求两曲线交点并判断区间内上下位置，写出面积积分表达式。",
+      "concepts": [
+        "定积分应用",
+        "面积"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-381a88a83f16-q0004",
+      "stars": 1,
+      "reason": "求两曲线交点并比较大小，直接写出所围面积的积分式。",
+      "concepts": [
+        "定积分应用",
+        "面积"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-381a88a83f16-q0005",
+      "stars": 2,
+      "reason": "写出第i个小区间及右端点函数值，再乘小区间长度得近似面积。",
+      "concepts": [
+        "定积分应用",
+        "近似代替"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-381a88a83f16-q0006",
+      "stars": 1,
+      "reason": "按函数在各区间上的正负分段，面积等于各段积分取正号之和。",
+      "concepts": [
+        "定积分应用",
+        "面积",
+        "分段"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-381a88a83f16-q0007",
+      "stars": 4,
+      "reason": "需先求f的n阶导数确定f^{(k)}(0)=k与f^{(n)}(0)=n，再化为黎曼和对应积分。",
+      "concepts": [
+        "高阶导数",
+        "定积分定义",
+        "黎曼和"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-381a88a83f16-q0008",
+      "stars": 1,
+      "reason": "f<0时面积等于−∫f，判断哪个表达式不表示面积。",
+      "concepts": [
+        "定积分应用",
+        "面积"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-381a88a83f16-q0009",
+      "stars": 2,
+      "reason": "辨析定积分保号性、奇偶函数积分性质，用反例否定错误命题。",
+      "concepts": [
+        "定积分性质",
+        "奇偶性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-381a88a83f16-q0010",
+      "stars": 2,
+      "reason": "求交点并利用图形关于y轴对称性把面积写成两倍积分。",
+      "concepts": [
+        "定积分应用",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-381a88a83f16-q0011",
+      "stars": 1,
+      "reason": "被积函数为负，面积等于负的定积分，计算1/x在[−e,−1]上的积分。",
+      "concepts": [
+        "定积分应用",
+        "面积"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0001",
+      "stars": 1,
+      "reason": "判断被积函数为奇函数，由对称区间上奇函数积分为零直接得结果。",
+      "concepts": [
+        "定积分性质",
+        "奇偶性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0002",
+      "stars": 3,
+      "reason": "用变上限积分求导公式并注意上下限为x²与x³，需链式法则。",
+      "concepts": [
+        "变上限积分",
+        "求导",
+        "链式法则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0003",
+      "stars": 2,
+      "reason": "在[1,2]上比较lnx与(lnx)²大小，由积分保号性判断大小。",
+      "concepts": [
+        "定积分性质",
+        "比较大小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0004",
+      "stars": 3,
+      "reason": "利用单调性构造关于中点对称的乘积非负，再积分证明不等式。",
+      "concepts": [
+        "定积分性质",
+        "单调性",
+        "不等式证明"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0005",
+      "stars": 2,
+      "reason": "用积分中值定理提出有界因子，再求x^n积分的极限得零。",
+      "concepts": [
+        "积分中值定理",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0006",
+      "stars": 1,
+      "reason": "比较被积函数差在[0,1]上的符号，由保号性判断积分大小。",
+      "concepts": [
+        "定积分性质",
+        "比较大小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0007",
+      "stars": 1,
+      "reason": "作差后判断差函数在区间上的符号，再由保号性得大小关系。",
+      "concepts": [
+        "定积分性质",
+        "比较大小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0008",
+      "stars": 2,
+      "reason": "用积分中值定理与有界因子夹逼求极限，属常规方法。",
+      "concepts": [
+        "积分中值定理",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0009",
+      "stars": 2,
+      "reason": "应用积分中值定理改写积分，再用三角函数的有界性判断极限。",
+      "concepts": [
+        "积分中值定理",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0010",
+      "stars": 1,
+      "reason": "在[0,π/4]上tanx>x，由保号性比较积分大小。",
+      "concepts": [
+        "定积分性质",
+        "比较大小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0011",
+      "stars": 1,
+      "reason": "在[3,4]上lnx>1故ln²x>lnx，由保号性得大小关系。",
+      "concepts": [
+        "定积分性质",
+        "比较大小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0012",
+      "stars": 2,
+      "reason": "在[1/2,1]上lnx<0，比较√x与x的大小得不等式再积分。",
+      "concepts": [
+        "定积分性质",
+        "比较大小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0013",
+      "stars": 2,
+      "reason": "用0≤x^n/√(x²+1)≤x^n夹逼求积分极限。",
+      "concepts": [
+        "夹逼准则",
+        "定积分性质",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0014",
+      "stars": 3,
+      "reason": "用泰勒公式把f(x)写成二阶项，判断被积函数在对称区间上为正。",
+      "concepts": [
+        "泰勒公式",
+        "定积分性质",
+        "符号判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0015",
+      "stars": 2,
+      "reason": "用积分中值定理与sinζ有界性求区间长度固定时的极限。",
+      "concepts": [
+        "积分中值定理",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0016",
+      "stars": 2,
+      "reason": "用积分中值定理提出有界因子1/(1+ζ⁴)，再求x^n积分极限。",
+      "concepts": [
+        "积分中值定理",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0017",
+      "stars": 1,
+      "reason": "比较被积函数差在[0,1]上的符号，由保号性判断。",
+      "concepts": [
+        "定积分性质",
+        "比较大小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0018",
+      "stars": 1,
+      "reason": "先比较积分内函数大小，再由指数函数单调性判断大小。",
+      "concepts": [
+        "定积分性质",
+        "比较大小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0019",
+      "stars": 3,
+      "reason": "在[0,π/4]上估计tanx/x与x/tanx的范围，比较积分与1的大小。",
+      "concepts": [
+        "定积分性质",
+        "不等式估计"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0020",
+      "stars": 1,
+      "reason": "作差判断被积函数在[1,2]上的符号，由保号性比较积分。",
+      "concepts": [
+        "定积分性质",
+        "比较大小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0021",
+      "stars": 2,
+      "reason": "用积分中值定理及sinx在[0,π/4]上小于1求极限。",
+      "concepts": [
+        "积分中值定理",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0022",
+      "stars": 2,
+      "reason": "构造函数e^x−x−1判断其非负，再由保号性比较积分大小。",
+      "concepts": [
+        "定积分性质",
+        "比较大小",
+        "不等式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0023",
+      "stars": 1,
+      "reason": "在[c,1]上由f≤g及积分保号性直接比较积分大小。",
+      "concepts": [
+        "定积分性质",
+        "保号性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0024",
+      "stars": 2,
+      "reason": "利用e^{x²}在[0,1]上单调性及估值定理估计积分范围。",
+      "concepts": [
+        "估值定理",
+        "单调性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0025",
+      "stars": 1,
+      "reason": "由被积函数为正且积分下限小于上限，判断积分符号为正。",
+      "concepts": [
+        "定积分性质",
+        "保号性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0026",
+      "stars": 1,
+      "reason": "在[1/2,1]上lnx<0故被积函数为负，积分符号为负。",
+      "concepts": [
+        "定积分性质",
+        "符号判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0027",
+      "stars": 2,
+      "reason": "用积分中值定理把积分化为sinξ/ξ·α，再取极限得零。",
+      "concepts": [
+        "积分中值定理",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0028",
+      "stars": 1,
+      "reason": "在[0,π/4]上arctanx介于0与1之间，比较其与平方的大小。",
+      "concepts": [
+        "定积分性质",
+        "比较大小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0029",
+      "stars": 2,
+      "reason": "应用积分中值定理改写积分，再用三角函数的有界性判断极限。",
+      "concepts": [
+        "积分中值定理",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0030",
+      "stars": 3,
+      "reason": "需对变上限积分求导证明对称性与周期性条件，注意周期情形需举反例。",
+      "concepts": [
+        "变上限积分",
+        "周期性",
+        "奇偶性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0031",
+      "stars": 1,
+      "reason": "由定积分对积分区间的可加性直接得到结论。",
+      "concepts": [
+        "定积分性质",
+        "区间可加性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0032",
+      "stars": 2,
+      "reason": "用积分中值定理及cosx在[0,1]上小于1求极限。",
+      "concepts": [
+        "积分中值定理",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0033",
+      "stars": 3,
+      "reason": "整理被积函数后利用奇偶性判断被积部分为奇函数，对称区间积分为零。",
+      "concepts": [
+        "定积分性质",
+        "奇偶性",
+        "对称区间"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0034",
+      "stars": 3,
+      "reason": "把∫(x−1)f分成两段并利用f严格递增比较，证明积分不等式。",
+      "concepts": [
+        "定积分性质",
+        "单调性",
+        "不等式证明"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0035",
+      "stars": 3,
+      "reason": "令x=3t换元并利用f(3x)=2f(x)化简积分，再由区间拆分求a。",
+      "concepts": [
+        "定积分换元",
+        "函数方程",
+        "区间可加性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0036",
+      "stars": 1,
+      "reason": "作差判断被积函数在[1,2]上为正，由保号性比较积分大小。",
+      "concepts": [
+        "定积分性质",
+        "比较大小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0037",
+      "stars": 2,
+      "reason": "用0≤x^n/(1+x)≤x^n夹逼求积分极限。",
+      "concepts": [
+        "夹逼准则",
+        "定积分性质",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0038",
+      "stars": 1,
+      "reason": "先比较积分内函数大小，再由指数函数单调性判断。",
+      "concepts": [
+        "定积分性质",
+        "比较大小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0039",
+      "stars": 2,
+      "reason": "用0≤x^n e^x/(1+e^x)≤x^n夹逼求积分极限。",
+      "concepts": [
+        "夹逼准则",
+        "定积分性质",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0040",
+      "stars": 3,
+      "reason": "由两积分乘积为正判断各积分符号，用积分中值定理找异号点再用零点定理。",
+      "concepts": [
+        "积分中值定理",
+        "零点定理",
+        "符号判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0041",
+      "stars": 1,
+      "reason": "作差判断被积函数在[0,1]上为正，由保号性得结论。",
+      "concepts": [
+        "定积分性质",
+        "比较大小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0042",
+      "stars": 2,
+      "reason": "作差并求导判断差函数在[−2,0]上为负，由保号性比较积分。",
+      "concepts": [
+        "定积分性质",
+        "比较大小",
+        "导数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0043",
+      "stars": 3,
+      "reason": "用f的最值与g的正性夹逼，再对ⁿ√f取极限得∫g。",
+      "concepts": [
+        "夹逼准则",
+        "极限",
+        "定积分性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0044",
+      "stars": 2,
+      "reason": "用积分中值定理及arctanx在[0,π/4]上小于1求极限。",
+      "concepts": [
+        "积分中值定理",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0045",
+      "stars": 1,
+      "reason": "逐项检验积分符号与积分上下限关系，用反例排除错误选项。",
+      "concepts": [
+        "定积分性质",
+        "反例"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-28375703e59c-q0046",
+      "stars": 1,
+      "reason": "非负连续函数积分为零则函数恒为零，直接判断结论。",
+      "concepts": [
+        "定积分性质",
+        "保号性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "原始资料未提供解析"
+      ]
+    },
+    {
+      "id": "u-calculus-f05a798e15a1cb9d",
+      "stars": 2,
+      "reason": "把极限写成1/n乘立方根(k/n)的求和，直接对应积分∫0^1∛x dx，属基础识别。",
+      "concepts": [
+        "定积分定义",
+        "黎曼和"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3ccdff3355c4-q0002 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-7d75b10a6c9130f8",
+      "stars": 2,
+      "reason": "逐条判断连续、可导、可积、有界与单调的关系，用反例排除错误命题。",
+      "concepts": [
+        "可积性",
+        "连续与可导",
+        "反例"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-c7e71c9377a42929",
+      "stars": 1,
+      "reason": "由定积分作为黎曼和极限的定义，判断其与函数及区间有关而与取样点无关。",
+      "concepts": [
+        "定积分定义",
+        "黎曼和"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3ccdff3355c4-q0003 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-5321a23892789bfe",
+      "stars": 2,
+      "reason": "辨析可积与可微的推出关系，可微必可积而可积未必可微，属概念判断。",
+      "concepts": [
+        "可积性",
+        "可微性",
+        "充要条件"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "补充题原始资料未提供解析"
+      ]
+    },
+    {
+      "id": "u-calculus-52e8938f42ce17f7",
+      "stars": 2,
+      "reason": "令定积分为常数k，代入后两边积分得到关于k的方程并求解，属常规方法。",
+      "concepts": [
+        "定积分",
+        "待定系数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3ccdff3355c4-q0004 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-60f61238a59ffb80",
+      "stars": 1,
+      "reason": "近似代替时小区间内函数值可任取，包括左右端点，属概念理解。",
+      "concepts": [
+        "定积分定义",
+        "近似代替"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3ccdff3355c4-q0021 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-cc39afb1bd9314fe",
+      "stars": 1,
+      "reason": "有界函数未必连续或可导，也未必可积，只能选以上都不对。",
+      "concepts": [
+        "可积性",
+        "有界性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3ccdff3355c4-q0025 内容重复",
+        "补充题原始资料未提供解析"
+      ]
+    },
+    {
+      "id": "u-calculus-7ac491ced01920ff",
+      "stars": 2,
+      "reason": "由矩形、曲边梯形与直角梯形面积的几何关系判断函数的增减与凹凸性。",
+      "concepts": [
+        "定积分几何意义",
+        "单调性",
+        "凹凸性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3ccdff3355c4-q0016 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-9c3ccfbff7485278",
+      "stars": 3,
+      "reason": "把和式配成1/n乘sin(kπ/n)的标准黎曼和，再化为定积分求值。",
+      "concepts": [
+        "定积分定义",
+        "黎曼和",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-95ddd7058a4d5a20",
+      "stars": 2,
+      "reason": "辨析连续、可导、可积、有界与单调之间的关系，用反例排除错误命题。",
+      "concepts": [
+        "可积性",
+        "连续与可导"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3ccdff3355c4-q0007 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-b77736e362870904",
+      "stars": 2,
+      "reason": "把1/(n+k)写成1/n·1/(1+k/n)，求和后对应积分∫0^1 1/(1+x)dx。",
+      "concepts": [
+        "定积分定义",
+        "黎曼和"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3ccdff3355c4-q0014 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-80fee03fd91d16bd",
+      "stars": 1,
+      "reason": "定积分与积分变量的记号无关，两个积分表示同一数值，差为零。",
+      "concepts": [
+        "定积分",
+        "积分变量"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3ccdff3355c4-q0008 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-c1fdcc2f0c601e01",
+      "stars": 1,
+      "reason": "闭区间上连续函数必黎曼可积，其余选项可由常函数反例否定。",
+      "concepts": [
+        "可积性",
+        "连续函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-f19741723181230d",
+      "stars": 2,
+      "reason": "由变上限积分求导判断F单调上升与f非负且不恒为零的等价关系。",
+      "concepts": [
+        "变上限积分",
+        "单调性",
+        "充要条件"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3ccdff3355c4-q0024 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-6cd3cd410e3da4d8",
+      "stars": 1,
+      "reason": "两函数积分相等不能推出函数大小关系，可由反例直接判断。",
+      "concepts": [
+        "定积分性质",
+        "反例"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3ccdff3355c4-q0019 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-f9ca020cbd7df4eb",
+      "stars": 1,
+      "reason": "可积函数必有界，连续或可导都不是必要条件，直接判断。",
+      "concepts": [
+        "可积性",
+        "有界性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3ccdff3355c4-q0017 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-c483af4ef9fbffc6",
+      "stars": 2,
+      "reason": "逐条判断可积性相关命题，注意连续不一定可导、有界不一定可积，需举反例。",
+      "concepts": [
+        "可积性",
+        "反例"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3ccdff3355c4-q0010 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-eba8a5fe7814b860",
+      "stars": 2,
+      "reason": "把和式配成1/n乘2^{k/n}，注意分母用夹逼处理，化为∫0^1 2^x dx。",
+      "concepts": [
+        "定积分定义",
+        "夹逼准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3ccdff3355c4-q0011 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-a3484f47dbc1b994",
+      "stars": 1,
+      "reason": "利用偶函数在对称区间上积分为半区间积分两倍的性质直接计算。",
+      "concepts": [
+        "定积分性质",
+        "偶函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3ccdff3355c4-q0020 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-076601839f3b4be5",
+      "stars": 2,
+      "reason": "理解路程是速率绝对值的积分，辨析有限等分近似与精确值的关系。",
+      "concepts": [
+        "定积分应用",
+        "近似代替",
+        "路程"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "解析对参考选项B的严谨性提出质疑，选项表述存疑"
+      ]
+    },
+    {
+      "id": "u-calculus-ea40d4608b707355",
+      "stars": 2,
+      "reason": "逐条判断可积性相关命题，注意连续不一定可导、有界不一定可积，需举反例。",
+      "concepts": [
+        "可积性",
+        "反例"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3ccdff3355c4-q0010 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-e05af3bb2bc76897",
+      "stars": 2,
+      "reason": "辨析连续、可导、可积、有界与单调之间的关系，用反例排除错误命题。",
+      "concepts": [
+        "可积性",
+        "连续与可导"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3ccdff3355c4-q0007 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-15fe4cfa4fb7700b",
+      "stars": 3,
+      "reason": "先取对数把ⁿ√(n!)/n化为1/n·Σln(k/n)，再由定积分定义得e^{∫lnx}。",
+      "concepts": [
+        "定积分定义",
+        "对数",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3ccdff3355c4-q0022 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-72946cf079eb9fcb",
+      "stars": 1,
+      "reason": "黎曼可积的必要条件是被积函数在区间上有界，直接选出。",
+      "concepts": [
+        "可积性",
+        "有界性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3ccdff3355c4-q0015 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-80c5d0bb454355a2",
+      "stars": 1,
+      "reason": "初等函数在定义区间内连续，连续函数必可积，直接得出结论。",
+      "concepts": [
+        "可积性",
+        "初等函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3ccdff3355c4-q0013 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-2dcd8b7210258303",
+      "stars": 1,
+      "reason": "可积函数必有界，连续或可导都不是必要条件，直接判断。",
+      "concepts": [
+        "可积性",
+        "有界性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3ccdff3355c4-q0017 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-a67597551b1fede2",
+      "stars": 2,
+      "reason": "结合函数的连续性、非负性和积分为零的条件，逐项判断结论。",
+      "concepts": [
+        "定积分性质",
+        "连续性",
+        "保号性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3ccdff3355c4-q0023 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-4d7f20bf71e27d61",
+      "stars": 1,
+      "reason": "求曲线与直线交点确定积分上下限，直接判断积分区间。",
+      "concepts": [
+        "定积分应用",
+        "积分区间"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-381a88a83f16-q0002 内容重复",
+        "补充题原始资料未提供解析"
+      ]
+    },
+    {
+      "id": "u-calculus-67154e9abf199a16",
+      "stars": 1,
+      "reason": "f<0时面积等于−∫f，判断哪个表达式不表示面积。",
+      "concepts": [
+        "定积分应用",
+        "面积"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-381a88a83f16-q0008 内容重复",
+        "补充题原始资料未提供解析"
+      ]
+    },
+    {
+      "id": "u-calculus-f299b852bd5366db",
+      "stars": 1,
+      "reason": "被积函数为负，面积等于负的定积分，计算1/x在[−e,−1]上的积分。",
+      "concepts": [
+        "定积分应用",
+        "面积"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-381a88a83f16-q0011 内容重复",
+        "补充题原始资料未提供解析"
+      ]
+    },
+    {
+      "id": "u-calculus-0166d75e6b23ef6d",
+      "stars": 2,
+      "reason": "写出第i个小区间及右端点函数值，再乘小区间长度得近似面积。",
+      "concepts": [
+        "定积分应用",
+        "近似代替"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-381a88a83f16-q0005 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-9bf48d01a5a84b1f",
+      "stars": 2,
+      "reason": "求交点并利用图形关于y轴对称性把面积写成两倍积分。",
+      "concepts": [
+        "定积分应用",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-381a88a83f16-q0010 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-1c6d2c44b67febe0",
+      "stars": 1,
+      "reason": "求两曲线交点并比较大小，直接写出所围面积的积分式。",
+      "concepts": [
+        "定积分应用",
+        "面积"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-381a88a83f16-q0004 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-92217c03a33d59f3",
+      "stars": 1,
+      "reason": "按函数在各区间上的正负分段，面积等于各段积分取正号之和。",
+      "concepts": [
+        "定积分应用",
+        "面积",
+        "分段"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-381a88a83f16-q0006 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-e2fd6c9aad1f26d2",
+      "stars": 1,
+      "reason": "面积应为被积函数绝对值的积分，判断哪一式表示曲线与x轴围成面积。",
+      "concepts": [
+        "定积分应用",
+        "面积"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-381a88a83f16-q0001 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-be8f10bdb1675712",
+      "stars": 2,
+      "reason": "辨析定积分保号性、奇偶函数积分性质，用反例否定错误命题。",
+      "concepts": [
+        "定积分性质",
+        "奇偶性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-381a88a83f16-q0009 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-5f6d40696c7cd173",
+      "stars": 1,
+      "reason": "由位移等于速度的定积分，位置为初始位置加位移，直接写出。",
+      "concepts": [
+        "定积分应用",
+        "位移",
+        "变上限积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-29f87db56f197933",
+      "stars": 2,
+      "reason": "将区间三等分并取左端点函数值求和，计算小矩形面积近似值。",
+      "concepts": [
+        "定积分应用",
+        "近似代替",
+        "面积"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-26f654543fd0a44e",
+      "stars": 1,
+      "reason": "求两曲线交点并比较大小，直接写出所围面积的积分式。",
+      "concepts": [
+        "定积分应用",
+        "面积"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-381a88a83f16-q0004 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-1a9cfa2a27e7cd87",
+      "stars": 1,
+      "reason": "在[c,1]上由f≤g及积分保号性直接比较积分大小。",
+      "concepts": [
+        "定积分性质",
+        "保号性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0023 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-c949a433f42054ec",
+      "stars": 3,
+      "reason": "用变上限积分求导公式并注意上下限为x²与x³，需链式法则。",
+      "concepts": [
+        "变上限积分",
+        "求导",
+        "链式法则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0002 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-2298f06a6ecf0599",
+      "stars": 1,
+      "reason": "判断被积函数为奇函数，由对称区间上奇函数积分为零直接得结果。",
+      "concepts": [
+        "定积分性质",
+        "奇偶性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0001 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-522f193d9a764f96",
+      "stars": 2,
+      "reason": "构造函数e^x−x−1判断其非负，再由保号性比较积分大小。",
+      "concepts": [
+        "定积分性质",
+        "比较大小",
+        "不等式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0022 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-29f2db3f7e05b5cc",
+      "stars": 2,
+      "reason": "在[1,2]上比较lnx与(lnx)²大小，由积分保号性判断大小。",
+      "concepts": [
+        "定积分性质",
+        "比较大小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0003 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-fa80b73b17332411",
+      "stars": 2,
+      "reason": "用积分中值定理把积分化为sinξ/ξ·α，再取极限得零。",
+      "concepts": [
+        "积分中值定理",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0027 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-c7f8afa361eee5e5",
+      "stars": 2,
+      "reason": "用积分中值定理提出有界因子，再求x^n积分的极限得零。",
+      "concepts": [
+        "积分中值定理",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0005 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-72edd003bc1ab7ae",
+      "stars": 1,
+      "reason": "先比较积分内函数大小，再由指数函数单调性判断大小。",
+      "concepts": [
+        "定积分性质",
+        "比较大小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0018 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-cc90fde42981c883",
+      "stars": 3,
+      "reason": "把∫(x−1)f分成两段并利用f严格递增比较，证明积分不等式。",
+      "concepts": [
+        "定积分性质",
+        "单调性",
+        "不等式证明"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0034 内容重复",
+        "补充题原始资料未提供解析"
+      ]
+    },
+    {
+      "id": "u-calculus-6d996fbc39d64de9",
+      "stars": 2,
+      "reason": "用积分中值定理及sinx在[0,π/4]上小于1求极限。",
+      "concepts": [
+        "积分中值定理",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0021 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-1910cf36c58b3989",
+      "stars": 3,
+      "reason": "需对变上限积分求导证明对称性与周期性条件，注意周期情形需举反例。",
+      "concepts": [
+        "变上限积分",
+        "周期性",
+        "奇偶性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0030 内容重复",
+        "补充题原始资料未提供解析"
+      ]
+    },
+    {
+      "id": "u-calculus-ef79c62bb2afca9b",
+      "stars": 1,
+      "reason": "先比较积分内函数大小，再由指数函数单调性判断。",
+      "concepts": [
+        "定积分性质",
+        "比较大小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0038 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-3fcb9f295ff9aee4",
+      "stars": 2,
+      "reason": "应用积分中值定理改写积分，再用三角函数的有界性判断极限。",
+      "concepts": [
+        "积分中值定理",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0009 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-a8aae87567fe1cbe",
+      "stars": 2,
+      "reason": "用0≤x^n/√(x²+1)≤x^n夹逼求积分极限。",
+      "concepts": [
+        "夹逼准则",
+        "定积分性质",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0013 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-1d194cc850fa0ac2",
+      "stars": 1,
+      "reason": "由定积分对区间的可加性在3处分割，直接判断各等式是否成立。",
+      "concepts": [
+        "定积分性质",
+        "区间可加性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-c8753a9506eb7837",
+      "stars": 2,
+      "reason": "在[1/2,1]上lnx<0，比较√x与x的大小得不等式再积分。",
+      "concepts": [
+        "定积分性质",
+        "比较大小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0012 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-4de4803f0ccf21ec",
+      "stars": 2,
+      "reason": "用积分中值定理与有界因子夹逼求极限，属常规方法。",
+      "concepts": [
+        "积分中值定理",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0008 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-7556161ca02cdf11",
+      "stars": 3,
+      "reason": "用泰勒公式把f(x)写成二阶项，判断被积函数在对称区间上为正。",
+      "concepts": [
+        "泰勒公式",
+        "定积分性质",
+        "符号判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0014 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-d81b514e6d47a049",
+      "stars": 3,
+      "reason": "用f的最值与g的正性夹逼，再对ⁿ√f取极限得∫g。",
+      "concepts": [
+        "夹逼准则",
+        "极限",
+        "定积分性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0043 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-16724850cb1470cd",
+      "stars": 2,
+      "reason": "用0≤x^n e^x/(1+e^x)≤x^n夹逼求积分极限。",
+      "concepts": [
+        "夹逼准则",
+        "定积分性质",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0039 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-862c138c28488bbf",
+      "stars": 2,
+      "reason": "用积分中值定理及arctanx在[0,π/4]上小于1求极限。",
+      "concepts": [
+        "积分中值定理",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0044 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-94e5da4412b95cd0",
+      "stars": 2,
+      "reason": "用积分中值定理与sinζ有界性求区间长度固定时的极限。",
+      "concepts": [
+        "积分中值定理",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0015 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-e9eb400ceac76e42",
+      "stars": 1,
+      "reason": "比较被积函数差在[0,1]上的符号，由保号性判断。",
+      "concepts": [
+        "定积分性质",
+        "比较大小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0017 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-1e3f0291b4642806",
+      "stars": 1,
+      "reason": "先比较积分内函数大小，再由指数函数单调性判断大小。",
+      "concepts": [
+        "定积分性质",
+        "比较大小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0018 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-93afc3914c5fc4ac",
+      "stars": 3,
+      "reason": "用f的最值与g的正性夹逼，再对ⁿ√f取极限得∫g。",
+      "concepts": [
+        "夹逼准则",
+        "极限",
+        "定积分性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0043 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-4dba9d966340ff3e",
+      "stars": 2,
+      "reason": "用积分中值定理及sinx在[0,π/4]上小于1求极限。",
+      "concepts": [
+        "积分中值定理",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0021 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-da32452470a32393",
+      "stars": 1,
+      "reason": "作差判断被积函数在[1,2]上的符号，由保号性比较积分。",
+      "concepts": [
+        "定积分性质",
+        "比较大小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0020 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-f977216cc887f60f",
+      "stars": 3,
+      "reason": "利用单调性构造关于中点对称的乘积非负，再积分证明不等式。",
+      "concepts": [
+        "定积分性质",
+        "单调性",
+        "不等式证明"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0004 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-73f12fc7d8392109",
+      "stars": 1,
+      "reason": "由被积函数为正且积分下限小于上限，判断积分符号为正。",
+      "concepts": [
+        "定积分性质",
+        "保号性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0025 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-65cf01ca364c23c6",
+      "stars": 1,
+      "reason": "作差判断被积函数在[0,1]上为正，由保号性得结论。",
+      "concepts": [
+        "定积分性质",
+        "比较大小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0041 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-530d35f0c7418688",
+      "stars": 1,
+      "reason": "作差后判断差函数在区间上的符号，再由保号性得大小关系。",
+      "concepts": [
+        "定积分性质",
+        "比较大小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0007 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-b319392e5995e1e8",
+      "stars": 2,
+      "reason": "用0≤x^n/(1+x)≤x^n夹逼求积分极限。",
+      "concepts": [
+        "夹逼准则",
+        "定积分性质",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0037 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-39aaf937aaea3135",
+      "stars": 1,
+      "reason": "作差判断被积函数在[1,2]上为正，由保号性比较积分大小。",
+      "concepts": [
+        "定积分性质",
+        "比较大小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0036 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-5bb61736a0abf547",
+      "stars": 2,
+      "reason": "用积分中值定理及cosx在[0,1]上小于1求极限。",
+      "concepts": [
+        "积分中值定理",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0032 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-b946e7543d181fed",
+      "stars": 1,
+      "reason": "在[0,π/4]上tanx>x，由保号性比较积分大小。",
+      "concepts": [
+        "定积分性质",
+        "比较大小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0010 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-4d65575ed13047d3",
+      "stars": 1,
+      "reason": "非负连续函数积分为零则函数恒为零，直接判断结论。",
+      "concepts": [
+        "定积分性质",
+        "保号性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0046 内容重复",
+        "补充题原始资料未提供解析"
+      ]
+    },
+    {
+      "id": "u-calculus-aef848d177bedda6",
+      "stars": 3,
+      "reason": "由两积分乘积为正判断各积分符号，用积分中值定理找异号点再用零点定理。",
+      "concepts": [
+        "积分中值定理",
+        "零点定理",
+        "符号判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0040 内容重复",
+        "补充题原始资料未提供解析"
+      ]
+    },
+    {
+      "id": "u-calculus-412f9ebf32392865",
+      "stars": 3,
+      "reason": "令x=3t换元并利用f(3x)=2f(x)化简积分，再由区间拆分求a。",
+      "concepts": [
+        "定积分换元",
+        "函数方程",
+        "区间可加性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0035 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-5985b0aa3b1518f8",
+      "stars": 2,
+      "reason": "应用积分中值定理改写积分，再用三角函数的有界性判断极限。",
+      "concepts": [
+        "积分中值定理",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0029 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-f3df54612c067658",
+      "stars": 3,
+      "reason": "利用lnf有界说明f^{1/n}一致趋于1，再夹逼取极限得∫g。",
+      "concepts": [
+        "夹逼准则",
+        "极限",
+        "定积分性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-6226c28f3b5a31f4",
+      "stars": 2,
+      "reason": "用0≤x^n/(1+x)≤x^n夹逼求积分极限。",
+      "concepts": [
+        "夹逼准则",
+        "定积分性质",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0037 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-a497f90e410dc637",
+      "stars": 2,
+      "reason": "用积分中值定理提出有界因子1/(1+ζ⁴)，再求x^n积分极限。",
+      "concepts": [
+        "积分中值定理",
+        "极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0016 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-09e2d80f01ae352a",
+      "stars": 2,
+      "reason": "作差并求导判断差函数在[−2,0]上为负，由保号性比较积分。",
+      "concepts": [
+        "定积分性质",
+        "比较大小",
+        "导数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0042 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-4e65ece19e655469",
+      "stars": 3,
+      "reason": "在[0,π/4]上估计tanx/x与x/tanx的范围，比较积分与1的大小。",
+      "concepts": [
+        "定积分性质",
+        "不等式估计"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-28375703e59c-q0019 内容重复"
+      ]
+    }
+  ]
+}

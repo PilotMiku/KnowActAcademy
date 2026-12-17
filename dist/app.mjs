@@ -15,7 +15,7 @@ import { openLearningPanel, closeLearningPanel, syncLearningPanel } from './lear
 import { installDisclosureMotion, toggleMenuMotion } from './disclosure-motion.mjs';
 import { entryPreferences, rememberEntry, resumeRoute, guideHTML } from "./learning-guide.mjs";
 import { questionPreviewHTML, highlightedText, questionPage } from "./question-discovery.mjs";
-import { questionGuidance, difficultyLabels, starLabels, difficultyBadge, difficultyCategory, normalizeQuestionFeedback, normalizeQuestionAnnotations } from './question-guidance.mjs';
+import { questionGuidance, difficultyLabels, starLabels, difficultyBadge, difficultyDetails, difficultyCategory, normalizeQuestionFeedback, normalizeQuestionAnnotations } from './question-guidance.mjs';
 import { createQualityPages } from './quality-pages.mjs';
 import { printableCollection } from './collection-export.mjs';
 import { normalizeRevisionPlan, revisionSchedule, dateNumber, dateFromNumber } from './revision-planner.mjs';
@@ -663,20 +663,21 @@ function questionNotice(q) {
 function questionKnowledgeButton(q) {
   return questionLearningCards(q, bank, state).length ? button('知识卡片', 'question-learning', `data-id="${attr(q.id)}"`, 'text-btn') : '';
 }
-function questionDetails(q, extraTools = '') {
+function questionDetails(q, extraTools = '', rating = '') {
   const guide = questionGuidance(q, state.questionAnnotations);
   const supplement = supplementalAnalysis(q);
   const analysisNote = supplement?.status === 'verified' ? '原资料未附解析，已补充解题说明。'
     : supplement?.status === 'review' ? '已补充推导；原题或选项有疑点，本题仅供查阅。'
       : supplement?.status === 'partial' ? '已补充现存题干的推导；选项缺损，仍待核对。'
         : '原资料未提供可用解析，已列入题目质量清单。';
-  const extras = `${q.analysisMissing ? `<p class="format-note">${analysisNote}</p>` : ''}<div class="question-editorial">${difficultyBadge(q, state.questionAnnotations)}${guide.concepts.map(name => `<a class="pill" href="#/practice?concept=${encodeURIComponent(name)}">${esc(name)}</a>`).join('')}${extraTools}${button('学习标注', 'question-annotation', `data-id="${attr(q.id)}"`, 'text-btn')}${button(state.questionFeedback[q.id] ? '纠错记录' : '题目纠错', 'question-feedback', `data-id="${attr(q.id)}"`, 'text-btn')}</div>`;
+  const extras = `${q.analysisMissing ? `<p class="format-note">${analysisNote}</p>` : ''}<div class="question-editorial">${rating}${guide.concepts.map(name => `<a class="pill" href="#/practice?concept=${encodeURIComponent(name)}">${esc(name)}</a>`).join('')}${extraTools}${button('学习标注', 'question-annotation', `data-id="${attr(q.id)}"`, 'text-btn')}${button(state.questionFeedback[q.id] ? '纠错记录' : '题目纠错', 'question-feedback', `data-id="${attr(q.id)}"`, 'text-btn')}</div>`;
   const source = q.source?.documentId && q.sourceLabel ? `<p class="source-info">${esc(q.sourceLabel)}</p>` : '';
   return source + extras;
 }
 function sourceInfo(q) {
   const aids = currentExam()?.status !== 'active';
-  return questionNotice(q) + questionDetails(q, (aids ? questionKnowledgeButton(q) : '') + questionImageTools(q)) +
+  return questionNotice(q) + questionDetails(q, (aids ? questionKnowledgeButton(q) : '') + questionImageTools(q),
+    aids ? difficultyDetails(q, state.questionAnnotations) : difficultyBadge(q, state.questionAnnotations)) +
     (aids ? questionHintsHTML(q, state) : '');
 }
 function practiceQuestionAids(q, response, mixed) {
@@ -788,7 +789,7 @@ function practiceSession() {
   <div class="question-layout practice-question-layout">
     <section class="card question-main practice-question" data-source-format="${attr(q.source?.format || 'native')}" data-practice-id="${attr(p.id)}" data-question-id="${attr(q.id)}">
       <div class="question-top">
-        <div class="practice-question-meta"><span class="pill green">${names[q.type]}</span></div>
+        <div class="practice-question-meta"><span class="pill green">${names[q.type]}</span>${mixed ? '' : difficultyDetails(q, state.questionAnnotations)}</div>
         ${favoriteButton(q.id, state.favorites.includes(q.id))}
       </div>
       ${questionNotice(q)}${mixed ? '<p class="method-mix-prompt">先判断本题考查什么，再选方法作答。</p>' : ''}
@@ -1631,7 +1632,7 @@ async function handleAction(action, el) {
         await loadQuestionContent(selectedBank, [id]);
         if (!dialog.open || generation !== dialogGeneration || bank !== selectedBank) break;
         const q = qById(id);
-        openDialog('题目预览', `<p>${esc(q.sourceLabel || id)}</p>${difficultyBadge(q, state.questionAnnotations)}<div class="question-preview-content" data-source-format="${attr(q.source?.format || 'native')}"><div class="rich" data-rich="${attr(q.stem)}"></div>${q.options.map(o => `<div class="preview-option"><b>${esc(o.id)}</b><div class="rich" data-rich="${attr(o.text)}"></div></div>`).join('')}</div>`, `${button('关闭', 'close-dialog')}${button('练这道题', 'practice-one', `data-id="${attr(id)}"`, 'btn primary')}`);
+        openDialog('题目预览', `<p>${esc(q.sourceLabel || id)}</p>${difficultyDetails(q, state.questionAnnotations)}<div class="question-preview-content" data-source-format="${attr(q.source?.format || 'native')}"><div class="rich" data-rich="${attr(q.stem)}"></div>${q.options.map(o => `<div class="preview-option"><b>${esc(o.id)}</b><div class="rich" data-rich="${attr(o.text)}"></div></div>`).join('')}</div>`, `${button('关闭', 'close-dialog')}${button('练这道题', 'practice-one', `data-id="${attr(id)}"`, 'btn primary')}`);
       } catch (error) {
         if (dialog.open && generation === dialogGeneration) openDialog('题目暂时未加载', `<p>${esc(error.message)}</p>`, button('重试预览', 'show-question-preview', `data-id="${attr(id)}"`, 'btn primary'));
       }

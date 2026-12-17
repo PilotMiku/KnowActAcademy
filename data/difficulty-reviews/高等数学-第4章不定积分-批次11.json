@@ -1,0 +1,2047 @@
+{
+  "subject": "高等数学",
+  "chapter": "第4章 不定积分",
+  "reviewer": "agent-01",
+  "batch": "batch-11",
+  "scope": "4.6.1 直角坐标系下平面图形的面积、4.6.2 极坐标系下平面图形的面积、4.7.1 平行截面面积为已知的立体体积、4.7.2 旋转体的体积（s-f566de7e7dcf/s-a8e49a9421ff/s-c13981379316/s-7f0c2b8999dd，共146题）",
+  "ratings": [
+    {
+      "id": "s-f566de7e7dcf-q0001",
+      "stars": 2,
+      "reason": "求两曲线交点后选择以y为积分变量，用右减左写出积分并计算面积。",
+      "concepts": [
+        "平面图形面积",
+        "积分变量选择",
+        "定积分应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-f566de7e7dcf-q0002",
+      "stars": 3,
+      "reason": "用两段积分表示两块面积之和，求导令其为零解出参数，并验证为最小值点。",
+      "concepts": [
+        "平面图形面积",
+        "最值",
+        "导数应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-f566de7e7dcf-q0003",
+      "stars": 1,
+      "reason": "求出两曲线交点确定积分下限，按上减下直接写出面积积分式。",
+      "concepts": [
+        "平面图形面积",
+        "定积分表达式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-f566de7e7dcf-q0004",
+      "stars": 2,
+      "reason": "联立求交点确定区间，由幂函数与根式的上下位置写出积分并计算。",
+      "concepts": [
+        "平面图形面积",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-f566de7e7dcf-q0005",
+      "stars": 2,
+      "reason": "联立求交点确定区间，按上减下写出积分式并计算面积。",
+      "concepts": [
+        "平面图形面积",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-f566de7e7dcf-q0004 题干与选项重复"
+      ]
+    },
+    {
+      "id": "s-f566de7e7dcf-q0006",
+      "stars": 3,
+      "reason": "先求两切线方程及其交点，再分两段用曲线减切线积分求面积。",
+      "concepts": [
+        "平面图形面积",
+        "切线方程",
+        "分段积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-f566de7e7dcf-q0007",
+      "stars": 2,
+      "reason": "参数方程下用y对x的积分，把dx换成x对t的导数后化简三角积分。",
+      "concepts": [
+        "参数方程",
+        "平面图形面积",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-f566de7e7dcf-q0008",
+      "stars": 2,
+      "reason": "按曲线与横轴交点分段，注意到各段符号不同，用绝对值分段写面积。",
+      "concepts": [
+        "平面图形面积",
+        "绝对值积分",
+        "符号判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-f566de7e7dcf-q0009",
+      "stars": 3,
+      "reason": "先求过原点的切线及切点，再把面积分解为曲线下积分减去三角形面积。",
+      "concepts": [
+        "切线方程",
+        "平面图形面积",
+        "反常积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-f566de7e7dcf-q0010",
+      "stars": 3,
+      "reason": "先求两切线方程及其交点，再分两段用曲线减切线积分求面积。",
+      "concepts": [
+        "平面图形面积",
+        "切线方程",
+        "分段积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-f566de7e7dcf-q0006 题干与选项重复"
+      ]
+    },
+    {
+      "id": "s-f566de7e7dcf-q0011",
+      "stars": 2,
+      "reason": "求两曲线交点后选择以y为积分变量，用右减左写出积分并计算面积。",
+      "concepts": [
+        "平面图形面积",
+        "积分变量选择",
+        "定积分应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-f566de7e7dcf-q0001 题干与选项重复"
+      ]
+    },
+    {
+      "id": "s-f566de7e7dcf-q0012",
+      "stars": 3,
+      "reason": "求sin与cos在零到二π内的交点，分段判断上下位置并逐段积分求和。",
+      "concepts": [
+        "平面图形面积",
+        "分段积分",
+        "三角函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-f566de7e7dcf-q0013",
+      "stars": 3,
+      "reason": "用两段积分表示两块面积之和，求导令其为零解出参数，并验证为最小值点。",
+      "concepts": [
+        "平面图形面积",
+        "最值",
+        "导数应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-f566de7e7dcf-q0002 题干与选项重复"
+      ]
+    },
+    {
+      "id": "s-f566de7e7dcf-q0014",
+      "stars": 3,
+      "reason": "先求过原点的切线及切点，再把面积分解为曲线下积分减去三角形面积。",
+      "concepts": [
+        "切线方程",
+        "平面图形面积",
+        "反常积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-f566de7e7dcf-q0009 题干与选项重复"
+      ]
+    },
+    {
+      "id": "s-f566de7e7dcf-q0015",
+      "stars": 4,
+      "reason": "按sin x的零点分段去掉绝对值，利用等比级数求和得无穷个拱形面积之和。",
+      "concepts": [
+        "平面图形面积",
+        "绝对值积分",
+        "反常积分",
+        "级数求和"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-f566de7e7dcf-q0016",
+      "stars": 4,
+      "reason": "按sin x的零点分段去绝对值，对每段积分后按等比级数求和得总面积。",
+      "concepts": [
+        "平面图形面积",
+        "绝对值积分",
+        "反常积分",
+        "级数求和"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-f566de7e7dcf-q0015 题干与选项重复"
+      ]
+    },
+    {
+      "id": "s-f566de7e7dcf-q0017",
+      "stars": 2,
+      "reason": "按曲线与横轴交点分段，注意各段符号不同，用绝对值分段写面积表达式。",
+      "concepts": [
+        "平面图形面积",
+        "绝对值积分",
+        "符号判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-f566de7e7dcf-q0018",
+      "stars": 2,
+      "reason": "按曲线与横轴交点分段，注意到各段符号不同，用绝对值分段写面积。",
+      "concepts": [
+        "平面图形面积",
+        "绝对值积分",
+        "符号判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-f566de7e7dcf-q0008 题干与选项重复"
+      ]
+    },
+    {
+      "id": "s-f566de7e7dcf-q0019",
+      "stars": 2,
+      "reason": "求两指数曲线交点确定下限，按上减下直接写出面积积分表达式。",
+      "concepts": [
+        "平面图形面积",
+        "定积分表达式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-f566de7e7dcf-q0020",
+      "stars": 2,
+      "reason": "求两指数曲线交点确定下限，按上减下直接写出面积积分表达式。",
+      "concepts": [
+        "平面图形面积",
+        "定积分表达式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-f566de7e7dcf-q0019 题干与选项重复"
+      ]
+    },
+    {
+      "id": "s-f566de7e7dcf-q0021",
+      "stars": 2,
+      "reason": "两指数曲线在原点相交，按上减下写出积分并直接用指数原函数计算。",
+      "concepts": [
+        "平面图形面积",
+        "指数函数",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-f566de7e7dcf-q0022",
+      "stars": 3,
+      "reason": "设交点横坐标写出两段面积相等条件，联立解出参数并检验。",
+      "concepts": [
+        "平面图形面积",
+        "方程",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-f566de7e7dcf-q0023",
+      "stars": 1,
+      "reason": "求出两曲线交点确定积分下限，按上减下直接写出面积积分式。",
+      "concepts": [
+        "平面图形面积",
+        "定积分表达式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-f566de7e7dcf-q0003 题干与选项重复"
+      ]
+    },
+    {
+      "id": "s-f566de7e7dcf-q0024",
+      "stars": 2,
+      "reason": "求出曲线与两坐标轴交点定区间，作线性代换后用分部积分计算对数积分。",
+      "concepts": [
+        "平面图形面积",
+        "变量代换",
+        "分部积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-f566de7e7dcf-q0025",
+      "stars": 2,
+      "reason": "求出曲线与坐标轴交点定区间，作线性代换后分部积分求对数积分。",
+      "concepts": [
+        "平面图形面积",
+        "变量代换",
+        "分部积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-f566de7e7dcf-q0024 题干与选项重复"
+      ]
+    },
+    {
+      "id": "s-f566de7e7dcf-q0026",
+      "stars": 2,
+      "reason": "求两曲线与直线x等于2的交点，确定上下位置后直接写出积分式。",
+      "concepts": [
+        "平面图形面积",
+        "定积分表达式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-f566de7e7dcf-q0027",
+      "stars": 3,
+      "reason": "设交点横坐标写出两段面积相等条件，联立解出参数并检验。",
+      "concepts": [
+        "平面图形面积",
+        "方程",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-f566de7e7dcf-q0022 题干与选项重复"
+      ]
+    },
+    {
+      "id": "s-f566de7e7dcf-q0028",
+      "stars": 3,
+      "reason": "求sin与cos在零到二π内的交点，分段判断上下位置并逐段积分求和。",
+      "concepts": [
+        "平面图形面积",
+        "分段积分",
+        "三角函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-f566de7e7dcf-q0012 题干与选项重复"
+      ]
+    },
+    {
+      "id": "s-a8e49a9421ff-q0001",
+      "stars": 2,
+      "reason": "利用三叶玫瑰线的对称性只算一叶再乘三，用降幂公式积分得面积。",
+      "concepts": [
+        "极坐标面积",
+        "对称性",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a8e49a9421ff-q0002",
+      "stars": 2,
+      "reason": "由双纽线的对称性确定θ范围，用极坐标面积公式乘二计算。",
+      "concepts": [
+        "极坐标面积",
+        "对称性",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a8e49a9421ff-q0003",
+      "stars": 1,
+      "reason": "直接代入极坐标面积公式，把r平方代入后逐项积分。",
+      "concepts": [
+        "极坐标面积",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a8e49a9421ff-q0004",
+      "stars": 1,
+      "reason": "直接写出极坐标面积公式中r平方代入后的积分表达式即可。",
+      "concepts": [
+        "极坐标面积",
+        "定积分表达式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a8e49a9421ff-q0005",
+      "stars": 4,
+      "reason": "联立两曲线求交点角，按边界曲线分段写出两个极坐标积分并化简。",
+      "concepts": [
+        "极坐标面积",
+        "交点",
+        "分段积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a8e49a9421ff-q0006",
+      "stars": 3,
+      "reason": "代入面积公式后处理绝对值，利用周期性把积分化为第一象限的若干倍。",
+      "concepts": [
+        "极坐标面积",
+        "绝对值积分",
+        "周期性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a8e49a9421ff-q0007",
+      "stars": 2,
+      "reason": "取环形微元写出质量微元，按密度与面积元积分得圆环片质量。",
+      "concepts": [
+        "定积分应用",
+        "微元法",
+        "质量"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a8e49a9421ff-q0008",
+      "stars": 1,
+      "reason": "直接代入极坐标面积公式，把r平方代入后逐项积分。",
+      "concepts": [
+        "极坐标面积",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-a8e49a9421ff-q0003 题干与选项重复"
+      ]
+    },
+    {
+      "id": "s-a8e49a9421ff-q0009",
+      "stars": 2,
+      "reason": "利用三叶玫瑰线的对称性只算一叶再乘三，用降幂公式积分得面积。",
+      "concepts": [
+        "极坐标面积",
+        "对称性",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-a8e49a9421ff-q0001 题干与选项重复"
+      ]
+    },
+    {
+      "id": "s-a8e49a9421ff-q0010",
+      "stars": 4,
+      "reason": "联立两曲线求交点角，按边界曲线分段写出两个极坐标积分并化简。",
+      "concepts": [
+        "极坐标面积",
+        "交点",
+        "分段积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-a8e49a9421ff-q0005 题干与选项重复"
+      ]
+    },
+    {
+      "id": "s-a8e49a9421ff-q0011",
+      "stars": 2,
+      "reason": "取环形微元写出质量微元，按密度与面积元积分得圆环片质量。",
+      "concepts": [
+        "定积分应用",
+        "微元法",
+        "质量"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-a8e49a9421ff-q0007 题干与选项重复"
+      ]
+    },
+    {
+      "id": "s-a8e49a9421ff-q0012",
+      "stars": 2,
+      "reason": "由双纽线的对称性确定θ范围，用极坐标面积公式乘二计算。",
+      "concepts": [
+        "极坐标面积",
+        "对称性",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-a8e49a9421ff-q0002 题干与选项重复"
+      ]
+    },
+    {
+      "id": "s-a8e49a9421ff-q0013",
+      "stars": 2,
+      "reason": "把直角坐标方程化为极坐标双纽线方程，由对称性写出半区间两倍的面积式。",
+      "concepts": [
+        "极坐标面积",
+        "方程互化",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a8e49a9421ff-q0014",
+      "stars": 2,
+      "reason": "代入极坐标面积公式，展开平方后用降幂公式逐项积分。",
+      "concepts": [
+        "极坐标面积",
+        "降幂公式",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a8e49a9421ff-q0015",
+      "stars": 2,
+      "reason": "化为极坐标双纽线方程，由对称性写出半区间两倍的面积式。",
+      "concepts": [
+        "极坐标面积",
+        "方程互化",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-a8e49a9421ff-q0013 题干与选项重复"
+      ]
+    },
+    {
+      "id": "s-a8e49a9421ff-q0016",
+      "stars": 3,
+      "reason": "联立两圆求交点角，比较各方向上半径大小分段写出积分表达式。",
+      "concepts": [
+        "极坐标面积",
+        "交点",
+        "分段积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a8e49a9421ff-q0017",
+      "stars": 2,
+      "reason": "参数方程下用y对x积分，把dx换成参数导数后展开平方并积分。",
+      "concepts": [
+        "参数方程",
+        "平面图形面积",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a8e49a9421ff-q0018",
+      "stars": 1,
+      "reason": "直接写出极坐标面积公式中r平方代入后的积分表达式即可。",
+      "concepts": [
+        "极坐标面积",
+        "定积分表达式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-a8e49a9421ff-q0004 题干与选项重复"
+      ]
+    },
+    {
+      "id": "s-a8e49a9421ff-q0019",
+      "stars": 2,
+      "reason": "利用对称性算第一象限面积的四倍，作正弦代换后降幂积分。",
+      "concepts": [
+        "平面图形面积",
+        "对称性",
+        "三角代换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a8e49a9421ff-q0020",
+      "stars": 3,
+      "reason": "联立两圆求交点角，比较各方向上半径大小分段写出积分表达式。",
+      "concepts": [
+        "极坐标面积",
+        "交点",
+        "分段积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-a8e49a9421ff-q0016 题干与选项重复"
+      ]
+    },
+    {
+      "id": "s-a8e49a9421ff-q0021",
+      "stars": 2,
+      "reason": "代入极坐标面积公式，展开平方后逐项积分并利用三角函数周期消项。",
+      "concepts": [
+        "极坐标面积",
+        "三角积分",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a8e49a9421ff-q0022",
+      "stars": 2,
+      "reason": "代入极坐标面积公式，展开平方后逐项积分并利用三角函数周期消项。",
+      "concepts": [
+        "极坐标面积",
+        "三角积分",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-a8e49a9421ff-q0021 题干与选项重复"
+      ]
+    },
+    {
+      "id": "s-a8e49a9421ff-q0023",
+      "stars": 2,
+      "reason": "利用对称性算第一象限面积的四倍，作正弦代换后降幂积分。",
+      "concepts": [
+        "平面图形面积",
+        "对称性",
+        "三角代换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-a8e49a9421ff-q0019 题干与选项重复"
+      ]
+    },
+    {
+      "id": "s-a8e49a9421ff-q0024",
+      "stars": 3,
+      "reason": "代入面积公式后处理绝对值，利用周期与对称性化为第一象限的若干倍积分。",
+      "concepts": [
+        "极坐标面积",
+        "绝对值积分",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a8e49a9421ff-q0025",
+      "stars": 4,
+      "reason": "联立两曲线求交点角，按边界曲线分段积分并代入三角值化简。",
+      "concepts": [
+        "极坐标面积",
+        "交点",
+        "分段积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a8e49a9421ff-q0026",
+      "stars": 2,
+      "reason": "由圆的极坐标形式确定θ范围，用降幂公式积分得面积。",
+      "concepts": [
+        "极坐标面积",
+        "三角积分",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a8e49a9421ff-q0027",
+      "stars": 2,
+      "reason": "由圆的极坐标形式确定θ范围，用降幂公式积分得面积。",
+      "concepts": [
+        "极坐标面积",
+        "三角积分",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-a8e49a9421ff-q0026 题干与选项重复"
+      ]
+    },
+    {
+      "id": "s-a8e49a9421ff-q0028",
+      "stars": 3,
+      "reason": "判断两曲线位置关系，用圆的面积减去双纽线一叶的面积并分别计算。",
+      "concepts": [
+        "极坐标面积",
+        "双纽线",
+        "面积差"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-a8e49a9421ff-q0029",
+      "stars": 3,
+      "reason": "判断两曲线位置关系，用圆的面积减去双纽线一叶的面积并分别计算。",
+      "concepts": [
+        "极坐标面积",
+        "双纽线",
+        "面积差"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-a8e49a9421ff-q0028 题干与选项重复"
+      ]
+    },
+    {
+      "id": "s-a8e49a9421ff-q0030",
+      "stars": 4,
+      "reason": "联立求交点角，按边界曲线分段积分并利用对称性化简结果。",
+      "concepts": [
+        "极坐标面积",
+        "交点",
+        "分段积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-a8e49a9421ff-q0025 题干与选项重复"
+      ]
+    },
+    {
+      "id": "s-a8e49a9421ff-q0031",
+      "stars": 3,
+      "reason": "代入面积公式后处理绝对值，利用周期与对称性化为第一象限的若干倍积分。",
+      "concepts": [
+        "极坐标面积",
+        "绝对值积分",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与同节 s-a8e49a9421ff-q0024 题干与选项重复"
+      ]
+    },
+    {
+      "id": "s-c13981379316-q0001",
+      "stars": 2,
+      "reason": "由两圆柱交截的截面为正方形，写出截面面积并用对称性乘八积分。",
+      "concepts": [
+        "截面法",
+        "体积",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c13981379316-q0002",
+      "stars": 3,
+      "reason": "先由体积公式反求原水面高度，再由新增水的体积列积分方程解出升高量。",
+      "concepts": [
+        "截面法",
+        "体积",
+        "方程"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c13981379316-q0003",
+      "stars": 2,
+      "reason": "用相似比写出高度z处截面椭圆面积，按截面法写出体积积分表达式。",
+      "concepts": [
+        "截面法",
+        "体积",
+        "积分表达式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c13981379316-q0004",
+      "stars": 1,
+      "reason": "由圆锥截面圆半径与x的比例关系写出体积微元并积分。",
+      "concepts": [
+        "旋转体体积",
+        "截面法",
+        "圆锥"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-c13981379316-q0005",
+      "stars": 2,
+      "reason": "截面为正方形，边长由圆方程给出，按截面法写出体积微元并积分。",
+      "concepts": [
+        "截面法",
+        "体积",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0001",
+      "stars": 1,
+      "reason": "直接用绕x轴旋转的体积公式，把y平方代入后积分。",
+      "concepts": [
+        "旋转体体积",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0002",
+      "stars": 2,
+      "reason": "把曲线写成x关于y的函数，用绕y轴的圆盘法公式积分并取反常积分极限。",
+      "concepts": [
+        "旋转体体积",
+        "圆盘法",
+        "反常积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0003",
+      "stars": 1,
+      "reason": "由两曲线围成图形绕x轴旋转的体积公式直接判断选项。",
+      "concepts": [
+        "旋转体体积",
+        "公式辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0004",
+      "stars": 1,
+      "reason": "由两曲线围成图形绕x轴旋转的体积微元为两函数平方差绝对值，直接选式。",
+      "concepts": [
+        "旋转体体积",
+        "公式辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0005",
+      "stars": 2,
+      "reason": "以y为积分变量，确定左右边界后写出体积公式并积分。",
+      "concepts": [
+        "旋转体体积",
+        "积分变量选择",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0006",
+      "stars": 3,
+      "reason": "由极坐标参数式化为直角坐标参数式，按绕x轴体积公式作参数积分。",
+      "concepts": [
+        "旋转体体积",
+        "参数方程",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0007",
+      "stars": 1,
+      "reason": "由绕y轴旋转的圆盘法公式直接判断体积表达式。",
+      "concepts": [
+        "旋转体体积",
+        "圆盘法",
+        "公式辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0008",
+      "stars": 2,
+      "reason": "用柱壳法公式把旋转体体积写成x乘f(x)的积分并计算。",
+      "concepts": [
+        "旋转体体积",
+        "柱壳法",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0009",
+      "stars": 1,
+      "reason": "直接用绕x轴旋转的体积公式，把y平方代入后积分。",
+      "concepts": [
+        "旋转体体积",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0010",
+      "stars": 4,
+      "reason": "用摆线参数确定截面位置，分别求两条边界到旋转轴的距离，再用圆环截面积积分。",
+      "concepts": [
+        "旋转体体积",
+        "平移旋转轴",
+        "参数方程",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0011",
+      "stars": 4,
+      "reason": "分别写出两旋转体体积的积分式，求和后求导令零解出参数并验证最大值。",
+      "concepts": [
+        "旋转体体积",
+        "最值",
+        "导数应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0012",
+      "stars": 2,
+      "reason": "以y为积分变量，用两边界函数平方差写出体积公式并积分。",
+      "concepts": [
+        "旋转体体积",
+        "积分变量选择",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0013",
+      "stars": 1,
+      "reason": "直接用绕x轴旋转的体积公式，把y平方代入后积分。",
+      "concepts": [
+        "旋转体体积",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0014",
+      "stars": 1,
+      "reason": "由柱壳法体积微元直接判断旋转体体积的积分表达式。",
+      "concepts": [
+        "旋转体体积",
+        "柱壳法",
+        "公式辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0015",
+      "stars": 3,
+      "reason": "用古尔丁定理或平移坐标后作圆盘法，把圆绕竖直线旋转的体积化为定积分。",
+      "concepts": [
+        "旋转体体积",
+        "古尔丁定理",
+        "圆盘法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0016",
+      "stars": 3,
+      "reason": "由对称性只算上半部分再乘二，以y为变量写出平方差积分并计算。",
+      "concepts": [
+        "旋转体体积",
+        "对称性",
+        "圆盘法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0017",
+      "stars": 2,
+      "reason": "分别用圆盘法与柱壳法写出两个体积积分，取反常积分极限计算。",
+      "concepts": [
+        "旋转体体积",
+        "圆盘法",
+        "柱壳法",
+        "反常积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0018",
+      "stars": 4,
+      "reason": "由两曲线交点分段，按左右边界到旋转轴的距离分别写出圆环面积积分并相减。",
+      "concepts": [
+        "旋转体体积",
+        "分段积分",
+        "圆环法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0019",
+      "stars": 1,
+      "reason": "用绕x轴旋转的体积公式，把指数平方后作反常积分求值。",
+      "concepts": [
+        "旋转体体积",
+        "反常积分",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0020",
+      "stars": 1,
+      "reason": "由绕x轴旋转的体积公式，直接判断体积积分表达式的形式。",
+      "concepts": [
+        "旋转体体积",
+        "公式辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0021",
+      "stars": 2,
+      "reason": "由椭圆方程解出y平方，用圆盘法在对称区间上积分得旋转椭球体积。",
+      "concepts": [
+        "旋转体体积",
+        "圆盘法",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0022",
+      "stars": 1,
+      "reason": "由抛物线方程直接代入绕x轴体积公式积分。",
+      "concepts": [
+        "旋转体体积",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0023",
+      "stars": 2,
+      "reason": "由参数方程写出体积微元，把y平方与dx都换成参数表达式。",
+      "concepts": [
+        "旋转体体积",
+        "参数方程",
+        "公式辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0024",
+      "stars": 3,
+      "reason": "由星形线方程解出y平方，用对称性在零到a上积分并展开三次方计算。",
+      "concepts": [
+        "旋转体体积",
+        "对称性",
+        "圆盘法",
+        "多项式积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0025",
+      "stars": 3,
+      "reason": "求两曲线交点确定区间，用两函数平方差写出体积积分并计算。",
+      "concepts": [
+        "旋转体体积",
+        "圆盘法",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0026",
+      "stars": 3,
+      "reason": "以y为积分变量写出圆环内外半径，作差化简后积分得体积。",
+      "concepts": [
+        "旋转体体积",
+        "圆环法",
+        "积分变量选择"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0027",
+      "stars": 2,
+      "reason": "把旋转轴平移后化为标准绕x轴旋转，写出体积积分的表达式。",
+      "concepts": [
+        "旋转体体积",
+        "平移旋转轴",
+        "积分表达式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0028",
+      "stars": 3,
+      "reason": "由面积条件消去一个参数，写出体积关于参数的函数后求最小值点。",
+      "concepts": [
+        "旋转体体积",
+        "最值",
+        "导数应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0029",
+      "stars": 3,
+      "reason": "圆心不在坐标轴上，需用上下半圆平方差写出圆环法体积积分并计算。",
+      "concepts": [
+        "旋转体体积",
+        "圆环法",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0030",
+      "stars": 3,
+      "reason": "由双曲余弦的平方展开为指数形式，作线性代换后积分得结果。",
+      "concepts": [
+        "旋转体体积",
+        "双曲函数",
+        "变量代换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "解析注明原图换元后积分上限有误已作修正"
+      ]
+    },
+    {
+      "id": "s-7f0c2b8999dd-q0031",
+      "stars": 3,
+      "reason": "由曲线方程解出y并利用对称性得高度，按柱壳法写出旋转体体积积分表达式。",
+      "concepts": [
+        "旋转体体积",
+        "柱壳法",
+        "对称性"
+      ],
+      "confidence": "medium",
+      "status": "reviewed",
+      "issues": [
+        "解析注明该题经过破坏性修改（绕x轴改为绕y轴），需复核"
+      ]
+    },
+    {
+      "id": "u-calculus-6e844ec8b8599949",
+      "stars": 3,
+      "reason": "设交点横坐标写出两段面积相等条件，联立解出参数并检验。",
+      "concepts": [
+        "平面图形面积",
+        "方程",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-f566de7e7dcf-q0022 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-497992caebc3369b",
+      "stars": 3,
+      "reason": "用两段积分表示两块面积之和，求导令其为零解出参数，并验证为最小值点。",
+      "concepts": [
+        "平面图形面积",
+        "最值",
+        "导数应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-f566de7e7dcf-q0002 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-2066fd1e793e6a01",
+      "stars": 2,
+      "reason": "求两曲线交点后选择以y为积分变量，用右减左写出积分并计算面积。",
+      "concepts": [
+        "平面图形面积",
+        "积分变量选择",
+        "定积分应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-f566de7e7dcf-q0001 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-366c4b1426b76cd1",
+      "stars": 3,
+      "reason": "先求两切线方程及其交点，再分两段用曲线减切线积分求面积。",
+      "concepts": [
+        "平面图形面积",
+        "切线方程",
+        "分段积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-f566de7e7dcf-q0006 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-38c73cb8304060e0",
+      "stars": 3,
+      "reason": "设交点横坐标写出两段面积相等条件，联立解出参数并检验。",
+      "concepts": [
+        "平面图形面积",
+        "方程",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-f566de7e7dcf-q0027 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-8711febec4eb5c79",
+      "stars": 2,
+      "reason": "参数方程下用y对x的积分，把dx换成x对t的导数后化简三角积分。",
+      "concepts": [
+        "参数方程",
+        "平面图形面积",
+        "三角积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-f566de7e7dcf-q0007 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-2c4ee56cb8b5f8be",
+      "stars": 2,
+      "reason": "求两指数曲线交点确定下限，按上减下直接写出面积积分表达式。",
+      "concepts": [
+        "平面图形面积",
+        "定积分表达式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-f566de7e7dcf-q0019 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-d40855e3bfd61f4a",
+      "stars": 3,
+      "reason": "先求两切线方程及其交点，再分两段用曲线减切线积分求面积。",
+      "concepts": [
+        "平面图形面积",
+        "切线方程",
+        "分段积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-f566de7e7dcf-q0006 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-fdea727d304d4b0b",
+      "stars": 1,
+      "reason": "求出两曲线交点确定积分下限，按上减下直接写出面积积分式。",
+      "concepts": [
+        "平面图形面积",
+        "定积分表达式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-f566de7e7dcf-q0003 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-c8a31371000fe747",
+      "stars": 2,
+      "reason": "求两曲线交点后选择以y为积分变量，用右减左写出积分并计算面积。",
+      "concepts": [
+        "平面图形面积",
+        "积分变量选择",
+        "定积分应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-f566de7e7dcf-q0001 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-aa757b2de2260ff2",
+      "stars": 3,
+      "reason": "用两段积分表示两块面积之和，求导令其为零解出参数，并验证为最小值点。",
+      "concepts": [
+        "平面图形面积",
+        "最值",
+        "导数应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-f566de7e7dcf-q0002 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-15ddc5a7f1bf1707",
+      "stars": 2,
+      "reason": "求两指数曲线交点确定下限，按上减下直接写出面积积分表达式。",
+      "concepts": [
+        "平面图形面积",
+        "定积分表达式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-f566de7e7dcf-q0019 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-909a88290e68f8f9",
+      "stars": 2,
+      "reason": "两指数曲线在原点相交，按上减下写出积分并直接用指数原函数计算。",
+      "concepts": [
+        "平面图形面积",
+        "指数函数",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-f566de7e7dcf-q0021 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-e770b05a79327754",
+      "stars": 2,
+      "reason": "求两指数曲线交点确定下限，按上减下直接写出面积积分表达式。",
+      "concepts": [
+        "平面图形面积",
+        "定积分表达式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-f566de7e7dcf-q0019 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-d2f99760b72e8733",
+      "stars": 4,
+      "reason": "联立两曲线求交点角，按边界曲线分段写出两个极坐标积分并化简。",
+      "concepts": [
+        "极坐标面积",
+        "交点",
+        "分段积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a8e49a9421ff-q0005 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-9a0250371394bbb3",
+      "stars": 4,
+      "reason": "联立两曲线求交点角，按边界曲线分段积分并代入三角值化简。",
+      "concepts": [
+        "极坐标面积",
+        "交点",
+        "分段积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a8e49a9421ff-q0025 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-157388cb6ae3e960",
+      "stars": 2,
+      "reason": "代入极坐标面积公式，展开平方后逐项积分并利用三角函数周期消项。",
+      "concepts": [
+        "极坐标面积",
+        "三角积分",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a8e49a9421ff-q0021 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-218b5f4f38e68f9a",
+      "stars": 2,
+      "reason": "代入极坐标面积公式，展开平方后逐项积分并利用三角函数周期消项。",
+      "concepts": [
+        "极坐标面积",
+        "三角积分",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a8e49a9421ff-q0021 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-477b0b8be05c2776",
+      "stars": 3,
+      "reason": "代入面积公式后处理绝对值，利用周期性把积分化为第一象限的若干倍。",
+      "concepts": [
+        "极坐标面积",
+        "绝对值积分",
+        "周期性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a8e49a9421ff-q0006 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-8497e6c569fab026",
+      "stars": 3,
+      "reason": "代入面积公式后处理绝对值，利用周期与对称性化为第一象限的若干倍积分。",
+      "concepts": [
+        "极坐标面积",
+        "绝对值积分",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a8e49a9421ff-q0024 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-67ac63ff20c3d72b",
+      "stars": 1,
+      "reason": "直接代入极坐标面积公式，把r平方代入后逐项积分。",
+      "concepts": [
+        "极坐标面积",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a8e49a9421ff-q0003 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-26d49f33a125a502",
+      "stars": 4,
+      "reason": "联立两曲线求交点角，按边界曲线分段写出两个极坐标积分并化简。",
+      "concepts": [
+        "极坐标面积",
+        "交点",
+        "分段积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a8e49a9421ff-q0005 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-02577fc5dcd8f524",
+      "stars": 4,
+      "reason": "联立两曲线求交点角，按边界曲线分段积分并代入三角值化简。",
+      "concepts": [
+        "极坐标面积",
+        "交点",
+        "分段积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a8e49a9421ff-q0025 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-3e5b9147bf00c7df",
+      "stars": 2,
+      "reason": "由圆的极坐标形式确定θ范围，用降幂公式积分得面积。",
+      "concepts": [
+        "极坐标面积",
+        "三角积分",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a8e49a9421ff-q0026 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-bdc03c89a2cb4123",
+      "stars": 2,
+      "reason": "把直角坐标方程化为极坐标双纽线方程，由对称性写出半区间两倍的面积式。",
+      "concepts": [
+        "极坐标面积",
+        "方程互化",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a8e49a9421ff-q0013 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-ce33ec14bec0f23a",
+      "stars": 2,
+      "reason": "把直角坐标方程化为极坐标双纽线方程，由对称性写出半区间两倍的面积式。",
+      "concepts": [
+        "极坐标面积",
+        "方程互化",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a8e49a9421ff-q0013 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-af48eab4b33335df",
+      "stars": 3,
+      "reason": "代入面积公式后处理绝对值，利用周期与对称性化为第一象限的若干倍积分。",
+      "concepts": [
+        "极坐标面积",
+        "绝对值积分",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a8e49a9421ff-q0024 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-60d1f62afaea1d38",
+      "stars": 3,
+      "reason": "联立两圆求交点角，比较各方向上半径大小分段写出积分表达式。",
+      "concepts": [
+        "极坐标面积",
+        "交点",
+        "分段积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a8e49a9421ff-q0016 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-24fbd8ea93d9b351",
+      "stars": 2,
+      "reason": "由圆的极坐标形式确定θ范围，用降幂公式积分得面积。",
+      "concepts": [
+        "极坐标面积",
+        "三角积分",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a8e49a9421ff-q0026 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-4ef63092b3ac62b6",
+      "stars": 2,
+      "reason": "利用对称性算第一象限面积的四倍，作正弦代换后降幂积分。",
+      "concepts": [
+        "平面图形面积",
+        "对称性",
+        "三角代换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a8e49a9421ff-q0019 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-5d4c46e810451e44",
+      "stars": 3,
+      "reason": "联立两圆求交点角，比较各方向上半径大小分段写出积分表达式。",
+      "concepts": [
+        "极坐标面积",
+        "交点",
+        "分段积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-a8e49a9421ff-q0016 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-31d64b0d55f4b024",
+      "stars": 2,
+      "reason": "由两圆柱交截的截面为正方形，写出截面面积并用对称性乘八积分。",
+      "concepts": [
+        "截面法",
+        "体积",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-c13981379316-q0001 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-d87d604eb8e797e4",
+      "stars": 1,
+      "reason": "由圆锥截面圆半径与x的比例关系写出体积微元并积分。",
+      "concepts": [
+        "旋转体体积",
+        "截面法",
+        "圆锥"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-c13981379316-q0004 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-ece24000af90f6f6",
+      "stars": 3,
+      "reason": "先由体积公式反求原水面高度，再由新增水的体积列积分方程解出升高量。",
+      "concepts": [
+        "截面法",
+        "体积",
+        "方程"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-c13981379316-q0002 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-05440dc0abf33282",
+      "stars": 2,
+      "reason": "截面为正方形，边长由圆方程给出，按截面法写出体积微元并积分。",
+      "concepts": [
+        "截面法",
+        "体积",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-c13981379316-q0005 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-58de7b96e95b32f6",
+      "stars": 2,
+      "reason": "用相似比写出高度z处截面椭圆面积，按截面法写出体积积分表达式。",
+      "concepts": [
+        "截面法",
+        "体积",
+        "积分表达式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-c13981379316-q0003 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-b38f122201fa4468",
+      "stars": 2,
+      "reason": "由椭圆方程解出y平方，用圆盘法在对称区间上积分得旋转椭球体积。",
+      "concepts": [
+        "旋转体体积",
+        "圆盘法",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-7f0c2b8999dd-q0021 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-9aa9047f07d31118",
+      "stars": 2,
+      "reason": "由参数方程写出体积微元，把y平方与dx都换成参数表达式。",
+      "concepts": [
+        "旋转体体积",
+        "参数方程",
+        "公式辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-7f0c2b8999dd-q0023 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-70865fa0714acd4a",
+      "stars": 1,
+      "reason": "由两曲线围成图形绕x轴旋转的体积微元为两函数平方差绝对值，直接选式。",
+      "concepts": [
+        "旋转体体积",
+        "公式辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-7f0c2b8999dd-q0004 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-381f8da8aad25c62",
+      "stars": 2,
+      "reason": "以y为积分变量，确定左右边界后写出体积公式并积分。",
+      "concepts": [
+        "旋转体体积",
+        "积分变量选择",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-7f0c2b8999dd-q0005 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-715cfde3a1a83cb5",
+      "stars": 3,
+      "reason": "由面积条件消去一个参数，写出体积关于参数的函数后求最小值点。",
+      "concepts": [
+        "旋转体体积",
+        "最值",
+        "导数应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-7f0c2b8999dd-q0028 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-c84a25a67cb45a60",
+      "stars": 3,
+      "reason": "由曲线方程解出y并利用对称性得高度，按柱壳法写出旋转体体积积分表达式。",
+      "concepts": [
+        "旋转体体积",
+        "柱壳法",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-7f0c2b8999dd-q0031 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-90a4f05a4e7aee9c",
+      "stars": 3,
+      "reason": "由双曲余弦的平方展开为指数形式，作线性代换后积分得结果。",
+      "concepts": [
+        "旋转体体积",
+        "双曲函数",
+        "变量代换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-7f0c2b8999dd-q0030 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-ee77c314cf1482b9",
+      "stars": 4,
+      "reason": "分别写出两旋转体体积的积分式，求和后求导令零解出参数并验证最大值。",
+      "concepts": [
+        "旋转体体积",
+        "最值",
+        "导数应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-7f0c2b8999dd-q0011 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-7d4fa4eb057db58d",
+      "stars": 1,
+      "reason": "由抛物线方程直接代入绕x轴体积公式积分。",
+      "concepts": [
+        "旋转体体积",
+        "定积分计算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-7f0c2b8999dd-q0022 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-6e0a1969d9e5c56b",
+      "stars": 3,
+      "reason": "由对称性只算上半部分再乘二，以y为变量写出平方差积分并计算。",
+      "concepts": [
+        "旋转体体积",
+        "对称性",
+        "圆盘法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-7f0c2b8999dd-q0016 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-5b2bd80c72393ed3",
+      "stars": 3,
+      "reason": "由星形线方程解出y平方，用对称性在零到a上积分并展开三次方计算。",
+      "concepts": [
+        "旋转体体积",
+        "对称性",
+        "圆盘法",
+        "多项式积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-7f0c2b8999dd-q0024 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-2da9051a0f2bb802",
+      "stars": 2,
+      "reason": "分别用圆盘法与柱壳法写出两个体积积分，取反常积分极限计算。",
+      "concepts": [
+        "旋转体体积",
+        "圆盘法",
+        "柱壳法",
+        "反常积分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-7f0c2b8999dd-q0017 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-26758d80da1ede77",
+      "stars": 3,
+      "reason": "圆心不在坐标轴上，需用上下半圆平方差写出圆环法体积积分并计算。",
+      "concepts": [
+        "旋转体体积",
+        "圆环法",
+        "对称性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-7f0c2b8999dd-q0029 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-884cc09121e9ff24",
+      "stars": 3,
+      "reason": "以y为积分变量写出圆环内外半径，作差化简后积分得体积。",
+      "concepts": [
+        "旋转体体积",
+        "圆环法",
+        "积分变量选择"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-7f0c2b8999dd-q0026 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-d993c40b3f0f217c",
+      "stars": 4,
+      "reason": "由两曲线交点分段，按左右边界到旋转轴的距离分别写出圆环面积积分并相减。",
+      "concepts": [
+        "旋转体体积",
+        "分段积分",
+        "圆环法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-7f0c2b8999dd-q0018 内容重复"
+      ]
+    }
+  ]
+}

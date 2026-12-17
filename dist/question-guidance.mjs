@@ -43,12 +43,49 @@ export function questionGuidance(question, annotations = {}) {
 export function matchesDifficulty(guide, filter) {
   return !filter || (/^[1-5]$/.test(filter) ? guide.stars === Number(filter) : guide.difficulty === filter);
 }
+const ratingCriteria = [
+  '直接辨认定义或基本性质',
+  '套用常用公式或完成短计算',
+  '选择方法并衔接多个步骤',
+  '组合方法或分析参数与边界',
+  '综合多个条件，分情况推理并验证结论',
+];
+
+function ratingLabel({stars, origin}) {
+  const level = stars ? `${stars}/5 星 · ${starLabels[stars]}` : '待标注';
+  return origin === '待标注' ? level : `${level} · ${origin}`;
+}
+
+function renderBadge(guide) {
+  const {stars} = guide;
+  const description = esc(ratingLabel(guide));
+  if (!stars) return `<span class="pill" aria-label="${description}">待标注</span>`;
+  const icons = Array.from({length:5}, (_,i) => `<span class="${i<stars?'filled':''}">★</span>`).join('');
+  return `<span class="difficulty-badge" data-difficulty-stars="${stars}" role="img" aria-label="${description}" title="${description}">
+    <span class="difficulty-stars" aria-hidden="true">${icons}</span>
+    <span class="difficulty-caption" aria-hidden="true">${stars}/5 · ${starLabels[stars]}<span class="difficulty-origin"> · ${esc(guide.origin)}</span></span>
+  </span>`;
+}
+
 export function difficultyBadge(question, annotations = {}) {
-  const guide = questionGuidance(question, annotations), stars = guide.stars;
-  if (!stars) return `<span class="pill">待标注</span>`;
-  const description = `${stars}/5 星 · ${starLabels[stars]} · ${guide.origin}`;
-  const note = guide.reason || guide.evidence || '个人可在学习标注中调整难度';
-  return `<span class="difficulty-badge" data-difficulty-stars="${stars}" role="img" aria-label="${esc(description)}" title="${esc(description + '。' + note)}"><span class="difficulty-stars" aria-hidden="true">${Array.from({length:5},(_,i)=>`<span class="${i<stars?'filled':''}">★</span>`).join('')}</span><span class="difficulty-caption" aria-hidden="true">${stars}/5 · ${esc(guide.origin)}</span></span>`;
+  return renderBadge(questionGuidance(question, annotations));
+}
+
+export function difficultyDetails(question, annotations = {}) {
+  const guide = questionGuidance(question, annotations);
+  const reference = Object.hasOwn(annotations, question.id) ? questionGuidance(question) : null;
+  // Editorial evidence and personal methods may contain answers.
+  const reason = (reference || guide).reason;
+  return `<details class="difficulty-details">
+    <summary aria-label="题目难度 · ${esc(ratingLabel(guide))}，查看评级说明">${renderBadge(guide)}</summary>
+    <div class="difficulty-explanation">
+      <strong>${esc(ratingLabel(guide))}</strong>
+      ${reference ? `<p>原题参考 · ${esc(ratingLabel(reference))}</p>` : ''}
+      ${reason ? `<p>初评依据 · ${esc(reason)}</p>` : ''}
+      <ol>${ratingCriteria.map((criterion,i) => `<li${guide.stars === i+1 ? ' aria-current="true"' : ''}><b>${i+1} 星 · ${starLabels[i+1]}</b><span>${criterion}</span></li>`).join('')}</ol>
+      <small>星级仅供选题参考，可在「学习标注」中调整。</small>
+    </div>
+  </details>`;
 }
 
 export const feedbackKinds = { formula: '公式或文字', answer: '答案疑问', analysis: '解析问题', image: '图片问题', other: '其他问题' };

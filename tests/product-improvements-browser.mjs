@@ -22,6 +22,8 @@ try {
   await page.reload();await page.locator('[aria-current="page"]').filter({hasText:'2'}).waitFor();
   await page.locator('[data-action="show-question-preview"]').first().click();
   await page.locator('#dialog .preview-option').first().waitFor();
+  await page.locator('#dialog .difficulty-details summary').click();
+  assert.ok(await page.locator('#dialog .difficulty-details li[aria-current]').isVisible());
   assert.equal(await page.locator('#dialog .result-box').count(),0);
   await page.locator('#dialog [data-action="close-dialog"]').first().click();
   await page.locator('.local-header-actions [data-action="search"]').click();
@@ -36,7 +38,7 @@ try {
   await page.locator('[data-action="practice-one"]').first().click();
   await page.locator('.question-main[data-practice-id]').waitFor();
   await revealQuestionTools(page);
-  assert.match(await page.locator('.question-editorial').innerText(),/编辑标注/);
+  assert.match(await page.locator('.practice-question-meta .difficulty-badge').innerText(),/编辑标注/);
   await page.locator('[data-action="question-feedback"]').click();
   await page.locator('#feedback-kind').selectOption('formula');
   await page.locator('#feedback-text').fill('个人核对依据 <script>window.feedbackRan=true</script>');
@@ -47,7 +49,7 @@ try {
   await page.locator('#annotation-concepts').fill('测试知识点，代入法');
   await page.locator('#annotation-method').fill('检查整体代入条件');
   await page.locator('[data-action="save-annotation"]').click();
-  await page.locator('.question-editorial').filter({hasText:'个人标注'}).waitFor();
+  await page.locator('.practice-question-meta .difficulty-badge').filter({hasText:'个人标注'}).waitFor();
   await page.locator('[data-action="answer-option"][data-value="A"]').click();
   await page.locator('[data-action="submit-answer"]').click();await page.locator('.result-box').waitFor();
   await page.locator('.question-notes summary').click();

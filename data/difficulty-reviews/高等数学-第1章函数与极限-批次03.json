@@ -1,0 +1,2053 @@
+{
+  "subject": "高等数学",
+  "chapter": "第1章 函数与极限",
+  "reviewer": "agent-01",
+  "batch": "batch-03",
+  "scope": "1.4 极限的运算法则（s-3b18eecdd531，114题）+ 1.5.1 夹逼准则（s-eca93681b020，43题），共157题",
+  "ratings": [
+    {
+      "id": "s-3b18eecdd531-q0001",
+      "stars": 3,
+      "reason": "需比较分子分母最高次幂确定α，再由系数比求β，属含参数的多步分析。",
+      "concepts": [
+        "无穷远极限",
+        "最高次幂比较",
+        "参数确定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0002",
+      "stars": 2,
+      "reason": "根式差需先分子有理化，再同除最高次幂求极限，是常规计算套路。",
+      "concepts": [
+        "分子有理化",
+        "数列极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0003",
+      "stars": 2,
+      "reason": "需逐项核对极限四则运算法则的成立前提，商法则要求分母极限非零。",
+      "concepts": [
+        "极限运算法则",
+        "概念辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0004",
+      "stars": 2,
+      "reason": "分别对等差和与等比和求和后取极限，公式直接，计算量较小。",
+      "concepts": [
+        "数列求和",
+        "极限运算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0005",
+      "stars": 2,
+      "reason": "零比零型有理分式，因式分解约去零因子后代入，属基础常规题。",
+      "concepts": [
+        "因式分解",
+        "有理函数极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0006",
+      "stars": 2,
+      "reason": "复合函数外层连续，可直接由内层极限代入求值，属基础题。",
+      "concepts": [
+        "复合函数极限",
+        "连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0007",
+      "stars": 2,
+      "reason": "拆成两部分分别求极限，需用有界量乘无穷小仍为无穷小。",
+      "concepts": [
+        "极限运算法则",
+        "有界性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0008",
+      "stars": 3,
+      "reason": "需把分子配方成连续三因子乘积减一后裂项相消，技巧性较强。",
+      "concepts": [
+        "阶乘裂项",
+        "数列求和"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0009",
+      "stars": 2,
+      "reason": "含根式的零比零型极限，分子有理化后约分代入，步骤常规。",
+      "concepts": [
+        "分子有理化",
+        "根式极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0010",
+      "stars": 2,
+      "reason": "通项可拆为两相邻项之差，求和相消后再取极限，属常规裂项。",
+      "concepts": [
+        "裂项求和",
+        "数列极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0011",
+      "stars": 2,
+      "reason": "分母极限非零，直接用商的极限法则代入计算，步骤很短。",
+      "concepts": [
+        "极限运算法则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0012",
+      "stars": 2,
+      "reason": "需先对正负交替的和式配对求和，再化简分式求极限。",
+      "concepts": [
+        "配对求和",
+        "数列极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0013",
+      "stars": 2,
+      "reason": "可用换元或有理化消去零因子，属基础根式极限题。",
+      "concepts": [
+        "换元法",
+        "根式极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0014",
+      "stars": 3,
+      "reason": "由等比数列极限为零转为绝对值小于一的不等式，再解二次不等式。",
+      "concepts": [
+        "等比数列极限",
+        "绝对值不等式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0015",
+      "stars": 2,
+      "reason": "分子有理化后约去零因子即可求极限，属常见基础题型。",
+      "concepts": [
+        "分子有理化",
+        "根式极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0016",
+      "stars": 3,
+      "reason": "含参数的根式差极限，需有理化后同除最高次幂并整理系数。",
+      "concepts": [
+        "参数极限",
+        "分子有理化"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0017",
+      "stars": 2,
+      "reason": "需用反例排除和差商，并确认常数倍无穷大仍为无穷大。",
+      "concepts": [
+        "无穷大",
+        "反例辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0018",
+      "stars": 2,
+      "reason": "令中间变量趋于零正，化归为对数函数在零处的极限，属基础。",
+      "concepts": [
+        "复合函数极限",
+        "对数函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0019",
+      "stars": 2,
+      "reason": "比较分子分母次数即可判断极限，属无穷远极限基础题。",
+      "concepts": [
+        "无穷远极限",
+        "次数比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0020",
+      "stars": 3,
+      "reason": "需把比值连乘成数列项之比，再由极限为零推出数列趋于零。",
+      "concepts": [
+        "数列极限",
+        "递推关系"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0021",
+      "stars": 2,
+      "reason": "分母极限非零，直接代入计算即可，属基础计算题。",
+      "concepts": [
+        "有理函数极限",
+        "代入法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0022",
+      "stars": 2,
+      "reason": "先约分化简分式，再用复合函数极限法则求值，步骤常规。",
+      "concepts": [
+        "复合函数极限",
+        "约分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0023",
+      "stars": 2,
+      "reason": "分子分母同除最高次幂，抓最高次项系数比即得结果。",
+      "concepts": [
+        "无穷远极限",
+        "最高次幂比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0024",
+      "stars": 2,
+      "reason": "分子次数高于分母，判断为无穷大，属基础次数比较题。",
+      "concepts": [
+        "无穷远极限",
+        "次数比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0025",
+      "stars": 2,
+      "reason": "需辨析常数倍、乘积与幂的极限法则，注意随指标变化的因子。",
+      "concepts": [
+        "极限运算法则",
+        "概念辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0026",
+      "stars": 3,
+      "reason": "由分母趋于零且极限存在推出分子趋于零，再因式分解定参数。",
+      "concepts": [
+        "参数确定",
+        "因式分解"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0027",
+      "stars": 3,
+      "reason": "同除三的幂后，由指数项极限为零得绝对值不等式，需讨论。",
+      "concepts": [
+        "指数数列极限",
+        "绝对值不等式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0028",
+      "stars": 3,
+      "reason": "需展开组合数并化简阶乘之比，再对有理分式取极限。",
+      "concepts": [
+        "组合数",
+        "阶乘化简"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0029",
+      "stars": 3,
+      "reason": "需把目标式拆成两项之差，并利用已知极限存在性套用运算法则。",
+      "concepts": [
+        "极限运算法则",
+        "数列极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0030",
+      "stars": 2,
+      "reason": "指数函数在零点连续，复合后直接代入求值，属基础计算题。",
+      "concepts": [
+        "复合函数极限",
+        "连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0031",
+      "stars": 2,
+      "reason": "分子分母同除三的幂，利用底数绝对值小于一的指数项趋于零。",
+      "concepts": [
+        "指数数列极限",
+        "夹逼准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0032",
+      "stars": 2,
+      "reason": "展开分子后约去公因子，直接代入求极限，属基础计算。",
+      "concepts": [
+        "极限运算",
+        "多项式展开"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0033",
+      "stars": 3,
+      "reason": "需按底数大小分类同除最大项，再由极限值反推两数大小关系。",
+      "concepts": [
+        "指数数列极限",
+        "分类讨论"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0034",
+      "stars": 2,
+      "reason": "分子分母同除三次幂，比较最高次项系数即得结果。",
+      "concepts": [
+        "无穷远极限",
+        "最高次幂比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0035",
+      "stars": 3,
+      "reason": "把对数和化为对数之和，再用等差求和与极限，需两步转化。",
+      "concepts": [
+        "对数运算",
+        "等差数列求和"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0036",
+      "stars": 2,
+      "reason": "需用具体反例说明乘积可能收敛也可能发散，属概念辨析。",
+      "concepts": [
+        "极限运算",
+        "反例辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0037",
+      "stars": 3,
+      "reason": "用立方和公式化简后与一次项相消，考查求和公式与极限运算。",
+      "concepts": [
+        "立方和公式",
+        "数列极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0038",
+      "stars": 3,
+      "reason": "由极限存在且分母次数低于分子推出二次项系数为零，再定比值。",
+      "concepts": [
+        "参数确定",
+        "极限存在性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0039",
+      "stars": 3,
+      "reason": "需对分子分母因式分解并约去公因子，再用代入求极限。",
+      "concepts": [
+        "因式分解",
+        "三角极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0040",
+      "stars": 2,
+      "reason": "分子分母同除最高次幂，比较系数即得，属常规计算。",
+      "concepts": [
+        "无穷远极限",
+        "最高次幂比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0041",
+      "stars": 2,
+      "reason": "底数绝对值大于一时指数项发散，同除该指数项后取极限。",
+      "concepts": [
+        "指数数列极限",
+        "分类讨论"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0042",
+      "stars": 3,
+      "reason": "需令立方根为换元变量，再因式分解约去零因子，步骤较多。",
+      "concepts": [
+        "换元法",
+        "因式分解"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0043",
+      "stars": 3,
+      "reason": "需令十次根式为换元变量，用差幂公式约分后求极限。",
+      "concepts": [
+        "换元法",
+        "根式极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0044",
+      "stars": 2,
+      "reason": "同除最高次幂比较系数，属无穷远有理分式基础题。",
+      "concepts": [
+        "无穷远极限",
+        "最高次幂比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0045",
+      "stars": 3,
+      "reason": "需通分合并后比较最高次项系数确定参数，属含参多步运算。",
+      "concepts": [
+        "参数确定",
+        "通分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0046",
+      "stars": 4,
+      "reason": "先由通项求前n项和定出参数，再比较两指数项底数大小求极限。",
+      "concepts": [
+        "等差数列求和",
+        "指数数列极限",
+        "参数确定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0047",
+      "stars": 3,
+      "reason": "需分别识别和式n次根与重要极限，再组合求各部分极限。",
+      "concepts": [
+        "重要极限",
+        "n次根极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0048",
+      "stars": 3,
+      "reason": "需乘一减a构造平方差连锁化简，再取极限，技巧明确。",
+      "concepts": [
+        "恒等变形",
+        "数列极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0049",
+      "stars": 2,
+      "reason": "两项均发散，需先通分再约去零因子求极限，属常规变形。",
+      "concepts": [
+        "通分",
+        "因式分解"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0050",
+      "stars": 2,
+      "reason": "因式分解约去零因子后代入，属基础有理分式极限。",
+      "concepts": [
+        "因式分解",
+        "有理函数极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0051",
+      "stars": null,
+      "reason": "题干与解析均缺失极限表达式，无法核实答案，需人工核对原资料。",
+      "concepts": [
+        "资料缺失"
+      ],
+      "confidence": "low",
+      "status": "needs_review",
+      "issues": [
+        "题干与解析均缺失可读的极限表达式，答案无法核实"
+      ]
+    },
+    {
+      "id": "s-3b18eecdd531-q0052",
+      "stars": 3,
+      "reason": "需用变量替换由已知极限推出函数比值的极限，再求目标式。",
+      "concepts": [
+        "变量替换",
+        "极限运算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0053",
+      "stars": 3,
+      "reason": "需按正弦与余弦大小分三种情况讨论指数项极限，属分类讨论。",
+      "concepts": [
+        "指数数列极限",
+        "分类讨论"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0054",
+      "stars": 2,
+      "reason": "需举例说明两数列可能同发散或同收敛，属概念辨析。",
+      "concepts": [
+        "数列极限",
+        "反例辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0055",
+      "stars": 3,
+      "reason": "由极限存在推出分子在分界点为零定参数，并理解极限与函数值无关。",
+      "concepts": [
+        "参数确定",
+        "分段函数极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0056",
+      "stars": 4,
+      "reason": "需由前n项和反求通项并单独处理首项，再求和式比较最高次求比值。",
+      "concepts": [
+        "前n项和",
+        "通项公式",
+        "求和公式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0057",
+      "stars": 3,
+      "reason": "由分母零点推出分子零点定关系，因式分解后求极限定参数。",
+      "concepts": [
+        "参数确定",
+        "因式分解"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0058",
+      "stars": 4,
+      "reason": "需借周期性把根式差化为无穷小量，再用正弦有界性求极限。",
+      "concepts": [
+        "周期性",
+        "无穷小量",
+        "有界性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-3b18eecdd531-q0059",
+      "stars": 3,
+      "reason": "需把连乘化为指数求和，用等差求和后再除以n取极限。",
+      "concepts": [
+        "连乘化指数",
+        "等差数列求和"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-eca93681b020-q0001",
+      "stars": 2,
+      "reason": "项数与分母变化范围固定，用夹逼准则放大缩小后取极限。",
+      "concepts": [
+        "夹逼准则",
+        "数列极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-eca93681b020-q0002",
+      "stars": 2,
+      "reason": "利用各项的一致上界估计整个和式，再用夹逼准则取极限。",
+      "concepts": [
+        "夹逼准则",
+        "放缩法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-eca93681b020-q0003",
+      "stars": 2,
+      "reason": "用最大项与n倍最大项放缩，再由夹逼准则求极限。",
+      "concepts": [
+        "夹逼准则",
+        "n次根极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-eca93681b020-q0004",
+      "stars": 2,
+      "reason": "拆成重要极限与常数因子两部分，分别取极限相乘。",
+      "concepts": [
+        "重要极限",
+        "极限运算法则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-eca93681b020-q0005",
+      "stars": 2,
+      "reason": "凑成重要极限形式，指数部分用正弦等价替换求极限。",
+      "concepts": [
+        "重要极限",
+        "等价无穷小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-eca93681b020-q0006",
+      "stars": 2,
+      "reason": "需辨析单调有界准则与夹逼准则的完整条件，两命题均缺关键条件。",
+      "concepts": [
+        "单调有界准则",
+        "夹逼准则",
+        "概念辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-eca93681b020-q0007",
+      "stars": 3,
+      "reason": "需数清项数并取最大最小项放缩，再用夹逼准则求极限。",
+      "concepts": [
+        "夹逼准则",
+        "放缩法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-eca93681b020-q0008",
+      "stars": 2,
+      "reason": "用最大项与三倍最大项放缩，由夹逼准则求极限。",
+      "concepts": [
+        "夹逼准则",
+        "n次根极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-eca93681b020-q0009",
+      "stars": 3,
+      "reason": "和差化积后，利用正弦有界与根式差趋于零得极限。",
+      "concepts": [
+        "和差化积",
+        "有界性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-eca93681b020-q0010",
+      "stars": 3,
+      "reason": "需拆出常数项并对余项作阶乘放缩，再用夹逼准则求极限。",
+      "concepts": [
+        "夹逼准则",
+        "阶乘放缩"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-eca93681b020-q0011",
+      "stars": 2,
+      "reason": "凑成重要极限形式，多余因子极限为一，直接得结果。",
+      "concepts": [
+        "重要极限",
+        "极限运算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-eca93681b020-q0012",
+      "stars": 2,
+      "reason": "用最大项与三倍最大项放缩，夹逼得极限，属常规题。",
+      "concepts": [
+        "夹逼准则",
+        "n次根极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-eca93681b020-q0013",
+      "stars": 2,
+      "reason": "化为重要极限的倒数形式，或用负指数变形后求极限。",
+      "concepts": [
+        "重要极限",
+        "变量替换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-eca93681b020-q0014",
+      "stars": 2,
+      "reason": "凑成重要极限形式，指数多出的常数因子直接保留。",
+      "concepts": [
+        "重要极限",
+        "极限运算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-eca93681b020-q0015",
+      "stars": 2,
+      "reason": "可由根式函数连续性直接代入，或用夹逼准则，属基础。",
+      "concepts": [
+        "夹逼准则",
+        "根式极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-eca93681b020-q0016",
+      "stars": 3,
+      "reason": "需先裂项求和化为简单分式，再用重要极限求值，步骤较多。",
+      "concepts": [
+        "裂项求和",
+        "重要极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-eca93681b020-q0017",
+      "stars": 2,
+      "reason": "化为重要极限形式，指数差为常数，直接得结果。",
+      "concepts": [
+        "重要极限",
+        "极限运算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-eca93681b020-q0018",
+      "stars": 2,
+      "reason": "用最大项与两倍最大项放缩，夹逼得极限，属基础题。",
+      "concepts": [
+        "夹逼准则",
+        "n次根极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-eca93681b020-q0019",
+      "stars": 2,
+      "reason": "化为重要极限的变形，指数多出一次项后求极限。",
+      "concepts": [
+        "重要极限",
+        "极限运算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-eca93681b020-q0020",
+      "stars": 2,
+      "reason": "共n项，提公因子后放缩，两端极限相同，用夹逼准则。",
+      "concepts": [
+        "夹逼准则",
+        "放缩法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-eca93681b020-q0021",
+      "stars": 3,
+      "reason": "共n项，取最大最小项放缩后两端极限相同，用夹逼准则。",
+      "concepts": [
+        "夹逼准则",
+        "放缩法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-ab40c7db5359fac8",
+      "stars": 3,
+      "reason": "需比较分子分母最高次幂确定α，再由系数比求β，属含参多步题。",
+      "concepts": [
+        "无穷远极限",
+        "最高次幂比较",
+        "参数确定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0001 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-c1e9b7e5096a3f46",
+      "stars": 2,
+      "reason": "根式差先分子有理化，再同除最高次幂求极限，属常规题。",
+      "concepts": [
+        "分子有理化",
+        "数列极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0002 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-3114f055c4bea93e",
+      "stars": 2,
+      "reason": "需核对极限四则运算前提，商法则要求分母极限非零。",
+      "concepts": [
+        "极限运算法则",
+        "概念辨析"
+      ],
+      "confidence": "medium",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0003 内容重复",
+        "原始资料未提供解析"
+      ]
+    },
+    {
+      "id": "u-calculus-70241ea5072b89ba",
+      "stars": 3,
+      "reason": "通分合并后比较最高次项系数确定参数，属含参多步运算。",
+      "concepts": [
+        "参数确定",
+        "通分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0045 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-5a28e2825c1b0caf",
+      "stars": 2,
+      "reason": "因式分解约去零因子后代入，属基础有理分式极限。",
+      "concepts": [
+        "因式分解",
+        "有理函数极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0005 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-be7ba497008f24ba",
+      "stars": 3,
+      "reason": "需分别求和式n次根与重要极限，再组合各部分极限。",
+      "concepts": [
+        "重要极限",
+        "n次根极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0047 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-3ce65bd13e45d311",
+      "stars": 2,
+      "reason": "复合函数外层连续，由内层极限直接代入，属基础题。",
+      "concepts": [
+        "复合函数极限",
+        "连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0006 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-72ae9abb16e2c16a",
+      "stars": 2,
+      "reason": "拆成两部分求极限，用有界量乘无穷小仍为无穷小。",
+      "concepts": [
+        "极限运算法则",
+        "有界性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0007 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-7de47090f5887fe8",
+      "stars": 3,
+      "reason": "和差化积后利用有界性与根式差趋于零，属常规技巧。",
+      "concepts": [
+        "和差化积",
+        "有界性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-eca93681b020-q0009 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-31131442189221b1",
+      "stars": 2,
+      "reason": "含根式零比零型，分子有理化后约分代入，属基础常规题。",
+      "concepts": [
+        "分子有理化",
+        "根式极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0009 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-cb9c65482bbdff80",
+      "stars": 3,
+      "reason": "需把分子配方为连续三因子乘积减一后裂项相消，技巧较强。",
+      "concepts": [
+        "阶乘裂项",
+        "数列求和"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0008 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-a581ab4a5ad2114d",
+      "stars": 2,
+      "reason": "同除最高次幂比较系数，属无穷远有理分式基础题。",
+      "concepts": [
+        "无穷远极限",
+        "最高次幂比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0044 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-a084d11216491a10",
+      "stars": 2,
+      "reason": "正负交替和式需配对求和，再化简分式求极限。",
+      "concepts": [
+        "配对求和",
+        "数列极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0012 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-fb163c74715bd281",
+      "stars": 2,
+      "reason": "分母极限非零，直接用商的极限法则代入，步骤很短。",
+      "concepts": [
+        "极限运算法则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0011 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-184eeca3eb205f2b",
+      "stars": 2,
+      "reason": "可用换元或有理化消去零因子，属基础根式极限。",
+      "concepts": [
+        "换元法",
+        "根式极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0013 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-4d32989d51eeb2e6",
+      "stars": 4,
+      "reason": "先由通项求前n项和定出参数，再比较指数项底数大小求极限。",
+      "concepts": [
+        "等差数列求和",
+        "指数数列极限",
+        "参数确定"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0046 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-437874b8815738a2",
+      "stars": 3,
+      "reason": "由等比数列极限为零转绝对值不等式，再解二次不等式。",
+      "concepts": [
+        "等比数列极限",
+        "绝对值不等式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0014 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-4b74c5ee8fde7a2c",
+      "stars": 2,
+      "reason": "分子有理化后约去零因子求极限，属常见基础题。",
+      "concepts": [
+        "分子有理化",
+        "根式极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0015 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-a683a6891f953a29",
+      "stars": 3,
+      "reason": "含参数根式差需有理化，再同除最高次幂并整理系数。",
+      "concepts": [
+        "参数极限",
+        "分子有理化"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0016 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-812a659711b4dcbb",
+      "stars": 2,
+      "reason": "需用反例排除和差商，并确认常数倍无穷大仍为无穷大。",
+      "concepts": [
+        "无穷大",
+        "反例辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0017 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-b46c99c42fd8301d",
+      "stars": 2,
+      "reason": "令中间变量趋于零正，化归对数函数在零处极限，属基础。",
+      "concepts": [
+        "复合函数极限",
+        "对数函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0018 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-279c672fa41aea97",
+      "stars": 3,
+      "reason": "通项可裂为相邻两项平方倒数之差，求和相消后取极限。",
+      "concepts": [
+        "裂项求和",
+        "数列极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-ab08607da8a7f295",
+      "stars": 3,
+      "reason": "用变量替换由已知极限推出函数比值极限，再求目标式。",
+      "concepts": [
+        "变量替换",
+        "极限运算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0052 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-f3db1b00cda3720a",
+      "stars": 2,
+      "reason": "同除最高次幂比较次数，属无穷远有理分式基础题。",
+      "concepts": [
+        "无穷远极限",
+        "次数比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0019 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-c33f4ccf26d9a30b",
+      "stars": 2,
+      "reason": "需举例说明两数列可能同发散或同收敛，属概念辨析。",
+      "concepts": [
+        "数列极限",
+        "反例辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0054 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-1db21aaa486d0643",
+      "stars": 3,
+      "reason": "需把比值连乘为数列项之比，再由极限为零推出趋于零。",
+      "concepts": [
+        "数列极限",
+        "递推关系"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0020 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-469c9c8717a0f1c2",
+      "stars": 2,
+      "reason": "分母极限非零，直接代入计算，属基础计算题。",
+      "concepts": [
+        "有理函数极限",
+        "代入法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0021 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-326ddc7c40a715b8",
+      "stars": 2,
+      "reason": "先约分化简分式，再用复合函数极限法则求值，步骤常规。",
+      "concepts": [
+        "复合函数极限",
+        "约分"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0022 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-c591fa65b5c845fc",
+      "stars": 2,
+      "reason": "分子分母同除最高次幂，抓最高次项系数比即得结果。",
+      "concepts": [
+        "无穷远极限",
+        "最高次幂比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0023 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-26bfce9b56737709",
+      "stars": 3,
+      "reason": "需按正弦余弦大小分三种情况讨论指数项极限，属分类讨论。",
+      "concepts": [
+        "指数数列极限",
+        "分类讨论"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0053 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-3f82640858f341ac",
+      "stars": 3,
+      "reason": "需乘一减a构造平方差连锁化简，再取极限，技巧明确。",
+      "concepts": [
+        "恒等变形",
+        "数列极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0048 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-6848f9443e4ad2fd",
+      "stars": 2,
+      "reason": "分子次数高于分母，判断为无穷大，属基础次数比较题。",
+      "concepts": [
+        "无穷远极限",
+        "次数比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0024 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-baa6aeb29f81d9a8",
+      "stars": 2,
+      "reason": "需辨析常数倍、乘积与幂的极限法则，注意随指标变化因子。",
+      "concepts": [
+        "极限运算法则",
+        "概念辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0025 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-083cddc12cf4cdc8",
+      "stars": 3,
+      "reason": "由分母趋于零推出分子趋于零，因式分解后定参数。",
+      "concepts": [
+        "参数确定",
+        "因式分解"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0026 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-1135f43d49cad6d8",
+      "stars": 3,
+      "reason": "同除三的幂后由指数项极限为零得绝对值不等式，需讨论。",
+      "concepts": [
+        "指数数列极限",
+        "绝对值不等式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0027 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-3790ebd0ad56a53a",
+      "stars": 2,
+      "reason": "因式分解约去零因子后代入，属基础有理分式极限。",
+      "concepts": [
+        "因式分解",
+        "有理函数极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0050 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-01299353b4dd6ba6",
+      "stars": 3,
+      "reason": "由极限存在推出分子在分界点为零定参数，并注意极限与函数值无关。",
+      "concepts": [
+        "参数确定",
+        "分段函数极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0055 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-4824739d7e25b975",
+      "stars": 3,
+      "reason": "需展开组合数化简阶乘之比，再对有理分式取极限。",
+      "concepts": [
+        "组合数",
+        "阶乘化简"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0028 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-676cd70a7f548faa",
+      "stars": 3,
+      "reason": "需把目标式拆成两项之差，并利用已知极限存在性。",
+      "concepts": [
+        "极限运算法则",
+        "数列极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0029 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-32d84b69d8e4514e",
+      "stars": 4,
+      "reason": "需由前n项和反求通项并处理首项，再求和比较最高次求比值。",
+      "concepts": [
+        "前n项和",
+        "通项公式",
+        "求和公式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0056 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-ca6105037b9bb346",
+      "stars": 2,
+      "reason": "指数函数连续，复合后直接代入求值，属基础计算题。",
+      "concepts": [
+        "复合函数极限",
+        "连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0030 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-9927f5d3bf417b1d",
+      "stars": 2,
+      "reason": "分子分母同除三的幂，用底数绝对值小于一的指数项趋于零。",
+      "concepts": [
+        "指数数列极限",
+        "夹逼准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0031 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-98a8df070ee64720",
+      "stars": 3,
+      "reason": "需把连乘化为指数求和，等差求和后再除以n取极限。",
+      "concepts": [
+        "连乘化指数",
+        "等差数列求和"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0059 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-0e8cbe95b3e74a77",
+      "stars": 2,
+      "reason": "展开分子后约去公因子，直接代入求极限，属基础计算。",
+      "concepts": [
+        "极限运算",
+        "多项式展开"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0032 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-ba8f09e179d427d6",
+      "stars": 3,
+      "reason": "需按底数大小分类同除最大项，再由极限值反推大小关系。",
+      "concepts": [
+        "指数数列极限",
+        "分类讨论"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0033 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-5c3eb743114c3964",
+      "stars": 2,
+      "reason": "分子分母同除三次幂，比较最高次项系数即得结果。",
+      "concepts": [
+        "无穷远极限",
+        "最高次幂比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0034 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-2469c03a9d4120cb",
+      "stars": 3,
+      "reason": "把对数和化为对数之和，再用等差求和与极限，需两步转化。",
+      "concepts": [
+        "对数运算",
+        "等差数列求和"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0035 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-7948d4a91215f8bc",
+      "stars": 3,
+      "reason": "用立方和公式化简后与一次项相消，考查求和与极限运算。",
+      "concepts": [
+        "立方和公式",
+        "数列极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0037 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-2c021ac6a0054f0a",
+      "stars": 3,
+      "reason": "由极限存在且分母次数低于分子推出二次项系数为零，再定比值。",
+      "concepts": [
+        "参数确定",
+        "极限存在性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0038 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-bde8980ae3c88cc7",
+      "stars": 3,
+      "reason": "需对分子分母因式分解并约去公因子，再代入求极限。",
+      "concepts": [
+        "因式分解",
+        "三角极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0039 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-8e6052d530019d61",
+      "stars": 2,
+      "reason": "分子分母同除最高次幂，比较系数即得，属常规计算。",
+      "concepts": [
+        "无穷远极限",
+        "最高次幂比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0040 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-e1ac5387d9a585a4",
+      "stars": 2,
+      "reason": "底数绝对值大于一时指数项发散，同除该指数项后取极限。",
+      "concepts": [
+        "指数数列极限",
+        "分类讨论"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0041 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-d7aa709bfa9b9502",
+      "stars": 3,
+      "reason": "由分母零点推出分子零点定关系，因式分解后求极限定参数。",
+      "concepts": [
+        "参数确定",
+        "因式分解"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0057 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-3663a548ec85068e",
+      "stars": 3,
+      "reason": "需令立方根为换元变量，因式分解约去零因子，步骤较多。",
+      "concepts": [
+        "换元法",
+        "因式分解"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0042 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-2b05f26e5204f742",
+      "stars": 3,
+      "reason": "需令十次根式为换元变量，用差幂公式约分后求极限。",
+      "concepts": [
+        "换元法",
+        "根式极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-3b18eecdd531-q0043 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-7a45bfd5a20403c8",
+      "stars": 2,
+      "reason": "用最大项与三倍最大项放缩，夹逼得极限，属常规题。",
+      "concepts": [
+        "夹逼准则",
+        "n次根极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-eca93681b020-q0012 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-7575b08d80721d31",
+      "stars": 2,
+      "reason": "用最大项与两倍最大项放缩，夹逼得极限，属基础题。",
+      "concepts": [
+        "夹逼准则",
+        "n次根极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-eca93681b020-q0018 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-495ee4b4b06eaadf",
+      "stars": 2,
+      "reason": "项数与分母范围固定，用夹逼准则放大缩小后取极限。",
+      "concepts": [
+        "夹逼准则",
+        "数列极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-eca93681b020-q0001 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-b22566e87734ab45",
+      "stars": 4,
+      "reason": "需用单调有界准则证明收敛，再由递推式两边取极限解方程。",
+      "concepts": [
+        "单调有界准则",
+        "递推数列",
+        "极限方程"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-85f48c3d6e0544bc",
+      "stars": 2,
+      "reason": "凑成重要极限形式，指数多出的常数因子直接保留。",
+      "concepts": [
+        "重要极限",
+        "极限运算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-eca93681b020-q0014 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-106e12df621aa275",
+      "stars": 2,
+      "reason": "利用各项的一致上界估计整个和式，再用夹逼准则取极限。",
+      "concepts": [
+        "夹逼准则",
+        "放缩法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-eca93681b020-q0002 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-9c89b7c35f510d6c",
+      "stars": 3,
+      "reason": "需先裂项求和化为简单分式，再用重要极限求值，步骤较多。",
+      "concepts": [
+        "裂项求和",
+        "重要极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-eca93681b020-q0016 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-d236fe8038e7692f",
+      "stars": 2,
+      "reason": "化为重要极限的倒数形式，或用负指数变形后求极限。",
+      "concepts": [
+        "重要极限",
+        "变量替换"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-eca93681b020-q0013 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-f9bbfc3940ff0a4a",
+      "stars": 2,
+      "reason": "化为重要极限的变形，指数多出一次项后求极限。",
+      "concepts": [
+        "重要极限",
+        "极限运算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-eca93681b020-q0019 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-398be57eb59e02a7",
+      "stars": 2,
+      "reason": "共n项，提公因子后放缩，两端极限相同，用夹逼准则。",
+      "concepts": [
+        "夹逼准则",
+        "放缩法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-eca93681b020-q0020 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-71452799c13c7a55",
+      "stars": 2,
+      "reason": "用最大项与五倍最大项放缩，由夹逼准则求极限。",
+      "concepts": [
+        "夹逼准则",
+        "n次根极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-eca93681b020-q0003 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-f946cd2e8b311841",
+      "stars": 2,
+      "reason": "可由根式函数连续性直接代入，或用夹逼准则，属基础。",
+      "concepts": [
+        "夹逼准则",
+        "根式极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-eca93681b020-q0015 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-d40e7345dc97ffd5",
+      "stars": 3,
+      "reason": "共n项，取最大最小项放缩后两端极限相同，用夹逼准则。",
+      "concepts": [
+        "夹逼准则",
+        "放缩法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-eca93681b020-q0021 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-0fda1dca99d72302",
+      "stars": 2,
+      "reason": "拆成重要极限与常数因子两部分，分别取极限相乘。",
+      "concepts": [
+        "重要极限",
+        "极限运算法则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-eca93681b020-q0004 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-53500f46c992121a",
+      "stars": 2,
+      "reason": "凑成重要极限形式，指数部分用正弦等价替换求极限。",
+      "concepts": [
+        "重要极限",
+        "等价无穷小"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-eca93681b020-q0005 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-7890f70de8fb2e7f",
+      "stars": 2,
+      "reason": "需辨析单调有界准则与夹逼准则条件，两命题均缺关键条件。",
+      "concepts": [
+        "单调有界准则",
+        "夹逼准则",
+        "概念辨析"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-eca93681b020-q0006 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-ac651130c244418f",
+      "stars": 2,
+      "reason": "化为重要极限形式，指数差为常数，直接得结果。",
+      "concepts": [
+        "重要极限",
+        "极限运算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-eca93681b020-q0017 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-2483638d8c275a2c",
+      "stars": 2,
+      "reason": "用最大项与三倍最大项放缩，由夹逼准则求极限。",
+      "concepts": [
+        "夹逼准则",
+        "n次根极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-eca93681b020-q0008 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-2560edc365a55009",
+      "stars": 3,
+      "reason": "需数清项数并取最大最小项放缩，再用夹逼准则求极限。",
+      "concepts": [
+        "夹逼准则",
+        "放缩法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-eca93681b020-q0007 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-aa45e0f0eb6fe9ef",
+      "stars": 3,
+      "reason": "和差化积后利用正弦有界与根式差趋于零得极限。",
+      "concepts": [
+        "和差化积",
+        "有界性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-eca93681b020-q0009 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-eccc78c15128a069",
+      "stars": 3,
+      "reason": "需拆出常数项并对余项作阶乘放缩，再用夹逼准则求极限。",
+      "concepts": [
+        "夹逼准则",
+        "阶乘放缩"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-eca93681b020-q0010 内容重复"
+      ]
+    },
+    {
+      "id": "u-calculus-19ab874815c704a9",
+      "stars": 2,
+      "reason": "凑成重要极限形式，多余因子极限为一，直接得结果。",
+      "concepts": [
+        "重要极限",
+        "极限运算"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "与 s-eca93681b020-q0011 内容重复"
+      ]
+    }
+  ]
+}

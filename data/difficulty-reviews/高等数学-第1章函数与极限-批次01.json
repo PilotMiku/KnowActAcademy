@@ -1,0 +1,1306 @@
+{
+  "subject": "高等数学",
+  "chapter": "第1章 函数与极限",
+  "reviewer": "agent-01",
+  "batch": "batch-01",
+  "scope": "1.1 函数、1.2.1 数列极限的定义、1.2.2 数列极限的性质（含补充题），共 110 题",
+  "ratings": [
+    {
+      "id": "s-6b82188494c1-q0001",
+      "stars": 1,
+      "reason": "直接代入并展开多项式即可，计算一步到位。",
+      "concepts": [
+        "函数记号",
+        "代入求值"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0002",
+      "stars": 2,
+      "reason": "需由奇函数定义推出反函数满足的对称关系，作一步论证。",
+      "concepts": [
+        "奇偶性",
+        "反函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0003",
+      "stars": 2,
+      "reason": "需写出复合函数的反函数并比较对应关系，属常规两步推理。",
+      "concepts": [
+        "反函数",
+        "奇偶性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0004",
+      "stars": 1,
+      "reason": "直接以负自变量代入原式，按奇偶性定义一步验证即可。",
+      "concepts": [
+        "奇偶性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0005",
+      "stars": 2,
+      "reason": "需判断平移后函数不变并说明最小性，含简单论证。",
+      "concepts": [
+        "周期性",
+        "绝对值函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0006",
+      "stars": 2,
+      "reason": "先代入内层函数，再化简繁分式，计算直接、步骤较短。",
+      "concepts": [
+        "复合函数",
+        "分式化简"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0007",
+      "stars": 2,
+      "reason": "由根号与对数非负转化为二次不等式，属常规多步。",
+      "concepts": [
+        "定义域",
+        "对数不等式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0008",
+      "stars": 2,
+      "reason": "由内层值域列出三角不等式并除以系数，方法常规。",
+      "concepts": [
+        "定义域",
+        "三角不等式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0009",
+      "stars": 1,
+      "reason": "只需同时满足真数为正与分母不为零，直接列不等式。",
+      "concepts": [
+        "定义域",
+        "对数函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0010",
+      "stars": 1,
+      "reason": "直接用正弦型函数的周期公式计算，无需变形。",
+      "concepts": [
+        "周期性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0011",
+      "stars": 1,
+      "reason": "直接利用幂函数的单调性比较大小，一步得出。",
+      "concepts": [
+        "单调性",
+        "幂函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0012",
+      "stars": 1,
+      "reason": "由二次函数在正半轴的图像或单调性定义直接判断。",
+      "concepts": [
+        "单调性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0013",
+      "stars": 2,
+      "reason": "由原式解出指数部分，再取对数表示，步骤常规。",
+      "concepts": [
+        "反函数",
+        "指数对数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0014",
+      "stars": 1,
+      "reason": "直接令内层表达式落在已知区间内，解一次不等式。",
+      "concepts": [
+        "定义域",
+        "复合函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0015",
+      "stars": 2,
+      "reason": "需分离常数或作差变形，再判断分式函数的单调性。",
+      "concepts": [
+        "单调性",
+        "分式函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0016",
+      "stars": 1,
+      "reason": "直接用正切型函数的周期公式，一步计算得出。",
+      "concepts": [
+        "周期性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "题干只问周期未限定最小正周期，选项 A、B、C 也都是周期，选项不唯一"
+      ]
+    },
+    {
+      "id": "s-6b82188494c1-q0017",
+      "stars": 1,
+      "reason": "直接令平方项落在已知定义域内，解简单不等式。",
+      "concepts": [
+        "定义域"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0018",
+      "stars": 1,
+      "reason": "由对数式解出变量，再交换变量记号写出反函数。",
+      "concepts": [
+        "反函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0019",
+      "stars": 3,
+      "reason": "需发现两根分别对应原函数与反函数的同一关系，并借单调性说明唯一。",
+      "concepts": [
+        "反函数",
+        "单调性",
+        "方程根"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0020",
+      "stars": 1,
+      "reason": "代入化简后按奇偶性定义验证，属单步计算。",
+      "concepts": [
+        "奇偶性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0021",
+      "stars": 1,
+      "reason": "直接令立方项落在已知定义域内，解简单不等式。",
+      "concepts": [
+        "定义域"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0022",
+      "stars": 2,
+      "reason": "需分段求出反函数并核对各段范围，步骤常规但较繁。",
+      "concepts": [
+        "反函数",
+        "分段函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0023",
+      "stars": 2,
+      "reason": "需同时列出两个内层范围并求交集，注意参数范围。",
+      "concepts": [
+        "定义域",
+        "不等式组"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0024",
+      "stars": 1,
+      "reason": "由基本初等函数的图像与性质直接判断单调性。",
+      "concepts": [
+        "单调性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0025",
+      "stars": 1,
+      "reason": "直接代入负自变量并按奇偶性定义验证，一步即可。",
+      "concepts": [
+        "奇偶性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0026",
+      "stars": 1,
+      "reason": "代入化简后按奇偶性定义验证，计算量很小。",
+      "concepts": [
+        "奇偶性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0027",
+      "stars": 1,
+      "reason": "由正切函数定义域直接解出整体自变量的限制。",
+      "concepts": [
+        "定义域",
+        "正切函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0028",
+      "stars": 1,
+      "reason": "直接代入后化简分式，属一步计算，几乎没有思维量。",
+      "concepts": [
+        "函数记号",
+        "分式化简"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0029",
+      "stars": 3,
+      "reason": "需用倒数代换构造方程组解出函数表达式，再判断奇偶性。",
+      "concepts": [
+        "函数方程",
+        "奇偶性",
+        "换元"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0030",
+      "stars": 1,
+      "reason": "直接用余弦型函数的周期公式计算，一步得出。",
+      "concepts": [
+        "周期性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0031",
+      "stars": 2,
+      "reason": "需借助分子有理化或恒等变形验证对称关系。",
+      "concepts": [
+        "奇偶性",
+        "对数函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "另一份解析结论为非奇非偶函数，与答案及主解析矛盾"
+      ]
+    },
+    {
+      "id": "s-6b82188494c1-q0032",
+      "stars": 2,
+      "reason": "由内层值域列三角不等式并写出周期解集，方法常规。",
+      "concepts": [
+        "定义域",
+        "三角不等式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0033",
+      "stars": 2,
+      "reason": "连续两次代入复合再化简，思路直接、计算适中。",
+      "concepts": [
+        "复合函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0034",
+      "stars": 2,
+      "reason": "由内层值域列三角不等式并写出通解，步骤常规。",
+      "concepts": [
+        "定义域",
+        "三角不等式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0035",
+      "stars": 2,
+      "reason": "需区分单调与严格单调两个概念，并用反例说明。",
+      "concepts": [
+        "单调性",
+        "取整函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0036",
+      "stars": 2,
+      "reason": "需逐项比较定义域与对应法则，判断两函数是否相同。",
+      "concepts": [
+        "函数相等",
+        "定义域"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0037",
+      "stars": 3,
+      "reason": "需列出三个不等式并求交集，易在区间端点出错。",
+      "concepts": [
+        "定义域",
+        "不等式组",
+        "反三角函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0038",
+      "stars": 1,
+      "reason": "直接列出根号内非负与分母不为零的限制条件。",
+      "concepts": [
+        "定义域"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0039",
+      "stars": 1,
+      "reason": "由两个增函数之和仍为增函数直接判断，无需变形。",
+      "concepts": [
+        "单调性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0040",
+      "stars": 4,
+      "reason": "需按内层函数值域分段讨论复合结果，并单独处理分界点。",
+      "concepts": [
+        "分段函数",
+        "复合函数",
+        "分类讨论"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0041",
+      "stars": 1,
+      "reason": "逐项代入验证奇偶性定义即可判断，计算量很小。",
+      "concepts": [
+        "奇偶性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0042",
+      "stars": 2,
+      "reason": "需用配方法把右边写成整体自变量的表达式。",
+      "concepts": [
+        "函数解析式",
+        "配方法"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0043",
+      "stars": 1,
+      "reason": "直接解根号内非负的一次不等式，一步得出。",
+      "concepts": [
+        "定义域"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0044",
+      "stars": 1,
+      "reason": "由余弦函数在给定区间上的图像直接判断单调性。",
+      "concepts": [
+        "单调性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0045",
+      "stars": 2,
+      "reason": "需由反正弦的值域列出平方项的双向不等式再求解。",
+      "concepts": [
+        "定义域",
+        "反三角函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0046",
+      "stars": 1,
+      "reason": "直接依据基本初等函数的定义逐项辨别即可。",
+      "concepts": [
+        "基本初等函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0047",
+      "stars": 1,
+      "reason": "用简单反例即可否定错误说法，其余选项验证容易。",
+      "concepts": [
+        "奇偶性",
+        "反例"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0048",
+      "stars": 2,
+      "reason": "代入后展开四次多项式，思路直接但计算较繁。",
+      "concepts": [
+        "复合函数",
+        "多项式展开"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [
+        "选项 D 中 36x^4 疑为 36x^3 的转写错误"
+      ]
+    },
+    {
+      "id": "s-6b82188494c1-q0049",
+      "stars": 2,
+      "reason": "需逐项比较定义域与对应法则，判断两函数是否相同。",
+      "concepts": [
+        "函数相等",
+        "定义域"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0050",
+      "stars": 1,
+      "reason": "直接列出分母不为零与根号内非负的限制条件。",
+      "concepts": [
+        "定义域"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-6b82188494c1-q0051",
+      "stars": 2,
+      "reason": "需逐项代入验证奇偶性，注意常数项的影响。",
+      "concepts": [
+        "奇偶性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0cda94732a27-q0001",
+      "stars": 1,
+      "reason": "按奇数项与偶数项两个子列分别观察变化趋势即可判断。",
+      "concepts": [
+        "数列极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0cda94732a27-q0002",
+      "stars": 1,
+      "reason": "直接由指数函数随项数增大的趋势得出极限值。",
+      "concepts": [
+        "数列极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0cda94732a27-q0003",
+      "stars": 2,
+      "reason": "需理解ε与常数倍放缩后的表述仍与极限定义等价。",
+      "concepts": [
+        "数列极限定义",
+        "充要条件"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0cda94732a27-q0004",
+      "stars": 2,
+      "reason": "需在定义中取合适的ε并作绝对值不等式估计。",
+      "concepts": [
+        "数列极限定义",
+        "保号性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0cda94732a27-q0005",
+      "stars": 1,
+      "reason": "由有界量与无穷小之积仍为无穷小直接得极限。",
+      "concepts": [
+        "数列极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0cda94732a27-q0006",
+      "stars": 1,
+      "reason": "直接由极限的四则运算法则逐项计算得出，一步完成。",
+      "concepts": [
+        "数列极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0cda94732a27-q0007",
+      "stars": 1,
+      "reason": "直接分离常数后取极限，一步计算即可得出结果。",
+      "concepts": [
+        "数列极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-0cda94732a27-q0008",
+      "stars": 1,
+      "reason": "按无限小数的极限定义，把它看作部分和的极限直接判断。",
+      "concepts": [
+        "数列极限",
+        "无限小数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5f440bae2af9-q0001",
+      "stars": 2,
+      "reason": "需由收敛必有界推出充分性，并用反例排除必要性。",
+      "concepts": [
+        "数列极限",
+        "有界性",
+        "充分必要条件"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5f440bae2af9-q0002",
+      "stars": 2,
+      "reason": "需说明奇偶子列覆盖全体项，并验证两个方向。",
+      "concepts": [
+        "子列极限",
+        "充要条件"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5f440bae2af9-q0003",
+      "stars": 3,
+      "reason": "需对和式作夹逼估计并说明n次根极限，技巧性较强。",
+      "concepts": [
+        "夹逼准则",
+        "数列极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5f440bae2af9-q0004",
+      "stars": 3,
+      "reason": "需提取最大底数并作夹逼放缩，再用n次根极限收尾。",
+      "concepts": [
+        "夹逼准则",
+        "数列极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5f440bae2af9-q0005",
+      "stars": 2,
+      "reason": "需由绝对值数列收敛推出有界，并用反例排除其他选项。",
+      "concepts": [
+        "数列极限",
+        "有界性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "s-5f440bae2af9-q0006",
+      "stars": 3,
+      "reason": "需识别最大项并构造夹逼不等式，注意指数为2n。",
+      "concepts": [
+        "夹逼准则",
+        "数列极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-c1f68b15f6e402ff",
+      "stars": 2,
+      "reason": "需写出复合函数的反函数并比较，推理两步。",
+      "concepts": [
+        "反函数",
+        "奇偶性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-bded578c4c5ba4a3",
+      "stars": 2,
+      "reason": "逐项比较定义域与对应法则，判断量适中但思路常规。",
+      "concepts": [
+        "函数相等",
+        "定义域"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-fa52dd0ce8da4bd4",
+      "stars": 2,
+      "reason": "由内层值域列三角不等式并写出通解，步骤常规。",
+      "concepts": [
+        "定义域",
+        "三角不等式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-fcd289f7be55e368",
+      "stars": 1,
+      "reason": "由余弦函数在给定区间上的图像直接判断单调性。",
+      "concepts": [
+        "单调性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-3dbbecf56e17683f",
+      "stars": 2,
+      "reason": "需将对数非负条件转化为二次不等式再求解。",
+      "concepts": [
+        "定义域",
+        "对数不等式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-6d7bf0cb99465fc4",
+      "stars": 2,
+      "reason": "需解含二倍角的正弦不等式并注意周期与端点。",
+      "concepts": [
+        "定义域",
+        "三角不等式"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-75b4ac94e2e19e04",
+      "stars": 3,
+      "reason": "需联立三个限制条件求交集，端点处理易错。",
+      "concepts": [
+        "定义域",
+        "不等式组"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-aa817a8184209400",
+      "stars": 1,
+      "reason": "直接列出真数为正与分母不为零两个条件即可。",
+      "concepts": [
+        "定义域",
+        "对数函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-a1c70310b3971611",
+      "stars": 1,
+      "reason": "直接利用立方函数的单调性比较大小，一步得出。",
+      "concepts": [
+        "单调性",
+        "幂函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-63bcfb8cf21c9355",
+      "stars": 1,
+      "reason": "直接列出根号内非负与分母不为零的限制条件。",
+      "concepts": [
+        "定义域"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-6c091b0485e12ca1",
+      "stars": 2,
+      "reason": "需区分单调与严格单调两个概念，并举反例说明。",
+      "concepts": [
+        "单调性",
+        "取整函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-b0316518ef2d20bf",
+      "stars": 4,
+      "reason": "需按内层函数值域分段讨论并单独处理分界点。",
+      "concepts": [
+        "分段函数",
+        "复合函数",
+        "分类讨论"
+      ],
+      "confidence": "medium",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-c03f4e043d8bc913",
+      "stars": 1,
+      "reason": "由二次函数在正半轴的图像或定义直接判断单调性。",
+      "concepts": [
+        "单调性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-439aca0424ada9e5",
+      "stars": 2,
+      "reason": "需先解出指数式再取对数，步骤常规、计算量小。",
+      "concepts": [
+        "反函数",
+        "指数对数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-d8e99ef2afb001af",
+      "stars": 1,
+      "reason": "直接令内层表达式落在已知区间内解不等式。",
+      "concepts": [
+        "定义域",
+        "复合函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-6c8a6ca8a75bb678",
+      "stars": 1,
+      "reason": "直接代入并注意内层值域限制即可，步骤很短。",
+      "concepts": [
+        "复合函数",
+        "定义域"
+      ],
+      "confidence": "medium",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-da379b37d694a340",
+      "stars": 2,
+      "reason": "需分离常数变形后，再判断分式函数的单调性。",
+      "concepts": [
+        "单调性",
+        "分式函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-4204ef26ff58ff39",
+      "stars": 2,
+      "reason": "需用换元或配方法求出函数解析式，步骤常规。",
+      "concepts": [
+        "函数解析式",
+        "换元"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-6eb7f62226fa0a67",
+      "stars": 1,
+      "reason": "直接令平方项落在已知定义域内，解简单不等式。",
+      "concepts": [
+        "定义域"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-9b5b7d50f4e0e160",
+      "stars": 3,
+      "reason": "需发现两根的对应关系并用单调性说明唯一。",
+      "concepts": [
+        "反函数",
+        "单调性",
+        "方程根"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-c9751563ddc521ef",
+      "stars": 1,
+      "reason": "直接令立方项落在已知定义域内，解简单不等式。",
+      "concepts": [
+        "定义域"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-3b1d46f1a57a2d6e",
+      "stars": 1,
+      "reason": "直接列出分母不为零与根号内非负的限制条件。",
+      "concepts": [
+        "定义域"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-f0d1045de3426fae",
+      "stars": 1,
+      "reason": "直接解根号内非负的一次不等式，一步得出。",
+      "concepts": [
+        "定义域"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-b3caefd19f0cf567",
+      "stars": 2,
+      "reason": "需分段求反函数并逐段核对自变量与值域范围。",
+      "concepts": [
+        "反函数",
+        "分段函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-608e53e3623cf4e2",
+      "stars": 2,
+      "reason": "需联立两个内层范围求交集，并结合参数范围讨论。",
+      "concepts": [
+        "定义域",
+        "不等式组"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-3a1784e4dc5129ad",
+      "stars": 1,
+      "reason": "依据初等函数与复合函数的定义直接辨别即可。",
+      "concepts": [
+        "基本初等函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-76505aa11c4ee75c",
+      "stars": 1,
+      "reason": "逐个用奇偶性定义验证，判断量小且无需变形。",
+      "concepts": [
+        "奇偶性"
+      ],
+      "confidence": "medium",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-4e9da176494fa9e9",
+      "stars": 2,
+      "reason": "代入后展开四次多项式，思路直接但计算较繁。",
+      "concepts": [
+        "复合函数",
+        "多项式展开"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-14b42cea942f9746",
+      "stars": 1,
+      "reason": "直接由正切函数定义域解出整体自变量的限制。",
+      "concepts": [
+        "定义域",
+        "正切函数"
+      ],
+      "confidence": "medium",
+      "status": "reviewed",
+      "issues": [
+        "该题缺少解析"
+      ]
+    },
+    {
+      "id": "u-calculus-5268cee6a921e491",
+      "stars": 3,
+      "reason": "需通过倒数代换构造方程解出表达式再判奇偶性。",
+      "concepts": [
+        "函数方程",
+        "奇偶性",
+        "换元"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-a131d1d9d3ac6f79",
+      "stars": 2,
+      "reason": "需由反正弦的值域列出双向不等式，再解出范围。",
+      "concepts": [
+        "定义域",
+        "反三角函数"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-52a3d9c7253b3dcb",
+      "stars": 2,
+      "reason": "需逐项比较定义域与对应法则，判断两函数是否相同。",
+      "concepts": [
+        "函数相等",
+        "定义域"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-2fc8c42566822f83",
+      "stars": 1,
+      "reason": "直接代入负自变量并按定义验证，计算量很小。",
+      "concepts": [
+        "奇偶性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-5ba51332175be576",
+      "stars": 1,
+      "reason": "由两个增函数之和仍为增函数直接判断，无需变形。",
+      "concepts": [
+        "单调性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-ca3ec25e87f8cacb",
+      "stars": 2,
+      "reason": "需在极限定义中取合适的ε并作绝对值不等式估计。",
+      "concepts": [
+        "数列极限定义",
+        "保号性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-6bf55b4484062fd7",
+      "stars": 2,
+      "reason": "需理解放缩后的ε表述与数列极限定义等价。",
+      "concepts": [
+        "数列极限定义",
+        "充要条件"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-e4c8f8d5fb27f5d6",
+      "stars": 1,
+      "reason": "由有界量与无穷小之积仍为无穷小直接得极限。",
+      "concepts": [
+        "数列极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-4f3474cc4fa9a2b1",
+      "stars": 1,
+      "reason": "直接由极限的四则运算法则计算得出，一步完成。",
+      "concepts": [
+        "数列极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-813700bb98c86658",
+      "stars": 1,
+      "reason": "由通项正负交替且绝对值为1，直接判断有界不收敛。",
+      "concepts": [
+        "数列极限",
+        "有界性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-632cc2ae9e8e11b6",
+      "stars": 1,
+      "reason": "直接看出各项在正负一之间交替，无需计算。",
+      "concepts": [
+        "数列极限",
+        "有界性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-36315efb9eb1b030",
+      "stars": 2,
+      "reason": "需说明两个子列覆盖全体项，并验证两个方向。",
+      "concepts": [
+        "子列极限",
+        "充要条件"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-615b4690fafd7c0e",
+      "stars": 3,
+      "reason": "需对和式作夹逼放缩并用到n次根极限，技巧性较强。",
+      "concepts": [
+        "夹逼准则",
+        "数列极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-96ff52a61816a35d",
+      "stars": 3,
+      "reason": "需提取最大底数并构造夹逼不等式，再取极限。",
+      "concepts": [
+        "夹逼准则",
+        "数列极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-248cfb6e7dcdeae5",
+      "stars": 3,
+      "reason": "需识别最大项并构造夹逼，注意指数为2n。",
+      "concepts": [
+        "夹逼准则",
+        "数列极限"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    },
+    {
+      "id": "u-calculus-050f4a9057c63873",
+      "stars": 2,
+      "reason": "需由绝对值数列收敛得有界并用反例排除其他项。",
+      "concepts": [
+        "数列极限",
+        "有界性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": []
+    }
+  ]
+}
