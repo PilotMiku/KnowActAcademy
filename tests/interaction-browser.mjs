@@ -71,7 +71,8 @@ try {
   });
   await assertQuestionRetained(page);
   await page.getByRole("button", { name: "切换明暗主题" }).click();
-  assert.ok(await page.locator("body").evaluate((el) => el.classList.contains("dark")));
+  // The View Transition callback applies the theme after the old frame is captured.
+  await page.locator("body.dark").waitFor();
   await assertQuestionRetained(page);
   await page.setViewportSize({ width: 390, height: 844 });
   // Playwright resolves role locators again for every action; the accessible
