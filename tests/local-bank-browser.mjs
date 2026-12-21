@@ -35,8 +35,11 @@ try {
   await page.locator(".local-hero").waitFor();
   assert.equal(await page.locator(".chapter-card").count(), Math.min(3, bank.subjects[0].chapters.length));
   await page.locator('.overview-details > summary').click();
+  // The disclosure can be open while Chromium still skips rendering its contents.
+  const questionCount = page.locator('.overview-details[open] .local-stat-strip b').first();
+  await questionCount.waitFor({ state: 'visible' });
   assert.equal(
-    await page.locator(".local-stat-strip b").first().innerText(),
+    await questionCount.innerText(),
     bank.questions.length.toLocaleString("en-US"),
   );
   await page.locator('.overview-details > summary').click();
