@@ -1,3 +1,4 @@
+import { sectionWalkthrough } from './section-reference.mjs';
 import { getBankIndex } from './core.mjs';
 import { questionGuidance } from './question-guidance.mjs';
 import { mathReferences } from './math-reference.mjs';
@@ -82,7 +83,7 @@ export function learningCardsHTML(question, bank, state, { expanded = false } = 
       ? `<a class="text-btn" href="#/reference?subject=${encodeURIComponent(card.subjectId)}&section=${encodeURIComponent(card.sectionId)}">查看本小节完整知识卡 →</a>`
       : card.concepts ? `<a class="text-btn" href="#/practice?subject=${encodeURIComponent(question.subjectId)}&concept=${encodeURIComponent(card.concepts[0])}">练习同一知识点 →</a>`
         : `<a class="text-btn" href="#/reference?view=chapters&subject=${encodeURIComponent(question.subjectId)}&chapter=${encodeURIComponent(card.chapterId)}">查看本章速查 →</a>`;
-    return `<article class="learning-card" ${card.sectionId ? `data-section-id="${attr(card.sectionId)}"` : ''}><span class="pill">${esc(card.association)}</span><h3>${esc(card.title)}</h3>${card.overview ? `<p>${esc(card.overview)}</p><h4>关键公式</h4>` : ''}<div class="rich" data-rich="${attr(card.formula)}"></div>${card.condition ? `<h4>适用条件</h4><div class="rich" data-rich="${attr(card.condition)}"></div>` : ''}<h4>小例子</h4><div class="rich" data-rich="${attr(card.example)}"></div><h4>易错提醒</h4><div class="rich" data-rich="${attr(card.warning)}"></div>${link}</article>`;
+    return `<article class="learning-card" ${card.sectionId ? `data-section-id="${attr(card.sectionId)}"` : ''}><span class="pill">${esc(card.association)}</span><h3>${esc(card.title)}</h3>${card.overview ? `<p>${esc(card.overview)}</p><h4>关键公式</h4>` : ''}<div class="rich" data-rich="${attr(card.formula)}"></div>${card.condition ? `<h4>适用条件</h4><div class="rich" data-rich="${attr(card.condition)}"></div>` : ''}<h4>小例子</h4><div class="rich" data-rich="${attr(card.example)}"></div>${sectionWalkthrough(card,true)}<h4>易错提醒</h4><div class="rich" data-rich="${attr(card.warning)}"></div>${link}</article>`;
   }).join('');
   return expanded ? `<div class="learning-cards">${content}</div>` : `<details class="related-learning"><summary>相关知识卡片 · ${cards.length} 张</summary><div class="learning-cards">${content}</div></details>`;
 }

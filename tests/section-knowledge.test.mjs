@@ -22,7 +22,8 @@ test('all 182 actual subsections have one distinct complete knowledge card', () 
     const section = bank.subjects.find(s=>s.id===row.subjectId).chapters.find(c=>c.id===row.sectionId);
     assert.equal(row.chapterId,section.parentId);
     assert.equal(row.sourceTitle,section.name);
-    for(const key of ['overview','formula','condition','example','warning']) assert.ok(row[key].length>=8,row.title+' '+key);
+    assert.ok(row.steps.length >= 2 && row.steps.every(step => step.trim()), row.title);
+    for(const key of ['method','overview','formula','condition','example','warning']) assert.ok(row[key].length>=8,row.title+' '+key);
   }
 });
 test('every bundled question can retrieve its own subsection without rewriting sources', () => {
@@ -44,6 +45,7 @@ test('section lookup is isolated by subject, chapter and catalog title', () => {
   assert.deepEqual(sectionCardsForBank(custom),[]);
 });
 test('knowledge search and chapter filters preserve exact scope', () => {
+  assert.ok(filteredSectionCards(bank,new URLSearchParams('q=梯子')).some(c=>c.title.includes('相关变化率')));
   assert.equal(filteredSectionCards(bank,new URLSearchParams('subject=linear')).length,17);
   const functions = filteredSectionCards(bank,new URLSearchParams('subject=calculus&chapter=chapter-1'));
   assert.equal(functions.length,18);
@@ -60,7 +62,7 @@ test('every authored subsection formula renders with the deployed math engine', 
   vm.runInNewContext(readFileSync('dist/vendor/katex/katex.min.js','utf8'),context);
   let count=0;
   for(const row of sectionKnowledge) {
-    const content = [row.formula, row.condition, row.example, row.warning,
+    const content = [row.formula, row.condition, row.example, row.warning, row.method, ...row.steps,
       ...(row.exercises ?? []).flatMap(({prompt, solution}) => [prompt, solution])];
     for(const text of content) for(const match of text.matchAll(/\$([^$]+)\$/g)) {
       assert.doesNotThrow(()=>context.module.exports.renderToString(match[1],{throwOnError:true,trust:false,strict:'ignore'}),row.title);

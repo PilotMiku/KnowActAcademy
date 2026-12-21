@@ -68,6 +68,12 @@ try {
   await page.locator('.reference-card').first().waitFor();
   assert.equal(await page.locator('.reference-card').count(),17);
 
+  assert.equal(await page.locator('.chapter-directory a').count(),182);
+  await page.locator('.chapter-directory summary').first().click();
+  await page.locator('.chapter-directory a').first().click();
+  await page.locator('.section-card-detail .section-walkthrough').waitFor();
+  assert.equal(await page.locator('.section-walkthrough li').count(),2);
+
   // A subsection without bank questions offers self-checks on its knowledge card.
   const selfCheckSection = 'u-section-4f0e014a22fe';
   assert.equal(raw.questions.some(q=>q.subjectId==='calculus'&&q.chapterId===selfCheckSection),false);
@@ -96,6 +102,7 @@ try {
   await page.locator('#learning-panel [data-section-id="s-6b82188494c1"]').waitFor();
   await page.locator('[data-action="next-question"]').click();
   await page.locator('#learning-panel [data-section-id="s-0cda94732a27"]').waitFor();
+  await page.locator('#learning-panel .section-walkthrough').first().waitFor();
   assert.match(await page.locator('#learning-panel .learning-card').first().innerText(),/数列极限的定义/);
   await page.screenshot({path:'artifacts/section-card-question-sidebar.png',fullPage:true,animations:'disabled'});
   await page.getByRole('link',{name:'查看本小节完整知识卡 →',exact:true}).click();

@@ -54,9 +54,14 @@ def publish(check=False, root=ROOT):
         if key in actual:
             raise ValueError('Duplicate section card: ' + str(key))
         actual[key] = row['sourceTitle'], row['chapterId']
-        for field in ['overview', 'formula', 'condition', 'example', 'warning']:
+        for field in ['overview', 'formula', 'condition', 'example', 'warning', 'method']:
             if not isinstance(row.get(field), str) or len(row[field].strip()) < 8:
                 raise ValueError('Incomplete section card: ' + str(key) + ' ' + field)
+        steps = row.get('steps')
+        if not isinstance(steps, list) or len(steps) < 2 or any(
+            not isinstance(step, str) or not step.strip() for step in steps
+        ):
+            raise ValueError('Incomplete section walkthrough: ' + str(key))
         for exercise in row.get('exercises', []):
             if exercise.get('type') not in {'填空', '解答', '判断'} or any(
                 not isinstance(exercise.get(field), str) or not exercise[field].strip()

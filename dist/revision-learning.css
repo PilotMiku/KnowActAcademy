@@ -239,3 +239,12 @@ dialog:has(.image-zoom-viewport) { width:min(900px,calc(100vw - 32px)); }
 [data-chapter-continuation]:empty { display: none; }
 .chapter-continuation { flex-wrap: wrap; width: 100%; white-space: normal; }
 .chapter-continuation small { font-size: 0.9em; }
+
+.section-walkthrough ol { margin:0; padding-inline-start:1.6em; }
+.section-walkthrough li::marker { color:var(--blue); font-weight:600; }
+.section-walkthrough li + li { margin-top:.65em; }
+.section-walkthrough .rich { min-width:0; overflow-x:auto; }
+.section-walkthrough .rich p { margin:0; }
+.chapter-directory { margin:12px 0; padding:10px 14px; background:var(--side); border-radius:10px; }
+.chapter-directory summary { cursor:pointer; font-weight:600; }
+.chapter-directory a { display:block; padding:7px 0; color:var(--blue); }

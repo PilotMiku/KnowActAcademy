@@ -25,6 +25,16 @@ function sectionExercises(row, selfChecks, editable) {
     }).join('')}</ol>
   </section>`;
 }
+export function sectionWalkthrough(row, compact = false) {
+  if (!row.steps?.length) return '';
+  const rich = text => `<div class="rich" data-rich="${attr('<p>' + esc(text) + '</p>')}"></div>`;
+  const heading = compact ? 'h4' : 'h3';
+  return `<section class="section-walkthrough">
+    <${heading}>解题思路</${heading}>${rich(row.method)}
+    <${heading}>分步推导</${heading}>
+    <ol>${row.steps.map(step => `<li>${rich(step)}</li>`).join('')}</ol>
+  </section>`;
+}
 export function sectionCardContent(row,{questionCount = null, standalone = false, selfChecks = {}} = {}) {
   let practice = '';
   if (questionCount !== 0)
@@ -32,18 +42,18 @@ export function sectionCardContent(row,{questionCount = null, standalone = false
   else if (!row.exercises?.length)
     practice = '<p class="format-note">本小节暂无题目，可先通过知识卡复习。</p>';
   const detail = standalone ? '' : `<a class="btn small" href="#/reference?subject=${encodeURIComponent(row.subjectId)}&section=${encodeURIComponent(row.sectionId)}">${row.exercises?.length ? "开始或继续自测" : "单独查看卡片"}</a>`;
-  return `<div class="section-card-body"><h3>知识要点</h3><p>${esc(row.overview)}</p><h3>关键公式</h3><div class="rich" data-rich="${attr(row.formula)}"></div><h3>适用条件</h3><div class="rich" data-rich="${attr(row.condition)}"></div><h3>小例题</h3><div class="rich" data-rich="${attr(row.example)}"></div><h3>易错提醒</h3><div class="rich section-card-warning" data-rich="${attr(row.warning)}"></div>${sectionExercises(row, selfChecks, standalone)}<div class="section-card-actions">${practice}${detail}</div></div>`;
+  return `<div class="section-card-body"><h3>知识要点</h3><p>${esc(row.overview)}</p><h3>关键公式</h3><div class="rich" data-rich="${attr(row.formula)}"></div><h3>适用条件</h3><div class="rich" data-rich="${attr(row.condition)}"></div><h3>小例题</h3><div class="rich" data-rich="${attr(row.example)}"></div>${sectionWalkthrough(row)}<h3>易错提醒</h3><div class="rich section-card-warning" data-rich="${attr(row.warning)}"></div>${sectionExercises(row, selfChecks, standalone)}<div class="section-card-actions">${practice}${detail}</div></div>`;
 }
 export function filteredSectionCards(bank,query) {
   const subject = query.get('subject') || '', chapter = query.get('chapter') || '';
   const text = (query.get('q') || '').trim().toLocaleLowerCase();
   return sectionCardsForBank(bank).filter(row => (!subject || row.subjectId === subject) &&
-    (!chapter || row.chapterId === chapter) && (!text || [row.title,row.sourceTitle,row.overview,row.formula,row.condition,row.example,row.warning].join(' ').toLocaleLowerCase().includes(text)));
+    (!chapter || row.chapterId === chapter) && (!text || [row.title,row.sourceTitle,row.overview,row.formula,row.condition,row.example,row.warning,row.method,...row.steps].join(' ').toLocaleLowerCase().includes(text)));
 }
 export function sectionReferencePage(bank,query,selfChecks) {
   const available = sectionCardsForBank(bank);
   const selected = query.get('section');
-  const title = head('数学小节知识卡','按小节整理知识要点、公式条件、例题与易错提醒。','<a class="btn" href="#/knowledge">学习资料</a>');
+  const title = head('数学小节知识卡','按小节查看公式和适用条件，跟着例题逐步推导，核对易错点。','<a class="btn" href="#/knowledge">学习资料</a>');
   const tabs = referenceViewTabs(bank,'sections');
   const counts = new Map();
   for (const question of bank.questions) {
