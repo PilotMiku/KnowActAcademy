@@ -110,5 +110,22 @@ try {
       assert.equal(response.status(), 404);
     }
   }
+  await page.goto(baseURL + '/#/cet?level=cet6&view=papers');
+  const search = page.getByLabel('搜索真题');
+  await search.fill('徐霞客');
+  assert.equal(await page.locator('[data-date]:visible').count(), 1);
+  await page.locator('[data-date="2023.03"] > summary').click();
+  await page.locator('[data-date="2023.03"] a[href*="2023-03-3"]').waitFor();
+  await search.fill('');
+  const recent = page.locator('[data-date="2026.12"]');
+  await recent.locator(':scope > summary').click();
+  await recent.locator('[data-check="0"] > summary').click();
+  await recent.locator('[data-check="0"] input').fill('KFLIA HEJCD');
+  assert.match(await recent.locator('[role=status]').first().innerText(), /答对 10 \/ 10/);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await recent.getByText(/练习本期写译/).click();
+  await page.locator('.cet6-drills > details > summary').first().click();
+  await page.locator('.cet6-drills details details summary').first().click();
+  await page.getByText(/先抽检/).waitFor();
   console.log('CET text, OCR, audio, answer sheet and mobile archive passed.');
 } finally { await browser.close(); }

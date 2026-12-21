@@ -69,7 +69,7 @@ export function roundReport(p, bank, state) {
   const today = target ? `<div class="round-goal"><span>${target.calendar ? '今日计划' : '今日目标'} · ${target.completed} / ${target.goal} 题</span>
     <strong>${target.remaining ? '还差 '+target.remaining+' 题' : target.goal ? '已完成' : '今日无安排'}</strong>
     <progress max="${target.goal || 1}" value="${Math.min(target.completed,target.goal)}" aria-label="今日学习进度"></progress></div>` : '';
-  const html = `${today}<p>可评分 ${total} 题 · 已完成 ${done} 题${done ? ' · 正确率 '+Math.round(correct/done*100)+'%' : ''}</p>
+  const html = `${today}<p${done && pending < 0 ? ` data-round-accuracy="${Math.round(correct/done*100)}"` : ""}>可评分 ${total} 题 · 已完成 ${done} 题${done ? ' · 正确率 '+Math.round(correct/done*100)+'%' : ''}</p>
     ${seconds ? `<p>已答题用时 ${duration} · 平均每题 ${Math.round(seconds/done)} 秒</p>` : ''}
     <p>答对 ${correct} 题（其中拿不准 ${unsure} 题） · 答错 ${wrong} 题 · 待完成 ${total-done} 题</p>
     ${total < p.questionIds.length ? `<p>另有 ${p.questionIds.length-total} 道仅供查阅，不计入评分。</p>` : ''}

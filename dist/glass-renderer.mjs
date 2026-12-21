@@ -177,7 +177,7 @@ export function installGlassRenderer(root) {
     frame = null;
     for (const slot of slots) {
       const el = slot.node;
-      if (!el?.isConnected || skip.matches || !el.offsetWidth) {
+      if (!el?.isConnected || skip.matches || document.documentElement.hasAttribute('data-light-effects') || !el.offsetWidth) {
         slot.canvas?.remove();
         continue;
       }

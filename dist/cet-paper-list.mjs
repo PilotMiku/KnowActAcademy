@@ -1,8 +1,10 @@
+import { recordingPanel, bindRecordings } from './cet6-audio.mjs';
+import { supplementSessions, supplementHeader, supplementRow, missingAnalysis, checkAnswers } from './cet6-supplements.mjs';
 import { esc, attr } from './ui.mjs';
 import { bindPlayers, documentTitle, player, reader } from './cet-reader.mjs';
 import { examPapers } from './cet.mjs';
 
-function setNumber(entry) {
+export function setNumber(entry) {
   if (entry.category === '听力音频' && !entry.audio) return '';
   const stem = entry.name.replace(/\.[^.]+$/, '');
   const numeric = stem.match(/^cet[46]_\d{4}_\d{2}_([1-3](?:-[1-3])?)(?:_ans)?$/i);
@@ -39,6 +41,7 @@ export function paperSessions(entries, level) {
     if (!sets.has(number)) sets.set(number, []);
     sets.get(number).push(entry);
   }
+  if (level === 'cet6') supplementSessions(sessions);
   return sessions;
 }
 
@@ -52,6 +55,7 @@ function textLinks(entries, action, preferred) {
 }
 
 function paperCard(level, date, number, entries, listeningSets = []) {
+  if (entries[0].topic) return supplementRow(date, number, entries[0]);
   const feature = examPapers[level];
   const listenSet = listeningSets.find(item => item.level === level && item.date === date && item.set === number);
   const graded = feature.date === date && feature.set === number;
@@ -66,6 +70,7 @@ function paperCard(level, date, number, entries, listeningSets = []) {
     <div class="cet-paper-links">
       ${textLinks(papers, '阅读试卷', graded ? feature.paper : undefined)}
       ${textLinks(analyses, '阅读解析', graded ? feature.analysis : undefined)}
+      ${level === 'cet6' && !analyses.length ? missingAnalysis(date, number) : ''}
       ${listenSet ? `<a class="cet-document-link" href="#/cet?level=${level}&amp;view=listening&amp;set=${attr(listenSet.id)}">进入听力答题</a>` : graded ? `<a class="cet-document-link" href="#/cet?level=${level}&amp;view=listening">进入听力答题</a>` : ''}
       ${notes.map(entry => reader(documentTitle(entry), entry.text)).join('')}
     </div>
@@ -75,15 +80,27 @@ function paperCard(level, date, number, entries, listeningSets = []) {
 
 export function mountPaperSet(group, level, sets, options = {}) {
   const target = group.querySelector('.cet-files');
-  group.ontoggle = () => {
-    if (!group.open) {
-      target.querySelectorAll('audio').forEach(audio => audio.pause());
-      return;
-    }
-    if (target.childElementCount > 1) return;
-    const ordered = [...sets.keys()].sort((a,b) => Number(!a) - Number(!b) || a.localeCompare(b));
-    const head = target.querySelector('.cet-files-head')?.outerHTML || '';
-    target.innerHTML = head + ordered.map(number => paperCard(level, group.dataset.date, number, sets.get(number), options.listeningSets || [])).join('');
+  let rendered = false;
+  const render = () => {
+    if (rendered) return;
+    const date = group.dataset.date;
+    const ordered = [...sets.keys()];
+    if (date !== '2026.12') ordered.sort((a,b) => Number(!a) - Number(!b) || a.localeCompare(b));
+    const head = sets.get(ordered[0])[0].topic ? '' : target.querySelector('.cet-files-head')?.outerHTML || '';
+    target.innerHTML = (level === 'cet6' ? supplementHeader(date) + recordingPanel(date) : '') + head +
+      ordered.map(number => paperCard(level, date, number, sets.get(number), options.listeningSets || [])).join('');
     bindPlayers(target);
+    bindRecordings(target);
+    rendered = true;
   };
+  group.ontoggle = () => {
+    if (group.open) render();
+    else target.querySelectorAll('audio').forEach(audio => audio.pause());
+  };
+  target.addEventListener('input', event => {
+    if (!event.target.matches('[data-check] label input')) return;
+    const row = event.target.closest('[data-check]');
+    if (row) row.querySelector('[role=status]').textContent = checkAnswers(row.dataset.check, event.target.value);
+  });
+  return render;
 }

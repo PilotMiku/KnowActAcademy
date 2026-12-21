@@ -43,7 +43,7 @@ class Handler(SimpleHTTPRequestHandler):
     def send_head(self):
         self.range_bytes = None
         path = Path(self.translate_path(self.path))
-        media = path.suffix.lower() in {'.mp3', '.wav'}
+        media = path.suffix.lower() in {'.mp3', '.m4a', '.wav'}
         requested = self.headers.get('Range', '')
         match = re.fullmatch(r'bytes=(\d{0,18})-(\d{0,18})', requested)
         if not media or not match or not any(match.groups()) or not path.is_file() or self.headers.get('If-Range'):
@@ -80,7 +80,7 @@ class Handler(SimpleHTTPRequestHandler):
             remaining -= len(chunk)
 
     def end_headers(self):
-        if urlsplit(self.path).path.lower().endswith(('.mp3', '.wav')):
+        if urlsplit(self.path).path.lower().endswith(('.mp3', '.m4a', '.wav')):
             self.send_header('Accept-Ranges', 'bytes')
         self.send_header('Cache-Control', 'no-cache')
         self.send_header('X-Content-Type-Options', 'nosniff')

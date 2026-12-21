@@ -23,10 +23,13 @@ function slide(track, from, to) {
     transform: 'translate(' + x*t + 'px,' + y*t + 'px) ' +
       (y ? 'scale(1,' + stretch + ')' : 'scale(' + stretch + ',1)'),
   });
+  to.querySelector('svg')?.animate([
+    {transform:'scale(.94)'}, {transform:'scale(1.12)',offset:.55}, {transform:'scale(1)'}
+  ], {duration:340,easing:'ease-out'});
   const animation = pill.animate([
     move(1, 1), { ...move(.48, 1.13), offset:.32 },
     { ...move(-Math.min(.045, 3 / Math.hypot(x,y)), .98), offset:.77 }, move(0, 1),
-  ], { duration:310, easing:'cubic-bezier(.28,.4,.36,1)' });
+  ], { duration:365, easing:'cubic-bezier(.28,.4,.36,1)' });
   animation.onfinish = animation.oncancel = () => pill.remove();
 }
 
@@ -69,11 +72,12 @@ export function installCapsule(root, motion) {
     const { rect, start, range, half, pill } = drag;
     if (!pill) return;
     const shift = Math.max(0, Math.min(event.clientX - rect.left - half - start, range));
+    const stretch = Math.min(.14, Math.abs(event.clientX - (drag.lastX ?? drag.x)) / 180);
     if (event.clientX !== drag.lastX) {
       pill.style.setProperty('--glint', event.clientX < (drag.lastX ?? drag.x) ? '0% 38%' : '100% 38%');
       drag.lastX = event.clientX;
     }
-    pill.style.transform = 'translateX(' + shift + 'px) scaleX(1.06)';
+    pill.style.transform = 'translateX(' + shift + 'px) scaleX(' + (1.035 + stretch) + ')';
   }, { passive:true });
 
   root.addEventListener('pointerup', event => {
@@ -99,6 +103,9 @@ export function installCapsule(root, motion) {
     const distance = link => Math.abs(x - link.offsetLeft - link.offsetWidth / 2);
     const target = links.reduce((a,b) => distance(a) < distance(b) ? a : b);
     if (target.classList.contains('active') || !track.isConnected) return;
+    if (motion()) target.querySelector('svg')?.animate([
+      { transform:'scale(1.16)' }, { transform:'scale(.96)' }, { transform:'scale(1)' }
+    ], { duration:320 });
     landing = target.getAttribute('href');
     target.click();
   });

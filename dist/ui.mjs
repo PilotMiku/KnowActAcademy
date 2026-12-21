@@ -1,4 +1,5 @@
 const paths = {
+  calculator: "M5 2h14v20H5z M8 6h8 M8 11h1 M12 11h1 M16 11h.1 M8 15h1 M12 15h1 M16 15v4 M8 19h1 M12 19h1",
   home: "M3 10 12 3l9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z M9 21v-8h6v8",
   book: "M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-3H4z M13 7a3 3 0 0 1 3-3h5v14h-4a4 4 0 0 0-4 3",
   exam: "M7 4h10v3H7z M7 5H5v16h14V5h-2 M8 12h8 M8 16h5",

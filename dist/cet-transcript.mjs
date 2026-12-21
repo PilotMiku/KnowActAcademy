@@ -8,7 +8,7 @@ export function extractTranscripts(pages) {
   let current = null;
   for (const raw of text.split('\n')) {
     const line = raw.trim();
-    if (/听力原文/.test(line)) {
+    if (/听力原文/.test(line) || /^Questions? .{1,12} based on the (?:conversation|passage|recording)/i.test(line)) {
       current = [];
       blocks.push(current);
       continue;
@@ -22,6 +22,8 @@ export function extractTranscripts(pages) {
   return blocks.filter(lines => lines.length).map(lines => {
     const joined = lines.join(' ')
       .replace(/[［\[]\s*\d{1,2}\s*[|］\]]/g, '')
+      .replace(/[（(]\d{1,2}[)）]/g, '')
+      .replace(/[？]/g, '?')
       .replace(/^[Il]\d{1,2}[\]］]/, '')
       .replace(/\s+/g, ' ')
       .trim();
@@ -31,7 +33,7 @@ export function extractTranscripts(pages) {
         .replace(/^[Il][\]］]\s*/, '')
         .replace(/^[\[［]\s*\d{1,2}\s*/, '')
         .trim())
-      .filter(sentence => sentence.length > 12);
+      .filter(sentence => /[A-Za-z]{2,}/.test(sentence));
   }).filter(sentences => sentences.length);
 }
 
@@ -47,4 +49,24 @@ export function transcriptHTML(blocks) {
     }).join('');
     return `<section class="cet-transcript-part"><h4>片段 ${index + 1}</h4><ol>${items}</ol></section>`;
   }).join('');
+}
+
+// Archived text does not have sentence timestamps. Follow the same estimate
+// as the seek buttons without taking over the student's scroll position.
+export function followTranscript(audio, host) {
+  const details = host.closest('details');
+  let lines, current;
+  function highlight() {
+    if (!details.open || !audio.duration) return;
+    if (!lines?.length) lines = Array.from(host.querySelectorAll('[data-transcript-at]'));
+    const at = audio.currentTime / audio.duration;
+    const line = lines.findLast(button => Number(button.dataset.transcriptAt) <= at)?.closest('li');
+    if (line === current) return;
+    current?.classList.remove('current');
+    line?.classList.add('current');
+    current = line;
+  }
+  audio.addEventListener('timeupdate',highlight);
+  audio.addEventListener('seeked',highlight);
+  details.addEventListener('toggle',highlight);
 }

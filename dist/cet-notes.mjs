@@ -1,3 +1,5 @@
+import { skeleton, toast } from './feedback.mjs';
+import { sixDrills } from './cet6-supplements.mjs';
 import { attr, esc } from './ui.mjs';
 import { safeContent } from './rich-content.mjs';
 
@@ -155,7 +157,7 @@ function linkNotes(fragment, books, book, level) {
 }
 
 export async function mountCetNotes(body, level, docId, topicId) {
-  body.textContent = '正在加载学习积累…';
+  body.innerHTML = '<div class="card" role="status">正在加载学习积累…' + skeleton(5) + '</div>';
   try {
     indexPromise ??= getJSON('./cet-notes/index.json').catch(error => {
       indexPromise = null;
@@ -165,7 +167,7 @@ export async function mountCetNotes(body, level, docId, topicId) {
     if (!body.isConnected) return;
     if (!docId) {
       const help = books.find(book => !book.level);
-      body.innerHTML = books.filter(book => book.level === level).map(book => bookCard(level, book)).join('') +
+      body.innerHTML = (level === 'cet6' ? sixDrills() : '') + books.filter(book => book.level === level).map(book => bookCard(level, book)).join('') +
         (help ? `<a class="text-btn cet-note-help" href="${attr(topicURL(level, help))}">资料说明与使用顺序 →</a>` : '');
       bindBookSearch(body);
       return;

@@ -13,6 +13,7 @@ const groups = [
     ['review', 'mistake', '错题本'],
     ['favorites', 'star', '我的收藏'],
     ['stats', 'chart', '学习统计'],
+    ['gpa', 'calculator', 'GPA 计算器'],
     ['calendar', 'clock', '复习日历'],
   ]],
   ['管理', [

@@ -4,7 +4,7 @@ import {
   renderListeningResult, updateListeningProgress
 } from './cet-listening-progress.mjs';
 import { toast } from './feedback.mjs';
-import { transcriptHTML } from './cet-transcript.mjs';
+import { transcriptHTML, followTranscript } from './cet-transcript.mjs';
 const sets = {
   cet4: {
     title: '四级 · 校园生活', file: 'library',
@@ -129,7 +129,7 @@ export function mountPractice(panel, id) {
     <section class="card"><h3>写作练习</h3><p lang="en">${set.prompt}</p><label for="draft">我的作文（建议 ${set.words} 词）</label><textarea id="draft" lang="en" rows="7"></textarea>
     <details><summary>查看参考范文</summary><article>${set.model.map(p => `<p lang="en">${p}</p>`).join('')}</article><p>本站练习范文，立意参考 <a href="${set.url}">${set.source}</a>。</p><p>同主题网络范文：<a href="${set.online}">新东方 · ${set.onlineTitle}</a></p></details></section>`;
   bindPlayers(panel);
-  const practiceAudio = panel.querySelector('.cet-listening audio, section .cet-player audio') || panel.querySelector('audio');
+  const practiceAudio = panel.querySelector('.cet-loop-controls')?.closest('section')?.querySelector('audio');
   if (practiceAudio) {
     let loopA = null, loopB = null;
     const range = panel.querySelector('.cet-loop-range');
@@ -146,14 +146,13 @@ export function mountPractice(panel, id) {
       if (loopA !== null && loopB !== null && practiceAudio.currentTime >= loopB) practiceAudio.currentTime = loopA;
     });
     const transcriptBody = panel.querySelector('.cet-transcript-body');
+    followTranscript(practiceAudio,transcriptBody);
     transcriptBody.onclick = event => {
       const button = event.target.closest('[data-transcript-at]');
       if (!button) return;
       if (!Number.isFinite(practiceAudio.duration)) { toast('音频尚未加载完成，请稍后再试。'); return; }
       practiceAudio.currentTime = Number(button.dataset.transcriptAt) * practiceAudio.duration;
       practiceAudio.play().catch(() => {});
-      transcriptBody.querySelectorAll('li.current').forEach(item => item.classList.remove('current'));
-      button.closest('li').classList.add('current');
     };
   }
   const draft = panel.querySelector('textarea');

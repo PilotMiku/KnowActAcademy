@@ -53,6 +53,7 @@ export function patchPracticeAnswer({ root, question: q, practice, response, fee
     existing.querySelector(".result-footer").innerHTML = replacement.querySelector(".result-footer").innerHTML;
   } else {
     main.querySelector('.preparation-question-status, .practice-question-aids').before(replacement);
+    if (typeof response.correct === "boolean") replacement.dataset.graded = response.correct;
     renderRich(replacement);
     animateFeedback(replacement);
   }

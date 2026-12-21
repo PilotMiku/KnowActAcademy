@@ -1,3 +1,4 @@
+import { motionEnabled } from './interface-motion.mjs';
 // Leave vertical reading, overflowing formulas and browser edge gestures native.
 function canStart(target, question) {
   if (target.closest('input,textarea,select,a,summary,[contenteditable],.question-actions')) return false;
@@ -11,8 +12,17 @@ function canStart(target, question) {
 
 export function installQuestionGestures(root, { getSession, navigate }) {
   let gesture = null;
-  root.addEventListener('touchstart', event => {
+  function release() {
+    for (const part of gesture?.parts ?? []) {
+      const offset = part.style.translate;
+      part.style.removeProperty('translate');
+      if (part.isConnected && motionEnabled()) part.animate([{ translate:offset }, { translate:'0px' }],
+        { duration:165, easing:'ease-out' });
+    }
     gesture = null;
+  }
+  root.addEventListener('touchstart', event => {
+    release();
     const session = getSession(), touch = event.touches[0];
     const question = event.target.closest('.question-main');
     if (!session || !question || event.touches.length !== 1 ||
@@ -24,7 +34,7 @@ export function installQuestionGestures(root, { getSession, navigate }) {
   root.addEventListener('touchmove', event => {
     if (!gesture) return;
     const touch = [...event.touches].find(touch => touch.identifier === gesture.id);
-    if (event.touches.length !== 1 || !touch || !gesture.question.isConnected) { gesture = null; return; }
+    if (event.touches.length !== 1 || !touch || !gesture.question.isConnected) { release(); return; }
     const dx = Math.abs(touch.clientX - gesture.x), dy = Math.abs(touch.clientY - gesture.y);
     if (!gesture.horizontal) {
       if (dx < 12 && dy < 12) return;
@@ -32,10 +42,15 @@ export function installQuestionGestures(root, { getSession, navigate }) {
       gesture.horizontal = true;
     }
     if (event.cancelable) event.preventDefault();
-    else gesture = null;
+    else { release(); return; }
+    if (motionEnabled()) {
+      gesture.parts ??= gesture.question.querySelectorAll(':scope > .question-title,:scope > .options,:scope > .blank-answer');
+      const shift = 46 * Math.tanh((touch.clientX - gesture.x) / 132);
+      for (const part of gesture.parts) part.style.translate = shift + 'px';
+    }
   }, { passive:false });
   root.addEventListener('touchend', event => {
-    const start = gesture; gesture = null;
+    const start = gesture; release();
     if (!start || event.touches.length) return;
     const touch = [...event.changedTouches].find(touch => touch.identifier === start.id);
     if (!touch || !start.horizontal || !start.question.isConnected) return;
@@ -48,5 +63,5 @@ export function installQuestionGestures(root, { getSession, navigate }) {
     const index = session.index + (dx < 0 ? 1 : -1);
     if (index >= 0 && index < session.questionIds.length) navigate(index);
   }, { passive:false });
-  root.addEventListener('touchcancel', () => { gesture = null; }, { passive:true });
+  root.addEventListener('touchcancel', release, { passive:true });
 }

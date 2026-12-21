@@ -22,6 +22,7 @@ suites.push('question-audit-browser');
 suites.push('neu-clarity-browser');
 suites.push('learning-followup-browser', 'final-exams-browser', 'linear-practice-browser');
 suites.push('practice-round-browser', 'revision-focus-browser');
+suites.push('gpa-browser', 'cet6-audio-browser', 'interface-motion-browser');
 const requested = process.argv.slice(2);
 if (requested.some(name => !suites.includes(name))) throw new Error('Unknown browser suite');
 const python = process.env.PYTHON || 'python3';

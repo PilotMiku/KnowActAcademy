@@ -1,3 +1,4 @@
+import { waveform, watchPlayback } from './cet-playback.mjs';
 import { esc, attr } from './ui.mjs';
 import { formatCetPage } from './cet-format.mjs';
 import { skeleton, toast } from './feedback.mjs';
@@ -59,7 +60,7 @@ export async function loadReader(details) {
 
 export function player(label, path) {
   return `<div class="cet-player"><audio aria-label="${attr(label)}" preload="none" src="${attr(path)}"></audio>
-    <button type="button" class="btn primary cet-play" aria-label="播放：${attr(label)}">▶ 播放</button>
+    <button type="button" class="btn primary cet-play" aria-label="播放：${attr(label)}"><span class="cet-play-icon" aria-hidden="true"></span><span>播放</span></button>
     <div class="cet-timeline"><input type="range" aria-label="播放进度" min="0" max="0" value="0" step="0.1" disabled>
     <small class="cet-time">0:00 / --:--</small></div>
     <label>倍速 <select aria-label="播放倍速">${[0.5,0.75,1,1.25,1.5,1.75,2].map(rate => `<option value="${rate}" ${rate===1?'selected':''}>${rate}×</option>`).join('')}</select></label>
@@ -76,16 +77,33 @@ export function bindPlayers(root) {
     const audio = box.querySelector('audio'), play = box.querySelector('button');
     const slider = box.querySelector('input'), speed = box.querySelector('select');
     const status = box.querySelector('[role=status]');
+    waveform(box);
+    const preview = document.createElement('span');
+    preview.className = 'cet-preview';
+    preview.hidden = true;
+    preview.setAttribute('aria-hidden','true');
+    slider.after(preview);
+    slider.onpointermove = event => {
+      if (slider.disabled) return;
+      const rect = slider.getBoundingClientRect();
+      const x = Math.max(0, Math.min(event.clientX - rect.left, rect.width));
+      preview.hidden = false;
+      preview.style.left = Math.max(24,Math.min(x,rect.width-24))+'px';
+      preview.textContent = time(x / rect.width * audio.duration);
+    };
+    slider.onpointerleave = slider.onpointercancel = slider.onpointerup = () => { preview.hidden = true; };
     const refresh = () => {
       slider.disabled = !Number.isFinite(audio.duration) || !audio.duration;
       slider.max = slider.disabled ? 0 : audio.duration;
       slider.value = audio.currentTime;
+      box.style.setProperty('--played', (slider.disabled ? 0 : 100 * audio.currentTime/audio.duration) + '%');
       slider.setAttribute('aria-valuetext', time(audio.currentTime));
       box.querySelector('.cet-time').textContent = time(audio.currentTime) + ' / ' + time(audio.duration);
     };
     function showState() {
       const action = audio.paused ? '播放' : '暂停';
-      play.textContent = (audio.paused ? '▶ ' : 'Ⅱ ') + action;
+      play.classList.toggle('playing',!audio.paused);
+      play.lastElementChild.textContent = action;
       play.setAttribute('aria-label', action + '：' + audio.getAttribute('aria-label'));
     }
     play.onclick = async () => {
@@ -99,11 +117,13 @@ export function bindPlayers(root) {
       }
     };
     audio.onplay = () => {
+      document.querySelectorAll('.cet6-stream iframe').forEach(frame => frame.parentElement.replaceChildren());
       for (const other of document.querySelectorAll('.cet-player audio')) if (other !== audio) other.pause();
       showState();
     };
     audio.onpause = audio.onended = showState;
     audio.ondurationchange = audio.ontimeupdate = refresh;
+    watchPlayback(box);
     speed.onchange = () => {
       audio.defaultPlaybackRate = Number(speed.value);
       audio.playbackRate = audio.defaultPlaybackRate;

@@ -1,8 +1,11 @@
+import { installVisualEffects, changeTheme, showCompletion } from './interface-motion.mjs';
+import { skeleton } from './feedback.mjs';
 import { preparationSetupHTML, preparationAvailability } from './preparation-setup-view.mjs';
 import { sprintIds } from './study-insights.mjs';
 import { optionPrompt, roundPicker, splitRound, roundReport } from './practice-round.mjs';
 let cetModule, cetRequest, mathReady = false;
 import { createFinalExamsPage, finalExamsLink } from './final-exams.mjs';
+import { gpaPage, mountGpa } from './gpa.mjs';
 import { createLinearPractice, linearPracticeLink } from './linear-practice.mjs';
 import { createStudyFullscreen } from './study-fullscreen.mjs';
 import { accountPage, practiceToolbar, studySidebar, studyTabs } from './study-navigation.mjs';
@@ -172,6 +175,7 @@ const restoreGuard = createRestoreGuard(() => ({ bank, state, version: storageVe
   hash: location.hash, dialog: dialogGeneration }));
 const app = document.querySelector("#app"),
   dialog = document.querySelector("#dialog");
+installVisualEffects(app);
 const updateNavigationFeedback = installNavigationFeedback(app);
 const studyFullscreen = createStudyFullscreen(app, () => state.studySettings.fullscreen);
 installQuestionGestures(app, {
@@ -209,6 +213,7 @@ const routes = {
   review: "错题本",
   favorites: "我的收藏",
   stats: "学习统计",
+  gpa: "GPA 计算器",
   library: "题库管理",
   knowledge: "学习资料",
   quality: '题目质量与纠错',
@@ -572,7 +577,7 @@ function preparationRoundSummary() {
   const p = state.practice;
   const progress = practiceProgress(p, bank);
   const nextCount = state.preparation ? trainingCount(bank, state.preparation, state) : 0;
-  return `<section class="card preparation-summary"><span class="pill blue">${p.mode === "spaced" ? "到期复习" : p.mode === "prepare-diagnostic" ? "备考测评" : `加权训练 · 第 ${p.round} 组`}</span><h2>${progress.ready ? "本组已完成" : "还有题目待完成"}</h2><p>共 ${progress.total} 题，已完成 ${progress.completed} 题，答对 ${progress.correct} 题${progress.completed ? `，正确率 ${Math.round(progress.correct / progress.completed * 100)}%` : ""}。</p><p class="muted">${progress.ready ? nextCount ? "已更新复习重点，下一组优先新题和待巩固题，穿插少量间隔抽查。" : "本场没有需要立即重刷的题，先学习其他范围或次日再抽查。" : "跳过的题目不会按错题计入。请先补完；解答题需选择自评结果。"}</p><div class="flex">${progress.ready ? button(nextCount ? "下一组加权训练" : "本场暂无待练题", "next-training", nextCount ? "" : "disabled", "btn primary") : button("继续完成本组", "complete-preparation", "", "btn primary")}<a href="#/prepare" class="btn">查看备考计划</a></div></section>${preparationStatus()}${preparationTopics()}${trendPanel(bank, state, state.preparation?.id, { esc, attr })}`;
+  return `<section class="card preparation-summary"><span class="pill blue">${p.mode === "spaced" ? "到期复习" : p.mode === "prepare-diagnostic" ? "备考测评" : `加权训练 · 第 ${p.round} 组`}</span><h2 ${progress.ready && progress.completed ? `data-round-accuracy="${Math.round(progress.correct / progress.completed * 100)}"` : ''}>${progress.ready ? "本组已完成" : "还有题目待完成"}</h2><p>共 ${progress.total} 题，已完成 ${progress.completed} 题，答对 ${progress.correct} 题${progress.completed ? `，正确率 ${Math.round(progress.correct / progress.completed * 100)}%` : ""}。</p><p class="muted">${progress.ready ? nextCount ? "已更新复习重点，下一组优先新题和待巩固题，穿插少量间隔抽查。" : "本场没有需要立即重刷的题，先学习其他范围或次日再抽查。" : "跳过的题目不会按错题计入。请先补完；解答题需选择自评结果。"}</p><div class="flex">${progress.ready ? button(nextCount ? "下一组加权训练" : "本场暂无待练题", "next-training", nextCount ? "" : "disabled", "btn primary") : button("继续完成本组", "complete-preparation", "", "btn primary")}<a href="#/prepare" class="btn">查看备考计划</a></div></section>${preparationStatus()}${preparationTopics()}${trendPanel(bank, state, state.preparation?.id, { esc, attr })}`;
 }
 
 function optionHTML(q, response, graded = false, correct = null) {
@@ -894,6 +899,7 @@ function pageContent(r, countWrong) {
     case 'linear-practice': return linearPractice.page();
     case 'exam': return examPage(r.query);
     case 'stats': return statsPage();
+    case 'gpa': return gpaPage();
     case 'offline': return offlinePage(offline, bank);
     case 'calendar': return revisionCalendarPage(bank, state, r.query);
     case 'quality': return qualityPage();
@@ -910,7 +916,7 @@ function render() {
     renderPending = false;
     const page = route().page;
     if (storageReady && page === 'cet' && !cetModule) {
-      app.innerHTML = '<main class="boot" role="status">正在加载英语练习…</main>';
+      app.innerHTML = `<main class="boot" role="status"><div>正在加载英语练习…${skeleton(3)}</div></main>`;
       cetRequest ??= import('./cet-section.mjs').then(module => {
         cetModule = module;
         if (route().page === 'cet') render();
@@ -920,8 +926,8 @@ function render() {
       });
       return;
     }
-    if (storageReady && !mathReady && !['welcome','dashboard','cet','account','data','offline','stats','calendar'].includes(page)) {
-      app.innerHTML = '<main class="boot" role="status">正在准备学习内容…</main>';
+    if (storageReady && !mathReady && !['welcome','dashboard','cet','account','data','offline','stats','gpa','calendar'].includes(page)) {
+      app.innerHTML = `<main class="boot" role="status"><div>正在准备学习内容…${skeleton(3)}</div></main>`;
       loadMath().catch(() => toast('公式组件暂时无法加载，将显示原文')).finally(() => {
         mathReady = true;
         if (route().page === page) render();
@@ -968,7 +974,7 @@ function draw() {
     return;
   }
   if (page === 'knowledge') ensureKnowledge();
-  if (bankError && !['knowledge','cet','final-exams','linear-practice'].includes(page)) {
+  if (bankError && !['knowledge','cet','gpa','final-exams','linear-practice'].includes(page)) {
     app.innerHTML = `<main id="main" class="boot"><span class="boot-mark">∑</span><h1>题库加载失败</h1>
       <p>请检查网络连接后重试。仍可先阅读资料或练习英语。</p>
       <div class="flex"><button class="btn primary" onclick="location.reload()">重新加载题库</button>
@@ -983,6 +989,9 @@ function draw() {
   if (contentNotice) { pausePracticeQuestion(displayedPractice); pauseExamQuestion(displayedExam); }
   const view = `${location.hash}:${state.practice?.id}:${state.practice?.index}:${exam?.id}:${exam?.index}:${exam?.status}`;
   const entering = view !== lastView;
+  const navOrder = [...app.querySelectorAll('.local-nav a')].map(link => link.hash);
+  const navFrom = navOrder.indexOf(app.querySelector('.local-nav a.active')?.hash);
+  const navTo = navOrder.indexOf(location.hash.split('?')[0]);
   lastView = view;
   const countWrong = Object.values(state.mistakes).filter(
     (m) => !m.resolved,
@@ -1007,7 +1016,13 @@ function draw() {
   updateMenu();
   studyFullscreen.update();
   document.title = `${routes[page]} · 知行学习`;
-  document.querySelector("#main").toggleAttribute("data-enter", entering);
+  const main = app.querySelector('#main');
+  main.toggleAttribute('data-enter', entering);
+  if (entering && !activeSession && navFrom >= 0 && navTo >= 0 && navFrom !== navTo) {
+    main.style.setProperty('--page-x', navTo > navFrom ? '10px' : '-10px');
+    main.style.setProperty('--page-y','0px');
+  }
+  if (entering) showCompletion(main);
   if (page === 'cet') cetModule.mountCet(app.querySelector('.cet-section'));
   renderRich(app, page === "exam" && exam?.status === "submitted");
   if (page === "final-exams") {
@@ -1036,6 +1051,7 @@ function draw() {
     restoreListPosition(app.querySelector('.local-main'), position);
   }
   watchActiveExams();
+  if (page === 'gpa') mountGpa(app.querySelector('.gpa'));
   if (page === 'linear-practice') linearPractice.mount();
 }
 function watchActiveExams() {
@@ -1049,6 +1065,7 @@ function openDialog(title, body, actions = "") {
   dialogGeneration++;
   dialog.innerHTML = `<header class="dialog-head"><h2 id="dialog-title">${title}</h2>${button(icon("close", 18), "close-dialog", 'aria-label="关闭"', "icon-btn")}</header><div class="dialog-body">${body}</div>${actions ? `<div class="dialog-actions">${actions}</div>` : ""}`;
   dialog.showModal();
+  showCompletion(dialog);
   renderRich(dialog);
 }
 function confirmDialog(title, body, onConfirm, label = "确认") {
@@ -1821,7 +1838,7 @@ async function handleAction(action, el) {
       break;
     case "toggle-theme":
       state.theme = document.body.classList.contains("dark") ? "light" : "dark";
-      updateTheme();
+      changeTheme(el, updateTheme);
       await persist();
       break;
     case "close-dialog":

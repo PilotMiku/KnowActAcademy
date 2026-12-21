@@ -1,3 +1,5 @@
+import { skeleton, toast } from './feedback.mjs';
+import { recordingCount, latestListening, bindRecordings } from './cet6-audio.mjs';
 import { esc, attr } from './ui.mjs';
 import { documentTitle, reader, loadReader } from './cet-reader.mjs';
 import { mountPaperSet, paperSessions } from './cet-paper-list.mjs';
@@ -37,7 +39,7 @@ export async function mountCet(root) {
   const body = root.querySelector('.cet-body');
   if (view === 'practice' && !root.hasAttribute('data-doc')) { mountPractice(body, level); return; }
   if (view === 'notes') { await mountCetNotes(body, level, doc, topic); return; }
-  body.textContent = '正在加载资料目录…';
+  body.innerHTML = '<div class="card" role="status">正在加载资料目录…' + skeleton(5) + '</div>';
   try {
     const entries = await catalog();
     if (!root.isConnected) return;
@@ -64,33 +66,47 @@ export async function mountCet(root) {
     const sessions = paperSessions(entries, level);
     const dates = [...sessions.keys()].sort().reverse();
     const years = [...new Set(dates.map(d=>d.slice(0,4)))];
-    body.innerHTML = `${listeningEntry(level, listeningSets)}<section class="card"><div class="section-head"><h2>历年真题</h2>
+    body.innerHTML = `<div class="cet-featured">${level === 'cet6' ? latestListening() : ''}${listeningEntry(level, listeningSets)}</div><section class="card"><div class="section-head"><h2>历年真题</h2>
       <div class="cet-paper-filters"><label>搜索 <input type="search" aria-label="搜索真题" placeholder="套次、主题或资料名"></label>
       <label>年份 <select aria-label="真题年份"><option value="">全部</option>${years.map(y=>`<option>${esc(y)}</option>`).join('')}</select></label></div></div>
       <div class="cet-sessions">${dates.map(date=>{
       const group = sessions.get(date);
-      const setCount = group.size;
+      const setCount = group.has('all') ? 3 : [...group.keys()].filter(key => /^[123]$/.test(key)).length;
       const fileCount = [...group.values()].reduce((sum, items) => sum + items.length, 0);
       const playable = listeningSets.filter(set => set.date === date).length;
-      return `<details data-date="${attr(date)}"><summary>${esc(date.replace('.', ' 年 '))} 月<small>${setCount} 套 · ${fileCount} 份资料${playable ? ' · ' + playable + ' 套可练听力' : ''}</small></summary><div class="cet-files"><div class="cet-files-head"><span>套次</span><span>资料</span><span>听力</span></div></div></details>`;
+      const info = date === '2026.12' && level === 'cet6' ? '考后整理 · 阅读、听力与写译' :
+        [...group.values()][0][0].topic ? '3 套 · 站外资料' :
+        `${setCount} 套 · ${fileCount} 份资料${playable ? ' · ' + playable + ' 套可练听力' : ''}`;
+      const count = level === 'cet6' ? recordingCount(date) : 0;
+      return `<details data-date="${attr(date)}"><summary><span>${esc(date.replace('.', ' 年 '))} 月</span><small>${info}${count ? ' · ' + count + ' 段可听' : ''}</small></summary><div class="cet-files"><div class="cet-files-head"><span>套次</span><span>资料</span><span>听力</span></div></div></details>`;
     }).join('')}</div></section>`;
+    bindRecordings(body);
     const yearSelect = body.querySelector('select[aria-label="真题年份"]');
     const search = body.querySelector('input[aria-label="搜索真题"]');
+    const renderers = new Map();
     const applyPaperFilters = () => {
       const year = yearSelect.value;
       const query = search.value.trim().toLowerCase();
       for (const group of body.querySelectorAll('[data-date]')) {
+        const matchesYear = !year || group.dataset.date.startsWith(year);
+        if (query && matchesYear) renderers.get(group)();
         const rows = [...group.querySelectorAll('.cet-paper-row')];
-        for (const row of rows) row.hidden = !!query && !row.textContent.toLowerCase().includes(query);
+        const common = group.dataset.date.includes(query) || group.querySelector('.cet6-intro')?.textContent.includes(query);
+        for (const row of rows) row.hidden = !!query && !common && !row.textContent.toLowerCase().includes(query);
         const anyRow = rows.length ? rows.some(row => !row.hidden) : true;
-        group.hidden = !!year && !group.dataset.date.startsWith(year) || !anyRow;
-        if (group.hidden) group.querySelectorAll('audio').forEach(audio => audio.pause());
+        group.hidden = !matchesYear || !anyRow;
+        if (group.hidden) {
+          if ([...group.querySelectorAll('audio')].some(a=>!a.paused))
+            document.querySelector('.cet-mini [data-mini-close]')?.click();
+          group.querySelectorAll('audio').forEach(audio => audio.pause());
+          group.querySelector('.cet6-stream')?.replaceChildren();
+        }
       }
     };
     yearSelect.onchange = applyPaperFilters;
     search.oninput = applyPaperFilters;
     for (const group of body.querySelectorAll('[data-date]')) {
-      mountPaperSet(group, level, sessions.get(group.dataset.date), {listeningSets});
+      renderers.set(group, mountPaperSet(group, level, sessions.get(group.dataset.date), {listeningSets}));
     }
   } catch {
     body.innerHTML = '<p role="alert">资料目录加载失败。</p><button class="btn">重试</button>';
