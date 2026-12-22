@@ -14,32 +14,39 @@ Chapter practice · Adaptive exam prep · Spaced review · Study materials
 
 </div>
 
-KnowAct Academy (知行学习) is a browser-based study app inspired by neumath. Most of its current question bank comes from the neu 小站 edition. The app covers calculus and linear algebra and provides study materials on additional subjects, including Xi Jinping Thought and programming. You can start without an account. The app saves your progress automatically in your browser.
+KnowAct Academy is a browser-based study app inspired by neumath. Most questions come from the neu 小站 edition. Start without an account. Progress is saved in your browser.
 
-The built-in bank contains **8,425 question records across 17 chapters and 182 sections**. Counts are based on question IDs and include supplemental questions and similar items whose equivalence is still unverified. Some transcriptions are still under review. [Question counts by chapter](docs/QUESTION_COUNTS.md)
+## Choose a study activity
+
+| Activity | What you can do |
+| --- | --- |
+| [Question bank](https://pilotmiku.github.io/KnowActAcademy/#/practice) | Practice calculus and linear algebra across 17 chapters and 182 sections. Filter by topic or difficulty and resume unfinished sets. |
+| [Linear algebra fill-in questions](https://pilotmiku.github.io/KnowActAcademy/#/linear-practice) | Generate questions from 70 templates across seven chapters, get per-blank feedback and view worked solutions. |
+| [Past finals](https://pilotmiku.github.io/KnowActAcademy/#/final-exams) | Browse 40 Northeastern University papers by subject and year. Compare typeset formulas with scans and reference answers. |
+| [Exam prep](https://pilotmiku.github.io/KnowActAcademy/#/prepare) | Choose chapters, diagnose weak areas and revisit earlier mistakes. |
+| [Review calendar](https://pilotmiku.github.io/KnowActAcademy/#/calendar) | Set an exam date and daily study budget to schedule new questions and spaced review. |
+| [CET-4 and CET-6](https://pilotmiku.github.io/KnowActAcademy/#/cet) | Read past papers, practice listening and review notes. |
+| [Study materials](https://pilotmiku.github.io/KnowActAcademy/#/knowledge) | Find section summaries, formulas and examples, or resume reading course notes. |
+| [GPA calculator](https://pilotmiku.github.io/KnowActAcademy/#/gpa) | Enter grades and credits to calculate a weighted GPA. |
+
+The fixed bank contains **8,425 records**, of which **8,380 are gradable**. Generated exercises and past exam papers are counted separately. [Question counts by chapter](docs/QUESTION_COUNTS.md)
 
 ![KnowAct Academy website preview](docs/images/preview.png)
 
-## Features
+## Linear algebra practice
 
-- **Practice and exam prep.** Filter by chapter, practice in order, or draw a mixed random set from several chapters or sections. The prep mode assesses weak areas and weights later sets accordingly. Jump to any question, find the next unfinished one, or continue to the next section after finishing a chapter or section. After a random set, return to the same scope to start another set or adjust it. A temporary practice session preserves your original question list, position, and answers. After a wrong or uncertain answer, the explanation can take you to up to three similar unanswered questions.
-- **Mixed practice for easily confused problem types.** Mix related skills and sections across all 17 calculus and linear algebra chapters. Each set contains up to eight questions and prioritizes unanswered ones. After answering, see the underlying skill, available section notes, and the original explanation. The substitution and integration-by-parts set explains which method to choose and how to begin. Related questions are matched first by specific skill or solution structure.
-- **Mastery and retention checks.** A correct answer marks a question as mastered and removes it from the regular practice queue. Use **I actually don't know how to solve this** to undo mastery and add it to your mistakes. Later sets can include up to three retention checks after at least one intervening set or one day. Selection uses difficulty, past mistakes, uncertainty, and time since practice, with some places reserved for regular random questions. A missed retention check sends the question back for practice. Short sets can stay short. [Full mastery rules](docs/PREPARATION_LEARNING.md)
-- **Question browsing and corrections.** Browse paginated questions with formula summaries, full previews, keyword highlighting, and personal correction and verification records.
-- **Review and mock exams.** Review mistakes by chapter or mistake reason, build a practice set from selected questions, and generate a printable handout. Mock exams support chapter quotas and saved templates. After submission, you can retry wrong, unanswered, or uncertain questions, or the five questions that took the longest.
-- **Past final exams.** Find 40 Northeastern University papers for Calculus I and Linear Algebra under **Question Bank Practice**. Read the text and LaTeX transcriptions, compare them with the original scans, and consult available reference answers.
-- **Generated linear algebra practice.** From **Question Bank Practice**, pick one of seven linear algebra chapters or mix them. The page shows one randomly generated fill-in-the-blank question per template in the selected scope. Reveal the reference answer and explanation for any question, or submit your answers to see grading for each blank. This is a standalone self-test.
-- **Final week.** Select the seven-day shortcut to plan the last week. Unresolved repeat mistakes come first, followed by other errors, uncertain answers and due reviews. New practice focuses on three sections a day when enough questions are available. Short sessions draw from the same queue and target ten minutes, up to ten questions.
-- **Calendar mastery.** A topic or section needs at least two questions with confident correct answers on two different days in the last two attempts. At least 80% of its in-scope questions must meet this condition with no outstanding weak items.
-- **Review calendar.** Set an exam date, study scope, and daily time budget. The calendar schedules new questions, weak areas, and reviews that are due. Set different budgets for weekdays and weekends or skip specific dates. Unfinished work is rescheduled, with a count of any work that could not fit.
-- **Unified daily tasks.** When a review plan exists, the dashboard uses its question targets and time estimates. You can narrow the scope to individual sections and preview the question count.
-- **Materials and notes.** Browse materials by category, resume your latest reading, and keep personal notes. Search 17 chapter overviews and knowledge cards covering all 182 sections by subject, chapter, or keyword.
-- **Knowledge cards during practice.** The practice panel follows your current question and prioritizes its section's key ideas, formulas, conditions, examples, and common mistakes. Open cards on their own, browse nearby sections, or start the corresponding practice. Some sections include short self-tests where you can save answers, review the derivation, and mark your understanding. Per-question concept cards are also available.
-- **Solving aids and shortcuts.** Knowledge cards appear in a desktop sidebar or mobile panel. Selected questions provide progressive hints. Tap or click images in questions, options, and explanations to inspect them at 50%–300% zoom. Use A–D to choose answers, Enter to submit, and the arrow keys to move between questions. Shortcuts pause while you type notes. On mobile, swipe left for the next question and right for the previous one. Long formulas can still scroll horizontally.
-- **Supplemental explanations.** Site-authored material covers 55 complete solutions, two verification walkthroughs for questionable items, and one partial solution based on the surviving question text. Two damaged questions could not be reconstructed reliably. The quality page can filter these groups separately.
-- **Progress and display.** Track question-bank coverage, latest-answer accuracy per question, and the number of questions due for next-day reinforcement. Jump directly to weak sections. The app provides onboarding, a responsive mobile layout, light and dark themes, font-size controls, and focus mode.
-- **Interaction feedback.** Navigation and progress stay visible as you move through questions. Brief feedback marks the current question, options, and position. Loading placeholders appear during slower requests. Display settings include a reduced-motion option.
-- **Offline chapters.** Open **Offline Question Bank** from the footer to download a full chapter or an individual section, including question text and formula images. Downloads support verification, version updates, and individual removal. Offline resources and study records are stored separately.
+1. Select one chapter or all seven. Each round generates one question per template in the selected scope.
+2. Enter one number per blank in the order shown. Integers, fractions such as `-3/2` and decimals such as `0.25` are supported.
+3. Submit a question for grading or reveal its answer and explanation. Regenerating replaces the current set.
+
+For the maximal independent subset question in Chapter 3, the grader accepts both interleaved coefficient/index pairs and separate coefficient and index groups. It also accepts a basis followed immediately by the dependent vector index, with no padding between them.
+
+## Study and review
+
+- **Daily practice** starts with ten questions by default when no chapter is selected. Choose a fixed set size or continue through a chapter. Mix related techniques in sets of up to eight questions.
+- **Review** mistakes by chapter or cause, select questions to retry and build mock exams with custom chapter weights. The weekly report links weak sections to targeted practice.
+- **Navigation** remembers sidebar and list positions, filters and selected years within a tab. Use A–D to select, Enter to confirm and arrow keys to navigate, or swipe on mobile.
+- **Offline use** lets you download chapters and sections with their formula images. Export your study data separately before switching devices.
 
 ## Run locally
 
@@ -50,14 +57,24 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 npm ci
-npx playwright install chromium webkit
 npm run build
 npm run dev
 ```
 
 Open `http://127.0.0.1:4188`. The standard build runs without OCR models or original historical exam files.
 
-The browser loads the shipped WebAssembly engine on demand for generated linear algebra practice. To rebuild the engine after changing it, run `sh scripts/build_la_dsl.sh` with Go 1.25.8. Dependencies are pinned in `tools/la-dsl-web/go.mod`. Standard builds use the shipped binary. The problem templates and grading come from [NEUMathe la-dsl](https://github.com/neumathe/la-dsl), whose MIT license ships with the site.
+### Updating the linear algebra engine
+
+The browser loads the bundled WebAssembly engine on demand. The current build uses [NEUMathe la-dsl at 2024e000c379](https://github.com/neumathe/la-dsl/tree/2024e000c37941aeb08973da42d5629d42865cf6). The site includes its [MIT license](dist/linear-engine/LICENSE-la-dsl.txt).
+
+After updating the dependency in [go.mod](tools/la-dsl-web/go.mod) and its checksums, use Go 1.25.8 to rebuild and check the published templates in Chromium.
+
+```sh
+sh scripts/build_la_dsl.sh
+npm run build
+npx playwright install chromium
+npm run test:browser -- linear-practice-browser
+```
 
 ## Verification
 
@@ -67,6 +84,7 @@ npm test
 npm run test:python
 npm run build
 npm run verify
+npx playwright install chromium webkit
 npm run test:browser
 ```
 
@@ -76,17 +94,17 @@ Test reports and screenshots are saved in the ignored `artifacts/` directory. Pu
 
 **Data Backup** supports full backups, lightweight progress backups, and optional synchronization with a self-hosted server. It records when you last started an export. Lightweight backups require the matching built-in question-bank version. Export a backup before switching devices or clearing browser data.
 
-Study data includes corrections, personal annotations, exam templates, and recent reading history. Personal verification records leave the original answers and grading eligibility intact. The built-in bank currently uses single-choice questions. The engine also supports imported multiple-choice, true/false, fill-in-the-blank, and written-response questions.
+Backups include personal corrections, notes, exam templates and reading history.
 
-The built-in bank provides suggested difficulty ratings from one to five stars. You can filter by stars and set personal ratings, which take priority over 22 editorial ratings and the remaining automatic estimates. The estimates use conditions in questions and choices, formula operations, solution steps, section concepts, and verified transcriptions of formula images where available. Items with too little readable content receive a low-confidence flag. The estimates have yet to be calibrated against learner results. Image size and the original difficulty labels are excluded from the calculation. Questions of unknown origin are marked as awaiting annotation. There are 14 precise concept cards.
+<details>
+<summary>Bank quality, ratings and formula transcription</summary>
 
-Damaged questions and questions with unverified answers remain available for reference. They are excluded from scoring, mastery estimates, and review plans.
+- **Grading eligibility** depends on the source material. The audit covered every record. The 45 entries with missing content or unverified answers remain available for reference and are excluded from grading, mastery and review plans. [Audit and independent checks](docs/QUESTION_AUDIT.md)
+- **Difficulty** uses a five-star scale. Your rating takes priority over editorial and automatic estimates. Regenerate estimates with `python3 scripts/question_difficulty.py`. [Rating rules](docs/QUESTION_DIFFICULTY.md)
+- **Formula transcription** covers 369 verified formulas and symbols used 1,255 times across 685 questions. After editing `data/readable-formulas.json`, run `python3 scripts/readable_formulas.py`.
+- **Question formats** include single-choice questions in the fixed bank. Imported banks can also contain multiple-choice, true/false, fill-in and written-response questions.
 
-All 8,425 records were scanned for question text, choices, source answers, and consistency. The audit recovered eight missing stems, corrected outdated option letters in 20 explanations, and newly flagged 24 original questions with grading issues. The bank now contains 45 reference-only questions and 8,380 gradable questions. The audit report lists the evidence and tracks which items still await independent re-solving. [Question-bank audit report](docs/QUESTION_AUDIT.md)
-
-Supplemental HTML questions use at least 18 px for text and formulas by default. Wide original images scroll horizontally, and colored edges are removed from formula images. A set of 369 formulas and symbols checked against their original images is also rendered as typeset math, covering 1,255 occurrences across 685 questions. These include systems of equations, determinants, piecewise functions, and integration steps. Open **Enlarge Question Image** to compare the typeset formulas with their originals and zoom between 50% and 300%. Formula images in answer options can be opened from the same control while keeping your current answer selection. Other images use the original source files, so zoom quality depends on the available source detail. Favorites use an outlined or filled star with a text label. Adding a favorite plays a short animation that respects reduced-motion settings.
-
-Run `python3 scripts/question_difficulty.py` to regenerate the automated difficulty estimates. Verified formula transcriptions are recorded in `data/readable-formulas.json`. After editing that file, run `python3 scripts/readable_formulas.py`. The static build validates both generated files. The original question bank and answers are stored separately.
+</details>
 
 ## Project documentation
 

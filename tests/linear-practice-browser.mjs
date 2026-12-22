@@ -74,6 +74,21 @@ try {
         const answers = Object.fromEntries(reference.result.fields.map(field => [field.id, field.expected]));
         const check = await call({ action: 'grade', key, seed, answers });
         if (!check.result.all_correct || !check.solution) throw new Error(key + ' lacks valid grading or a solution');
+        if (key === 'Chapter3_11') {
+          // The final three terms may be interleaved or grouped by coefficient and index.
+          const blanks = [...question.blanks].sort((a, b) => a.order - b.order);
+          const values = blanks.map(blank => answers[blank.id]);
+          const gradeLayout = async sequence => {
+            const layout = Object.fromEntries(blanks.map(({ id }, i) => [id, sequence[i] ?? '0']));
+            return (await call({ action:'grade', key, seed, answers:layout })).result.all_correct;
+          };
+          const unpadded = [...values.slice(0, 5), ...values.slice(6)];
+          const grouped = [...values.slice(0, 7), values[7], values[9], values[11], values[8], values[10], values[12]];
+          if (!await gradeLayout(unpadded)) throw new Error('Unpadded basis rejected');
+          if (!await gradeLayout(grouped)) throw new Error('Grouped coefficients rejected');
+          grouped[7] = grouped[7] === '0' ? '1' : '0';
+          if (await gradeLayout(grouped)) throw new Error('Wrong basis coefficient accepted');
+        }
         for (const [part, value] of [['题干', question.title.replace(/\{\{blank:[^}]+\}\}/g, '0')], ['解析', check.solution]]) {
           const math = document.createElement('div');
           math.textContent = value;
