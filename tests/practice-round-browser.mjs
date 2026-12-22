@@ -11,6 +11,7 @@ try {
   const resources = await p.evaluate(() => performance.getEntriesByType('resource').map(r=>[r.name,r.decodedBodySize]));
   assert.ok(resources.some(([url]) => url.endsWith('.json.gz')));
   assert.ok(!resources.some(([url]) => url.endsWith('knowledge.json')));
+  assert.ok(!resources.some(([url]) => url.endsWith('/cet.css')), 'Home loaded CET styles');
   const bytes = resources.reduce((sum,r)=>sum+r[1],0);
   assert.ok(bytes < 2000000, 'Home resource budget exceeded: '+bytes);
   console.log('Home resources',bytes);

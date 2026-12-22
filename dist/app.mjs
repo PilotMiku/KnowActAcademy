@@ -85,7 +85,7 @@ import { displaySettingsHTML } from "./preferences-view.mjs";
 import { questionNotesHTML, installQuestionNotes } from "./question-notes.mjs";
 import { welcomePage, enterStudy, cancelWelcomeExit } from "./welcome.mjs";
 import { createSaveScheduler } from "./save-scheduler.mjs";
-import { fetchJSON, loadMath } from "./resources.mjs";
+import { fetchJSON, loadMath, loadStylesheet } from "./resources.mjs";
 import { createBackup, MAX_BACKUP_BYTES, PROGRESS_BACKUP_FORMAT } from "./backup-codec.mjs";
 import { loadedQuestion, loadQuestionContent, materializeBank, prefetchNextQuestions } from "./question-content.mjs";
 import { pauseExamQuestion, resumeExamQuestion } from "./exam-timing.mjs";
@@ -917,7 +917,8 @@ function render() {
     const page = route().page;
     if (storageReady && page === 'cet' && !cetModule) {
       app.innerHTML = `<main class="boot" role="status"><div>正在加载英语练习…${skeleton(3)}</div></main>`;
-      cetRequest ??= import('./cet-section.mjs').then(module => {
+      cetRequest ??= import('./cet-section.mjs').then(async module => {
+        await loadStylesheet('./cet.css', document.querySelector('#gpa-styles'));
         cetModule = module;
         if (route().page === 'cet') render();
       }).catch(() => {

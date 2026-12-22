@@ -14,6 +14,20 @@ export function loadMath() {
     .then(() => script('./vendor/katex/auto-render.min.js'));
 }
 
+export function loadStylesheet(href, before) {
+  return new Promise((resolve, reject) => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = href;
+    link.onload = resolve;
+    link.onerror = () => {
+      link.remove();
+      reject(new Error(`样式加载失败：${href}`));
+    };
+    before.before(link);
+  });
+}
+
 export async function fetchJSON(url, { timeout = 12000, gzip = false, ...options } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeout);
