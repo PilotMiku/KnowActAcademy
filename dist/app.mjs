@@ -11,7 +11,7 @@ import { createStudyFullscreen } from './study-fullscreen.mjs';
 import { accountPage, practiceToolbar, studySidebar, studyTabs } from './study-navigation.mjs';
 import { createNavigationGlass, installNavigationFeedback } from './navigation-glass.mjs';
 import { favoriteButton, animateFavorite } from './favorite-button.mjs';
-import { restoreListPosition } from './list-position.mjs';
+import { createPagePositions } from './list-position.mjs';
 import { createOfflineManager } from './offline-client.mjs';
 import { offlinePage, formatBytes, offlineProgressDisplay } from './offline-view.mjs';
 import { openLearningPanel, closeLearningPanel, syncLearningPanel } from './learning-panel.mjs';
@@ -175,6 +175,7 @@ const restoreGuard = createRestoreGuard(() => ({ bank, state, version: storageVe
   hash: location.hash, dialog: dialogGeneration }));
 const app = document.querySelector("#app"),
   dialog = document.querySelector("#dialog");
+const pagePositions = createPagePositions(app);
 installVisualEffects(app);
 const updateNavigationFeedback = installNavigationFeedback(app);
 const studyFullscreen = createStudyFullscreen(app, () => state.studySettings.fullscreen);
@@ -539,6 +540,7 @@ function updatePreparationSelection(changed = null) {
   query.set("roundPolicy", document.querySelector("#prepare-round-policy").value);
   for (const id of selected) query.append("chapter", id);
   history.replaceState(null, "", "#/prepare?" + query);
+  pagePositions.queryChanged();
   syncPreparationTree(app, chapters, selected);
   const questions = preparationQuestions(bank, preparationSelection());
   document.querySelector("#prepare-availability").textContent = preparationAvailability(questions.length);
@@ -616,7 +618,9 @@ function updateExamProgress(exam) {
 function updateMenu() {
   const menu = app.querySelector('.local-nav');
   if (menu) menu.inert = matchMedia('(max-width:1100px)').matches && !mobileOpen;
+  if (!mobileOpen) pagePositions.rememberSidebar();
   toggleMenuMotion(menu, mobileOpen);
+  if (mobileOpen) pagePositions.restoreSidebar();
   const control = app.querySelector('[data-action="toggle-menu"]');
   control?.setAttribute('aria-expanded', String(mobileOpen));
   control?.setAttribute('aria-label', mobileOpen ? '收起导航' : '打开导航');
@@ -914,6 +918,7 @@ function render() {
   renderPending = true;
   queueMicrotask(() => {
     renderPending = false;
+    pagePositions.capture();
     const page = route().page;
     if (storageReady && page === 'cet' && !cetModule) {
       app.innerHTML = `<main class="boot" role="status"><div>正在加载英语练习…${skeleton(3)}</div></main>`;
@@ -1012,6 +1017,7 @@ function draw() {
     index: activeSession.index,
     wasGraded: practice ? id => practice.responses[id]?.graded : null,
   } : null);
+  pagePositions.restoreSidebar();
   updateNavigationGlass(app);
   updateNavigationFeedback();
   updateMenu();
@@ -1024,7 +1030,12 @@ function draw() {
     main.style.setProperty('--page-y','0px');
   }
   if (entering) showCompletion(main);
-  if (page === 'cet') cetModule.mountCet(app.querySelector('.cet-section'));
+  if (page === 'cet') {
+    const hash = location.hash;
+    cetModule.mountCet(app.querySelector('.cet-section')).then(() => {
+      if (main.isConnected && location.hash === hash) pagePositions.restore(r);
+    });
+  }
   renderRich(app, page === "exam" && exam?.status === "submitted");
   if (page === "final-exams") {
     for (const column of app.querySelectorAll('.final-exam-transcript')) renderMath(column);
@@ -1047,10 +1058,10 @@ function draw() {
     const selection = preparationSelection();
     syncPreparationTree(app, subject(selection.subjectId).chapters, selection.chapterIds);
   }
-  if (pendingPracticeScroll?.hash === location.hash) {
-    const position = pendingPracticeScroll; pendingPracticeScroll = null;
-    restoreListPosition(app.querySelector('.local-main'), position);
+  if (page !== 'cet' && !(page === 'knowledge' && knowledge.loading)) {
+    pagePositions.restore(r, pendingPracticeScroll?.hash === location.hash ? pendingPracticeScroll : null);
   }
+  pendingPracticeScroll = null;
   watchActiveExams();
   if (page === 'gpa') mountGpa(app.querySelector('.gpa'));
   if (page === 'linear-practice') linearPractice.mount();
@@ -2054,7 +2065,17 @@ document.addEventListener("click", (event) => {
   if (el) {
     event.preventDefault();
     invokeAction(el.dataset.action, el);
-  } else if (event.target.closest(".local-nav a,.local-brand")) {
+  } else if (event.target.closest(".local-nav a,.local-tabs a,.account-group a,.local-brand,[data-return-directory]")) {
+    const link = event.target.closest('.local-nav a,.local-tabs a,.account-group a,[data-return-directory]');
+    if (link && !event.defaultPrevented && event.button === 0 &&
+        !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      const destination = link.hasAttribute('data-return-directory')
+        ? pagePositions.destination('#/final-exams') : pagePositions.destination(link.hash);
+      if (destination !== link.hash) {
+        event.preventDefault();
+        go(destination.slice(1));
+      }
+    }
     mobileOpen = false;
     updateMenu();
   }
@@ -2119,6 +2140,7 @@ document.addEventListener("change", (event) => {
     if (custom.hidden || custom.validity.valid) {
       query.set('batch', custom.hidden ? picker.value : custom.value);
       history.replaceState(history.state, '', '#/practice?' + query);
+      pagePositions.queryChanged();
     }
     return;
   }
@@ -2167,6 +2189,7 @@ document.addEventListener("change", (event) => {
     const query = route().query;
     query.set("reviewMinutes", event.target.value);
     history.replaceState(null, "", "#/" + route().page + "?" + query);
+    pagePositions.queryChanged();
     return;
   }
   if (event.target.matches("#prepare-round-policy")) { updatePreparationSelection(); return; }
@@ -2174,6 +2197,7 @@ document.addEventListener("change", (event) => {
     const query = route().query;
     query.set("plan", event.target.value);
     history.replaceState(null, "", "#/" + route().page + "?" + query);
+    pagePositions.queryChanged();
     document.querySelector("#preparation-trends").outerHTML = trendPanel(bank, state, event.target.value, { esc, attr });
     return;
   }
@@ -2368,7 +2392,12 @@ window.addEventListener("hashchange", () => {
   deferredSaves.flush().catch(() => {});
   if (dialog.open) dialog.close();
   render();
-  window.scrollTo(0, 0);
+  const { page, query } = route();
+  if (query.has('session') || query.has('summary') || ['welcome','exam','linear-practice','cet'].includes(page) ||
+      (page === 'knowledge' && knowledge.loading)) {
+    pagePositions.leave();
+    window.scrollTo({ top:0, behavior:'instant' });
+  }
 });
 document.addEventListener("visibilitychange", () => {
   document.documentElement.toggleAttribute("data-background-hidden", document.hidden);

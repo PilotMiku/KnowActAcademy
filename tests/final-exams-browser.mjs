@@ -43,6 +43,9 @@ try {
   await page.getByRole('link', { name: '试卷', exact: true }).click();
   await page.getByText('本页题面已对照原扫描校对。').waitFor();
   assert.match(await page.url(), /part=paper&page=2$/);
+  await page.getByRole('link', { name:'返回真题目录' }).click();
+  await page.waitForFunction(() => document.querySelectorAll('.final-exam-list li').length === 2);
+  assert.equal(await page.getByLabel('学年').evaluate(select => select.selectedOptions[0].textContent), '2024-2025');
 
   await page.goto(`${baseURL}/#/final-exams/calculus-2003-2004`);
   await page.locator('.final-exam-transcript').first().waitFor();

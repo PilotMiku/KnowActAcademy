@@ -31,3 +31,103 @@ export function restoreListPosition(root, { hash, y, x = 0 }) {
   frame = requestAnimationFrame(restore);
   return stop;
 }
+
+// Keep view state local to this tab. Practice sessions and article readers
+// manage their own anchors, independently of the lists that launched them.
+export function createPagePositions(app) {
+  const key = 'zhixing.pagePositions.v1';
+  const panels = ['.preparation-chapter-options', '#revision-scope', '.concept-chapter-list',
+    '.cet-pages', '.cet-note-groups', '.cet-listening-sets'];
+  let positions = new Map(), sidebarTop = 0, displayed, cancel;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(key));
+    if (saved) {
+      positions = new Map(saved.entries);
+      sidebarTop = saved.sidebarTop;
+    }
+  } catch { /* Storage may be disabled. */ }
+  const sections = '.practice-options,.practice-progress,.preparation-options,.preparation-progress,.preparation-scope-group details,details[data-date]';
+  function sectionId(section) {
+    return section.dataset.date || section.closest('.preparation-scope-group')?.querySelector('input')?.value || section.className;
+  }
+
+  function rememberSidebar() {
+    const menu = app.querySelector('.local-nav-content');
+    if (menu?.clientHeight) sidebarTop = menu.scrollTop;
+  }
+  function restoreSidebar() {
+    const menu = app.querySelector('.local-nav-content');
+    if (menu?.clientHeight) menu.scrollTop = sidebarTop;
+  }
+  function capture() {
+    rememberSidebar();
+    cancel?.();
+    cancel = null;
+    if (!displayed || !app.querySelector('.local-main')) return;
+    const offsets = {};
+    for (const selector of panels) {
+      const panel = app.querySelector(selector);
+      if (panel?.scrollTop) offsets[selector] = panel.scrollTop;
+    }
+    const hash = displayed;
+    positions.delete(hash);
+    const expanded = [...app.querySelectorAll(sections)].filter(node => node.open).map(sectionId);
+    const year = app.querySelector('.cet-section select[aria-label="真题年份"]')?.value;
+    positions.set(hash, { y:scrollY, offsets, expanded, year });
+    if (positions.size > 50) positions.delete(positions.keys().next().value);
+  }
+  window.addEventListener('pagehide', () => {
+    capture();
+    try {
+      sessionStorage.setItem(key, JSON.stringify({ sidebarTop, entries:[...positions] }));
+    } catch { /* The in-memory history still works. */ }
+  });
+
+  function restore(route, explicit) {
+    const hash = location.hash || '#/';
+    const previous = displayed;
+    displayed = null;
+    const main = app.querySelector('.local-main');
+    if (!main || main.querySelector('.question-placeholder')) return;
+    if (route.query.has('session') || route.query.has('summary') ||
+        route.page === 'exam' || route.page === 'linear-practice' ||
+        (route.page === 'knowledge' && route.parts.length > 1)) return;
+
+    displayed = hash;
+    const sameList = route.parts.length === 1 && route.page !== 'cet' &&
+      previous?.split('?')[0] === hash.split('?')[0] &&
+      !route.query.has('doc') && !route.query.has('page');
+    const saved = positions.get(sameList ? previous : hash);
+    if (saved) {
+      const year = main.querySelector('.cet-section select[aria-label="真题年份"]');
+      if (year && saved.year && [...year.options].some(option => option.value === saved.year)) {
+        year.value = saved.year;
+        year.dispatchEvent(new Event('change'));
+      }
+      for (const section of main.querySelectorAll(sections)) {
+        if (saved.expanded.includes(sectionId(section))) section.open = true;
+      }
+      for (const selector of panels) {
+        const panel = main.querySelector(selector);
+        if (panel && saved.offsets[selector]) panel.scrollTop = saved.offsets[selector];
+      }
+    }
+    const y = explicit?.y ?? saved?.y ?? 0;
+    window.scrollTo({ top:y, behavior:'instant' });
+    if (y) cancel = restoreListPosition(main, { hash:location.hash, y });
+  }
+
+  function destination(base) {
+    if (base === '#/') return base;
+    if (base === displayed?.split('?')[0] && displayed === location.hash &&
+        !new URLSearchParams(displayed.split('?')[1]).has('doc')) return displayed;
+    for (const hash of [...positions.keys()].reverse()) {
+      if (hash.split('?')[0] === base && !new URLSearchParams(hash.split('?')[1]).has('doc')) return hash;
+    }
+    return base;
+  }
+
+  return { capture, restore, destination, rememberSidebar, restoreSidebar,
+    leave() { capture(); displayed = null; },
+    queryChanged() { if (displayed) displayed = location.hash; } };
+}

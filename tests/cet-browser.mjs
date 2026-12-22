@@ -46,6 +46,9 @@ try {
   await page.reload();
   await page.locator('.cet-document .cet-prose').first().waitFor();
   await page.getByRole('link',{name:'返回历年真题',exact:false}).click();
+  assert.equal(await page.getByLabel('真题年份').inputValue(), '2024');
+  assert.ok(await december.evaluate(group => group.open));
+  await page.getByLabel('真题年份').selectOption('');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   const june2026 = page.locator('[data-date="2026.06"]');
   await june2026.locator(':scope > summary').click();

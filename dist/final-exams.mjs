@@ -133,7 +133,7 @@ function paperView(paper, body, query) {
     const samePart = kind === key || solved && key === 'paper' || kind === 'paper' && key === 'solutions';
     return paperURL(paper, key, samePart ? index : 1, scan && key !== 'solutions' ? 'scan' : '');
   };
-  return `${head(esc(paperTitle(paper)), '', `<a class="btn" href="${attr(directoryURL(paper.subject))}">返回真题目录</a>`)}
+  return `${head(esc(paperTitle(paper)), '', `<a class="btn" data-return-directory href="${attr(directoryURL(paper.subject))}">返回真题目录</a>`)}
     <section class="card final-exam-paper${solved || kind === 'answers' ? ' final-exam-solution' : ''}">
       <div class="final-exam-tools">
         <nav class="final-exam-links" aria-label="试卷和答案">${Object.entries(parts).filter(([key]) => body.parts[key]).map(([key, title]) =>
