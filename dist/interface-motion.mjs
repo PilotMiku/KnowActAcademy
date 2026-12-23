@@ -15,6 +15,27 @@ export function rollNumber(node, value) {
   ], { duration:340, easing:'cubic-bezier(.16,1,.3,1)' });
 }
 
+// The burst is local to its anchor, so scrolling or switching questions carries it away.
+export function celebrate(anchor, round = false) {
+  if (!anchor || !motionEnabled() || document.documentElement.hasAttribute('data-light-effects')) return;
+  const burst = document.createElement('span');
+  burst.className = 'reward-burst';
+  burst.setAttribute('aria-hidden', 'true');
+  anchor.append(burst);
+  const count = round ? 18 : 10;
+  for (let i = 0; i < count; i++) {
+    const star = document.createElement('i');
+    star.className = 'reward-star';
+    const angle = i * 2 * Math.PI / count;
+    const radius = (round ? 84 : 48) * (1 + (i % 3)*.24);
+    star.style.setProperty('--dx', Math.cos(angle)*radius + 'px');
+    star.style.setProperty('--dy', Math.sin(angle)*radius + 'px');
+    star.style.animationDelay = (i % 3)*35 + 'ms';
+    burst.append(star);
+  }
+  setTimeout(() => burst.remove(), 1050);
+}
+
 export function showCompletion(root) {
   const result = root.querySelector('[data-round-accuracy]');
   if (!result || !motionEnabled()) return;
@@ -23,11 +44,14 @@ export function showCompletion(root) {
   const badge = document.createElement('span');
   badge.className = 'completion-badge';
   badge.setAttribute('aria-hidden','true');
+  const value = document.createElement('span');
+  badge.append(value);
   result.before(badge);
+  celebrate(badge, true);
   function count(now) {
     if (!badge.isConnected) return;
     const t = motionEnabled() ? Math.min(1, (now-start)/550) : 1;
-    badge.textContent = Math.round(target * (1 - (1-t)**3)) + '%';
+    value.textContent = Math.round(target * (1 - (1-t)**3)) + '%';
     if (t < 1) requestAnimationFrame(count);
   }
   requestAnimationFrame(count);
@@ -54,14 +78,30 @@ export function installVisualEffects(root) {
   document.documentElement.toggleAttribute('data-light-effects', !!light);
   if (light) return;
   let frame;
-  root.addEventListener('pointermove', event => {
+  const currentSky = () => root.querySelector('.welcome-sky') ?? document.querySelector('.study-sky');
+  document.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse' || !motionEnabled()) return;
-    const sky = event.target.closest('.welcome-shell')?.querySelector('.welcome-sky');
-    if (!sky) return;
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
-      sky.style.setProperty('--sky-x', (event.clientX/innerWidth-.5)*14+'px');
-      sky.style.setProperty('--sky-y', (event.clientY/innerHeight-.5)*12+'px');
+      const option = event.target.closest('.option:not(:disabled),.question-nav');
+      if (option) {
+        const rect = option.getBoundingClientRect();
+        option.style.setProperty('--glint-x', event.clientX - rect.left + 'px');
+        option.style.setProperty('--glint-y', event.clientY - rect.top + 'px');
+      }
+      const sky = currentSky();
+      if (!sky) return;
+      const reach = sky.classList.contains('welcome-sky') ? 64 : 24;
+      sky.style.setProperty('--sky-x', (event.clientX/innerWidth-.5)*reach+'px');
+      sky.style.setProperty('--sky-y', (event.clientY/innerHeight-.5)*reach+'px');
     });
   }, {passive:true});
+  function centerSky() {
+    cancelAnimationFrame(frame);
+    const sky = currentSky();
+    sky?.style.removeProperty('--sky-x');
+    sky?.style.removeProperty('--sky-y');
+  }
+  document.documentElement.addEventListener('pointerleave', centerSky);
+  window.addEventListener('blur', centerSky);
 }

@@ -14,7 +14,7 @@ function starfield() {
     // Fade stars near the quote without masking an entire animated layer.
     const distance = Math.hypot((x - 50) / 33, (y - 49) / 30);
     const strength = Math.min(1, Math.max(.18, (distance - .4) / .6)).toFixed(2);
-    return `<i class="welcome-star${index % 9 === 0 ? " welcome-star--cross" : ""}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;--size:${size}px;--star-strength:${strength};--twinkle:${duration.toFixed(2)}s;--delay:${delay}s"></i>`;
+    return `<i class="welcome-star${index % 9 === 0 && x < 78 ? " welcome-star--crystal" : ""}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;--size:${size}px;--star-strength:${strength};--twinkle:${duration.toFixed(2)}s;--delay:${delay}s"></i>`;
   }).join("");
 }
 
@@ -31,17 +31,123 @@ function orbit(rx, ry, angle, duration, index) {
     <ellipse class="welcome-orbit-track" cx="600" cy="600" rx="${rx}" ry="${ry}"/>
     <path class="welcome-orbit-arc" d="${path}" pathLength="100"/>
     ${[0, 1].map((dot) => `<g class="welcome-orbit-traveler" style="offset-path:path('${path}');--travel:${duration + dot * 9}s;--travel-delay:${-duration * (.18 + dot * .48)}s">
+      <path class="orbit-tail" d="M-82 0 Q-34 -2 0 -2 V2 Q-34 2 -82 0" fill="url(#orbit-light)"/>
       <circle class="welcome-orbit-halo" r="${dot ? 9 : 13}"/>
       <circle class="welcome-orbit-point" r="${dot ? 2 : 3}"/>
     </g>`).join("")}
   </g>`;
 }
 
+// Each sheet has a different crest and a fan of fine lines along its fold.
+function lightSheet(index, start, left, right, end) {
+  const curve = t => `M0 ${start + 145*t} C400 ${left - 200*t} 900 ${right + 240*t} 1440 ${end + 110*t}`;
+  return `<svg class="welcome-sheet" viewBox="0 0 1440 480" preserveAspectRatio="none" focusable="false">
+    <defs>
+      <linearGradient id="sheet-${index}" x2="1" y2=".25">
+        <stop stop-color="#17caff"/><stop offset=".46" stop-color="#417aff"/><stop offset="1" stop-color="#a16aff"/>
+      </linearGradient>
+    </defs>
+    <path fill="url(#sheet-${index})" fill-opacity=".19" d="${curve(0)} V480 H0Z"/>
+    <g fill="none" stroke="currentColor">
+      <path stroke-width="2" d="${curve(0)}"/>
+      <path opacity=".48" d="${Array.from({length:14}, (_, i) => curve((i+1)/14)).join(' ')}"/>
+    </g>
+  </svg>`;
+}
+
+// Paint distant stars once. Only the nearer lights need individual animations.
+export function drawGalaxy(canvas) {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const width = canvas.width = innerWidth < 650 ? 800 : 1800;
+  const height = canvas.height = 1200;
+  let seed = 1861;
+  const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const spread = () => rand() + rand() + rand() - 1.5;
+  const band = x => .77 - .67*x - .08*Math.sin(x*6);
+  // Overlap translucent clouds along the same curve as the dense star field.
+  for (let i = 0; i < 320; i++) {
+    const x = rand();
+    const px = x * width, py = (band(x) + spread()*.08) * height;
+    const size = 18 + rand()*105;
+    const cloud = ctx.createRadialGradient(px, py, 0, px, py, size);
+    cloud.addColorStop(0, i % 3 ? "#bddeff1c" : "#fff7ff35");
+    cloud.addColorStop(1, "#bddeff00");
+    ctx.fillStyle = cloud;
+    ctx.fillRect(px-size, py-size, size*2, size*2);
+  }
+  const crystals = [];
+  for (let i = 0; i < width * 4; i++) {
+    const x = rand();
+    const y = i % 4 ? band(x) + spread() * (.06 + rand()*.2) : rand();
+    const px = x*width, py = y*height;
+    const radius = .45 + rand()**6 * 1.35;
+    ctx.globalAlpha = .3 + rand()*.7;
+    ctx.fillStyle = i % 3 ? "#ffffff" : "#75ceff";
+    ctx.beginPath();
+    ctx.arc(px, py, radius, 0, Math.PI*2);
+    ctx.fill();
+    if (i % 139 === 0) {
+      if (y < .04 || y > .96 || (x > .7 && y > .2 && y < .4)) continue;
+      const gap = x > .6 ? 175 : 110;
+      if (crystals.some(([a,b]) => Math.hypot(a-px,b-py) < gap)) continue;
+      crystals.push([px,py]);
+      const glow = ctx.createRadialGradient(px, py, 0, px, py, 23);
+      glow.addColorStop(0, "#ffffff");
+      glow.addColorStop(.18, "#c2efff88");
+      glow.addColorStop(1, "#73aaff00");
+      ctx.fillStyle = glow;
+      ctx.fillRect(px-23, py-23, 46, 46);
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(rand() * .65 - .32);
+      ctx.scale(.72 + rand()*.5, 1);
+      ctx.globalAlpha = .95;
+      const facets = [[0,-12],[3,-3],[10,0],[3,3],[0,12],[-3,3],[-10,0],[-3,-3]];
+      facets.forEach(([x,y], j) => {
+        ctx.fillStyle = ["#fff","#90e8ff","#638fff","#eeffff","#80cbff","#fff","#c2abff","#699dff"][j];
+        ctx.beginPath();
+        ctx.moveTo(0,0);
+        ctx.lineTo(x,y);
+        ctx.lineTo(...facets[(j+1)%8]);
+        ctx.fill();
+      });
+      ctx.restore();
+    }
+  }
+}
+
+// Keep the backdrop outside the route container so changing questions preserves it.
+export function mountStudySky(app) {
+  if (document.querySelector(".study-sky")) return;
+  const sky = document.createElement("div");
+  sky.className = "study-sky";
+  sky.setAttribute("aria-hidden", "true");
+  sky.innerHTML = `<canvas class="welcome-galaxy"></canvas>
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="none" focusable="false">
+      <path d="M-55 635 Q180 -120 1190 -10 M-40 725 Q220 -178 1250 10 M370 970 Q1420 870 1490 205"/>
+      <path class="study-trails" d="M-55 635 Q180 -120 1190 -10 M-40 725 Q220 -178 1250 10 M370 970 Q1420 870 1490 205"/>
+    </svg>
+    <div class="welcome-starfield">${starfield()}</div>`;
+  app.before(sky);
+  drawGalaxy(sky.querySelector("canvas"));
+}
+
 function welcomeSky() {
   return `<div class="welcome-sky" aria-hidden="true">
     <div class="welcome-nebula welcome-nebula--blue"></div><div class="welcome-nebula welcome-nebula--violet"></div>
+    <canvas class="welcome-galaxy"></canvas>
+    <div class="star-passage">${Array.from({length:18}, (_, i) =>
+      `<i style="--angle:${i*20+8}deg;--period:${9+i%5}s;--phase:-${(i*7.3%9).toFixed(1)}s"></i>`).join("")}</div>
+    <div class="welcome-meteors"><i></i><i></i><i></i></div>
+    <div class="welcome-sheets">
+      ${lightSheet(1, 26, 400, 130, 185)}
+      ${lightSheet(2, 180, 90, 410, 15)}
+      ${lightSheet(3, 105, 165, 445, 98)}
+    </div>
     <div class="welcome-starfield">${starfield()}</div>
     <svg class="welcome-orbits" viewBox="0 0 1200 1200" focusable="false">
+      <defs><linearGradient id="orbit-light"><stop stop-color="currentColor" stop-opacity="0"/><stop offset="1" stop-color="currentColor"/></linearGradient></defs>
       ${orbit(540, 325, -28, 48, 0)}${orbit(485, 410, 32, 63, 1)}${orbit(405, 480, -12, 78, 2)}
     </svg>
     <div class="welcome-constellations">
@@ -62,7 +168,29 @@ export function welcomePage() {
       <span class="welcome-caption">学习，从这里开始</span>
     </header>
     <main id="main" class="welcome-main" tabindex="-1">
-      <div class="welcome-rule" aria-hidden="true"></div>
+      <div class="welcome-flight">
+        <svg class="flight-track" aria-hidden="true"><path/></svg>
+        <button type="button" class="plane-launch" aria-label="让纸飞机飞一圈" title="让纸飞机飞一圈">
+        <svg aria-hidden="true" viewBox="72 0 96 80" focusable="false">
+        <defs>
+          <linearGradient id="paper-fold" x2=".7" y2="1">
+            <stop stop-color="#d6fbff"/><stop offset=".56" stop-color="#69caff"/><stop offset="1" stop-color="#2675ed"/>
+          </linearGradient>
+          <linearGradient id="paper-wing" x2=".3" y2="1">
+            <stop stop-color="#80eeff"/><stop offset=".5" stop-color="#328bff"/><stop offset="1" stop-color="#2840db"/>
+          </linearGradient>
+        </defs>
+        <path class="plane-wake" d="M-12 50 C12 78 43 65 52 49 C65 25 35 25 41 45 S76 67 100 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.2" stroke-dasharray="2 5"/>
+        <g class="welcome-plane">
+          <path fill="url(#paper-fold)" d="M72 25 Q71 24 74 23 L168 0 105 42Z"/>
+          <path fill="#1547b7" d="M105 42 168 0 101 72Z"/>
+          <path fill="#84d6ff" d="M101 72 115 47 138 54Z"/>
+          <path fill="url(#paper-wing)" d="M115 47 168 0 145 78 Q144 80 142 78Z"/>
+          <path fill="#efffff" d="M115 47 168 0 117 47 144 79Z"/>
+        </g>
+        </svg>
+        </button>
+      </div>
       <blockquote class="welcome-quote">
         <h1><span>行是知之始</span><span>知是行之成</span></h1>
         <footer><span aria-hidden="true">--</span><cite>陶行知</cite></footer>
@@ -93,8 +221,8 @@ export async function enterStudy(shell, navigate) {
   try {
     if (document.documentElement.dataset.motion !== 'reduced' && !matchMedia("(prefers-reduced-motion: reduce)").matches && shell.animate) {
       exit.animation = shell.animate(
-        [{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(-6px)" }],
-        { duration: 180, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" },
+        [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(1.09)" }],
+        { duration: 230, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" },
       );
       await exit.animation.finished;
     }

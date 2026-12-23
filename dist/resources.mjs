@@ -10,8 +10,10 @@ function script(src) {
 }
 
 export function loadMath() {
-  return mathRequest ??= script('./vendor/katex/katex.min.js')
-    .then(() => script('./vendor/katex/auto-render.min.js'));
+  return mathRequest ??= Promise.all([
+    loadStylesheet('./vendor/katex/katex.min.css', document.querySelector('#base-styles')),
+    script('./vendor/katex/katex.min.js').then(() => script('./vendor/katex/auto-render.min.js')),
+  ]);
 }
 
 export function loadStylesheet(href, before) {

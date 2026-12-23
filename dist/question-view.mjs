@@ -1,4 +1,5 @@
 import { isScorable } from "./core.mjs";
+import { celebrate } from './interface-motion.mjs';
 import { animateFeedback } from './study-motion.mjs';
 import { supplementalAnalysis } from './supplemental-analysis.mjs';
 
@@ -17,7 +18,7 @@ export function feedbackHTML(q, response, { mode = "practice", mistake = null, a
     selfActions = button("撤销自评", "undo-preparation-incorrect", "", "btn small soft");
   else if (preparing && response.correct === true)
     selfActions = button("其实不会做", "mark-preparation-incorrect", 'title="撤销掌握，按错题加入错题本"', "btn small soft");
-  return `<section class="result-box ${response.correct === false ? "wrong" : ""}">
+  return `<section class="result-box ${response.correct === false ? "wrong" : response.correct === true ? "correct" : ""}">
     <div class="result-summary"><div class="result-label">${icon(response.correct === false ? "mistake" : response.correct === null ? "info" : "check", 16)} ${label}</div>
     <div class="answer-line">参考答案：<span class="rich" data-rich="${attr(Array.isArray(q.answer) ? q.answer.join(q.type === "multiple" ? "、" : " / ") : q.answer)}"></span></div></div>
     <div class="self-assessment-actions"${selfActions ? "" : " hidden"}>${selfActions}</div>
@@ -44,6 +45,7 @@ export function patchPracticeAnswer({ root, question: q, practice, response, fee
   const template = document.createElement("template");
   template.innerHTML = feedback;
   const existing = main.querySelector(".result-box"), replacement = template.content.firstElementChild;
+  const previousGrade = existing?.dataset.graded;
   if (existing) {
     existing.className = replacement.className;
     const label = existing.querySelector(".result-label");
@@ -53,9 +55,14 @@ export function patchPracticeAnswer({ root, question: q, practice, response, fee
     existing.querySelector(".result-footer").innerHTML = replacement.querySelector(".result-footer").innerHTML;
   } else {
     main.querySelector('.preparation-question-status, .practice-question-aids').before(replacement);
-    if (typeof response.correct === "boolean") replacement.dataset.graded = response.correct;
     renderRich(replacement);
     animateFeedback(replacement);
+  }
+  const result = existing ?? replacement;
+  if (typeof response.correct === "boolean" && isScorable(q)) {
+    result.dataset.graded = response.correct;
+    if (response.correct && previousGrade !== "true" && !response.selfAssessment)
+      celebrate(main.querySelector('.option.correct[aria-pressed="true"]') ?? result.querySelector('.result-label'));
   }
   main.querySelector('[data-action="submit-answer"]')?.remove();
   const next = main.querySelector('[data-action="next-question"]');

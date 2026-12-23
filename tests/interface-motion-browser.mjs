@@ -7,6 +7,16 @@ try {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   page.setDefaultTimeout(9000);
+  await page.goto(baseURL + '/#/practice');
+  await page.getByRole('button',{name:'顺序练习',exact:true}).click();
+  const choice = page.locator('.option[data-value="B"]');
+  await choice.click();
+  assert.ok(await choice.evaluate(el => getComputedStyle(el).backdropFilter.includes('blur')));
+  await page.getByRole('button',{name:'确认答案',exact:true}).click();
+  await page.locator('.result-box.correct').waitFor();
+  assert.equal(await choice.locator('.reward-star').count(),10);
+  await page.locator('.reward-burst').waitFor({state:'detached'});
+  assert.equal(await page.locator('.study-sky').count(),1);
   await page.goto(baseURL + '/#/cet?level=cet6&view=papers');
   const latest = page.locator('.cet-latest button');
   await latest.waitFor();

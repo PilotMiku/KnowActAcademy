@@ -83,7 +83,8 @@ import { practicePool } from "./study-planning.mjs";
 import { applyPreferences, applyGlassTint } from "./preferences.mjs";
 import { displaySettingsHTML } from "./preferences-view.mjs";
 import { questionNotesHTML, installQuestionNotes } from "./question-notes.mjs";
-import { welcomePage, enterStudy, cancelWelcomeExit } from "./welcome.mjs";
+import { mountFlight } from "./paper-flight.mjs";
+import { welcomePage, drawGalaxy, mountStudySky, enterStudy, cancelWelcomeExit } from "./welcome.mjs";
 import { createSaveScheduler } from "./save-scheduler.mjs";
 import { fetchJSON, loadMath, loadStylesheet } from "./resources.mjs";
 import { createBackup, MAX_BACKUP_BYTES, PROGRESS_BACKUP_FORMAT } from "./backup-codec.mjs";
@@ -968,7 +969,11 @@ function draw() {
   if (displayedExam && !document.hidden && !storageConflicted()) resumeExamQuestion(displayedExam);
   document.body.dataset.studyActivity = (practice || exam?.status === "active") ? "question" : "overview";
   if (page === "welcome") {
-    if (!app.querySelector(".welcome-shell")) app.innerHTML = welcomePage();
+    if (!app.querySelector(".welcome-shell")) {
+      app.innerHTML = welcomePage();
+      drawGalaxy(app.querySelector(".welcome-galaxy"));
+      mountFlight(app.querySelector(".welcome-flight"));
+    }
     updateNavigationGlass(app);
     updateNavigationFeedback();
     document.title = "知行学习 · 行是知之始 知是行之成";
@@ -1010,6 +1015,7 @@ function draw() {
   const theme = button(icon(document.body.classList.contains("dark") ? "sun" : "moon", 19), "toggle-theme", 'aria-label="切换明暗主题"', "icon-btn navigation-control");
   const menu = button(icon("menu", 20), "toggle-menu",
     `aria-label="${mobileOpen ? "收起导航" : "打开导航"}" aria-controls="primary-navigation" aria-expanded="${mobileOpen}"`, "icon-btn navigation-control local-menu");
+  mountStudySky(app);
   const markup = `<div class="local-shell"><header class="local-header"><div class="local-navbar">${brand}${toolbar}<div class="local-header-actions">${studyFullscreen.control()}<div class="local-utility-actions">${utilityActions}</div>${theme}${menu}</div></div></header>${studySidebar(page, countWrong, mobileOpen)}<main id="main" class="local-main" tabindex="-1">${contentNotice || pageContent({ ...r, page }, countWrong)}<div class="save-indicator" data-failed="${saveFailed}"><span data-save-message role="status" aria-live="polite">${esc(saveMessage)}</span>${button("重试保存", "retry-save", saveFailed ? "" : "hidden", "btn small")}</div><footer class="footer"><a href="#/welcome" aria-label="查看起始页">知行学习 · 练习与知识复习</a><a href="#/data">数据与备份</a><a href="#/offline">离线题库</a><a href="#/quality">题目质量与纠错</a>${button("学习指南", "open-guide", "", "text-btn")}</footer></main>${activeSession || page === "linear-practice" ? "" : studyTabs(page)}</div>`;
   const restoreQuestionPosition = renderStudyLayout(app, markup, activeSession ? {
     key: page + ':' + activeSession.id,

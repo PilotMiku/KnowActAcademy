@@ -83,6 +83,16 @@ try {
   assert.equal(await page.locator('.welcome-quote cite').innerText(), '陶行知');
   assert.equal(await page.locator('.welcome-constellation').count(), 5);
   assert.equal(await page.locator('.welcome-orbit-traveler').count(), 6);
+  assert.ok(await page.locator('.welcome-galaxy').evaluate(canvas => canvas.width >= 800 && canvas.height >= 1000));
+  assert.equal(await page.locator('.orbit-tail').count(), 6);
+  assert.equal(await page.locator('.welcome-meteors i').evaluateAll(lights =>
+    lights.filter(light => light.getAnimations().some(a => a.animationName === 'meteor-pass')).length), 3);
+  const waves = await page.locator('.welcome-sheet').evaluateAll(sheets =>
+    sheets.map(sheet => sheet.getAnimations().find(a => a.animationName === 'page-wave')?.effect.getTiming().duration));
+  assert.equal(waves.length, 3);
+  assert.ok(waves.every(duration => duration > 0) && new Set(waves).size === 3);
+  assert.ok(await page.locator('.welcome-plane').evaluate(plane =>
+    plane.getAnimations().some(a => a.animationName === 'plane-glide')));
   const skyMotion = await page.evaluate(() => {
     const dot = document.querySelector('.welcome-orbit-traveler');
     const animation = dot.getAnimations()[0];
@@ -112,6 +122,20 @@ try {
   await assertCompleteOrbits(page, 'desktop');
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.screenshot({ path: 'artifacts/welcome-desktop-light.png', fullPage: true, animations: 'disabled' });
+  const launch = page.getByRole('button', {name:'让纸飞机飞一圈'});
+  const idle = page.locator('.welcome-flight:not([data-flying])');
+  await idle.waitFor();
+  await launch.click();
+  await launch.evaluate(el => el.click());
+  assert.equal(await launch.evaluate(el => el.getAnimations().length), 1);
+  await page.waitForFunction(() => document.querySelector('.plane-launch').getBoundingClientRect().left > innerWidth * .8);
+  await page.waitForFunction(() => document.querySelector('.plane-launch').getBoundingClientRect().right < innerWidth * .3);
+  await idle.waitFor();
+  const landed = await launch.boundingBox();
+  assert.ok(Math.abs(landed.x + landed.width/2 - 720) < 1);
+  await page.mouse.move(1350, 300);
+  await page.waitForFunction(() => parseFloat(getComputedStyle(document.querySelector('.welcome-galaxy')).translate) < -5 &&
+    parseFloat(getComputedStyle(document.querySelector('.welcome-starfield')).translate) > 5);
   await page.locator('.skip').focus();
   await page.keyboard.press('Enter');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'main');
@@ -155,6 +179,9 @@ try {
   await page.goto(baseURL + '/#/welcome');
   await page.locator('.welcome-shell').waitFor();
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+  await launch.press('Enter');
+  assert.equal(await launch.evaluate(el => el.getAnimations().length), 0);
+  assert.equal(await page.locator('.welcome-plane').evaluate(el => el.getAnimations().length), 0);
   assert.equal(await page.locator('.welcome-main').evaluate(el => getComputedStyle(el).animationName), 'none');
   assert.equal(await page.locator('.welcome-sky').evaluate(el => el.getAnimations({ subtree: true }).length), 0);
   await page.screenshot({ path: 'artifacts/welcome-desktop-dark.png', fullPage: true });
@@ -188,6 +215,9 @@ try {
   phone.on('pageerror', error => errors.push(error.message));
   await phone.goto(baseURL + '/#/welcome');
   await phone.locator('.welcome-quote').waitFor();
+  await phone.locator('.welcome-flight:not([data-flying]) .plane-launch').tap();
+  await phone.locator('.welcome-flight[data-flying="away"]').waitFor();
+  await phone.locator('.welcome-flight:not([data-flying])').waitFor();
   for (const [orientation, viewport] of [
     ['small-portrait', { width: 320, height: 640 }],
     ['portrait', { width: 390, height: 844 }],

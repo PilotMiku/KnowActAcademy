@@ -8,6 +8,22 @@ html[data-light-effects] :is(.local-header,.local-tabs,.local-nav,.welcome-foote
 html[data-light-effects] .welcome-sky * { animation:none!important }
 .boot .ui-skeleton-list { width:min(320px,75vw); margin:1rem auto }
 .completion-badge { display:inline-block; position:relative; padding:.35rem .85rem; color:var(--accent); background:var(--accent-light); border-radius:16px; font-size:1.45rem; font-weight:700; font-variant-numeric:tabular-nums }
+@keyframes page-wave {
+  from { transform:scale(1.09,.84) translateX(-3%) }
+  to { transform:scale(1.12,1.12) translateX(4%) }
+}
+@keyframes meteor-pass {
+  0% { translate:0 0; opacity:0 }
+  4% { opacity:1 }
+  16%,100% { translate:-26vw 16.25vw; opacity:0 }
+}
+@keyframes plane-glide {
+  30% { transform:translate(5px,-6px) rotate(-4deg) }
+  65% { transform:translate(-2px,-3px) rotate(3deg) }
+}
+@keyframes quote-arrive {
+  from { opacity:0; transform:translateY(32px) scale(.92); filter:blur(8px) }
+}
 @keyframes panel-in { from { opacity:0; translate:var(--page-x,0) var(--page-y,6px) } }
 @keyframes draw-tick { from { stroke-dashoffset:26 } to { stroke-dashoffset:0 } }
 @keyframes answer-nudge { 25% { translate:-3px } 60% { translate:2px } }
@@ -21,13 +37,29 @@ html[data-light-effects] .welcome-sky * { animation:none!important }
   }
   .welcome-main { animation:none }
   .welcome-quote h1 span,.welcome-quote footer,.welcome-enter { animation:study-enter 440ms var(--ease-settle) backwards }
-  .welcome-quote h1 span+span { animation-delay:75ms }
-  .welcome-quote footer { animation-delay:130ms }
-  .welcome-enter { animation-delay:165ms; position:relative; overflow:hidden; transition:transform 120ms,background-color .18s }
+  .welcome-sheet { animation:page-wave 6s ease-in-out infinite alternate }
+  .welcome-sheet:nth-child(2) { animation-duration:4s; animation-direction:alternate-reverse }
+  .welcome-sheet:nth-child(3) { animation-duration:5s; animation-delay:-2s }
+  .welcome-meteors i { animation:meteor-pass 8s linear infinite }
+  .welcome-meteors i:nth-child(2) { animation-delay:-5s }
+  .welcome-meteors i:nth-child(3) { animation-delay:-2s }
+  html:not([data-light-effects]) .welcome-plane {
+    animation:plane-glide 5s ease-in-out infinite;
+  }
+  .welcome-quote h1 span { animation:quote-arrive 680ms var(--ease-settle) backwards }
+  .welcome-quote h1 span+span { animation-delay:140ms }
+  .welcome-quote footer { animation-delay:240ms }
+  .welcome-enter { animation-delay:300ms; position:relative; overflow:hidden; transition:transform 120ms,background-color .18s }
   .welcome-enter::before { content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,#ffffff42,transparent 70%); transform:translateX(-100%);transition:transform .48s }
   .welcome-enter:hover::before { transform:translateX(100%) }
   .welcome-enter:active { transform:scale(.96) }
-  .welcome-starfield,.welcome-constellations { transition:translate .48s ease-out }
+  .welcome-starfield,.welcome-constellations,.welcome-orbits,.study-sky svg { transition:translate .48s ease-out }
+  .welcome-galaxy {
+    inset:-4%; width:108%; height:108%;
+    translate:calc(-.67 * var(--sky-x,0px)) calc(-.67 * var(--sky-y,0px));
+    transition:translate .85s ease-out;
+  }
+  .welcome-orbits,.study-sky svg { translate:calc(.32 * var(--sky-x,0px)) calc(.32 * var(--sky-y,0px)) }
   .welcome-starfield { translate:var(--sky-x,0px) var(--sky-y,0px) }
   .welcome-constellations { translate:calc(-.55 * var(--sky-x,0px)) calc(-.55 * var(--sky-y,0px)) }
   .option.selected:not(:disabled) { animation:fill-choice 165ms ease-out }
@@ -138,4 +170,123 @@ html[data-light-effects] .welcome-sky * { animation:none!important }
 @media(max-width:600px) and (max-height:640px) {
   .local-nav.open .local-nav-content {padding-block:6px;row-gap:5px}
   .local-nav.open .local-nav-label {margin-block:0;line-height:16px}
+}
+
+/* Translucent controls sit on a slightly tinted reading surface. */
+body:has(.local-shell) { isolation:isolate; }
+.question-main.card {
+  background:linear-gradient(125deg,var(--surface) 12%,color-mix(in srgb,var(--surface) 86%,var(--ambient-blue)),color-mix(in srgb,var(--surface) 87%,var(--ambient-violet)));
+}
+.question-nav.card,.options .option,.practice-view-switch,.collection-actions .btn[data-action="practice-one"] {
+  --glass-edge:color-mix(in srgb,var(--accent) 19%,var(--surface));
+  --glass-light:color-mix(in srgb,white 58%,transparent);
+  --glint:transparent;
+  border:1px solid var(--glass-edge);
+  background:
+    radial-gradient(ellipse 140px 76px at var(--glint-x,15%) var(--glint-y,0%),var(--glint),transparent),
+    linear-gradient(125deg,color-mix(in srgb,var(--surface) 88%,transparent),color-mix(in srgb,var(--ambient-blue) 16%,transparent) 62%,color-mix(in srgb,var(--ambient-violet) 23%,transparent)),
+    color-mix(in srgb,var(--surface) 54%,transparent);
+  box-shadow:inset 0 1px 1px var(--glass-light),inset 0 -2px 3px #4484dd14,0 4px 12px #173f8310;
+  border-radius:18px;
+  -webkit-backdrop-filter:blur(12px) saturate(155%);
+  backdrop-filter:blur(12px) saturate(155%);
+}
+html[data-theme="dark"] :is(.question-nav,.options .option,.practice-view-switch) { --glass-light:#bfe8ff30; }
+.options .option { border-radius:16px; }
+.practice-view-switch { padding-inline:6px; }
+.practice-view-switch a[aria-current] {
+  border-color:transparent; border-radius:13px;
+  background:color-mix(in srgb,var(--surface) 80%,transparent);
+  box-shadow:inset 0 1px var(--glass-light),0 2px 7px #1a457d24;
+}
+.collection-actions .btn[data-action="practice-one"] { color:var(--accent); }
+.collection-item:has(.collection-stem):is(:hover,:focus-within) {
+  background:linear-gradient(110deg,var(--blue-light),transparent);
+}
+.options .option-key { position:relative; background:var(--surface); border-radius:50%; font-weight:700; }
+.question-nav .index-btn:not(.correct,.wrong,.current,.answered) {
+  border:1px solid var(--glass-edge); background:color-mix(in srgb,var(--surface) 65%,transparent);
+  box-shadow:inset 0 1px var(--glass-light),0 2px 4px #14317e0c;
+}
+.question-nav .index-btn { border-radius:12px; }
+@media(hover:hover) {
+  .options .option:hover:not(:disabled),.question-nav.card:hover { --glint:var(--glass-light); }
+  .options .option.selected:hover:not(:disabled) { --glint:color-mix(in srgb,var(--glass-light) 48%,transparent); }
+  .options .option:hover:not(:disabled),.question-nav .index-btn:hover { border-color:var(--accent); }
+}
+.options .option.selected {
+  border-color:var(--accent);
+  background-color:color-mix(in srgb,var(--accent) 32%,var(--surface));
+  box-shadow:inset 0 1px var(--glass-light),0 0 0 1px var(--accent),0 5px 16px #005aca22;
+}
+.options .option.selected .option-key { color:white; background:var(--primary-fill); }
+:root {
+  --pass-ink:#006041; --pass-edge:#00835b; --pass-fill:#c5f8e3;
+  --miss-ink:#a40f2c; --miss-edge:#d52242; --miss-fill:#ffd9df;
+}
+html[data-theme="dark"] {
+  --pass-ink:#85ffd0; --pass-edge:#39e4a9; --pass-fill:#073e35;
+  --miss-ink:#ffb8c2; --miss-edge:#ff627b; --miss-fill:#53192b;
+}
+:is(.option,.index-btn,.result-box).correct {
+  --grade-ink:var(--pass-ink); --grade-edge:var(--pass-edge); --grade-fill:var(--pass-fill); --grade-solid:#00744f;
+}
+:is(.option,.index-btn,.result-box).wrong {
+  --grade-ink:var(--miss-ink); --grade-edge:var(--miss-edge); --grade-fill:var(--miss-fill); --grade-solid:#c21435;
+}
+.options .option:is(.correct,.wrong),.question-index .index-btn:is(.correct,.wrong) {
+  border-color:var(--grade-edge); color:var(--grade-ink); background:var(--grade-fill);
+  box-shadow:inset 0 0 0 1px var(--grade-edge);
+}
+.options .option:is(.correct,.wrong) .option-key { background:var(--grade-solid); color:white; }
+.options .option:is(.correct,.wrong) .option-key::after {
+  content:"✓"; position:absolute; right:-6px; bottom:-5px; border-radius:50%;
+  width:15px; line-height:15px; text-align:center; font-size:12px; color:var(--grade-solid); background:white;
+  box-shadow:0 0 0 1px var(--grade-edge);
+}
+.options .option.wrong .option-key::after { content:"×"; }
+.question-main .result-box:is(.correct,.wrong) {
+  border-color:var(--grade-edge);
+  background:linear-gradient(var(--grade-fill),var(--surface) 145px);
+}
+.question-main .result-box:is(.correct,.wrong) .result-label { color:var(--grade-ink); font-weight:750; }
+.result-label { position:relative; }
+.reward-burst { position:absolute; left:50%; top:50%; pointer-events:none; z-index:2; }
+.result-label .reward-burst { left:10px; }
+.options .option:has(.reward-burst) { position:relative; overflow:visible; z-index:1; }
+.option .reward-burst { left:auto; right:min(22%,85px); }
+.reward-burst::after {
+  content:""; position:absolute; width:56px; height:56px; border-radius:50%;
+  left:-28px; top:-28px; border:2px solid var(--pass-edge);
+  box-shadow:0 0 14px #48edcba6,inset 0 0 10px #ffffff88; opacity:0;
+}
+@keyframes reward-ring {
+  from { scale:.25; opacity:1; }
+  to { scale:2.2; opacity:0; }
+}
+.reward-star { position:absolute; top:-8px; left:-7px; width:14px; height:16px; opacity:0; }
+.reward-star:nth-child(odd) { filter:hue-rotate(-55deg); }
+.reward-star:nth-child(3n) { background:linear-gradient(130deg,#fff4a7,#ffac18 50%,#ffdc56); }
+@keyframes reward-flight {
+  0% { opacity:0; transform:scale(.3) }
+  18% { opacity:1 }
+  55% { opacity:1; transform:translate(calc(var(--dx)*.88),calc(var(--dy)*.88)) rotate(55deg) scale(1.15) }
+  100% { opacity:0; transform:translate(var(--dx),var(--dy)) rotate(85deg) scale(.65) }
+}
+@keyframes grade-pop {
+  0% { scale:.8 }
+  45% { scale:1.23; box-shadow:0 0 0 6px color-mix(in srgb,var(--pass-edge) 20%,transparent); }
+  100% { scale:1; box-shadow:0 0 0 13px transparent; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .reward-burst::after { animation:reward-ring .6s ease-out; }
+  .reward-star { animation:reward-flight 820ms cubic-bezier(.2,.65,.3,1) both; }
+  .options .option { transition:scale .2s ease-out,box-shadow .2s,background-color .2s,border-color .2s; }
+  .options .option:active:not(:disabled),.question-nav .index-btn:active { scale:.985; }
+  .question-main:has(.result-box[data-graded="true"]) .option.correct .option-key,
+  .result-box[data-graded="true"] .result-label svg { animation:grade-pop .55s ease-out; }
+  .question-main:has(.result-box[data-graded="false"]) .option.wrong .option-key { animation:answer-nudge .3s ease-out; }
+}
+@media(prefers-reduced-transparency:reduce) {
+  .question-nav.card,.options .option:not(.correct,.wrong,.selected),.practice-view-switch { background:var(--surface); }
 }

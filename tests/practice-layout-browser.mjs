@@ -45,6 +45,10 @@ try {
   await answerPage.locator('.practice-question .option[data-value="A"]').click();
   await answerPage.getByRole('button', { name: '确认答案', exact: true }).click();
   await answerPage.locator('.result-summary .answer-line').filter({ hasText: '参考答案：B' }).waitFor();
+  assert.equal(await answerPage.locator('.reward-burst').count(),0);
+  const colors = await answerPage.locator('.option.correct,.option.wrong').evaluateAll(options =>
+    options.map(el => getComputedStyle(el).backgroundColor));
+  assert.equal(new Set(colors).size,2);
   await answerPage.waitForFunction(() => {
     const feedback = document.querySelector('.result-summary').getBoundingClientRect();
     const dock = document.querySelector('.question-actions').getBoundingClientRect();

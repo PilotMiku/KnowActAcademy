@@ -104,7 +104,18 @@ body:has(.local-shell) {
     radial-gradient(ellipse 30% 190px at 88% -26px,var(--ambient-violet),transparent),
     radial-gradient(ellipse 270px 460px at 0% 285px,color-mix(in srgb,var(--ambient-blue) 58%,transparent),transparent),
     radial-gradient(ellipse 250px 320px at 2% 685px,color-mix(in srgb,var(--ambient-violet) 50%,transparent),transparent),
+    radial-gradient(ellipse 38% 680px at 105% 580px,color-mix(in srgb,var(--ambient-violet) 52%,transparent),transparent),
+    radial-gradient(ellipse 58% 560px at 26% 880px,color-mix(in srgb,var(--ambient-blue) 45%,transparent),transparent),
     var(--bg);
+}
+.card.learning-guide {
+  background:
+    radial-gradient(ellipse 48% 100% at 75% -45%,transparent 96%,var(--sky-sheen) 97%,transparent 98%),
+    linear-gradient(115deg,var(--surface) 18%,color-mix(in srgb,var(--ambient-blue) 30%,var(--surface)) 68%,color-mix(in srgb,var(--ambient-violet) 35%,var(--surface)));
+}
+.learning-guide .guide-options a { background-color:color-mix(in srgb,var(--surface) 88%,transparent); }
+.card.daily-tasks {
+  background:linear-gradient(115deg,var(--surface) 45%,color-mix(in srgb,var(--ambient-blue) 18%,var(--surface)));
 }
 body {
   background:
