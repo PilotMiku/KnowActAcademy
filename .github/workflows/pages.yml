@@ -17,7 +17,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 15
+    outputs:
+      matrix: ${{ steps.groups.outputs.matrix }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -41,20 +43,49 @@ jobs:
         run: python scripts/build_static.py
       - name: Verify every static resource
         run: python scripts/verify_site.py
-      - name: Install browsers
-        run: npx playwright install --with-deps chromium webkit
-      - name: Browser regression with repository prefix
-        run: npm run test:browser
+      - name: Group browser suites
+        id: groups
+        run: echo "matrix=$(node scripts/run_browser_tests.mjs --ci-matrix)" >> "$GITHUB_OUTPUT"
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v4
-        if: github.event_name != 'pull_request'
         with:
           path: _site
 
+  browser:
+    name: Browser / ${{ matrix.name }}
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.build.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install browsers
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium webkit
+      - uses: actions/download-artifact@v6
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/site
+      - name: Test the exact Pages archive
+        env:
+          SUITES: ${{ matrix.suites }}
+        run: |
+          mkdir -p _site
+          tar -xf "$RUNNER_TEMP/site/artifact.tar" -C _site
+          read -ra tests <<< "$SUITES"
+          npm run test:browser -- "${tests[@]}"
+
   deploy:
     if: github.event_name != 'pull_request'
-    needs: build
+    needs: [build, browser]
     runs-on: ubuntu-latest
     permissions:
       pages: write

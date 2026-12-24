@@ -24,6 +24,17 @@ suites.push('learning-followup-browser', 'final-exams-browser', 'linear-practice
 suites.push('practice-round-browser', 'revision-focus-browser');
 suites.push('gpa-browser', 'cet6-audio-browser', 'interface-motion-browser');
 const requested = process.argv.slice(2);
+// Derive the CI matrix from the local suite list so new tests cannot be omitted.
+if (requested.length === 1 && requested[0] === '--ci-matrix') {
+  const groups = Array.from({length:4}, () => []);
+  const mobile = 'mobile-navigation-browser';
+  suites.filter(name => name !== mobile).forEach((name, i) => groups[i % groups.length].push(name));
+  const include = [{name:'mobile', suites:mobile}, ...groups.map((group, index) => ({
+    name:'batch-' + (index + 1), suites:group.join(' '),
+  }))];
+  console.log(JSON.stringify({include}));
+  process.exit(0);
+}
 if (requested.some(name => !suites.includes(name))) throw new Error('Unknown browser suite');
 const python = process.env.PYTHON || 'python3';
 const serviceDiagnostics = [];
