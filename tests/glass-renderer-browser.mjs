@@ -37,6 +37,8 @@ for (const [engine, options] of engines) {
       }
       await page.waitForTimeout(500);
       const count = await page.evaluate(() => window.draws);
+      // A delayed notification without any geometry change is still idle.
+      await page.evaluate(() => window.dispatchEvent(new Event('resize')));
       await page.waitForTimeout(350);
       assert.equal(await page.evaluate(() => window.draws),count,'no continuous rendering while idle');
       await page.emulateMedia({colorScheme:'dark'});

@@ -126,8 +126,14 @@ function pipeline(gl) {
   const uniform = name => gl.getUniformLocation(program,name);
   const size = uniform('size'), page = uniform('page'), pointer = uniform('pointer');
   const dark = uniform('dark'), tab = uniform('tab'), selection = uniform('selection');
-  let texture;
+  let texture, previous;
   return (rect, scene, x, y, focus) => {
+    // Initial ResizeObserver and canvas insertion notifications may arrive
+    // several frames late. Redraw only when an actual shader input changed.
+    const inputs = [scene.sky, gl.drawingBufferWidth, gl.drawingBufferHeight,
+      rect.width, rect.height, rect.left, rect.top + scrollY, document.documentElement.clientWidth, x, y, focus];
+    if (previous && inputs.every((value, i) => Object.is(value, previous[i]))) return;
+    previous = inputs;
     if (texture !== scene.sky) {
       texture = scene.sky;
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,texture);
