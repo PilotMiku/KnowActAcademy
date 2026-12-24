@@ -4,6 +4,19 @@ import { writeFile } from 'node:fs/promises';
 import { webkit } from 'playwright';
 import { chromium, browserOptions, baseURL, revealQuestionTools } from './browser-helpers.mjs';
 
+// page.evaluate (including frame waits) and browser shutdown do not inherit
+// Playwright's action timeout. Bound each stage from Node, outside WebKit.
+let watchdog;
+function checkpoint(stage) {
+  clearTimeout(watchdog);
+  console.log('[mobile]', stage);
+  watchdog = setTimeout(() => {
+    console.error('Mobile navigation stalled for 120s:', stage);
+    process.exit(1);
+  }, 120000);
+  watchdog.unref();
+}
+
 const practiceSwipeTarget = '.practice-question .question-top .pill';
 
 async function ready(page, index) {
@@ -95,6 +108,7 @@ async function frozenViewportUnit(browser, name) {
     await page.waitForTimeout(150);
     const after = await page.evaluate(() => scrollY);
     assert.ok(Math.abs(after - before) < 3, `${name} stale viewport unit must retain reading position (${before} → ${after})`);
+    checkpoint(name + ' frozen viewport delayed content');
     await page.locator('.nav-pages [data-index="40"]').evaluate(el => el.click());
     await ready(page, 40);
     await page.locator('.index-btn[data-index="50"]').evaluate(el => el.click());
@@ -121,18 +135,32 @@ async function frozenViewportUnit(browser, name) {
     } finally { release(); }
     await ready(page, 51);
     await assertStemAtTop(page);
-    console.log('Frozen viewport unit passed:',name);
-  } finally { await page.close(); }
+  } finally {
+    checkpoint(name + ' close frozen viewport page');
+    await page.close();
+  }
+  console.log('Frozen viewport unit passed:',name);
 }
 const report = [], errors = [];
 const engines = [['chromium', chromium, browserOptions]];
 if (existsSync(webkit.executablePath())) engines.push(['webkit', webkit, {headless:true}]);
 for (const [name, engine, options] of engines) {
-  const browser = await engine.launch(options);
+  checkpoint(name + ' frozen viewport');
+  let browser = await engine.launch(options);
   let activePage, activeCase;
   try {
     await frozenViewportUnit(browser,name);
     for (const width of [390,320]) {
+      const progress = step => checkpoint(name + ' ' + width + 'px ' + step);
+      // Do not reuse the WebKit process after tearing down an emulated mobile
+      // viewport. A stalled compositor must not carry over to the next case.
+      if (name === 'webkit') {
+        progress('close previous browser');
+        await browser.close();
+        progress('launch fresh browser');
+        browser = await engine.launch(options);
+      }
+      progress('open practice');
       const height = width === 320 ? 568 : 844;
       const page = await browser.newPage({viewport:{width,height}, isMobile:true, hasTouch:true, deviceScaleFactor:3});
       activePage = page; activeCase = {engine:name,width};
@@ -150,9 +178,11 @@ for (const [name, engine, options] of engines) {
       });
       page.on('pageerror', error => errors.push(`${name}: ${error.message}`));
       await page.goto(baseURL + '/#/practice?subject=calculus&chapter=s-6b82188494c1');
+      progress('start session');
       await page.locator('[data-action="start-practice"][data-mode="sequential"]').tap();
       await ready(page, 0);
       await page.evaluate(() => window.scrollTo({top:350,behavior:'instant'}));
+      progress('tap through questions');
       for (const index of [1,2,3]) {
         const before = await page.evaluate(() => scrollY);
         const rect = await page.locator('[data-action="next-question"]').boundingBox();
@@ -162,6 +192,7 @@ for (const [name, engine, options] of engines) {
         assert.ok(Math.abs(await page.evaluate(() => scrollY) - before) < 3, 'tapping next must preserve the mobile viewport');
       }
       await page.evaluate(() => window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}));
+      progress('viewport expansion');
       const beforeResize = await page.evaluate(() => scrollY);
       await page.locator('[data-action="next-question"]').tap();
       await ready(page, 4);
@@ -170,6 +201,7 @@ for (const [name, engine, options] of engines) {
       await page.waitForTimeout(1200);
       // Reproduce Linux WebKit's ordering: the temporary clamp is reported as
       // scrolling before the resize event has updated the viewport dimensions.
+      progress('scroll before resize');
       const orderedResize = await page.evaluate(async () => {
         const before = scrollY;
         scrollTo({top:before - 120,behavior:'instant'});
@@ -185,6 +217,7 @@ for (const [name, engine, options] of engines) {
       assert.ok(Math.abs(afterResize - beforeResize) < 3, `${name} ${width}px toolbar/keyboard viewport expansion must not lift the question (${beforeResize} → ${afterResize})`);
       // Reproduce a slow WebKit frame: the resize reached its target, but a new
       // scroll arrives before any queued animation frames can run.
+      progress('new reading position');
       const scrolledPosition = await page.evaluate(() => {
         dispatchEvent(new Event('resize'));
         window.scrollTo({top:scrollY - 240,behavior:'instant'});
@@ -200,6 +233,7 @@ for (const [name, engine, options] of engines) {
       await page.setViewportSize({width,height});
       await page.locator('.index-btn[data-index="0"]').evaluate(el => el.click());
       await ready(page, 0);
+      progress('swipe forward and back');
       const beforeSwipe = await swipe(page, name, practiceSwipeTarget, -150);
       await ready(page, 1);
       assert.ok(Math.abs(await page.evaluate(() => scrollY) - beforeSwipe) < 3, 'swipe preserves reading position');
@@ -209,6 +243,7 @@ for (const [name, engine, options] of engines) {
       await unchanged(page, 0);
       await swipe(page, name, practiceSwipeTarget, -30);
       await unchanged(page, 0);
+      progress('vertical and cancelled gestures');
       const beforeVertical = await swipe(page, name, practiceSwipeTarget, -15, -120);
       await unchanged(page, 0);
       if (name === 'chromium') assert.ok(await page.evaluate(() => scrollY) > beforeVertical + 30, 'vertical touch still scrolls the page');
@@ -218,6 +253,7 @@ for (const [name, engine, options] of engines) {
       await unchanged(page, 0);
       await swipe(page, name, practiceSwipeTarget, 100, 0, {edge:true});
       await unchanged(page, 0);
+      progress('option gestures');
       await swipe(page, name, '.option', -150);
       await ready(page, 1);
       const saved = await page.evaluate(async () => (await import('./storage.mjs')).readSavedState());
@@ -231,6 +267,7 @@ for (const [name, engine, options] of engines) {
       await ready(page, 1);
       assert.equal(await page.locator('.option.selected').count(), 1, 'normal taps and saved answers still work');
 
+      progress('horizontal formula scrolling');
       // A genuinely overflowing formula keeps native horizontal panning.
       await page.locator('.question-title').evaluate(el => {
         const scroller = document.createElement('div'); scroller.id = 'mobile-formula-scroll';
@@ -241,6 +278,7 @@ for (const [name, engine, options] of engines) {
       await swipe(page, name, '#mobile-formula-scroll', -150);
       await unchanged(page, 1);
       if (name === 'chromium') assert.ok(await page.locator('#mobile-formula-scroll').evaluate(el => el.scrollLeft) > 30);
+      progress('notes and dialogs');
       await page.locator('.question-notes').evaluate(el => { el.open = true; });
       await page.locator('[data-question-note]').fill('保留笔记');
       await swipe(page, name, '[data-question-note]', -150);
@@ -252,6 +290,7 @@ for (const [name, engine, options] of engines) {
       await unchanged(page, 1);
       await page.locator('#dialog [data-action="close-dialog"]').first().tap();
 
+      progress('question navigation pages');
       await page.locator('.index-btn[data-index="39"]').evaluate(el => el.click());
       await ready(page, 39);
       await swipe(page, name, practiceSwipeTarget, -150);
@@ -272,11 +311,13 @@ for (const [name, engine, options] of engines) {
       await page.reload();
       await ready(page, 83);
 
+      progress('long stem and grading');
       await submitLongQuestion(page);
       await page.getByRole('button', {name:'下一题', exact:true}).tap();
       await ready(page, 84);
       await assertStemAtTop(page);
 
+      progress('exam swipes');
       await page.goto(baseURL + '/#/exams');
       await page.getByRole('button', {name:'新建模拟考试'}).tap();
       await page.locator('#exam-subject').selectOption('calculus');
@@ -289,16 +330,22 @@ for (const [name, engine, options] of engines) {
       await ready(page, 0);
       report.push({engine:name,width,taps:true,viewportExpansion:true,delayedViewportExpansion:true,scrollBeforeResize:true,scrollTakeover:true,swipes:true,boundaries:true,nativeVerticalAndFormulaScroll:name === 'chromium',notesAndDialogs:true,exam:true});
       console.log('Mobile navigation passed:', JSON.stringify(report.at(-1)));
+      progress('close page');
       await page.close();
     }
   } catch (error) {
+    console.error('Mobile navigation error:', activeCase, error);
     const viewport = await activePage?.evaluate(() => ({y:scrollY, width:innerWidth,height:innerHeight,
       visualHeight:window.visualViewport?.height, active:document.activeElement?.outerHTML?.slice(0,300),
       scrollHeight:document.documentElement.scrollHeight, computedMinHeight:getComputedStyle(document.querySelector('.local-main')).minHeight,
       events:window.mobileViewportEvents?.slice(-30)})).catch(() => null);
     console.error('Mobile navigation failure:', JSON.stringify({case:activeCase,viewport}));
     throw error;
-  } finally { await browser.close(); }
+  } finally {
+    checkpoint(name + ' browser shutdown');
+    await browser.close();
+    clearTimeout(watchdog);
+  }
 }
 assert.deepEqual(errors, []);
 await writeFile('artifacts/mobile-navigation-report.json', JSON.stringify(report, null, 2));

@@ -43,6 +43,8 @@ async function start(command, args) {
   return first;
 }
 async function run(file, env) {
+  const started = Date.now();
+  console.log('[browser] starting', file);
   const child = spawn(process.execPath, [file], { stdio: ['inherit', 'inherit', 'pipe'], env: { ...process.env, ...env } });
   processes.push(child);
   let failure = '';
@@ -51,6 +53,7 @@ async function run(file, env) {
     failure = (failure + chunk).slice(-12000);
   });
   const [code] = await once(child, 'close');
+  console.log('[browser]', file, 'exit', code, Math.round((Date.now() - started)/1000) + 's');
   if (code !== 0) {
     for (const diagnostic of serviceDiagnostics) process.stderr.write(diagnostic());
     const detail = failure.replace(/\u001b\[[0-9;]*m/g, '').trim();
