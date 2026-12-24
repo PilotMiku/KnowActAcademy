@@ -183,12 +183,20 @@ for (const [name, engine, options] of engines) {
       await page.waitForTimeout(150);
       const afterResize = await page.evaluate(() => scrollY);
       assert.ok(Math.abs(afterResize - beforeResize) < 3, `${name} ${width}px toolbar/keyboard viewport expansion must not lift the question (${beforeResize} → ${afterResize})`);
-      await page.evaluate(() => window.scrollTo({top:scrollY - 240,behavior:'instant'}));
+      // Reproduce a slow WebKit frame: the resize reached its target, but a new
+      // scroll arrives before any queued animation frames can run.
+      const scrolledPosition = await page.evaluate(() => {
+        dispatchEvent(new Event('resize'));
+        window.scrollTo({top:scrollY - 240,behavior:'instant'});
+        return scrollY;
+      });
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-      const scrolledPosition = await page.evaluate(() => scrollY);
+      const afterFrames = await page.evaluate(() => scrollY);
+      assert.ok(Math.abs(afterFrames - scrolledPosition) < 3, `${name} ${width}px pending resize frames must yield to a new position (${scrolledPosition} → ${afterFrames})`);
       await page.setViewportSize({width,height:height + 160});
       await page.waitForTimeout(150);
-      assert.ok(Math.abs(await page.evaluate(() => scrollY) - scrolledPosition) < 3, 'a new reading position must not snap back on resize');
+      const afterSecondResize = await page.evaluate(() => scrollY);
+      assert.ok(Math.abs(afterSecondResize - scrolledPosition) < 3, `${name} ${width}px a new reading position must not snap back on resize (${scrolledPosition} → ${afterSecondResize})`);
       await page.setViewportSize({width,height});
       await page.locator('.index-btn[data-index="0"]').evaluate(el => el.click());
       await ready(page, 0);

@@ -33,19 +33,23 @@ function restoreResizedViewport() {
     saved.main.isConnected && saved.width === innerWidth &&
     !document.activeElement?.matches('input,textarea,select,[contenteditable]');
   reserveViewport(saved.main, saved.position);
-  const restore = () => { if (valid()) window.scrollTo({ left:saved.position.x, top:saved.position.y, behavior:'instant' }); };
-  restore();
-  requestAnimationFrame(() => {
-    restore();
-    requestAnimationFrame(() => {
-      restore();
-      if (valid()) {
-        saved.height = innerHeight;
-        saved.visualHeight = window.visualViewport?.height;
-        saved.resize = null;
-      }
-    });
-  });
+  function restore(retries) {
+    if (!valid()) return;
+    window.scrollTo({ left:saved.position.x, top:saved.position.y, behavior:'instant' });
+    // Only retry if layout still clamps the target. A later frame can arrive
+    // after the reader has already moved, even on a single resize.
+    if (retries && movedFrom(saved.position)) {
+      requestAnimationFrame(() => restore(retries - 1));
+      return;
+    }
+    saved.height = innerHeight;
+    saved.visualHeight = window.visualViewport?.height;
+    saved.resize = null;
+  }
+  restore(2);
+}
+function movedFrom(position) {
+  return Math.abs(scrollY - position.y) > 2 || Math.abs(scrollX - position.x) > 2;
 }
 window.addEventListener('resize', restoreResizedViewport);
 window.visualViewport?.addEventListener('resize', restoreResizedViewport);
@@ -59,7 +63,7 @@ window.addEventListener('scroll', () => {
   // reading position; real input still cancels synchronously above.
   requestAnimationFrame(() => requestAnimationFrame(() => {
     if (viewportRestore === saved && !saved.resize && saved.height === innerHeight && saved.visualHeight === window.visualViewport?.height &&
-        (Math.abs(scrollY - saved.position.y) > 2 || Math.abs(scrollX - saved.position.x) > 2)) viewportRestore = null;
+        movedFrom(saved.position)) viewportRestore = null;
   }));
 }, { passive:true });
 // The heading can reflow after the first scroll. Check the actual gap during
