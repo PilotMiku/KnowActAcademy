@@ -1,7 +1,9 @@
 import { reducedMotion } from './study-motion.mjs';
 const animations = new WeakMap();
 export function installDisclosureMotion() {
+  const animateHeight = matchMedia('(min-width:601px) and (hover:hover) and (pointer:fine)');
   document.addEventListener('click', event => {
+    if (!animateHeight.matches) return;
     const summary = event.target.closest('summary');
     const details = summary?.parentElement;
     if (!details?.matches('details') || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || reducedMotion()) return;

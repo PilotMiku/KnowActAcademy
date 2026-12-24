@@ -1,10 +1,10 @@
 /* The backdrop is sampled behind the tint, reflections and controls. */
-.local-header,.local-tabs { border-radius:999px; }
+.local-header,.local-tabs,.question-actions { border-radius:999px; }
 .local-nav,.local-nav.open { border-radius:22px; }
 .local-nav a > svg { color:var(--accent); stroke-width:1.8; }
 .local-nav a.active > svg { color:currentColor; }
-:is(.local-header,.local-nav,.local-nav.open,.local-tabs) { border:0; }
-:where(.local-header,.local-nav,.local-tabs,.welcome-footer) {
+:is(.local-header,.local-nav,.local-nav.open,.local-tabs,.question-actions) { border:0; }
+:where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions) {
   isolation:isolate;
   background-color:var(--surface);
   box-shadow:0 0 0 1px var(--line),var(--nav-glass-shadow);
@@ -12,7 +12,7 @@
 .welcome-footer { box-shadow:var(--nav-glass-shadow); }
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) and
     (color:color-mix(in srgb,white,black)) {
-  :where(.local-header,.local-nav,.local-tabs,.welcome-footer) {
+  :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions) {
     --nav-glass-blur:2.25px;
     --nav-glass-coat:var(--nav-glass-coverage);
     --glass-fill:clamp(var(--glass-min,5%),calc(var(--nav-glass-coat) + var(--glass-adjust,0%)),96%);
@@ -32,6 +32,12 @@
     --left-reflection:color-mix(in srgb,var(--sky-arc) 23%,transparent);
     --right-reflection:color-mix(in srgb,var(--sky-orchid) 20%,transparent);
   }
+  @media (max-width:600px) {
+    .question-actions {
+      --nav-glass-blur:7px;
+      --glass-min:70%;
+    }
+  }
   /* Keep thin labels legible when a bright control passes behind the lens. */
   .local-tabs[data-over-content] a:not(.active) span,
   .local-header[data-over-content] .local-view-title {
@@ -47,15 +53,15 @@
     --glass-min:46%;
     --nav-glass-blur:10px;
   }
-  :where(.local-header,.local-nav,.local-tabs,.welcome-footer)::before,
-  :where(.local-header,.local-nav,.local-tabs,.welcome-footer)::after {
+  :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions)::before,
+  :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions)::after {
     content:"";
     position:absolute;
     inset:0;
     border-radius:inherit;
     pointer-events:none;
   }
-  :where(.local-header,.local-nav,.local-tabs,.welcome-footer)::after {
+  :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions)::after {
     z-index:-2;
     --inner-light:color-mix(in srgb,var(--nav-glass-light) var(--nav-glass-inner-light),transparent);
     --inner-shade:color-mix(in srgb,var(--nav-glass-depth) var(--nav-glass-inner-shade),transparent);
@@ -84,7 +90,7 @@
       inset -3px 0 6px -4px var(--inner-shade);
   }
   @supports (mask-composite:exclude) {
-    :where(.local-header,.local-nav,.local-tabs,.welcome-footer)::before {
+    :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions)::before {
       z-index:-1;
       padding:1.5px;
       --edge-light:color-mix(in srgb,var(--nav-glass-light) var(--nav-glass-rim-light),transparent);
@@ -107,21 +113,21 @@
     }
   }
   @media (prefers-contrast:more) {
-    :where(.local-header,.local-nav,.local-tabs,.welcome-footer) { --glass-fill:92%; }
+    :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions) { --glass-fill:92%; }
   }
   @media (prefers-reduced-transparency:reduce), (forced-colors:active) {
-    :where(.local-header,.local-nav,.local-tabs,.welcome-footer) {
+    :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions) {
       background-color:var(--surface);
       box-shadow:0 0 0 1px var(--line),var(--nav-glass-shadow);
       -webkit-backdrop-filter:none;
       backdrop-filter:none;
     }
-    :where(.local-header,.local-nav,.local-tabs,.welcome-footer)::before,
-    :where(.local-header,.local-nav,.local-tabs,.welcome-footer)::after { display:none; }
+    :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions)::before,
+    :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions)::after { display:none; }
   }
 }
 @media (forced-colors:active) {
-  :where(.local-header,.local-nav,.local-tabs,.welcome-footer) { outline:1px solid CanvasText; }
+  :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions) { outline:1px solid CanvasText; }
   :is(.local-nav,.local-tabs) a.active { text-decoration:underline; }
   .local-header .local-menu[aria-expanded="true"]:not(:focus-visible),
   html[data-study-fullscreen] .local-header .study-fullscreen-toggle:not(:focus-visible) {

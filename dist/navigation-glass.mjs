@@ -7,6 +7,7 @@ const surfaces = [
   ['.local-header', 'header', capsule],
   ['.local-nav', 'sidebar', panel],
   ['.local-tabs', 'tabs', capsule],
+  ['.question-actions', 'questions', capsule],
   ['.welcome-footer', 'welcome', capsule],
 ];
 const glassSelector = surfaces.map(([selector]) => selector).join(',');

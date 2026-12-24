@@ -37,9 +37,11 @@ html[data-light-effects] .welcome-sky * { animation:none!important }
   }
   .welcome-main { animation:none }
   .welcome-quote h1 span,.welcome-quote footer,.welcome-enter { animation:study-enter 440ms var(--ease-settle) backwards }
-  .welcome-sheet { animation:page-wave 6s ease-in-out infinite alternate }
-  .welcome-sheet:nth-child(2) { animation-duration:4s; animation-direction:alternate-reverse }
-  .welcome-sheet:nth-child(3) { animation-duration:5s; animation-delay:-2s }
+  @media (min-width:601px) and (hover:hover) and (pointer:fine) {
+    .welcome-sheet { animation:page-wave 6s ease-in-out infinite alternate }
+    .welcome-sheet:nth-child(2) { animation-duration:4s; animation-direction:alternate-reverse }
+    .welcome-sheet:nth-child(3) { animation-duration:5s; animation-delay:-2s }
+  }
   .welcome-meteors i { animation:meteor-pass 8s linear infinite }
   .welcome-meteors i:nth-child(2) { animation-delay:-5s }
   .welcome-meteors i:nth-child(3) { animation-delay:-2s }
@@ -49,9 +51,7 @@ html[data-light-effects] .welcome-sky * { animation:none!important }
   .welcome-quote h1 span { animation:quote-arrive 680ms var(--ease-settle) backwards }
   .welcome-quote h1 span+span { animation-delay:140ms }
   .welcome-quote footer { animation-delay:240ms }
-  .welcome-enter { animation-delay:300ms; position:relative; overflow:hidden; transition:transform 120ms,background-color .18s }
-  .welcome-enter::before { content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,#ffffff42,transparent 70%); transform:translateX(-100%);transition:transform .48s }
-  .welcome-enter:hover::before { transform:translateX(100%) }
+  .welcome-enter { animation-delay:300ms }
   .welcome-enter:active { transform:scale(.96) }
   .welcome-starfield,.welcome-constellations,.welcome-orbits,.study-sky svg { transition:translate .48s ease-out }
   .welcome-galaxy {
@@ -91,13 +91,22 @@ html[data-light-effects] .welcome-sky * { animation:none!important }
 @media(prefers-reduced-motion:no-preference){
   .gpa-arc {transition:stroke-dashoffset 430ms var(--ease-settle)}
   summary::before {transition:rotate 180ms ease-out}
-  @supports (interpolate-size:allow-keywords) {
-    html:not([data-motion=reduced]) :is(.gpa details,.cet6-drills details,.cet-sessions>details,.cet6-check,.cet6-archive,.cet-transcript,.overview-details)::details-content {
-      interpolate-size:allow-keywords;block-size:0;opacity:0;overflow:clip;
-      transition:block-size 230ms var(--ease-settle),opacity 170ms,content-visibility 230ms allow-discrete;
+  /* Let native disclosure set the final height once on touch screens. */
+  @media (max-width:600px), (hover:none) and (pointer:coarse) {
+    html:not([data-motion=reduced]) details:not([open])::details-content { opacity:.55 }
+    html:not([data-motion=reduced]) details[open]::details-content {
+      transition:opacity 130ms ease-out;
     }
-    html:not([data-motion=reduced]) :is(.gpa details,.cet6-drills details,.cet-sessions>details,.cet6-check,.cet6-archive,.cet-transcript,.overview-details)[open]::details-content {
-      block-size:auto;opacity:1;
+  }
+  @media (min-width:601px) and (hover:hover) and (pointer:fine) {
+    @supports (interpolate-size:allow-keywords) {
+      html:not([data-motion=reduced]) :is(.gpa details,.cet6-drills details,.cet-sessions>details,.cet6-check,.cet6-archive,.cet-transcript,.overview-details)::details-content {
+        interpolate-size:allow-keywords;block-size:0;opacity:0;overflow:clip;
+        transition:block-size 230ms var(--ease-settle),opacity 170ms,content-visibility 230ms allow-discrete;
+      }
+      html:not([data-motion=reduced]) :is(.gpa details,.cet6-drills details,.cet-sessions>details,.cet6-check,.cet6-archive,.cet-transcript,.overview-details)[open]::details-content {
+        block-size:auto;opacity:1;
+      }
     }
   }
 }

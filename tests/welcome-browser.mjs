@@ -122,6 +122,13 @@ try {
   await assertCompleteOrbits(page, 'desktop');
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.screenshot({ path: 'artifacts/welcome-desktop-light.png', fullPage: true, animations: 'disabled' });
+  const enterLink = page.locator('.welcome-enter');
+  const entryFill = () => enterLink.evaluate(el => getComputedStyle(el).backgroundImage);
+  const restingFill = await entryFill();
+  await enterLink.hover();
+  assert.equal(await entryFill(), restingFill, 'hover keeps the button fill intact');
+  await page.mouse.move(10, 10);
+  assert.equal(await entryFill(), restingFill, 'leaving keeps the button fill intact');
   const launch = page.getByRole('button', {name:'让纸飞机飞一圈'});
   const idle = page.locator('.welcome-flight:not([data-flying])');
   await idle.waitFor();
@@ -229,6 +236,10 @@ try {
     for (const theme of ['light', 'dark']) {
       await phone.emulateMedia({ colorScheme: theme });
       await phone.waitForFunction(expected => document.documentElement.dataset.theme === expected, theme);
+      const heavyLoops = await phone.locator('.welcome-sky').evaluate(sky =>
+        sky.getAnimations({subtree:true}).map(a => a.animationName)
+          .filter(name => ['page-wave','galaxy-drift','welcome-orbit-travel'].includes(name)));
+      assert.deepEqual(heavyLoops, [], orientation + ' keeps large surfaces and SVG paths still');
       assertCalmStars(await inspectStarMotion(phone), `${orientation} ${theme}`);
       const density = await phone.evaluate(() => {
         const visible = selector => [...document.querySelectorAll(selector)].filter(el => el.getBoundingClientRect().width > 0).length;

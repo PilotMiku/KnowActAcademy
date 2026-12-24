@@ -104,7 +104,7 @@ import {
 installDisclosureMotion();
 
 // Some engines parse SVG backdrop references but don't render them.
-if (/Chrome\//.test(navigator.userAgent) && CSS.supports('backdrop-filter', 'url("#glass-edge-refraction")'))
+if (/Chrome\//.test(navigator.userAgent) && CSS.supports('backdrop-filter', 'url("#glass-lens-template")'))
   document.documentElement.setAttribute('data-glass-refraction', '');
 const updateNavigationGlass = createNavigationGlass();
 

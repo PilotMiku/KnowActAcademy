@@ -28,6 +28,8 @@ try {
   await player.locator('.cet-play').click();
   await page.waitForFunction(() => document.querySelector('.cet-listening audio').currentTime > .1);
   await page.locator('.cet-transcript > summary').click();
+  assert.equal(await page.locator('.cet-transcript').evaluate(el =>
+    getComputedStyle(el, '::details-content').transitionProperty.includes('block-size')), false);
   const lines = page.locator('.cet-transcript-part li');
   await lines.nth(4).waitFor();
   await lines.nth(4).evaluate(el => el.scrollIntoView({block:'center'}));

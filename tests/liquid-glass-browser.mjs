@@ -31,21 +31,7 @@ async function assertGlassRim(surface) {
   assert.equal(rim.pointerEvents, 'none');
   assert.ok(rim.opacity > 0);
 }
-async function assertGlassMaterial(surface, refracts) {
-  await assertTransparent(surface);
-  await assertGlassRim(surface);
-  const { center, rim } = await surface.evaluate(el => {
-    const filter = side => {
-      const style = getComputedStyle(el, side);
-      return style.backdropFilter || style.webkitBackdropFilter;
-    };
-    return { center:filter('::after'), rim:filter('::before') };
-  });
-  assert.match(center, /^blur\(1\.[59]px\) saturate/);
-  assert.match(rim, /blur\(3\.[28]px\)/);
-  assert.equal(rim.includes('#glass-edge-refraction'), refracts);
-}
-async function assertNavigationGlass(surface, refracts) {
+async function assertNavigationGlass(surface, refracts, expectedBlur) {
   await assertGlassRim(surface);
   if (refracts) await surface.evaluate(() => new Promise(resolve => {
     requestAnimationFrame(() => requestAnimationFrame(resolve));
@@ -64,7 +50,7 @@ async function assertNavigationGlass(surface, refracts) {
   assert.notEqual(shadow, 'none');
   const open = await surface.evaluate(el => el.classList.contains('open'));
   const coversContent = await surface.evaluate(el => el.hasAttribute('data-over-content'));
-  const blur = open ? 10 : coversContent ? 7 : 2.25;
+  const blur = expectedBlur ?? (open ? 10 : coversContent ? 7 : 2.25);
   assert.ok(lens.startsWith('blur(' + blur + 'px) saturate('), lens);
   assert.equal(lens.includes('#glass-lens-'), refracts);
 }
@@ -274,7 +260,9 @@ for (const [engine, options] of engines) {
     const dock = page.locator('.question-actions');
     await dock.waitFor();
     await tabs.waitFor({ state:'hidden' });
-    await assertGlassMaterial(dock, engine === chromium);
+    await assertNavigationGlass(dock, engine === chromium, 7);
+    assert.equal(await dock.evaluate(el => getComputedStyle(el,'::before').paddingTop),
+      await toolbar.evaluate(el => getComputedStyle(el,'::before').paddingTop));
     await toolbar.getByRole('button', { name:'选择练习' }).waitFor();
     await toolbar.getByRole('button', { name:/^第 1 \/ / }).waitFor();
     await search.waitFor({ state:'hidden' });
@@ -293,7 +281,7 @@ for (const [engine, options] of engines) {
     await sidebar.waitFor();
     await toolbar.getByRole('button', { name:'收起导航' }).click();
     await page.setViewportSize({ width:1440,height:900 });
-    await assertGlassMaterial(dock, engine === chromium);
+    await assertNavigationGlass(dock, engine === chromium);
     await assertNavigationGlass(sidebar, engine === chromium);
 
     await page.goto(baseURL + '/#/welcome');

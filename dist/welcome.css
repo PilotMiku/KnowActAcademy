@@ -72,7 +72,7 @@
   letter-spacing:.08em;
   box-shadow:inset 0 1px 2px #ffffff80,0 10px 30px #195bff4d;
 }
-.welcome-enter:hover { background:var(--primary-hover); border-color:var(--primary-hover); color:#fff; }
+.welcome-enter:hover { color:#fff; box-shadow:inset 0 1px 2px #ffffff80,0 12px 32px #195bff66; }
 .welcome-footer {
   grid-template-columns:repeat(3,minmax(0,1fr));
   width:min(420px,calc(100% - var(--toolbar-edge) * 2));
@@ -190,17 +190,19 @@ html[data-theme="dark"] .welcome-nebula--violet { background:radial-gradient(ell
   .welcome-star:not(.welcome-star--crystal) { animation:welcome-twinkle var(--twinkle) ease-in-out var(--delay) infinite; }
   .welcome-orbit-track { animation:welcome-orbit-breathe var(--pulse) ease-in-out var(--delay) infinite; }
   .welcome-orbit-arc { animation:welcome-arc-breathe var(--pulse) ease-in-out var(--delay) infinite; }
-  .welcome-orbit-traveler { animation:welcome-orbit-travel var(--travel) linear var(--travel-delay) infinite; }
   .welcome-constellation { animation:welcome-constellation-drift calc(var(--pulse) + 3s) ease-in-out var(--delay) infinite var(--drift-direction,normal); }
   .welcome-constellation-line { animation:welcome-constellation-breathe var(--pulse) ease-in-out var(--delay) infinite; }
   .welcome-nebula { animation:welcome-nebula-drift 26s ease-in-out infinite alternate; }
   .welcome-nebula--violet { animation-delay:-13s; animation-direction:alternate-reverse; }
   .welcome-main { animation:study-enter .6s ease-out both; }
-  .welcome-enter { transition:background .18s,box-shadow .18s; }
+  .welcome-enter { transition:transform 120ms,box-shadow .18s ease-out; }
   .welcome-enter svg { transition:transform .18s; }
   .welcome-enter:hover svg { transform:translateX(3px); }
 }
 @media(prefers-reduced-motion:no-preference) and (min-width:601px) and (hover:hover) and (pointer:fine) {
+  /* Moving SVG groups along paths forces layout on every frame on phones. */
+  .welcome-orbit-traveler { animation:welcome-orbit-travel var(--travel) linear var(--travel-delay) infinite; }
+  html:not([data-light-effects]) .welcome-shell .welcome-galaxy { animation:galaxy-drift 36s ease-in-out infinite alternate; }
   .welcome-star--crystal { animation:welcome-twinkle var(--twinkle) ease-in-out var(--delay) infinite; }
 }
 @media(max-width:600px), (hover:none) and (pointer:coarse) {
@@ -249,7 +251,6 @@ body:not(:has(.local-shell)) .study-sky { display:none; }
 .study-sky svg { position:absolute; inset:0; width:100%; height:100%; fill:none; stroke:currentColor; stroke-opacity:.32; }
 .study-sky .study-trails { stroke-dasharray:55 810; stroke-opacity:.86; stroke-width:2; }
 @media(prefers-reduced-motion:no-preference) {
-  html:not([data-light-effects]) .welcome-shell .welcome-galaxy { animation:galaxy-drift 36s ease-in-out infinite alternate; }
   /* Keep glass navigation idle until pointer movement changes the sky. */
   .study-sky .welcome-starfield .welcome-star { animation:none; }
 }
@@ -273,6 +274,7 @@ body:not(:has(.local-shell)) .study-sky { display:none; }
 @media(prefers-reduced-motion:no-preference) {
   .star-passage i { animation:passing-star var(--period) cubic-bezier(.58,0,.9,.52) var(--phase) infinite; }
 }
-@media(max-width:600px) {
-  .star-passage i:nth-child(even) { display:none; }
+@media(max-width:600px), (hover:none) and (pointer:coarse) {
+  .welcome-star:not(.welcome-star--crystal):not(:nth-child(24n + 1)) { animation:none; }
+  .star-passage i:not(:nth-child(5n + 1)) { display:none; }
 }
