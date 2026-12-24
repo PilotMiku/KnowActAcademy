@@ -188,6 +188,9 @@ body:has(.local-shell) { isolation:isolate; }
     color-mix(in srgb,var(--surface) 54%,transparent);
   box-shadow:inset 0 1px 1px var(--glass-light),inset 0 -2px 3px #4484dd14,0 4px 12px #173f8310;
   border-radius:18px;
+}
+/* List actions already sit on an opaque card. Avoid a separate blur layer per row. */
+.question-nav.card,.options .option,.practice-view-switch {
   -webkit-backdrop-filter:blur(12px) saturate(155%);
   backdrop-filter:blur(12px) saturate(155%);
 }

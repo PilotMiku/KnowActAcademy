@@ -250,11 +250,10 @@ body:not(:has(.local-shell)) .study-sky { display:none; }
 .study-sky .study-trails { stroke-dasharray:55 810; stroke-opacity:.86; stroke-width:2; }
 @media(prefers-reduced-motion:no-preference) {
   html:not([data-light-effects]) .welcome-shell .welcome-galaxy { animation:galaxy-drift 36s ease-in-out infinite alternate; }
-  html:not([data-light-effects]) .study-trails { animation:trail-pass 22s linear infinite; }
-  body[data-study-activity="question"] .study-sky *,html[data-light-effects] .study-sky * { animation:none; }
+  /* Keep glass navigation idle until pointer movement changes the sky. */
+  .study-sky .welcome-starfield .welcome-star { animation:none; }
 }
 @keyframes galaxy-drift { to { transform:scale(1.12) rotate(-2deg); } }
-@keyframes trail-pass { to { stroke-dashoffset:-865; } }
 
 /* Perspective streaks accelerate away from the quiet center. */
 .star-passage { position:absolute; left:50%; top:50%; }
