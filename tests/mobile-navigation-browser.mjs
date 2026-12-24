@@ -27,6 +27,25 @@ async function ready(page, index) {
   }, index);
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 }
+// WebKit can expose the new innerHeight and a clamped scrollY before the
+// native resize event runs. Wait for delivery and the two layout retry frames
+// independently of the scroll position being asserted.
+async function resizeViewport(page, width, height) {
+  await page.evaluate(height => {
+    window.mobileResizeComplete = false;
+    function resized(event) {
+      if (!event.isTrusted || innerHeight !== height) return;
+      window.removeEventListener('resize', resized);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        window.mobileResizeComplete = true;
+      }));
+    }
+    window.addEventListener('resize', resized);
+  }, height);
+  await page.setViewportSize({width,height});
+  await page.waitForFunction(() => window.mobileResizeComplete);
+}
+
 async function swipe(page, name, selector, dx, dy = 0, {cancel = false, edge = false, multi = false} = {}) {
   const target = page.locator(selector).first();
   await target.evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
@@ -104,8 +123,7 @@ async function frozenViewportUnit(browser, name) {
     await page.locator('[data-action="next-question"]').tap();
     await ready(page,1);
     await page.waitForTimeout(1200);
-    await page.setViewportSize({width,height:height + 120});
-    await page.waitForTimeout(150);
+    await resizeViewport(page, width, height + 120);
     const after = await page.evaluate(() => scrollY);
     assert.ok(Math.abs(after - before) < 3, `${name} stale viewport unit must retain reading position (${before} → ${after})`);
     checkpoint(name + ' frozen viewport delayed content');
@@ -211,8 +229,7 @@ for (const [name, engine, options] of engines) {
         return {before,after:scrollY};
       });
       assert.ok(Math.abs(orderedResize.before - orderedResize.after) < 3, `${name} ${width}px scroll-before-resize must retain reading position (${orderedResize.before} → ${orderedResize.after})`);
-      await page.setViewportSize({width,height:height + 120});
-      await page.waitForTimeout(150);
+      await resizeViewport(page, width, height + 120);
       const afterResize = await page.evaluate(() => scrollY);
       assert.ok(Math.abs(afterResize - beforeResize) < 3, `${name} ${width}px toolbar/keyboard viewport expansion must not lift the question (${beforeResize} → ${afterResize})`);
       // Reproduce a slow WebKit frame: the resize reached its target, but a new
@@ -226,11 +243,10 @@ for (const [name, engine, options] of engines) {
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       const afterFrames = await page.evaluate(() => scrollY);
       assert.ok(Math.abs(afterFrames - scrolledPosition) < 3, `${name} ${width}px pending resize frames must yield to a new position (${scrolledPosition} → ${afterFrames})`);
-      await page.setViewportSize({width,height:height + 160});
-      await page.waitForTimeout(150);
+      await resizeViewport(page, width, height + 160);
       const afterSecondResize = await page.evaluate(() => scrollY);
       assert.ok(Math.abs(afterSecondResize - scrolledPosition) < 3, `${name} ${width}px a new reading position must not snap back on resize (${scrolledPosition} → ${afterSecondResize})`);
-      await page.setViewportSize({width,height});
+      await resizeViewport(page, width, height);
       await page.locator('.index-btn[data-index="0"]').evaluate(el => el.click());
       await ready(page, 0);
       progress('swipe forward and back');

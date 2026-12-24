@@ -1,5 +1,5 @@
 {
-  "revision": "knowledge-803a9c6bc34db000",
+  "revision": "knowledge-10df978da883e6cb",
   "sources": [
     {
       "id": "ks-ccafc8830605",
@@ -310,8 +310,8 @@
       "path": "question-bank/其他/东北大学转专业选择与面试准备分析.docx",
       "name": "东北大学转专业选择与面试准备分析.docx",
       "type": "docx",
-      "bytes": 52738,
-      "sha256": "7ee5ecae59d9f3bfb6e7fac994bedbae18a75beee48b76b57ee28bdf54ec2ad8"
+      "bytes": 99243,
+      "sha256": "be9db2fc804b10f80922643dac49b04cd72f916c4f1cc817634602a6b27f22f8"
     },
     {
       "id": "ks-11afd287e05e",
@@ -322,5 +322,5 @@
       "sha256": "f60ca68a5b0077f2da9e2c3f22ea47f86f5377f90f8aefcd1f399ff227b839d7"
     }
   ],
-  "materialsSha256": "c41e82fc84e62e6eb49362684c9fe26f5a16a58ba724f4cb004848fdc20e7458"
+  "materialsSha256": "64e7f1a8a411200a7fc957ad953078c43502eb21d66c45bc1d8c1c9c4157b8c8"
 }
