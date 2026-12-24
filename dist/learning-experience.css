@@ -231,7 +231,10 @@ html[data-study-fullscreen] .local-header .study-fullscreen-toggle {
   .welcome-main { animation-duration:250ms; }
   .result-box { animation-duration:180ms; }
 }
-html[data-background-hidden] .welcome-sky * { animation-play-state:paused !important; }
+html[data-background-hidden] :is(.welcome-sky,.study-sky,.welcome-flight) * {
+  animation-play-state:paused !important;
+  transition:none !important;
+}
 
 /* Keep the glass field behind the controls, with a separate optical rim. */
 @supports (mask-composite:exclude) {

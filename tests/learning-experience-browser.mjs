@@ -82,11 +82,16 @@ try {
   await page.goto(baseURL + '/#/welcome');
   await page.locator('.welcome-shell').waitFor();
   assert.ok(await page.locator('.welcome-sky').evaluate(el => el.getAnimations({ subtree: true }).length > 0));
+  // Hide the tab with a live pointer transition as well as keyframe animations.
+  await page.mouse.move(350, 160);
+  await page.waitForFunction(() => document.querySelector('.welcome-sky').style.getPropertyValue('--sky-x'));
   await page.evaluate(() => {
     Object.defineProperty(document, 'hidden', { configurable: true, value: true });
     document.dispatchEvent(new Event('visibilitychange'));
   });
-  assert.equal(await page.locator('.welcome-sky').evaluate(el => el.getAnimations({ subtree: true }).every(a => a.playState === 'paused')), true);
+  const active = await page.locator('.welcome-sky').evaluate(el => el.getAnimations({ subtree: true })
+    .filter(a => a.playState !== 'paused').map(a => a.animationName ?? a.transitionProperty));
+  assert.deepEqual(active, [], 'hidden sky must have no running animations or transitions');
   await page.evaluate(() => {
     delete document.hidden;
     document.dispatchEvent(new Event('visibilitychange'));
