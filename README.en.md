@@ -22,7 +22,7 @@ KnowAct Academy is a browser-based study app inspired by neumath. Most questions
 | --- | --- |
 | [Question bank](https://pilotmiku.github.io/KnowActAcademy/#/practice) | Practice calculus and linear algebra across 17 chapters and 182 sections. Filter by topic or difficulty and resume unfinished sets. |
 | [Linear algebra fill-in questions](https://pilotmiku.github.io/KnowActAcademy/#/linear-practice) | Generate questions from 70 templates across seven chapters, get per-blank feedback and view worked solutions. |
-| [Past finals](https://pilotmiku.github.io/KnowActAcademy/#/final-exams) | Browse 40 Northeastern University papers by subject and year. Compare typeset formulas with scans and reference answers. |
+| [Past finals](https://pilotmiku.github.io/KnowActAcademy/#/final-exams) | Browse 41 Northeastern University papers by subject and year. Compare typeset formulas with scans and reference answers. |
 | [Exam prep](https://pilotmiku.github.io/KnowActAcademy/#/prepare) | Choose chapters, diagnose weak areas and revisit earlier mistakes. |
 | [Review calendar](https://pilotmiku.github.io/KnowActAcademy/#/calendar) | Set an exam date and daily study budget to schedule new questions and spaced review. |
 | [CET-4 and CET-6](https://pilotmiku.github.io/KnowActAcademy/#/cet) | Read past papers, practice listening and review notes. |

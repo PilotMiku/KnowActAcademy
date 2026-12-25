@@ -10,10 +10,10 @@ try {
   await page.goto(`${baseURL}/#/practice`);
   await page.getByRole('link', { name: '历年期末真题' }).click();
   await page.getByRole('heading', { name: '历年期末真题' }).waitFor();
-  assert.equal(await page.locator('.final-exam-list li').count(), 40);
+  assert.equal(await page.locator('.final-exam-list li').count(), 41);
   await page.getByRole('link', { name: '高等数学（上）', exact: true }).click();
   await page.getByRole('link', { name: '高等数学（上）', exact: true }).and(page.locator('[aria-current="page"]')).waitFor();
-  assert.equal(await page.locator('.final-exam-list li').count(), 23);
+  assert.equal(await page.locator('.final-exam-list li').count(), 24);
   await page.getByLabel('学年').selectOption({ label: '2024-2025' });
   await page.waitForFunction(() => document.querySelectorAll('.final-exam-list li').length === 2);
   const a = page.locator('.final-exam-list li').filter({ hasText: 'A 卷' });

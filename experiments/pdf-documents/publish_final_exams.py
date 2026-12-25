@@ -18,6 +18,7 @@ SOURCE = ROOT / 'question-bank/期末考试'
 COVER_LABELS = {
     'calculus-2023-2024': {'term': 'fall', 'version': 'B'},
     'calculus-2024-2025-a': {'term': 'fall'},
+    'calculus-2025-2026-a': {'term': 'fall'},
     'linear-2019-2020-fall': {'version': 'A'},
     'linear-2022-2023-fall': {'version': 'A'},
     'linear-2022-2023-spring': {'version': 'B'},
@@ -35,6 +36,9 @@ REVIEWED_PAGES = {
         tuple(f'calculus-2024-2025-a-{page}' for page in range(1, 4)),
     'ca28799df97de5d5d14fc2e40c09b1e1c255bc488fc771899b1f7c07ffd967e5':
         tuple(f'linear-2025-2026-fall-{page}' for page in range(1, 3)),
+    '6abe54d50149c83ecc83de189407c7a3d146f9186ec39e9df732319c71f5fcc3': ('calculus-2025-2026-a-1',),
+    'db41eda2cf710bfad4c53dbb4a7601df757560473cc96f273c3c557847ed0b6d':
+        tuple(f'calculus-2025-2026-a-answers-{page}' for page in range(1, 13)),
 }
 
 
@@ -48,20 +52,21 @@ def write_json(path, value):
 def read_pdf(path):
     match = re.fullmatch(
         r'东大(?P<subject>高数\(上\)|线代)(?P<year>\d{4}-\d{4})(?P<term>春|秋季?)?期末试卷'
-        r'(?P<role>答案|\+答案|\(含答案\))?(?:\((?P<version>[AB])卷\))?\.pdf', path.name)
+        r'(?:\((?P<leading>[AB])卷\))?(?P<role>参考答案|答案|\+答案|\(含答案\))?'
+        r'(?:\((?P<trailing>[AB])卷\))?\.pdf', path.name)
     if not match:
         raise ValueError('未登记的期末试卷命名：' + path.name)
     group = match.groupdict()
     subject = 'calculus' if group['subject'] == '高数(上)' else 'linear'
     term = {'春': 'spring', '秋': 'fall', '秋季': 'fall', None: ''}[group['term']]
-    version = group['version'] or ''
+    version = group['leading'] or group['trailing'] or ''
     paper_id = '-'.join(part for part in (subject, group['year'], term, version.lower()) if part)
     paper = {'id': paper_id, 'subject': subject, 'year': group['year'], 'term': term, 'version': version, **COVER_LABELS.get(paper_id, {})}
     digest = sha256(path.read_bytes()).hexdigest()
     with fitz.open(path) as doc:
         pages = len(doc)
     source = {'path': path.relative_to(ROOT).as_posix(), 'sha256': digest, 'pages': pages}
-    role = 'paper' if not group['role'] else 'answers' if group['role'] == '答案' else 'combined'
+    role = 'paper' if not group['role'] else 'answers' if group['role'] in {'答案', '参考答案'} else 'combined'
     return paper, source, role
 
 
@@ -92,8 +97,8 @@ def read_columns(path):
 
 def read_formulas(reviewed):
     formulas = {row['id']: row for row in map(json.loads, (CACHE / 'formulas.jsonl').read_text().splitlines())}
-    reviewed_math = {text for page in reviewed for column in page for line in column
-                     for mode, text in line if mode == 'm'}
+    reviewed_math = {token[1] for page in reviewed for column in page for line in column
+                     for token in line if token[0] == 'm'}
     normal = sorted(reviewed_math | {row['text'] for row in formulas.values() if row['text'] and not row['truncated']})
     render = subprocess.run(
         ['node', str(ROOT / 'experiments/pdf-documents/check_latex.cjs')],
@@ -176,8 +181,8 @@ def main():
         catalog[identity] = paper
         sources.append(source)
         for kind, number in page_roles(paper, source, role):
-            record = json.loads((CACHE / 'pages' / f'{digest}-{number}.json').read_text())
             verified = (digest, number) in reviewed
+            record = None if verified else json.loads((CACHE / 'pages' / f'{digest}-{number}.json').read_text())
             columns = reviewed[digest, number] if verified else convert_columns(record, formulas, errors)
             page = {'source': digest[:16], 'number': number, 'columns': columns}
             if verified:
@@ -192,7 +197,8 @@ def main():
             counts['pages'] += 1
 
     body_dir = ROOT / 'dist/final-exams'
-    body_dir.mkdir(exist_ok=True)
+    if not body_dir.exists():
+        body_dir.mkdir()
     for identity, answers in solutions.items():
         parts = bodies[identity]
         paper_pages = parts.get('paper', [])
