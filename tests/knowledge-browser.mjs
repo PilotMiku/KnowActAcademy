@@ -19,10 +19,12 @@ try {
   });
   await page.goto(baseURL);
   await page.getByRole("link", { name: "进入学习", exact: true }).click();
-  await page.locator(".knowledge-entry").waitFor();
-  assert.match(await page.locator(".knowledge-entry").innerText(), /个分类/);
-  await page.locator(".knowledge-entry").click();
+  const entry = page.getByRole("navigation", { name: "选择学习科目" }).getByRole("link", { name: /^学习资料/ });
+  const summary = await entry.locator("small").innerText();
+  await entry.click();
   await page.locator(".knowledge-group-grid").waitFor();
+  const groupCount = await page.locator(".knowledge-group-card").count();
+  assert.equal(summary, `${groupCount} 类 · ${data.articles.length} 份资料`);
   assert.equal(await page.locator(".knowledge-card").count(), 0);
   await page.screenshot({ path: "artifacts/knowledge-groups-desktop.png", fullPage: true, animations: "disabled" });
   await page.locator('.knowledge-group-title').filter({ hasText: '习概资料' }).click();

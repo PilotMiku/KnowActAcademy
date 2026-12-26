@@ -141,8 +141,12 @@ for (const [engine, options] of engines) {
       const bounds = await toolbar.boundingBox();
       await assertNavigationGlass(toolbar, engine === chromium);
       await assertControlFill(selected);
-      await page.evaluate(() => scrollTo({ top:280, behavior:'instant' }));
-      await page.waitForFunction(() => scrollY >= 280 && document.querySelector('.local-header[data-over-content]'));
+      const scrolled = await page.evaluate(() => {
+        scrollTo({ top:document.scrollingElement.scrollHeight, behavior:'instant' });
+        return scrollY;
+      });
+      assert.ok(scrolled > bounds.height, `Dashboard scrolled only ${scrolled}px, less than one toolbar height`);
+      await page.locator('.local-header[data-over-content]').waitFor();
       await assertNavigationGlass(toolbar, engine === chromium);
       await assertTransparent(search);
       assert.deepEqual(await toolbar.boundingBox(), bounds);
@@ -281,7 +285,8 @@ for (const [engine, options] of engines) {
     await sidebar.waitFor();
     await toolbar.getByRole('button', { name:'收起导航' }).click();
     await page.setViewportSize({ width:1440,height:900 });
-    await assertNavigationGlass(dock, engine === chromium);
+    assert.equal(await dock.evaluate(el => getComputedStyle(el).position), 'sticky');
+    await assertNavigationGlass(dock, engine === chromium, 8);
     await assertNavigationGlass(sidebar, engine === chromium);
 
     await page.goto(baseURL + '/#/welcome');
