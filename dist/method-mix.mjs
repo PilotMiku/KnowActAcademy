@@ -5,7 +5,7 @@ import { questionGuidance } from './question-guidance.mjs';
 import { sectionKnowledgeCard } from './section-knowledge.mjs';
 import { attr, esc } from './ui.mjs';
 
-export const METHOD_MIX_MODE = 'method-mix';
+export { METHOD_MIX_MODE } from './practice-round.mjs';
 export const METHOD_MIX_TITLE = '易混题型混练';
 export const METHOD_MIX_TOPIC = '换元积分与分部积分';
 

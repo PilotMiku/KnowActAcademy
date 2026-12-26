@@ -107,6 +107,10 @@ if __name__ == '__main__':
     seen = {}
     duplicates = []
     for path in paths:
+        # Keep the archived 2023 CET-4 recordings out of the published site.
+        if (path.relative_to(SOURCE).parts[:2] in {('四级真题', '2023.06'), ('四级真题', '2023.12')}
+                and path.suffix.lower() == '.mp3'):
+            continue
         key = (hashlib.sha256(path.read_bytes()).digest(), path.suffix.lower())
         if key in seen:
             duplicates.append(path)

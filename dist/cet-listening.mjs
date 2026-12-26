@@ -6,7 +6,7 @@ import { examPapers } from './cet.mjs';
 import { answerDots, bindDots, progressStrip } from './cet-progress.mjs';
 import { extractTranscripts, transcriptHTML, followTranscript } from './cet-transcript.mjs';
 import { toast } from './feedback.mjs';
-import { listeningOptions } from './cet-listening-options.mjs';
+import { listeningOptions, paperOptions } from './cet-listening-options.mjs';
 
 import {
   bindListeningAudio, clearListeningAnswers, listeningProgress, listeningURL,
@@ -22,42 +22,17 @@ export function loadListeningSets() {
   return setsPromise;
 }
 
-function paperOptions(pages) {
-  const text = pages.map(page => page.text || '').join('\n');
-  const marks = [...text.matchAll(/^[ \t]*(\d{1,2})[.．、][ \t]*(?=[A-O][)）.、]|\S)/gm)]
-    .filter(match => Number(match[1]) >= 1 && Number(match[1]) <= 25);
-  const result = [];
-  for (const [index, mark] of marks.entries()) {
-    const number = Number(mark[1]);
-    if (number < 1 || number > 25) continue;
-    const end = index + 1 < marks.length ? marks[index + 1].index : text.length;
-    const body = text.slice(mark.index, end);
-    const options = [];
-    const labels = [...body.matchAll(/([A-O])[)）.、]\s*/g)];
-    for (const [position, label] of labels.entries()) {
-      const from = label.index + label[0].length;
-      const to = position + 1 < labels.length ? labels[position + 1].index : body.length;
-      options[label[1].charCodeAt(0) - 65] = body.slice(from, to).trim().replace(/\s{2,}/g, ' ');
-    }
-    if (options.filter(Boolean).length === 4) result[number - 1] = options;
-  }
-  return Array.from({length: 25}, (_, index) => result[index]);
-}
-
-async function resolveSet(level, setId) {
-  const sets = await loadListeningSets();
-  const featuredId = examPapers[level].paper.split('/').pop().replace(/\.json$/, '');
-  const chosen = sets.find(set => set.id === (setId || featuredId) && set.level === level)
-    || sets.find(set => set.level === level);
+async function resolveSet(sets, level, setId) {
+  const featured = examPapers[level].paper;
+  const chosen = sets.find(set => set.level === level && (setId ? set.id === setId : set.paper === featured));
   if (!chosen) return null;
-  let options = null;
-  try {
-    const response = await fetch(chosen.paper);
-    if (response.ok) options = paperOptions(await response.json());
-  } catch { /* fall through to the archived option list */ }
-  const fallback = listeningOptions[level];
-  const parsed = options?.length ? options.map((item, index) => item?.filter(Boolean).length === 4 ? item : fallback[index]) : fallback;
-  return {...chosen, options: parsed};
+  // Only the featured papers have a matching offline transcription.
+  if (chosen.paper === featured) return {...chosen, options:listeningOptions[level]};
+  const response = await fetch(chosen.paper);
+  if (!response.ok) throw new Error('无法读取试卷');
+  const options = paperOptions(await response.json());
+  if (options.length !== chosen.answers.length || options.some(row => !row)) return null;
+  return {...chosen, options};
 }
 
 export function listeningEntry(level, sets = []) {
@@ -75,13 +50,19 @@ export function listeningEntry(level, sets = []) {
     <a class="btn primary" href="#/cet?level=${level}&view=listening&set=${setId}">${action} ${icon('arrow',16)}</a></section>`;
 }
 
-export async function mountListening(body, level, entries) {
+export async function mountListening(body, level, entries, sets) {
   const query = new URLSearchParams(location.hash.split('?')[1]);
-  let sets = [];
-  try { sets = await loadListeningSets(); } catch { /* keep the featured fallback */ }
-  const set = await resolveSet(level, query.get('set'));
-  if (!set) { body.innerHTML = '<p role="alert">听力套次加载失败。</p>'; toast('听力套次加载失败，请重试。', 'danger'); return; }
+  let set;
+  try {
+    set = await resolveSet(sets, level, query.get('set'));
+  } catch { /* A failed paper request can be retried without losing answers. */ }
   if (!body.isConnected) return;
+  if (!set) {
+    body.innerHTML = `<section class="card"><p role="alert">未能读取这套听力的完整选项。</p>
+      <button class="btn" type="button">重试</button> <a class="text-btn" href="#/cet?level=${level}&view=papers">返回历年真题</a></section>`;
+    body.querySelector('button').onclick = () => mountListening(body, level, entries, sets);
+    return;
+  }
 
   const setId = set.id;
   const exam = {
@@ -106,18 +87,29 @@ export async function mountListening(body, level, entries) {
   const tracks = entries.filter(item => item.level === level && item.audio && item.audio !== path)
     .sort((a, b) => b.date.localeCompare(a.date) || a.name.localeCompare(b.name, 'zh'));
   const setLinks = sets.filter(item => item.level === level).map(item =>
-    `<a class="cet-listening-set${item.id === setId ? ' current' : ''}" href="#/cet?level=${level}&view=listening&set=${item.id}">${item.date.replace('.', '.')} · 第${item.set}套</a>`).join('');
-  body.innerHTML = `${level === 'cet6' ? latestListening() : ''}<section class="card cet-listening"><h2>${esc(set.date)} · ${level === 'cet4' ? '四级' : '六级'}第 ${set.set} 套听力${retry ? ' · 错题重做' : ''}</h2>
-    <nav class="cet-listening-sets" aria-label="选择听力套次">${setLinks}</nav>
+    `<a class="cet-listening-set${item.id === setId ? ' current' : ''}" href="${listeningURL(level,{set:item.id})}" ${item.id === setId ? 'aria-current="page"' : ''}>
+      ${esc(item.date)} · 第${esc(item.set)}套<small>${item.audio ? '有录音' : '仅试题'}</small></a>`).join('');
+  body.innerHTML = `<section class="card cet-listening">
+    <details class="cet-set-switch">
+      <summary><h2>${esc(set.date)} · ${level === 'cet4' ? '四级' : '六级'}第 ${set.set} 套听力${retry ? ' · 错题重做' : ''}</h2>
+        <span>切换套题 ${icon('chevron',14)}</span></summary>
+      <nav class="cet-listening-sets" aria-label="选择听力套次">${setLinks}</nav>
+    </details>
     ${hasAudio ? '' : `<p class="cet-notice">这套题暂未找到配套录音，可直接按试卷题目作答并判分。</p>`}
     ${retry ? `<a class="text-btn" href="${listeningURL(level, {set: setId})}">← 返回整套结果</a>` : ''}
     ${hasAudio ? player(exam.title + '听力', path) : ''}
-    ${hasAudio ? `<div class="cet-loop-controls ui-card"><span class="ui-chip">A-B 复听</span>
-      <button class="ui-btn small" type="button" data-loop-a>设 A</button>
-      <span class="cet-loop-range">未设置</span>
-      <button class="ui-btn small" type="button" data-loop-b>设 B</button>
-      <button class="ui-btn small" type="button" data-loop-clear>清除</button></div>` : ''}
+    <div class="cet-listening-tools">
+      <span class="cet-answered" role="status"></span>
+      ${hasAudio ? `<button class="text-btn" type="button" aria-controls="cet-loop" aria-expanded="false">A-B 复听 ${icon('chevron',13)}</button>` : ''}
+      <button class="text-btn" type="button" aria-controls="cet-numbers" aria-expanded="false">${icon('grid',15)} 答题卡 ${icon('chevron',13)}</button>
+    </div>
     <div class="cet-listening-progress"></div>
+    ${hasAudio ? `<div id="cet-loop" class="cet-loop-controls" hidden>
+      <button class="btn small" type="button" data-loop-a>设 A</button>
+      <button class="btn small" type="button" data-loop-b>设 B</button>
+      <button class="text-btn" type="button" data-loop-clear>清除</button>
+      <span class="cet-loop-range" role="status">未设置</span></div>` : ''}
+    <div id="cet-numbers" hidden></div>
     <div class="cet-question"></div><div class="flex cet-question-actions">
     <button class="btn" type="button" data-prev>上一题</button>
     <label>跳题 <select aria-label="跳到听力题">${questions.map(i => `<option value="${i}">第 ${i + 1} 题</option>`).join('')}</select></label>
@@ -131,11 +123,19 @@ export async function mountListening(body, level, entries) {
     <details class="card cet-transcript"><summary>听力原文 · 逐句定位</summary>
       <p class="cet-transcript-note">${hasAudio ? '位置按文本长度估算，仅供跟读参考；耳机精听请以音频为准。' : '本套未提供配套录音，以下为文字原文，可直接按题目作答并判分。'}</p>
       <div class="cet-transcript-body"><p class="cet-transcript-empty">正在读取听力原文…</p></div></details>
-    ${level === 'cet6' ? recordingArchive() : ''}
+    ${level === 'cet6' ? latestListening() + recordingArchive() : ''}
     <section class="card"><h2>其他真题录音</h2>${tracks.map(item => `<details class="cet-other-track"><summary>${esc(item.name.replace(/\.mp3$/i, ''))}</summary>${player(item.name, item.audio)}</details>`).join('')}</section>`;
   bindPlayers(body);
   bindRecordings(body);
   const card = body.querySelector('.cet-listening');
+  for (const toggle of card.querySelectorAll('.cet-listening-tools button')) {
+    const panel = card.querySelector('#' + toggle.getAttribute('aria-controls'));
+    toggle.onclick = () => {
+      panel.hidden = !panel.hidden;
+      toggle.setAttribute('aria-expanded', String(!panel.hidden));
+      if (panel === numbers && !panel.hidden) renderNumbers();
+    };
+  }
   const audio = hasAudio ? card.querySelector('audio') : null;
   if (hasAudio) bindListeningAudio(card.querySelector('.cet-player'), level, length, setId);
 
@@ -144,7 +144,8 @@ export async function mountListening(body, level, entries) {
     const loopRange = card.querySelector('.cet-loop-range');
     const stamp = seconds => Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
     const refreshLoop = () => {
-      loopRange.textContent = loopA === null || loopB === null ? '未设置' : `${stamp(loopA)} → ${stamp(loopB)}`;
+      card.querySelector('[aria-controls="cet-loop"]').classList.toggle('looping',loopB !== null);
+      loopRange.textContent = loopA === null ? '未设置' : loopB === null ? `A ${stamp(loopA)}` : `${stamp(loopA)} → ${stamp(loopB)}`;
     };
     card.querySelector('[data-loop-a]').onclick = () => {
       loopA = audio.currentTime;
@@ -167,10 +168,10 @@ export async function mountListening(body, level, entries) {
 
   const transcriptHost = body.querySelector('.cet-transcript-body');
   if (!exam.analysis) transcriptHost.textContent = '这套题暂无对应的听力原文。';
-  else fetch(exam.analysis)
+  else transcriptHost.closest('details').addEventListener('toggle', () => fetch(exam.analysis)
     .then(response => { if (!response.ok) throw new Error(); return response.json(); })
     .then(pages => { if (body.isConnected) transcriptHost.innerHTML = transcriptHTML(extractTranscripts(pages)); })
-    .catch(() => { if (body.isConnected) transcriptHost.innerHTML = '<p class="cet-transcript-empty">听力原文暂不可用。</p>'; });
+    .catch(() => { if (body.isConnected) transcriptHost.innerHTML = '<p class="cet-transcript-empty">听力原文暂不可用。</p>'; }), {once:true});
   if (audio) followTranscript(audio,transcriptHost);
   transcriptHost.onclick = event => {
     const button = event.target.closest('[data-transcript-at]');
@@ -201,21 +202,39 @@ export async function mountListening(body, level, entries) {
   function change(update) {
     saved = updateListeningProgress(level, length, progress => update(active(progress), progress), setId);
   }
+  const numbers = card.querySelector('#cet-numbers');
+  const progress = card.querySelector('.cet-listening-progress');
+  const answered = card.querySelector('.cet-answered');
+  let lastCount;
+  function updateProgress() {
+    const attempt = active(saved);
+    const count = questions.filter(item => attempt.answers[item]).length;
+    const status = `已答 ${count} / ${questions.length}${attempt.graded ? ' · 已交卷' : ''}`;
+    if (answered.textContent !== status) answered.textContent = status;
+    if (count !== lastCount) {
+      progress.innerHTML = progressStrip(count, questions.length);
+      lastCount = count;
+    }
+    if (!numbers.hidden) renderNumbers();
+  }
+  function renderNumbers() {
+    const attempt = active(saved);
+    numbers.innerHTML = answerDots(questions.length, {
+      current: questions.indexOf(i),
+      answers: questions.map(item => attempt.answers[item]),
+      key: questions.map(item => exam.answers[item]).join(''),
+      graded: attempt.graded
+    });
+    bindDots(numbers, dot => {
+      move(questions[dot]);
+      numbers.querySelector('.current').focus({preventScroll:true});
+    });
+  }
   function draw() {
     const attempt = active(saved);
     const position = questions.indexOf(i);
     jump.value = String(i);
-    const answered = questions.filter(item => attempt.answers[item]).length;
-    const progressHost = card.querySelector('.cet-listening-progress');
-    progressHost.innerHTML = `<div class="cet-listening-progress-head"><span>进度 ${position + 1} / ${questions.length}</span><span>已答 ${answered} / ${questions.length}</span></div>`
-      + progressStrip(answered, questions.length)
-      + answerDots(questions.length, {
-        current: position,
-        answers: questions.map(item => attempt.answers[item]),
-        key: questions.map(item => exam.answers[item]).join(''),
-        graded: attempt.graded
-      });
-    bindDots(progressHost, dot => move(questions[dot]));
+    updateProgress();
     const legend = retry ? `第 ${i + 1} 题 · 错题 ${position + 1} / ${questions.length}` : `第 ${i + 1} / ${length} 题`;
     question.innerHTML = `<fieldset ${attempt.graded ? 'disabled' : ''}><legend>${legend}</legend>${options[i].map((option, j) => {
       const letter = 'ABCD'[j];
@@ -231,7 +250,7 @@ export async function mountListening(body, level, entries) {
     card.querySelector('.cet-answer-feedback').textContent = attempt.graded
       ? (attempt.answers[i] === exam.answers[i] ? `答对了，正确答案 ${exam.answers[i]}。` : `本题正确答案 ${exam.answers[i]}。`)
       : '';
-    if (attempt.graded) renderListeningResult(result, level, exam.answers, attempt, questions, retry);
+    if (attempt.graded) renderListeningResult(result, level, exam.answers, attempt, questions, retry, setId);
     else {
       message.textContent = '';
       result.querySelector('.cet-review-list').replaceChildren();
@@ -253,7 +272,7 @@ export async function mountListening(body, level, entries) {
       }
     });
     if (active(saved).graded) draw();
-    else message.textContent = '';
+    else { message.textContent = ''; updateProgress(); }
   };
   grade.onclick = () => {
     change(attempt => { attempt.graded = questions.every(index => attempt.answers[index]); });

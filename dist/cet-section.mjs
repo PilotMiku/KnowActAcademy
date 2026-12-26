@@ -41,7 +41,9 @@ export async function mountCet(root) {
   if (view === 'notes') { await mountCetNotes(body, level, doc, topic); return; }
   body.innerHTML = '<div class="card" role="status">正在加载资料目录…' + skeleton(5) + '</div>';
   try {
-    const entries = await catalog();
+    const [entries, listeningSets] = await Promise.all([
+      catalog(), !root.hasAttribute('data-doc') && loadListeningSets()
+    ]);
     if (!root.isConnected) return;
     if (root.hasAttribute('data-doc')) {
       const back = '#/cet?level=' + level + '&view=' + view;
@@ -61,8 +63,7 @@ export async function mountCet(root) {
       article.querySelector('[data-exam-start]')?.addEventListener('click', () => mountExamMode(article, level, root.dataset.doc));
       return;
     }
-    if (view === 'listening') { mountListening(body, level, entries); return; }
-    const listeningSets = await loadListeningSets();
+    if (view === 'listening') { await mountListening(body, level, entries, listeningSets); return; }
     const sessions = paperSessions(entries, level);
     const dates = [...sessions.keys()].sort().reverse();
     const years = [...new Set(dates.map(d=>d.slice(0,4)))];
@@ -73,7 +74,7 @@ export async function mountCet(root) {
       const group = sessions.get(date);
       const setCount = group.has('all') ? 3 : [...group.keys()].filter(key => /^[123]$/.test(key)).length;
       const fileCount = [...group.values()].reduce((sum, items) => sum + items.length, 0);
-      const playable = listeningSets.filter(set => set.date === date).length;
+      const playable = listeningSets.filter(set => set.level === level && set.date === date && set.audio).length;
       const info = date === '2026.12' && level === 'cet6' ? '考后整理 · 阅读、听力与写译' :
         [...group.values()][0][0].topic ? '3 套 · 站外资料' :
         `${setCount} 套 · ${fileCount} 份资料${playable ? ' · ' + playable + ' 套可练听力' : ''}`;

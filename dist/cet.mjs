@@ -69,7 +69,8 @@ function examHTML(id) {
 function bindExamSheet(form, level, key) {
   const result = form.querySelector('.cet-results');
   const audio = form.closest('section').querySelector('.cet-player');
-  bindListeningAudio(audio, level, key.length);
+  const setId = examPapers[level].paper.split('/').pop().replace(/\.json$/, '');
+  bindListeningAudio(audio, level, key.length, setId);
   const questions = [...key].map((_, i) => i);
   const choices = questions.map(i => form.elements['q' + i]);
   function show(saved) {
@@ -78,13 +79,12 @@ function bindExamSheet(form, level, key) {
       field.disabled = saved.graded;
     });
     form.querySelector('[type=submit]').hidden = saved.graded;
-    if (saved.graded) renderListeningResult(result, level, key, saved, questions);
+    if (saved.graded) renderListeningResult(result, level, key, saved, questions, false, setId);
     else {
       result.querySelector('[role=status]').textContent = '';
       result.querySelector('.cet-review-list').replaceChildren();
     }
   }
-  const setId = examPapers[level].paper.split('/').pop().replace(/\.json$/, '');
   const saved = listeningProgress(level, key.length, setId);
   show(saved);
   form.closest('details').open = saved.answers.some(Boolean);

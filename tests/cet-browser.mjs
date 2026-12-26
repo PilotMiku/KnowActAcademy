@@ -69,14 +69,40 @@ try {
   await answer.getByText(/The university should run a small trial/).waitFor();
   assert.equal(await page.locator('.cet-note-content a[href*=".pdf"]').count(),0);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.goto(baseURL + '/#/cet?level=cet4&view=papers');
+  for (const date of ['2023.06','2023.12']) {
+    const session = page.locator(`[data-date="${date}"]`);
+    await session.locator(':scope > summary').click();
+    await session.getByRole('link',{name:'阅读试卷',exact:true}).first().waitFor();
+    assert.ok(await session.getByRole('link',{name:'阅读解析',exact:true}).count() > 0);
+    assert.doesNotMatch(await session.locator(':scope > summary').innerText(),/可练听力/);
+    assert.equal(await session.locator('audio').count(),0);
+  }
   await page.goto(baseURL + '/#/cet');
   await page.getByRole('link',{name:'开始听力',exact:true}).click();
   const listening = page.locator('.cet-listening');
   await listening.getByText('第 1 / 25 题',{exact:true}).waitFor();
-  assert.equal(await page.locator('.cet-body audio').count(),10);
+  assert.equal(await page.locator('.cet-body audio').count(),5);
+  assert.equal(await page.locator('.cet-other-track summary').filter({hasText:/2023年/}).count(),0);
   await listening.locator('.cet-play').click();
   await page.waitForFunction(()=>document.querySelector('.cet-listening audio').currentTime>0.1);
+  assert.equal(await listening.locator('#cet-numbers').isVisible(),false);
+  await listening.locator('[aria-controls="cet-loop"]').click();
+  await listening.locator('[data-loop-a]').click();
+  assert.match(await listening.locator('.cet-loop-range').innerText(), /^A /);
+  await listening.locator('[data-loop-clear]').click();
+  await listening.locator('[aria-controls="cet-loop"]').click();
   await listening.locator('input[value=D]').check();
+  assert.equal(await listening.locator('.cet-answered').innerText(),'已答 1 / 25');
+  assert.equal(await listening.locator('[role=progressbar]').getAttribute('aria-valuenow'),'4');
+  assert.equal(await listening.locator('.cet-dot').count(),0);
+  await listening.locator('[aria-controls="cet-numbers"]').click();
+  assert.equal(await listening.locator('.cet-dot.answered').count(),1);
+  await listening.locator('[data-cet-dot="2"]').click();
+  await listening.getByText('第 3 / 25 题',{exact:true}).waitFor();
+  assert.equal(await listening.locator('.cet-dot:focus').getAttribute('aria-current'),'true');
+  await listening.locator('[data-cet-dot="0"]').click();
+  await listening.locator('[aria-controls="cet-numbers"]').click();
   await listening.getByText('下一题',{exact:true}).click();
   await page.reload();
   await listening.getByText('第 2 / 25 题',{exact:true}).waitFor();
@@ -130,5 +156,30 @@ try {
   await page.locator('.cet6-drills > details > summary').first().click();
   await page.locator('.cet6-drills details details summary').first().click();
   await page.getByText(/先抽检/).waitFor();
+  // Non-featured sets must keep their own options and history, even on retry.
+  await page.goto(baseURL + '/#/cet?level=cet6&view=listening');
+  await listening.locator('.cet-set-switch summary').click();
+  const pick = listening.locator('.cet-listening-set').filter({hasText:'2026.06 · 第1套'});
+  const id = new URL(await pick.evaluate(a=>a.href)).hash.split('set=')[1];
+  await page.route('**/cet-content/' + id + '.json', route => route.abort(), {times:1});
+  await pick.click();
+  await page.getByText('未能读取这套听力的完整选项。').waitFor();
+  assert.equal(await page.locator('.cet-question input').count(),0);
+  await page.getByRole('button',{name:'重试',exact:true}).click();
+  await listening.getByText(/How to run one's business successfully/).waitFor();
+  await listening.evaluate(card => {
+    for (let n=0; n<25; n++) {
+      card.querySelector('input[value=A]').click();
+      if (n<24) card.querySelector('[data-next]').click();
+    }
+    card.querySelector('[data-grade]').click();
+  });
+  await listening.getByRole('link',{name:'只重做错题'}).click();
+  await listening.getByText(/错题 1 \//).waitFor();
+  assert.ok(page.url().includes('set='+id));
+  await listening.getByText(/How to run one's business successfully/).waitFor();
+  await listening.getByRole('link',{name:/返回整套结果/}).click();
+  await listening.locator('.cet-result').waitFor();
+  assert.ok(page.url().includes('set='+id));
   console.log('CET text, OCR, audio, answer sheet and mobile archive passed.');
 } finally { await browser.close(); }

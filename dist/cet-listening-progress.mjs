@@ -60,7 +60,8 @@ export function listeningURL(level, params = {}) {
   return '#/cet?' + new URLSearchParams({level, view:'listening', ...params});
 }
 
-export function renderListeningResult(root, level, key, saved, questions, retry = false) {
+export function renderListeningResult(root, level, key, saved, questions, retry = false, setId = '') {
+  const route = { set:setId, ...(retry ? {retry:'1'} : {}) };
   const wrong = wrongListeningQuestions(key, saved.answers, questions);
   const status = root.querySelector('[role=status]');
   const details = root.querySelector('.cet-review-list');
@@ -68,8 +69,8 @@ export function renderListeningResult(root, level, key, saved, questions, retry 
     ? `错题重做答对 ${questions.length - wrong.length} / ${questions.length} 题。`
     : `听力答对 ${questions.length - wrong.length} / ${questions.length} 题。`;
   details.innerHTML = wrong.length ? `<h3>${retry ? '仍需复习' : '错题回顾'}（${wrong.length} 题）</h3>
-    <ul>${wrong.map(i => `<li><a class="text-btn" href="${listeningURL(level, retry ? {retry:'1',q:i+1} : {q:i+1})}" data-review-question="${i}">第 ${i+1} 题</a><span class="cet-answer-compare">你的答案 <b class="cet-mark-wrong">${saved.answers[i] || '未答'}</b> · 正确答案 <b class="cet-mark-correct">${key[i]}</b></span></li>`).join('')}</ul>
-    ${retry ? '' : `<a class="btn primary" href="${listeningURL(level,{retry:'1'})}">只重做错题</a>`}` : '<p>全部答对。</p>';
+    <ul>${wrong.map(i => `<li><a class="text-btn" href="${listeningURL(level, {...route, q:i+1})}" data-review-question="${i}">第 ${i+1} 题</a><span class="cet-answer-compare">你的答案 <b class="cet-mark-wrong">${saved.answers[i] || '未答'}</b> · 正确答案 <b class="cet-mark-correct">${key[i]}</b></span></li>`).join('')}</ul>
+    ${retry ? '' : `<a class="btn primary" href="${listeningURL(level,{...route, retry:'1'})}">只重做错题</a>`}` : '<p>全部答对。</p>';
 }
 
 export function bindListeningAudio(box, level, length, setId = '') {

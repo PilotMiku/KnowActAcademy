@@ -108,15 +108,6 @@ body:has(.local-shell) {
     radial-gradient(ellipse 58% 560px at 26% 880px,color-mix(in srgb,var(--ambient-blue) 45%,transparent),transparent),
     var(--bg);
 }
-.card.learning-guide {
-  background:
-    radial-gradient(ellipse 48% 100% at 75% -45%,transparent 96%,var(--sky-sheen) 97%,transparent 98%),
-    linear-gradient(115deg,var(--surface) 18%,color-mix(in srgb,var(--ambient-blue) 30%,var(--surface)) 68%,color-mix(in srgb,var(--ambient-violet) 35%,var(--surface)));
-}
-.learning-guide .guide-options a { background-color:color-mix(in srgb,var(--surface) 88%,transparent); }
-.card.daily-tasks {
-  background:linear-gradient(115deg,var(--surface) 45%,color-mix(in srgb,var(--ambient-blue) 18%,var(--surface)));
-}
 body {
   background:
     radial-gradient(ellipse at 12% 0%,var(--ambient-blue),transparent 68%) top left / 64% 460px no-repeat,
@@ -134,13 +125,6 @@ body[data-line-spacing="relaxed"] { --study-line-height:2.3; }
 html[data-theme="dark"],body.dark { --wrong:#ff91aa; --wrong-light:#3c2532; --card-shadow:0 6px 24px #00000012; }
 .card { box-shadow:var(--card-shadow); }
 .preparation-current { background:linear-gradient(125deg,var(--blue-light),var(--surface) 64%); }
-.daily-tasks .daily-task-items { gap:0; grid-template-columns:repeat(2,minmax(0,1fr)); }
-.daily-tasks .daily-task-items > article { border:0; border-radius:0; padding:14px 16px 4px 0; background:transparent; min-width:0; }
-.daily-tasks .daily-task-items > article + article { border-inline-start:1px solid var(--line); padding-inline-start:16px; }
-@media (max-width:600px) {
-  .daily-tasks .daily-task-items { grid-template-columns:1fr; }
-  .daily-tasks .daily-task-items > article + article { margin-top:12px; border-inline-start:0; border-top:1px solid var(--line); padding-inline-start:0; }
-}
 .page-head h1,.dashboard-heading h1 { letter-spacing:-.025em; }
 .page-head .subtitle { line-height:1.8; }
 .btn.primary { box-shadow:0 4px 12px #006fee1a; }

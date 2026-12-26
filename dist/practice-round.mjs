@@ -3,6 +3,8 @@ import { dailyTarget } from './daily-target.mjs';
 import { filterPracticeStatus } from './study-planning.mjs';
 import { button, esc } from './ui.mjs';
 
+export const METHOD_MIX_MODE = 'method-mix';
+
 export function roundPicker(count, scoped, query) {
   const requested = query.has('batch') ? Number(query.get('batch')) : NaN;
   const size = Number.isSafeInteger(requested) && requested >= 0 ? requested : scoped ? 0 : 10;

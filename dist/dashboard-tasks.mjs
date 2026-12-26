@@ -1,12 +1,14 @@
 import { remainingRoundIds } from './practice-round.mjs';
-import { stats, getBankIndex } from "./core.mjs";
+import { paperPlane } from "./welcome.mjs";
+import { icon, esc, attr, button } from "./ui.mjs";
+import { getBankIndex } from "./core.mjs";
 import { currentPreparationPractice, diagnosticProgress, practiceProgress } from "./preparation.mjs";
 import { spacedReview } from "./study.mjs";
 import { dailyFocus, focusReason } from './revision-priorities.mjs';
 import { dailyTarget } from './daily-target.mjs';
 
-export function dailyTasks(bank, state, now = Date.now()) {
-  const { completed, goal, remaining, calendar } = dailyTarget(bank, state, now);
+export function dailyTasks(bank, state, now = Date.now(), today) {
+  const { completed, goal, remaining, calendar } = dailyTarget(bank, state, now, today);
   const exam = state.exams.find(e => e.status === "active" && e.endsAt > now) ?? null;
   const session = currentPreparationPractice(state);
   const preparation = state.preparation ? {
@@ -21,16 +23,14 @@ export function dailyTasks(bank, state, now = Date.now()) {
     due: spacedReview(bank, state, now).due.length };
 }
 
-export function dailyTasksHTML(bank, state, ui) {
-  const { esc, attr, button } = ui;
-  const tasks = dailyTasks(bank, state);
-  const progress = stats(state, Date.now(), bank);
+export function dailyTasksHTML(bank, state, stats, now) {
+  const tasks = dailyTasks(bank, state, now, stats.today);
   const percent = tasks.goal ? Math.min(100, Math.round(tasks.completed / tasks.goal * 100)) : 100;
   const metrics = `<div class="daily-task-metrics">
     <div><b>${tasks.completed}</b><span>今日完成</span></div>
-    <div><b>${progress.streak || 0}</b><span>连续天数</span></div>
-    <div><b>${progress.minutes || 0}</b><span>累计分钟</span></div>
-    <div><b>${progress.accuracy || 0}%</b><span>总正确率</span></div>
+    <div><b>${stats.streak || 0}</b><span>连续天数</span></div>
+    <div><b>${stats.minutes || 0}</b><span>累计分钟</span></div>
+    <div><b>${stats.accuracy || 0}%</b><span>总正确率</span></div>
   </div>`;
   const items = [];
   if (tasks.exam) items.push(`<article><strong>模拟考试进行中</strong><p>${tasks.exam.questionIds.length} 题，交卷后查看成绩</p><a class="btn primary" href="#/exam/${attr(encodeURIComponent(tasks.exam.id))}">继续模拟考试</a></article>`);
@@ -45,7 +45,7 @@ export function dailyTasksHTML(bank, state, ui) {
     const p = state.practice, index = getBankIndex(bank);
     const current = index.questions.get(p.questionIds[p.index]);
     const chapter = current && index.chapters.get(current.subjectId)?.get(current.chapterId);
-    items.push(`<article><strong>${chapter ? esc(chapter.name) : '上次练习还没完成'}${p.batch ? ' · 第 '+(p.batch.number ?? 1)+' 组' : ''}</strong><p>已完成 ${progress.completed} / ${progress.total} 题，继续保留原顺序</p>${button("继续章节练习", "resume-practice", "", tasks.exam || tasks.preparation ? "btn" : "btn primary")}</article>`);
+    items.push(`<article><strong>${chapter ? esc(chapter.name) : '上次练习还没完成'}${p.batch ? ' · 第 '+(p.batch.number ?? 1)+' 组' : ''}</strong><p>已完成 ${progress.completed} / ${progress.total} 题</p>${button("继续章节练习", "resume-practice", "", tasks.exam || tasks.preparation ? "btn" : "btn primary")}</article>`);
   }
   if (tasks.practice?.progress.ready && tasks.practice.progress.total && !state.practice.temporary) {
     const p = state.practice, progress = tasks.practice.progress;
@@ -71,11 +71,27 @@ export function dailyTasksHTML(bank, state, ui) {
     items.push(`<article><strong>待复习 ${tasks.due} 题</strong><p>先巩固快忘记的题，再练新题</p>${button("复习到期题", "start-spaced", "", items.length ? "btn" : "btn primary")}</article>`);
   }
   if (!items.length)
-    items.push('<article class="start-today"><a class="btn primary" href="#/practice">选择今天的练习</a><a class="text-btn" href="#/calendar">制定复习日历</a></article>');
+    items.push(`<article class="start-today"><a class="btn primary" href="#/practice">选择今天的练习 ${icon('arrow',16)}</a><a class="text-btn" href="#/calendar">制定复习日历</a></article>`);
   const heading = tasks.calendar && !tasks.calendar.dailyCapacity
     ? tasks.calendar.days[0].budget ? '今天时间较短' : '今天是休息日'
-    : tasks.remaining ? `距离今日目标还差 ${tasks.remaining} 题` : '今天的学习目标已完成';
-  return `<section class="card daily-tasks" aria-label="今日学习安排"><div class="daily-task-head"><div><span class="pill blue">${tasks.calendar ? `${esc(tasks.calendar.plan.title)} · 距考试 ${tasks.calendar.daysLeft} 天` : '今天接着学'}</span><h2>${heading}</h2><p>${tasks.calendar ? `计划范围已练 ${tasks.completed} 道不同题 · 今日安排 ${tasks.goal} 道 · 今日可用 ${tasks.calendar.days[0].budget} 分钟` : `今日有效作答 ${tasks.completed} 题次 · 目标 ${tasks.goal} 题`}</p></div>${tasks.calendar ? '<a class="btn small" href="#/calendar">查看复习计划</a>' : button("调整每日目标", "goal", "", "btn small")}</div>${progress.total ? metrics : ''}<div class="progress-bar" data-progress-key="daily-goal" role="progressbar" aria-label="每日目标题量" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"><span style="width:${percent}%"></span></div><div class="daily-task-items">${items.join("")}</div></section>`;
+    : tasks.remaining ? `还差 <em>${tasks.remaining}</em> 题` : '今日目标已完成';
+  const label = tasks.calendar ? `${esc(tasks.calendar.plan.title)} · 距考试 ${tasks.calendar.daysLeft} 天` : '今日目标';
+  const detail = tasks.calendar
+    ? `计划范围已练 ${tasks.completed} 道不同题 · 今日安排 ${tasks.goal} 道 · 今日可用 ${tasks.calendar.days[0].budget} 分钟`
+    : `今日有效作答 ${tasks.completed} 题次 · 目标 ${tasks.goal} 题`;
+  const edit = tasks.calendar ? '<a class="text-btn" href="#/calendar">查看复习计划</a>'
+    : button('调整每日目标', 'goal', '', 'text-btn');
+  return `<section class="card daily-tasks" aria-label="今日学习安排">
+    <div class="daily-task-head">
+      <div class="daily-task-label">${icon('target',17)} ${label}</div>
+      <h2>${heading}</h2>
+      <p>${detail}</p>${edit}
+      <div class="goal-flight" aria-hidden="true">${paperPlane()}</div>
+    </div>
+    <div class="progress-bar" data-progress-key="daily-goal" role="progressbar" aria-label="每日目标题量" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"><span style="width:${percent}%"></span></div>
+    <div class="daily-task-items">${items.join("")}</div>
+    ${stats.total ? metrics : ''}
+  </section>`;
 }
 
 export function completionHTML(summary) {

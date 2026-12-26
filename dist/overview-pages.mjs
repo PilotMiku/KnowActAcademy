@@ -27,9 +27,9 @@ export function createOverviewPages({ getBank, getState, getKnowledge, getFilter
   }
   function dashboard() {
     const bank = getBank(), state = getState(), knowledge = getKnowledge();
-    const s = stats(state, Date.now(), bank);
+    const now = Date.now(), s = stats(state, now, bank);
     const activeSubject = subject(getFilters().subjectId) ?? bank.subjects[0];
-    return compactDashboard({ bank, state, knowledge, activeSubject, stats:s, guide:getGuideHTML(), chapters:chapterCards(false, activeSubject?.id, 3) });
+    return compactDashboard({ bank, state, knowledge, activeSubject, now, stats:s, guide:getGuideHTML(), chapters:chapterCards(false, activeSubject?.id, 3) });
   }
 
   function chapterCards(expanded = true, subjectId = "", limit = Infinity) {

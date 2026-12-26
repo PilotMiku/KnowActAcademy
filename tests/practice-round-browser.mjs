@@ -12,6 +12,9 @@ try {
   assert.ok(resources.some(([url]) => url.endsWith('.json.gz')));
   assert.ok(!resources.some(([url]) => url.endsWith('knowledge.json')));
   assert.ok(!resources.some(([url]) => url.endsWith('/cet.css')), 'Home loaded CET styles');
+  assert.ok(!resources.some(([url]) => url.endsWith('/section-knowledge.mjs')), 'Math cards loaded on dashboard');
+  const lastCourse = await p.locator('.course-tab').last().boundingBox();
+  assert.ok(lastCourse.y + lastCourse.height <= (await p.locator('.local-tabs').boundingBox()).y);
   const bytes = resources.reduce((sum,r)=>sum+r[1],0);
   assert.ok(bytes < 2000000, 'Home resource budget exceeded: '+bytes);
   console.log('Home resources',bytes);

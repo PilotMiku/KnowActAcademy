@@ -2,8 +2,9 @@ import { installVisualEffects, changeTheme, showCompletion } from './interface-m
 import { skeleton } from './feedback.mjs';
 import { preparationSetupHTML, preparationAvailability } from './preparation-setup-view.mjs';
 import { sprintIds } from './study-insights.mjs';
-import { optionPrompt, roundPicker, splitRound, roundReport } from './practice-round.mjs';
-let cetModule, cetRequest, mathReady = false;
+import { METHOD_MIX_MODE, optionPrompt, roundPicker, splitRound, roundReport } from './practice-round.mjs';
+let cetModule, cetRequest, studyAids, aidsRequest, mathReady = false;
+const studyAidPages = new Set(['practice', 'prepare', 'exam', 'reference']);
 import { createFinalExamsPage, finalExamsLink } from './final-exams.mjs';
 import { gpaPage, mountGpa } from './gpa.mjs';
 import { createLinearPractice, linearPracticeLink } from './linear-practice.mjs';
@@ -14,7 +15,6 @@ import { favoriteButton, animateFavorite } from './favorite-button.mjs';
 import { createPagePositions } from './list-position.mjs';
 import { createOfflineManager } from './offline-client.mjs';
 import { offlinePage, formatBytes, offlineProgressDisplay } from './offline-view.mjs';
-import { openLearningPanel, closeLearningPanel, syncLearningPanel } from './learning-panel.mjs';
 import { installDisclosureMotion, toggleMenuMotion } from './disclosure-motion.mjs';
 import { entryPreferences, rememberEntry, resumeRoute, guideHTML } from "./learning-guide.mjs";
 import { questionPreviewHTML, highlightedText, questionPage } from "./question-discovery.mjs";
@@ -23,17 +23,13 @@ import { createQualityPages } from './quality-pages.mjs';
 import { printableCollection } from './collection-export.mjs';
 import { normalizeRevisionPlan, revisionSchedule, dateNumber, dateFromNumber } from './revision-planner.mjs';
 import { preparationCalendarHTML, revisionCalendarPage, revisionScopeHTML } from './revision-planner-view.mjs';
-import { learningCardsHTML, questionHintsHTML, questionLearningCards } from './question-learning.mjs';
-import { METHOD_MIX_MODE, METHOD_MIX_TITLE, METHOD_MIX_TOPIC, methodMixCount, methodMixRound, methodMixFeedback, chapterMethodMixes, chapterMethodMixRound } from './method-mix.mjs';
 import { renderStudyLayout, reducedMotion, animateFeedback } from './study-motion.mjs';
 import { installQuestionGestures } from './question-gestures.mjs';
 import { sessionNavigationHTML, updateSessionNavigation, pendingQuestionIndices, nextPendingIndex, nextPracticeSection } from './session-navigation.mjs';
 import { imageViewerHTML, updateImageZoom, selectQuestionImage, toggleFormulaOriginal } from './question-images.mjs';
 import { supplementalAnalysis } from './supplemental-analysis.mjs';
-import { sectionKnowledgeCard } from './section-knowledge.mjs';
 import { similarFreshQuestions, rootChapter } from "./study-planning.mjs";
 import { examReviewFilter, examReviewIds } from "./exam-view.mjs";
-import { referencePage } from './math-reference.mjs';
 import { drawExam, normalizeExamTemplates } from './exam-design.mjs';
 import { syncPreparationTree, changeScope } from "./preparation-scope.mjs";
 import { practiceChapters, clearPracticeChapters, createPracticeScope } from "./practice-scope.mjs";
@@ -402,10 +398,10 @@ function practicePage() {
   const filters = getFilters(), query = route().query;
   const questions = practicePool(bank, filters, state);
   const hasChapter = !!(filters.chapterId || filters.chapters?.length);
-  const mixCount = methodMixCount(bank);
-  const mixChapters = chapterMethodMixes(bank, questions, state.questionAnnotations);
+  const mixCount = studyAids.methodMixCount(bank);
+  const mixChapters = studyAids.chapterMethodMixes(bank, questions, state.questionAnnotations);
   const mixOptions = [
-    ...(mixCount ? [`<option value="integrals">高等数学 · ${METHOD_MIX_TOPIC} · ${mixCount} 题</option>`] : []),
+    ...(mixCount ? [`<option value="integrals">高等数学 · ${studyAids.METHOD_MIX_TOPIC} · ${mixCount} 题</option>`] : []),
     ...mixChapters.map(item => `<option value="${attr(item.id)}">${esc(item.name)}</option>`),
   ];
   const progress = learningProgress(questions, state);
@@ -416,7 +412,7 @@ function practicePage() {
   const chapterName = filters.chapters ? `已选 ${filters.chapters.length} 个章节` : getBankIndex(bank).chapters.get(filters.subjectId)?.get(filters.chapterId)?.name
     ?? bank.subjects.flatMap(s => s.chapters).find(c => c.id === filters.chapterId)?.name;
   const scopeSubject = filters.subjectId || bank.subjects.find(s => s.chapters.some(c => c.id === filters.chapterId))?.id || '';
-  const card = sectionKnowledgeCard(scopeSubject, filters.chapterId);
+  const card = studyAids.sectionKnowledgeCard(scopeSubject, filters.chapterId);
   const knowledgeURL = card ? `#/reference?subject=${encodeURIComponent(scopeSubject)}&section=${encodeURIComponent(card.sectionId)}`
     : '#/reference?' + new URLSearchParams([...(scopeSubject ? [['subject',scopeSubject]] : []),...(filters.chapterId ? [['chapter',filters.chapterId]] : [])]);
   return `${head("章节练习", "选好科目与章节，就可以开始。", state.practice ? button(`继续上次练习 ${icon("arrow", 14)}`, "resume-practice", "", "btn soft") + (state.suspendedPractice ? button("返回原练习", "resume-suspended-practice", "", "btn") : "") : "")}
@@ -426,7 +422,7 @@ function practicePage() {
           ${filtersHTML(filters, true, "basic")}
           <details class="practice-options" ${advanced || practiceOptionsOpen ? "open" : ""}><summary>筛选与练习设置${advanced ? " · 已启用" : ""}</summary><div class="practice-options-body">${filtersHTML(filters, true, "advanced")}${practiceControls()}<p class="format-note question-count-note">${esc(questionCountDescription(questions))}</p></div></details>
           ${hasChapter ? '' : '<p class="format-note">选择至少一个大章或小节后即可随机刷题。</p>'}
-          <p class="practice-next-hint">下一步：确认范围并开始 ↓</p>
+          <p class="practice-next-hint">向下选择每组题量，再开始练习 ↓</p>
         </section>
         <section class="practice-wizard-step"><h3><span class="practice-step-no">2</span> 确认并开始</h3>
           <div class="practice-scope-summary"><strong>${esc(chapterName ?? subject(filters.subjectId)?.name ?? "全部题目")}</strong><span>当前可练 ${questions.length.toLocaleString()} 题 · 可评分 ${questionCounts(questions).scorable.toLocaleString()} 题</span></div>
@@ -442,7 +438,7 @@ function practicePage() {
         ? empty("本小节有自编自测", "可到知识卡练习填空和解答，完成后展开核对推导。", `<a class="btn primary" href="${attr(knowledgeURL)}">打开小节自测</a>`)
         : empty("没有符合条件的题目", "请调整筛选，或返回全部题目。", '<a class="btn" href="#/practice">清除筛选</a>')}
     <nav class="final-exam-links final-exam-entry" aria-label="更多练习">${finalExamsLink()}${linearPracticeLink()}</nav>
-    ${mixOptions.length ? `<section class="card method-mix-entry"><div class="field"><label for="method-mix-topic">${METHOD_MIX_TITLE}</label><select id="method-mix-topic">${mixOptions.join('')}</select></div>${button('开始混练', 'start-method-mix', '', 'btn')}</section>` : ''}
+    ${mixOptions.length ? `<section class="card method-mix-entry"><div class="field"><label for="method-mix-topic">${studyAids.METHOD_MIX_TITLE}</label><select id="method-mix-topic">${mixOptions.join('')}</select></div>${button('开始混练', 'start-method-mix', '', 'btn')}</section>` : ''}
     <details class="practice-progress" ${practiceProgressOpen ? "open" : ""}><summary><span>${icon("chevron", 13)} 学习进度</span><span>已完成 ${progress.completed} / ${progress.total} 题 · ${progress.completion}%</span></summary>${learningProgressCard(progress)}</details>
 `;
 
@@ -671,7 +667,7 @@ function questionNotice(q) {
   return isScorable(q) ? "" : '<p class="notice" role="note">此题原件缺损或答案待核实，仅供查阅，不计分、不计掌握度，也不安排复习。</p>';
 }
 function questionKnowledgeButton(q) {
-  return questionLearningCards(q, bank, state).length ? button('知识卡片', 'question-learning', `data-id="${attr(q.id)}"`, 'text-btn') : '';
+  return studyAids.questionLearningCards(q, bank, state).length ? button('知识卡片', 'question-learning', `data-id="${attr(q.id)}"`, 'text-btn') : '';
 }
 function questionDetails(q, extraTools = '', rating = '') {
   const guide = questionGuidance(q, state.questionAnnotations);
@@ -688,12 +684,12 @@ function sourceInfo(q) {
   const aids = currentExam()?.status !== 'active';
   return questionNotice(q) + questionDetails(q, (aids ? questionKnowledgeButton(q) : '') + questionImageTools(q),
     aids ? difficultyDetails(q, state.questionAnnotations) : difficultyBadge(q, state.questionAnnotations)) +
-    (aids ? questionHintsHTML(q, state) : '');
+    (aids ? studyAids.questionHintsHTML(q, state) : '');
 }
 function practiceQuestionAids(q, response, mixed) {
   return `<div class="practice-question-aids">
     <div class="practice-question-tools">${isScorable(q) ? questionUncertainty(response.uncertain, response.graded) : ''}${mixed ? '' : questionKnowledgeButton(q)}${questionImageTools(q)}</div>
-    ${mixed ? '' : questionHintsHTML(q, state)}
+    ${mixed ? '' : studyAids.questionHintsHTML(q, state)}
     <details class="practice-question-more"><summary>更多</summary>
       ${mixed ? '' : questionDetails(q)}<div class="practice-question-tools">${questionDisplayControls()}</div>
     </details>
@@ -706,8 +702,8 @@ function resultBox(q, r, { mode = "practice" } = {}) {
   const prompt = guide && (optionPrompt(q,r,bank) || guide.method);
   const method = prompt ? `<p class="method-mix-feedback"><strong>解题切入点</strong> <span data-rich="${attr(prompt)}"></span></p>` : '';
   return feedbackHTML(q, r, { mode,
-    mistake: state.mistakes[q.id], aids: source + learningCardsHTML(q, bank, state),
-    methodFeedback: mixed ? methodMixFeedback(q, bank, state.questionAnnotations) : method,
+    mistake: state.mistakes[q.id], aids: source + studyAids.learningCardsHTML(q, bank, state),
+    methodFeedback: mixed ? studyAids.methodMixFeedback(q, bank, state.questionAnnotations) : method,
     followup: !mixed && (r.correct === false || (r.correct === true && r.uncertain)) && similarFreshQuestions(bank, state, q).length
       ? button("练同类新题（最多 3 题）", "practice-similar", `data-id="${attr(q.id)}"`, "btn small") : "" }, { icon, attr, button });
 }
@@ -783,7 +779,7 @@ function practiceSession() {
     graded: false,
   };
   const mixed = p.mode === METHOD_MIX_MODE;
-  const title = mixed ? METHOD_MIX_TITLE : p.mode === "prepare-training" ? `加权训练 · 第 ${p.round} 组` : ({
+  const title = mixed ? studyAids.METHOD_MIX_TITLE : p.mode === "prepare-training" ? `加权训练 · 第 ${p.round} 组` : ({
     calendar: "日历练习", similar: "同类新题", spaced: "到期复习", "prepare-diagnostic": "备考测评", random: "随机练习",
     review: "错题回顾", favorites: "收藏练习",
   })[p.mode] ?? "章节练习";
@@ -909,7 +905,7 @@ function pageContent(r, countWrong) {
     case 'calendar': return revisionCalendarPage(bank, state, r.query);
     case 'quality': return qualityPage();
     case 'data': return dataPage();
-    case 'reference': return referencePage(bank, r.query, state.sectionSelfChecks);
+    case 'reference': return studyAids.referencePage(bank, r.query, state.sectionSelfChecks);
     default: return libraryPage();
   }
 }
@@ -923,8 +919,10 @@ function render() {
     const page = route().page;
     if (storageReady && page === 'cet' && !cetModule) {
       app.innerHTML = `<main class="boot" role="status"><div>正在加载英语练习…${skeleton(3)}</div></main>`;
-      cetRequest ??= import('./cet-section.mjs').then(async module => {
-        await loadStylesheet('./cet.css', document.querySelector('#gpa-styles'));
+      cetRequest ??= Promise.all([
+        import('./cet-section.mjs'),
+        loadStylesheet('./cet.css', document.querySelector('#gpa-styles')),
+      ]).then(([module]) => {
         cetModule = module;
         if (route().page === 'cet') render();
       }).catch(() => {
@@ -933,11 +931,19 @@ function render() {
       });
       return;
     }
-    if (storageReady && !mathReady && !['welcome','dashboard','cet','account','data','offline','stats','gpa','calendar'].includes(page)) {
+    const needsAids = studyAidPages.has(page) && !studyAids;
+    const needsMath = !mathReady && !['welcome','dashboard','cet','account','data','offline','stats','gpa','calendar'].includes(page);
+    if (storageReady && (needsAids || needsMath)) {
       app.innerHTML = `<main class="boot" role="status"><div>正在准备学习内容…${skeleton(3)}</div></main>`;
-      loadMath().catch(() => toast('公式组件暂时无法加载，将显示原文')).finally(() => {
-        mathReady = true;
+      if (needsAids) aidsRequest ??= import('./study-aids.mjs').then(module => { studyAids = module; });
+      const math = needsMath && loadMath()
+        .catch(() => toast('公式组件暂时无法加载，将显示原文'))
+        .finally(() => { mathReady = true; });
+      Promise.all([needsAids && aidsRequest, math]).then(() => {
         if (route().page === page) render();
+      }, () => {
+        aidsRequest = null;
+        if (route().page === page) app.innerHTML = '<main class="boot" role="alert"><p>练习资料暂时无法加载。</p><a href="#/">回到学习概览</a><button class="btn" onclick="location.reload()">重新加载</button></main>';
       });
       return;
     }
@@ -1054,7 +1060,7 @@ function draw() {
     prefetchNextQuestions(bank, activeSession);
   }
   const learningPanelAvailable = !!practice && (practice.mode !== METHOD_MIX_MODE || practice.responses[ids[0]]?.graded);
-  syncLearningPanel(activeSession && !contentPending ? currentQuestion() : null, bank, state, learningPanelAvailable);
+  studyAids?.syncLearningPanel(activeSession && !contentPending ? currentQuestion() : null, bank, state, learningPanelAvailable);
   restoreQuestionPosition?.();
   readingController.mount(app);
   if (page === 'calendar') updateRevisionScope();
@@ -1422,9 +1428,9 @@ async function handleAction(action, el) {
     }
     case 'start-method-mix': {
       const topic = document.querySelector('#method-mix-topic')?.value;
-      const mix = topic !== 'integrals' && chapterMethodMixes(bank, practicePool(bank, getFilters(), state), state.questionAnnotations)
+      const mix = topic !== 'integrals' && studyAids.chapterMethodMixes(bank, practicePool(bank, getFilters(), state), state.questionAnnotations)
         .find(item => item.id === topic);
-      const ids = topic === 'integrals' ? methodMixRound(bank, state) : mix ? chapterMethodMixRound(mix, state) : [];
+      const ids = topic === 'integrals' ? studyAids.methodMixRound(bank, state) : mix ? studyAids.chapterMethodMixRound(mix, state) : [];
       if (ids.length) await startPractice(ids, METHOD_MIX_MODE);
       else toast('当前题库没有可用的混练题目');
       break;
@@ -1501,7 +1507,7 @@ async function handleAction(action, el) {
       el.textContent = el.disabled ? '提示已全部展开' : `查看第 ${next + 1} 层提示`;
       break;
     }
-    case 'close-learning': closeLearningPanel(); break;
+    case 'close-learning': studyAids.closeLearningPanel(); break;
     case 'show-question-navigation':
     case 'show-practice-question': {
       const target = app.querySelector(action === 'show-question-navigation' ? '#question-navigation-title' : '#practice-question-title');
@@ -1521,7 +1527,7 @@ async function handleAction(action, el) {
     case 'question-learning': {
       if (currentExam()?.status === 'active') break;
       const q = qById(el.dataset.id);
-      if (q) openLearningPanel(q, bank, state);
+      if (q) studyAids.openLearningPanel(q, bank, state);
       break;
     }
     case 'next-practice-section': {
@@ -2335,7 +2341,7 @@ document.addEventListener("keydown", (event) => {
     event.preventDefault(); mobileOpen = true; updateMenu();
     app.querySelector('.local-nav a')?.focus({ preventScroll:true }); return;
   }
-  if (event.key === 'Escape' && !dialog.open && !document.getElementById('learning-panel').hidden) { event.preventDefault(); closeLearningPanel(); return; }
+  if (event.key === 'Escape' && !dialog.open && !document.getElementById('learning-panel').hidden) { event.preventDefault(); studyAids.closeLearningPanel(); return; }
   if (event.key === 'Escape' && !dialog.open && studyFullscreen.inLayout()) {
     event.preventDefault(); invokeAction('toggle-study-fullscreen', document.activeElement); return;
   }

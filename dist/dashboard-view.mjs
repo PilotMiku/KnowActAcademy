@@ -3,14 +3,37 @@ import { getBankIndex } from './core.mjs';
 import { questionCounts, questionCountDescription } from './question-counts.mjs';
 import { dailyTasksHTML } from './dashboard-tasks.mjs';
 import { knowledgeGroups } from './knowledge.mjs';
-import { icon, esc, attr, button } from './ui.mjs';
+import { icon, esc, button } from './ui.mjs';
 
-export function compactDashboard({ bank, state, knowledge, activeSubject, stats, guide, chapters }) {
+function courseTabs(bank, knowledge, activeSubject) {
+  const index = getBankIndex(bank);
+  const math = bank.subjects.map(subject => {
+    const active = subject.id === activeSubject?.id;
+    const total = questionCounts(index.subjectQuestions.get(subject.id)).total;
+    return `<a href="#/?subject=${encodeURIComponent(subject.id)}" class="course-tab ${active ? 'active' : ''}" ${active ? 'aria-current="true"' : ''}>
+      <span class="course-symbol" aria-hidden="true">${subject.id === 'linear' ? 'A' : '∫'}</span>
+      <span><b>${esc(subject.name)}</b><small>${total.toLocaleString()} 题 · ${subject.chapters.filter(c => !c.parentId).length} 章</small></span>
+      ${icon(active ? 'check' : 'chevron',16)}</a>`;
+  }).join('');
+  return `<nav class="course-tabs" aria-label="选择学习科目">
+    ${math}
+    <a href="#/cet" class="course-tab"><span class="course-symbol" aria-hidden="true">En</span><span><b>英语四六级</b><small>真题与听力</small></span>${icon('arrow',16)}</a>
+    <a href="#/knowledge" class="course-tab knowledge-entry"><span class="course-symbol">${icon('book',22)}</span><span><b>学习资料</b><small>${knowledgeGroups(knowledge).length} 类 · ${knowledge.articles.length} 份资料</small></span>${icon('arrow',16)}</a>
+  </nav>`;
+}
+
+export function compactDashboard({ bank, state, knowledge, activeSubject, now, stats, guide, chapters }) {
   const recentId = state.readingHistory?.[0]?.id || Object.keys(state.knowledgePositions || {}).at(-1);
   const reading = knowledge.articles.find(a => a.id === recentId);
-  return `<section class="local-hero dashboard-heading"><div><h1>学习概览</h1></div>${guide ? '' : button('学习指南', 'open-guide', '', 'btn')}</section>${guide}${dailyTasksHTML(bank, state, { esc, attr, button })}${expiredCalendarHTML(state.revisionPlan)}${reading ? `<section class="card reading-resume"><div><span class="pill blue">最近阅读</span><h2>${esc(reading.title)}</h2><p>接着上次保存的位置阅读。</p></div><a class="btn" href="#/knowledge/${encodeURIComponent(reading.id)}">继续阅读</a></section>` : ''}
-    <div class="course-tabs" role="navigation" aria-label="选择学习科目">${bank.subjects.map(s => `<a href="#/?subject=${encodeURIComponent(s.id)}" class="course-tab ${s.id === activeSubject?.id ? 'active' : ''}" ${s.id === activeSubject?.id ? 'aria-current="true"' : ''}><span class="course-symbol">${s.id === 'linear' ? 'A' : '∫'}</span><span><b>${esc(s.name)}</b><small>${questionCounts(getBankIndex(bank).subjectQuestions.get(s.id)).total.toLocaleString()} 题 · ${s.chapters.filter(c => !c.parentId).length} 章</small></span>${icon('arrow',16)}</a>`).join('')}<a href="#/cet" class="course-tab"><span class="course-symbol">En</span><span><b>英语四六级</b><small>听力专项 · 写作练习</small></span>${icon('arrow',16)}</a><a href="#/knowledge" class="course-tab knowledge-entry"><span class="course-symbol">${icon('book',23)}</span><span><b>学习资料</b><small>${knowledgeGroups(knowledge).length} 个分类 · ${knowledge.articles.length} 份资料</small></span>${icon('arrow',16)}</a></div>
-    <div class="section-head"><h2>${esc(activeSubject?.name || '章节')} <small>最近学习与推荐章节</small></h2><a href="#/practice?subject=${encodeURIComponent(activeSubject?.id || '')}&view=chapters" class="text-btn">全部章节 ${icon('arrow',15)}</a></div>${chapters}
+  const date = new Date(now).toLocaleDateString('zh-CN', {month:'long',day:'numeric',weekday:'long'});
+  return `<header class="local-hero dashboard-heading"><h1>学习概览</h1>
+    <time>${date}</time>${guide ? '' : button('学习指南', 'open-guide', '', 'text-btn')}</header>
+    <div class="dashboard-start">${dailyTasksHTML(bank, state, stats, now)}${guide}</div>
+    ${expiredCalendarHTML(state.revisionPlan)}
+    ${courseTabs(bank, knowledge, activeSubject)}
+    ${reading ? `<section class="card reading-resume"><div><span class="pill blue">最近阅读</span><h2>${esc(reading.title)}</h2><p>接着上次保存的位置阅读。</p></div><a class="btn" href="#/knowledge/${encodeURIComponent(reading.id)}">继续阅读</a></section>` : ''}
+    <div class="section-head dashboard-chapters"><h2>${esc(activeSubject?.name || '章节')} <small>最近学习与推荐章节</small></h2><a href="#/practice?subject=${encodeURIComponent(activeSubject?.id || '')}&view=chapters" class="text-btn">全部章节 ${icon('arrow',15)}</a></div>
+    ${chapters}
     <div class="dashboard-links"><a class="btn" href="#/review">错题回顾</a><a class="btn" href="#/favorites">我的收藏</a><a class="btn" href="#/reference">数学章节速查</a><a class="btn" href="#/stats">学习统计</a><a class="btn" href="#/gpa">GPA 计算器</a><a class="btn" href="#/data">数据与备份</a></div>
     <details class="card overview-details"><summary>题库与累计学习数据</summary><section class="local-stat-strip">${[['book',questionCounts(bank.questions).total.toLocaleString(),'题目记录（含补充）'],['folder',bank.subjects.reduce((n,s)=>n+s.chapters.filter(c=>!c.parentId).length,0),'已接入章节'],['target',stats.today,'今日完成'],['chart',stats.total?stats.accuracy+'%':'—','累计正确率']].map(([i,v,l])=>`<div>${icon(i,22)}<span><b>${v}</b><small>${l}</small></span></div>`).join('')}</section><p class="format-note question-count-note">${esc(questionCountDescription(bank.questions))}</p></details>`;
 }

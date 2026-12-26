@@ -160,18 +160,8 @@ function welcomeSky() {
   </div>`;
 }
 
-export function welcomePage() {
-  return `<div class="welcome-shell">
-    ${welcomeSky()}
-    <header class="welcome-header">
-      <a class="welcome-brand" href="#/welcome" aria-label="知行学习起始页">${brandIcon(document.documentElement.dataset.theme)}<span>知行学习</span></a>
-      <span class="welcome-caption">学习，从这里开始</span>
-    </header>
-    <main id="main" class="welcome-main" tabindex="-1">
-      <div class="welcome-flight">
-        <svg class="flight-track" aria-hidden="true"><path/></svg>
-        <button type="button" class="plane-launch" aria-label="让纸飞机飞一圈" title="让纸飞机飞一圈">
-        <svg aria-hidden="true" viewBox="72 0 96 80" focusable="false">
+export function paperPlane() {
+  return `<svg aria-hidden="true" viewBox="72 0 96 80" focusable="false">
         <defs>
           <linearGradient id="paper-fold" x2=".7" y2="1">
             <stop stop-color="#d6fbff"/><stop offset=".56" stop-color="#69caff"/><stop offset="1" stop-color="#2675ed"/>
@@ -188,7 +178,21 @@ export function welcomePage() {
           <path fill="url(#paper-wing)" d="M115 47 168 0 145 78 Q144 80 142 78Z"/>
           <path fill="#efffff" d="M115 47 168 0 117 47 144 79Z"/>
         </g>
-        </svg>
+        </svg>`;
+}
+
+export function welcomePage() {
+  return `<div class="welcome-shell">
+    ${welcomeSky()}
+    <header class="welcome-header">
+      <a class="welcome-brand" href="#/welcome" aria-label="知行学习起始页">${brandIcon(document.documentElement.dataset.theme)}<span>知行学习</span></a>
+      <span class="welcome-caption">学习，从这里开始</span>
+    </header>
+    <main id="main" class="welcome-main" tabindex="-1">
+      <div class="welcome-flight">
+        <svg class="flight-track" aria-hidden="true"><path/></svg>
+        <button type="button" class="plane-launch" aria-label="让纸飞机飞一圈" title="让纸飞机飞一圈">
+        ${paperPlane()}
         </button>
       </div>
       <blockquote class="welcome-quote">

@@ -304,3 +304,37 @@ export const listeningOptions = {
     ]
   ]
 };
+
+// Scope extraction to the listening section. OCR can put the number on
+// a separate line, join consecutive questions, or interleave printed columns.
+export function paperOptions(pages) {
+  const text = pages.map(page => page.text).join('\n')
+    .split(/^\s*(?:Part\s*(?:III|Ⅲ|亚|m)(?=\s|$)|Reading Comprehension)/im)[0]
+    .replace(/^[ \t]*(?:\d{4}\s*年.*?第\s*\d+\s*页|第\d+页\/共\d+页|\d{4}-\d\d-CET[46]).*$/gm, '')
+    .replace(/^[ \t]*([BCD]) (?=[A-Z])/gm, '$1) ');
+  const rows = Array(25).fill(null);
+  const blocks = text.split(/(?:^|\s)(?=\d{1,2}[.．、]\s*A[)）.、])/);
+  for (const block of blocks) {
+    const number = Number(block.match(/^(\d{1,2})[.．、]/)?.[1]);
+    if (!(number >= 1 && number <= rows.length)) continue;
+    const body = block.split(/^\s*(?:Questions?\s+\d|Section\s+[ABC]|Directions|Passage (?:One|Two|Three)\s*$|Part\s+[IⅢ])/im)[0];
+    const labels = [...body.matchAll(/([A-D])[)）、]|(?:^|[\s\d.])([A-D])\.(?=\s)/g)];
+    rows[number-1] = labels.map((label,i) => ({
+      letter: label[1] || label[2],
+      text: body.slice(label.index+label[0].length,labels[i+1]?.index).trim().replace(/\s+/g,' ')
+    }));
+  }
+  const order = row => row?.map(item => item.letter).join('');
+  for (let i=1; i<rows.length; i++) {
+    // Two left-column pairs followed by their right-column pairs.
+    const left = order(rows[i-1]), right = order(rows[i]);
+    if ((left === 'AB' && right === 'ABCDCD') || (left === 'AC' && right === 'ACBDBD')) {
+      rows[i-1].push(...rows[i].splice(2,2));
+    }
+  }
+  return rows.map(row => {
+    if (row?.length !== 4 || row.some(item => !item.text)) return null;
+    row.sort((a,b) => a.letter.charCodeAt(0) - b.letter.charCodeAt(0));
+    return order(row) === 'ABCD' ? row.map(item => item.text) : null;
+  });
+}

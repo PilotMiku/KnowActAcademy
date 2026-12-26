@@ -1,4 +1,4 @@
-import { roundReport } from './practice-round.mjs';
+import { roundReport, METHOD_MIX_MODE } from './practice-round.mjs';
 import { shuffle, filterQuestions, isScorable, getBankIndex } from "./core.mjs";
 import { preparationQuestions, createPreparation, diagnosticProgress, restoreDiagnostic,
   createTraining, practiceProgress, currentPreparationPractice } from "./preparation.mjs";
@@ -7,7 +7,6 @@ import { spacedReview, archivePreparation } from "./study.mjs";
 import { pauseExamQuestion, resumeExamQuestion } from "./exam-timing.mjs";
 import { pausePracticeQuestion } from "./practice-timing.mjs";
 import { button } from "./ui.mjs";
-import { METHOD_MIX_MODE } from "./method-mix.mjs";
 
 const actions = new Set(["round-summary", "start-practice", "prepare-select-all", "prepare-select-none", "begin-preparation", "concept-details", "start-spaced", "spaced-one", "resume-preparation", "complete-preparation", "finish-preparation", "next-training", "start-collection", "practice-one", "resume-practice", "exit-practice", "choose-practice-again", "answer-option", "submit-answer", "self-grade", "navigate-question", "next-question", "finish-practice"]);
 
