@@ -25,7 +25,7 @@ try {
   assert.doesNotMatch(await page.locator('.final-exam-transcript').first().innerText(), /速成课|速通高数|合集最后新加/);
   assert.equal(await page.getByRole('link', { name: '参考答案', exact: true }).count(), 0);
   await page.getByText('文字与 LaTeX 源码', { exact: true }).click();
-  assert.match(await page.locator('.final-exam-latex pre').innerText(), /\$/);
+  assert.match(await page.locator('.final-exam-latex pre').innerText(), /\\dfrac\{1\}\{n\^3\}/);
   await page.getByRole('link', { name: '本页扫描' }).click();
   await page.waitForFunction(() => document.querySelector('.final-exam-scan img')?.naturalWidth > 0);
   const image = page.locator('.final-exam-scan img');
@@ -49,11 +49,31 @@ try {
 
   await page.goto(`${baseURL}/#/final-exams/calculus-2003-2004`);
   await page.locator('.final-exam-transcript').first().waitFor();
+  assert.ok(await page.locator('.final-exam-transcript').evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+  assert.match(await page.locator('.final-exam-transcript').textContent(), /（　　）/);
   assert.equal(await page.getByRole('link', { name: '试卷', exact: true }).getAttribute('aria-current'), 'page');
   assert.match(await page.getByRole('link', { name: '原 PDF（含答案）', exact: true }).getAttribute('href'), /#page=1$/);
   await page.getByRole('link', { name: '参考答案', exact: true }).click();
   await page.getByRole('link', { name: '参考答案', exact: true }).and(page.locator('[aria-current="page"]')).waitFor();
   assert.match(await page.getByRole('link', { name: '原 PDF', exact: true }).getAttribute('href'), /#page=3$/);
+
+  await page.goto(baseURL + '/#/final-exams/calculus-2018-2019?part=paper&page=3');
+  const figure = page.getByRole('img', { name: /函数曲线和切线示意图/ });
+  await figure.waitFor();
+  await figure.evaluate(img => img.decode());
+  assert.ok(await figure.evaluate(img => img.naturalWidth > 0 && img.width <= img.parentElement.clientWidth));
+  assert.doesNotMatch(await page.locator('.final-exam-latex pre').textContent(), /base64|pdf:|待核/);
+  assert.equal(await page.locator('.final-exam-transcript .katex-error').count(), 0);
+
+  await page.goto(baseURL + '/#/final-exams/calculus-2025-2026-a');
+  await page.getByText('本页题面已对照原扫描校对。').waitFor();
+  assert.match(await page.locator('.final-exam-latex pre').textContent(), /k\\int_0\^\{\\frac1k\}/);
+
+  await page.goto(baseURL + '/#/final-exams/calculus-2024-2025-b?part=answers&page=9');
+  await page.locator('.final-exam-transcript .format-note').filter({ hasText: '原答案图后未写出面积' }).waitFor();
+  assert.match(await page.locator('.final-exam-paper').innerText(), /部分解答有精简/);
+  assert.match(await page.getByRole('link', { name: '原 PDF', exact: true }).getAttribute('href'), /#page=9$/);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
 
   await page.goto(`${baseURL}/#/final-exams/linear-2015-2016-spring`);
   await page.getByText('这份原卷包含参考答案，可能与题目同页。').waitFor();

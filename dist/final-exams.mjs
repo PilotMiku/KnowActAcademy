@@ -62,16 +62,23 @@ function directory(data, query) {
 }
 
 function renderLine(line) {
+  if (line[0][0] === 'fig') {
+    const [, caption, scan] = line[0];
+    return `<img class="final-exam-figure" src="data:image/webp;base64,${attr(scan)}" alt="${attr(caption)}">`;
+  }
   const standalone = line.length === 1 && line[0][0] !== 't';
   const position = line[0][0] === 't' ? line[0][1].trimStart() : '';
   const rowClass = standalone ? ' final-exam-equation'
+    : position.startsWith('校注：') ? ' format-note'
     : /^[一二三四五六七八九十]+[、.．]/u.test(position) ? ' final-exam-section'
     : /^(?:\d{1,2}[、.．](?!\d)|[（(]\d{1,2}[）)])/u.test(position) ? ' final-exam-item' : '';
   const content = line.map(([kind, text, scan], index) => {
     const previous = line[index - 1];
     if (kind === 't') {
       const space = previous?.[0] === 't' && /[a-z0-9]$/i.test(previous[1]) && /^[a-z0-9]/i.test(text) ? ' ' : '';
-      return space + esc(text);
+      // A full-width separator at the end of a wrapped line can overflow the paper.
+      // Keep the spaces inside answer blanks such as （　　） and ［　　］.
+      return space + esc(text.replace(/　(?=（[A-D\d]+）|(?:[A-D]|\d+)\. )/gu, ' '));
     }
     if (kind === 'u') return `<span class="final-exam-formula"><img class="final-exam-formula-scan" src="data:image/webp;base64,${attr(scan)}" alt="公式原图，转写待核" loading="lazy"></span>`;
     const formula = standalone ? `\\[${esc(text)}\\]` : `\\(${esc(text)}\\)`;
@@ -99,14 +106,15 @@ function answerColumns(columns) {
 }
 
 function renderPageText(page, answer = false) {
-  page = answer ? { ...page, columns: answerColumns(page.columns) } : page;
+  if (answer && !page.reviewed) page = { ...page, columns: answerColumns(page.columns) };
   if (!page.columns.some(column => column.some(line => line.length)))
     return '<p>本页转写内容为空，请查看原扫描。</p>';
   const markdown = page.columns.map(column => column.map(line => line.map(([kind, text]) => {
     if (kind === 't') return text;
+    if (kind === 'fig') return `〔原卷插图 · ${text}〕`;
     if (kind === 'u') return text ? `〔原式待核〕 \`$${text}$\`` : '〔原式待核〕';
     return line.length === 1 ? `$$${text}$$` : `$${text}$`;
-  }).join(' ')).join('\n')).join('\n\n');
+  }).join(page.reviewed ? '' : ' ')).join('\n')).join('\n\n');
   return `${page.columns.filter(column => column.length).map(column =>
     `<div class="final-exam-transcript rich">${column.filter(line => line.length).map(renderLine).join('')}</div>`).join('')}
     <details class="final-exam-latex"><summary>文字与 LaTeX 源码</summary><pre>${esc(markdown)}</pre></details>`;
@@ -145,7 +153,9 @@ function paperView(paper, body, query) {
         </nav>
       </div>
       ${kind === 'combined' ? '<p class="format-note">这份原卷包含参考答案，可能与题目同页。</p>' : kind === 'paper' && !body.parts.answers && !body.parts.solutions ? '<p class="format-note">暂无参考答案。</p>' : ''}
-      ${solved ? '<p class="format-note">本站自编解答，页码和题号对应原卷。</p>' : scan ? '' : page.reviewed ? '<p class="format-note">本页题面已对照原扫描校对。</p>' : '<p class="format-note">OCR 转写稿待逐题校对。带点线的公式存疑，无法排版处保留原图。</p>'}
+      ${solved ? '<p class="format-note">本站自编解答，页码和题号对应原卷。</p>' : scan ? '' : page.reviewed
+        ? `<p class="format-note">${kind === 'paper' ? '本页题面已对照原扫描校对。' : '本页已对照原扫描校对，部分解答有精简。完整步骤见本页扫描。'}</p>`
+        : '<p class="format-note">OCR 转写稿待逐题校对。带点线的公式存疑，无法排版处保留原图。</p>'}
       ${prevNext()}
       ${scan ? `<a href="${attr(scanURL)}" class="final-exam-scan" target="_blank" rel="noopener"><img src="${attr(scanURL)}" alt="${attr(paperTitle(paper) + ' · 原 PDF 第 ' + page.number + ' 页')}"></a>` : renderPageText(page, solved || kind === 'answers')}
       ${prevNext()}

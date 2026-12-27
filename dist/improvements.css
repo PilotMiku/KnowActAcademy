@@ -189,6 +189,12 @@ mark { background: #fff0b4; color: #352600; border-radius: 3px; padding: 0 2px; 
 .final-exam-transcript .final-exam-section { margin-top: 1em; font-weight: 650; }
 .final-exam-transcript .final-exam-item { margin-top: .7em; }
 .final-exam-transcript .final-exam-line:first-child { margin-top: 0; }
+.final-exam-transcript .final-exam-figure {
+  display: block;
+  margin: .6em 0 1em;
+  max-width: min(100%, 23rem);
+  height: auto;
+}
 .final-exam-formula {
   display: inline-block;
   max-width: 100%;

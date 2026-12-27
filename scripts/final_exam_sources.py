@@ -81,8 +81,10 @@ def check_transcriptions(root, site):
                 for column in page['columns']:
                     for line in column:
                         for mode, value, *fallback in line:
-                            if (mode not in {'t', 'm', 'r', 'u'} or not isinstance(value, str)
-                                    or len(fallback) != (1 if mode == 'u' else 0)
+                            if (mode not in {'t', 'm', 'r', 'u', 'fig'} or not isinstance(value, str)
+                                    or mode == 'fig' and (len(line) != 1 or not value.strip())
+                                    or page.get('reviewed') and mode in {'r', 'u'}
+                                    or len(fallback) != (1 if mode in {'u', 'fig'} else 0)
                                     or fallback and (len(fallback[0]) > 500_000
                                                      or not re.fullmatch(r'[A-Za-z0-9+/]+={0,2}', fallback[0]))):
                                 raise ValueError(f'期末真题内容格式无效：{identity}/{key}')

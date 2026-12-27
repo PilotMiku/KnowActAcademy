@@ -1,4 +1,5 @@
-"""Publish all scanned pages as source-linked OCR drafts for the final-exam bank."""
+"""Publish source-linked final exams from reviewed Markdown and optional OCR drafts."""
+import argparse
 from base64 import b64encode
 from collections import Counter
 from hashlib import sha256
@@ -16,31 +17,34 @@ ROOT = CACHE.parents[1]
 SOURCE = ROOT / 'question-bank/期末考试'
 # The printed cover sometimes supplies labels omitted by the filename.
 COVER_LABELS = {
+    'calculus-2006-2007': {'term': 'fall'},
+    'calculus-2022-2023': {'term': 'fall', 'version': 'B'},
     'calculus-2023-2024': {'term': 'fall', 'version': 'B'},
     'calculus-2024-2025-a': {'term': 'fall'},
+    'calculus-2024-2025-b': {'term': 'fall'},
     'calculus-2025-2026-a': {'term': 'fall'},
+    'linear-2015-2016-spring': {'version': 'A'},
+    'linear-2016-2017-fall': {'version': 'A'},
+    'linear-2016-2017-spring': {'version': 'B'},
+    'linear-2017-2018-fall': {'version': 'A'},
+    'linear-2017-2018-spring': {'version': 'B'},
+    'linear-2018-2019-fall': {'version': 'B'},
+    'linear-2018-2019-spring': {'version': 'A'},
     'linear-2019-2020-fall': {'version': 'A'},
+    'linear-2020-2021-fall': {'version': 'B'},
+    'linear-2020-2021-spring': {'version': 'B'},
+    'linear-2021-2022-fall': {'version': 'A'},
     'linear-2022-2023-fall': {'version': 'A'},
     'linear-2022-2023-spring': {'version': 'B'},
+    'linear-2023-2024-fall': {'version': 'B'},
+    'linear-2023-2024-spring': {'version': 'A'},
+    'linear-2024-2025-fall': {'version': 'B'},
 }
 # Source page numbers at which the separately printed answer key starts.
 SEPARATE_KEYS = {
     **{f'calculus-{year}-{year + 1}': 3 for year in range(2003, 2012)},
     'linear-2019-2020-fall': 2,
 }
-REVIEWED_PAGES = {
-    'af2075d0abb146ae5c18bbe1f74a11838bb220e119ad388718354786a10d3ce6': ('calculus-2024-2025-b',),
-    '617d48ac2814fca9879ee453dfe9ec8d6586d366d0ab91ed08b842aada5eea10': ('calculus-2023-2024',),
-    '2e56d25d95817db89d9806d52f5c7f0bda6a4029ebcea61cd0829a4fc4c242a8': ('linear-2022-2023-fall',),
-    '6cb44b9c6157be6a015d160311c8e7d46552f3870e9d6810a3f1823eb598c694':
-        tuple(f'calculus-2024-2025-a-{page}' for page in range(1, 4)),
-    'ca28799df97de5d5d14fc2e40c09b1e1c255bc488fc771899b1f7c07ffd967e5':
-        tuple(f'linear-2025-2026-fall-{page}' for page in range(1, 3)),
-    '6abe54d50149c83ecc83de189407c7a3d146f9186ec39e9df732319c71f5fcc3': ('calculus-2025-2026-a-1',),
-    'db41eda2cf710bfad4c53dbb4a7601df757560473cc96f273c3c557847ed0b6d':
-        tuple(f'calculus-2025-2026-a-answers-{page}' for page in range(1, 13)),
-}
-
 
 
 def write_json(path, value):
@@ -80,10 +84,29 @@ def page_roles(paper, source, role):
     return [(role, i) for i in range(1, count + 1)]
 
 
-def read_columns(path):
+def source_figure(source, page_number, caption, box):
+    with fitz.open(source) as pdf:
+        page = pdf[page_number - 1]
+        rect = fitz.Rect(*map(int, box.split(',')))
+        if rect.is_empty or not page.rect.contains(rect):
+            raise ValueError(f'插图范围无效：{source.name}/{page_number}/{box}')
+        pixels = page.get_pixmap(matrix=fitz.Matrix(3, 3), clip=rect, colorspace=fitz.csGRAY)
+    image = Image.frombytes('L', (pixels.width, pixels.height), pixels.samples)
+    output = BytesIO()
+    image.save(output, 'WEBP', lossless=True)
+    return ['fig', caption, b64encode(output.getvalue()).decode('ascii')]
+
+
+def read_columns(path, source=None, page_number=None):
     lines = []
     for number, line in enumerate(path.read_text().splitlines(), 1):
         if not line.strip():
+            continue
+        if line.startswith('!['):
+            figure = re.fullmatch(r'!\[([^\]]+)\]\(pdf:(\d+,\d+,\d+,\d+)\)', line)
+            if not figure or not source:
+                raise ValueError(f'插图标记无效：{path.name}:{number}')
+            lines.append([source_figure(source, page_number, *figure.groups())])
             continue
         tokens = line.split('$')
         if len(tokens) % 2 == 0 or not all(tokens[1::2]):
@@ -95,8 +118,10 @@ def read_columns(path):
     return [lines]
 
 
-def read_formulas(reviewed):
-    formulas = {row['id']: row for row in map(json.loads, (CACHE / 'formulas.jsonl').read_text().splitlines())}
+def read_formulas(reviewed, use_ocr):
+    formulas = {}
+    if use_ocr:
+        formulas = {row['id']: row for row in map(json.loads, (CACHE / 'formulas.jsonl').read_text().splitlines())}
     reviewed_math = {token[1] for page in reviewed for column in page for line in column
                      for token in line if token[0] == 'm'}
     normal = sorted(reviewed_math | {row['text'] for row in formulas.values() if row['text'] and not row['truncated']})
@@ -159,11 +184,39 @@ def convert_columns(record, formulas, errors):
     return columns
 
 
+def read_reviews(documents, allow_ocr):
+    directory = Path(__file__).with_name('final-exam-reviewed')
+    unused = set(directory.glob('*.md'))
+    registry = json.loads((ROOT / 'data/final-exam-sources.json').read_text())
+    known = {s['path']: s['sha256'] for s in registry['sources']}
+    reviews = {}
+    for paper, source, role in documents:
+        path, digest = source['path'], source['sha256']
+        if path in known and known[path] != digest:
+            raise ValueError(f'原卷发生变动，请重新核对转写与来源登记：{path}')
+        for kind, number in page_roles(paper, source, role):
+            suffix = '' if kind == 'paper' else '-' + kind
+            md = directory / f"{paper['id']}{suffix}-{number}.md"
+            if not md.is_file():
+                if allow_ocr:
+                    continue
+                raise ValueError(f'缺少校对稿：{md.name}（{path} 第 {number} 页）')
+            if md not in unused or (digest, number) in reviews:
+                raise ValueError(f'校对稿与原卷页面重复匹配：{md.name}')
+            reviews[digest, number] = read_columns(md, ROOT / path, number)
+            unused.remove(md)
+    if unused:
+        raise ValueError('转写未匹配原件：' + ', '.join(sorted(p.name for p in unused)))
+    return reviews
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--allow-ocr', action='store_true', help='缺少校对稿时可使用本地 OCR 草稿')
+    args = parser.parse_args()
+    documents = [read_pdf(path) for path in sorted(SOURCE.glob('*.pdf'))]
     sources, catalog, bodies = [], {}, {}
-    review_dir = Path(__file__).with_name('final-exam-reviewed')
-    reviewed = {(digest, number): read_columns(review_dir / f'{name}.md')
-                for digest, names in REVIEWED_PAGES.items() for number, name in enumerate(names, 1)}
+    reviewed = read_reviews(documents, args.allow_ocr)
     solution_dir = Path(__file__).with_name('final-exam-solutions')
     solutions = {}
     for path in sorted(solution_dir.glob('*.md')):
@@ -172,10 +225,9 @@ def main():
     formulas, errors = read_formulas([
         *reviewed.values(),
         *(columns for solution in solutions.values() for columns in solution.values()),
-    ])
+    ], use_ocr=len(reviewed) < sum(source['pages'] for _, source, _ in documents))
     counts = Counter()
-    for path in sorted(SOURCE.glob('*.pdf')):
-        paper, source, role = read_pdf(path)
+    for paper, source, role in documents:
         identity, digest = paper['id'], source['sha256']
         parts = bodies.setdefault(identity, {})
         catalog[identity] = paper
@@ -189,6 +241,7 @@ def main():
                 page['reviewed'] = True
                 counts['reviewedPages'] += 1
             modes = Counter(token[0] for column in columns for line in column for token in line)
+            counts['figures'] += modes['fig']
             counts['textBlocks'] += modes['t']
             counts['renderableFormulas'] += modes['m'] + modes['r']
             counts['uncertainFormulas'] += modes['r']
@@ -219,6 +272,7 @@ def main():
             path.unlink()
     write_json(ROOT / 'data/final-exam-sources.json', {'format': 'zhixing.final-exam-sources.v1', 'sources': sources})
     write_json(ROOT / 'dist/data/final-exams.json', {'format': 'zhixing.final-exams.v1', 'papers': papers})
+    CACHE.mkdir(parents=True, exist_ok=True)
     write_json(CACHE / 'report.json', {'papers': len(catalog), 'sources': len(sources), **counts})
     print({'papers': len(catalog), 'sources': len(sources), **counts})
 
