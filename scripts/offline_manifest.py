@@ -18,6 +18,7 @@ def write_offline_manifest(site, bank, catalog):
                 indexes[path] = json.loads((site / path).read_text())['packs']
             assets.update((path, 'figure-packs/' + indexes[path][fid] + '.json'))
         assets.update(re.findall(r'(?:\./)(question-figures/[a-f0-9]+\.webp)', text))
+        assets.update(re.findall(r'(?:\./)(course-pack-assets/[a-z0-9-]+/[^"\s<>]+)', text))
         assets.update('question-images/' + path for path in re.findall(r'/api/question-image/([a-z0-9-]+/(?:stem|analysis|option-[A-H])/\d+\.webp)', text))
         question_assets[q['id']] = assets
     shell = []

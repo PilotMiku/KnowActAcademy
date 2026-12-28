@@ -66,8 +66,13 @@ def publish(check=False, root=ROOT):
 }
 export function evidenceMapForBank(bank) {
   const map = new Map();
-  if (bank.revision !== evidenceMeta.revision || bank.managedBundle === false) return map;
-  bank.questions.forEach((question, index) => map.set(question.id, questionEvidence(index)));
+  if ((bank.sourceRevision ?? bank.revision) !== evidenceMeta.revision || bank.managedBundle === false) return map;
+  let mathIndex = 0;
+  for (const question of bank.questions) {
+    if (question.source?.format === 'pack') continue;
+    const status = questionEvidence(mathIndex++);
+    if (status) map.set(question.id, status);
+  }
   return map;
 }
 """

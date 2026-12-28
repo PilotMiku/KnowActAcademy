@@ -5,13 +5,18 @@ import { dailyTasksHTML } from './dashboard-tasks.mjs';
 import { knowledgeGroups } from './knowledge.mjs';
 import { icon, esc, button } from './ui.mjs';
 
+const SUBJECT_SYMBOLS = { calculus: '∫', linear: 'A', chemistry: 'C', probability: 'P' };
+function subjectSymbol(subject) {
+  return subject.symbol || SUBJECT_SYMBOLS[subject.id] || subject.name?.slice(0, 1) || '•';
+}
+
 function courseTabs(bank, knowledge, activeSubject) {
   const index = getBankIndex(bank);
   const math = bank.subjects.map(subject => {
     const active = subject.id === activeSubject?.id;
     const total = questionCounts(index.subjectQuestions.get(subject.id)).total;
     return `<a href="#/?subject=${encodeURIComponent(subject.id)}" class="course-tab ${active ? 'active' : ''}" ${active ? 'aria-current="true"' : ''}>
-      <span class="course-symbol" aria-hidden="true">${subject.id === 'linear' ? 'A' : '∫'}</span>
+      <span class="course-symbol" aria-hidden="true">${esc(subjectSymbol(subject))}</span>
       <span><b>${esc(subject.name)}</b><small>${total.toLocaleString()} 题 · ${subject.chapters.filter(c => !c.parentId).length} 章</small></span>
       ${icon(active ? 'check' : 'chevron',16)}</a>`;
   }).join('');
