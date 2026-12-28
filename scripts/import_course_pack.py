@@ -163,6 +163,45 @@ def build_chapters(taxonomy):
     return chapters, valid_ids, by_id
 
 
+def grading_fields(rec, qtype, figures):
+    """Keep answer IDs and fill-in values separate from formatted feedback."""
+    value = (rec['answer'].get('md') or '').strip()
+    if qtype == 'solution':
+        return [], md_to_html(value) + figures(rec['answer'])
+    if not value:
+        raise ValueError(f"题目缺少判分答案：{rec['id']}")
+    if qtype == 'fill':
+        return [], value
+
+    raw_options = rec.get('options') or rec['stem'].get('options') or []
+    if qtype == 'boolean' and not raw_options:
+        raw_options = [{'id': 'true', 'text': '正确'}, {'id': 'false', 'text': '错误'}]
+        value = value.lower()
+    if isinstance(raw_options, dict):
+        raw_options = [{'id': key, 'text': text} for key, text in raw_options.items()]
+    if not isinstance(raw_options, list):
+        raise ValueError(f"选项格式错误：{rec['id']}")
+    options = []
+    for i, option in enumerate(raw_options):
+        if isinstance(option, str):
+            option = {'text': option}
+        if not isinstance(option, dict):
+            raise ValueError(f"选项格式错误：{rec['id']}")
+        key = str(option.get('id', option.get('key', chr(65 + i)))).strip()
+        text = md_to_html(option.get('md', option.get('text', ''))) + figures(option)
+        options.append({'id': key, 'text': text})
+    keys = {o['id'] for o in options}
+    if len(keys) < 2 or len(keys) != len(options) or '' in keys or any(not o['text'] for o in options):
+        raise ValueError(f"选项缺失、为空或重复：{rec['id']}")
+    if qtype == 'multiple':
+        answers = json.loads(value) if value.startswith('[') else re.split(r'[,，、;；\s]+', value)
+    else:
+        answers = [value]
+    if not answers or any(not isinstance(a, str) or a not in keys for a in answers) or len(set(answers)) != len(answers):
+        raise ValueError(f"答案与选项不匹配：{rec['id']}")
+    return options, answers if qtype == 'multiple' else value
+
+
 def import_pack(source_dir, pack_id, symbol='C', include_quarantined=False):
     if not re.fullmatch(r'[a-z0-9][a-z0-9-]*', pack_id):
         raise ValueError('课程包 ID 只能包含小写字母、数字和连字符，且不能以连字符开头')
@@ -200,6 +239,9 @@ def _write_pack(source_dir, pack_id, symbol, include_quarantined, out_dir):
     asset_manifest = {}
     source_assets = source_dir / 'assets'
 
+    def figures(part):
+        return figures_to_html(part.get('figures'), pack_id, source_assets, target_assets, asset_manifest)
+
     questions = []
     skipped_quarantined = 0
     for rec in records:
@@ -211,15 +253,11 @@ def _write_pack(source_dir, pack_id, symbol, include_quarantined, out_dir):
         kp_ids = (rec.get('tags') or {}).get('kp_ids') or []
         chapter_id = next((k for k in kp_ids if k in valid_chapter_ids), chapters[0]['id'])
         qtype = TYPE_MAP.get(rec.get('type'), 'solution')
-        stem_html = md_to_html(rec['stem']['md']) + figures_to_html(
-            rec['stem'].get('figures'), pack_id, source_assets, target_assets, asset_manifest
-        )
-        answer_html = md_to_html(rec['answer']['md']) + figures_to_html(
-            rec['answer'].get('figures'), pack_id, source_assets, target_assets, asset_manifest
-        )
-        solution_html = md_to_html(rec['solution']['md']) + figures_to_html(
-            rec['solution'].get('figures'), pack_id, source_assets, target_assets, asset_manifest
-        )
+        stem_html = md_to_html(rec['stem']['md']) + figures(rec['stem'])
+        options, answer = grading_fields(rec, qtype, figures)
+        solution_html = md_to_html(rec['solution']['md']) + figures(rec['solution'])
+        if qtype != 'solution':
+            solution_html = figures(rec['answer']) + solution_html
         raw_diff = (rec.get('tags') or {}).get('difficulty', 3)
         difficulty = DIFFICULTY_MAP.get(raw_diff, 'medium')
         src = rec.get('source') or {}
@@ -236,10 +274,10 @@ def _write_pack(source_dir, pack_id, symbol, include_quarantined, out_dir):
             'chapterId': chapter_id,
             'type': qtype,
             'stem': stem_html,
-            'options': [],
-            'answer': answer_html,
+            'options': options,
+            'answer': answer,
             'analysis': solution_html,
-            'acceptedAnswers': [],
+            'acceptedAnswers': rec.get('acceptedAnswers', []),
             'difficulty': difficulty,
             'tags': tags,
             'concepts': [node_map[k]['name'] for k in kp_ids if k in node_map],

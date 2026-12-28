@@ -13,6 +13,16 @@ from course_packs import compose_bank, copy_pack_assets, load_packs, verify_pack
 import import_course_pack
 
 
+def make_source(root):
+    source = Path(root) / 'source'
+    source.mkdir()
+    (source / 'meta.json').write_text(json.dumps({'name': 'Course'}))
+    (source / 'taxonomy.json').write_text(json.dumps({
+        'nodes': [{'id': 'chapter', 'level': 1, 'name': 'Chapter'}],
+    }))
+    return source
+
+
 class CoursePackTests(unittest.TestCase):
     def test_chemistry_pack_loads_and_composes_without_mutating_base(self):
         base_bank = json.loads((ROOT / 'dist/data/bank.json').read_text(encoding='utf-8'))
@@ -50,12 +60,7 @@ class CoursePackTests(unittest.TestCase):
 
     def test_import_replaces_only_a_validated_pack(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(import_course_pack, 'ROOT', Path(tmp)):
-            source = Path(tmp) / 'source'
-            source.mkdir()
-            (source / 'meta.json').write_text(json.dumps({'name': 'Course'}))
-            (source / 'taxonomy.json').write_text(json.dumps({
-                'nodes': [{'id': 'chapter', 'level': 1, 'name': 'Chapter'}],
-            }))
+            source = make_source(tmp)
             record = {'id': 'q1', 'type': 'solve', 'stem': {'md': 'Question'},
                       'answer': {'md': 'Answer'}, 'solution': {'md': 'Solution'}}
             records = source / 'questions.jsonl'
@@ -80,6 +85,31 @@ class CoursePackTests(unittest.TestCase):
             records.write_text(json.dumps({**record, 'id': 'q2'}))
             import_course_pack.import_pack(source, 'demo')
             self.assertEqual(load_packs(tmp)[0][0]['questions'][0]['id'], 'q2')
+
+    def test_import_preserves_auto_grading_keys_and_rich_solutions(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(import_course_pack, 'ROOT', Path(tmp)):
+            source = make_source(tmp)
+            base = {'stem': {'md': 'Question'}, 'solution': {'md': 'Solution'}}
+            choices = [{'id': 'X', 'md': '**One**'}, {'id': 'Y', 'text': 'Two'}]
+            rows = [
+                {'id': 's', 'type': 'single', 'options': choices, 'answer': {'md': 'X'}},
+                {'id': 'm', 'type': 'multiple', 'options': choices, 'answer': {'md': 'X、Y'}},
+                {'id': 'b', 'type': 'boolean', 'answer': {'md': 'True'}},
+                {'id': 'f', 'type': 'fill', 'answer': {'md': '1/2'}, 'acceptedAnswers': ['0.5']},
+                {'id': 'p', 'type': 'proof', 'answer': {'md': 'Result'}},
+            ]
+            records = source / 'questions.jsonl'
+            records.write_text('\n'.join(json.dumps({**base, **r}) for r in rows))
+            import_course_pack.import_pack(source, 'demo')
+            questions = load_packs(tmp)[0][0]['questions']
+            self.assertEqual([q['answer'] for q in questions], ['X', ['X', 'Y'], 'true', '1/2', '<p>Result</p>'])
+            self.assertEqual(questions[0]['options'][0], {'id': 'X', 'text': '<p><strong>One</strong></p>'})
+            self.assertEqual([o['id'] for o in questions[2]['options']], ['true', 'false'])
+            self.assertEqual(questions[3]['acceptedAnswers'], ['0.5'])
+            records.write_text(json.dumps({**base, **rows[0], 'answer': {'md': 'Z'}}))
+            with self.assertRaisesRegex(ValueError, '答案与选项不匹配'):
+                import_course_pack.import_pack(source, 'demo')
+            self.assertEqual(load_packs(tmp)[0][0]['questions'], questions)
 
 
 if __name__ == '__main__':
