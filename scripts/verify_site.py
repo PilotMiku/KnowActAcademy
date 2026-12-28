@@ -51,7 +51,11 @@ def verify():
         assert all(body.strip() for body in topics.values()), book['title']
     manifest = json.loads((site / 'data/manifest.json').read_text())
     original_manifest = json.loads((ROOT / 'dist/data/manifest.json').read_text())
-    assert {key: manifest[key] for key in original_manifest} == original_manifest
+    assert {key: manifest[key] for key in original_manifest if key != 'revision'} == {
+        key: value for key, value in original_manifest.items() if key != 'revision'
+    }
+    assert manifest['revision'] == merged_bank['revision']
+    assert manifest.get('sourceRevision', manifest['revision']) == original_manifest['revision']
     catalog_entry = report['questionCatalog']
     catalog_path = site / catalog_entry['path']
     assert hashlib.sha256(catalog_path.read_bytes()).hexdigest() == catalog_entry['sha256']
