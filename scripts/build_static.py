@@ -1,5 +1,6 @@
 """Build the complete GitHub Pages site without changing question-bank content."""
 import argparse
+from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from audit_questions import check as verify_audit_snapshot
 import hashlib
@@ -18,7 +19,7 @@ from independent_recompute import publish as verify_independent_recompute
 from final_exam_sources import publish_exam_sources
 from source_archives import verify_source
 from pack_figures import pack_figures
-from pack_questions import pack_questions
+from pack_questions import encode, pack_questions
 from course_packs import compose_bank, copy_pack_assets
 from build_cet_notes import build_cet_notes
 from offline_manifest import write_offline_manifest
@@ -106,6 +107,10 @@ def build(workers=4):
     shutil.copytree(ROOT / 'dist', staging, ignore=shutil.ignore_patterns('.DS_Store', 'Thumbs.db'))
     build_cet_notes(staging)
     merged_bank, packs_summary = compose_bank(bank, ROOT)
+    # Backups fetch the full bank separately from the lazy question catalog.
+    if packs_summary:
+        (staging / 'data/bank.json').write_bytes(encode(merged_bank))
+    subject_counts = Counter(q['subjectId'] for q in merged_bank['questions'])
     catalog = pack_questions(merged_bank, staging)
     pack_asset_count = copy_pack_assets(ROOT, staging)
     reading_index = {
@@ -116,6 +121,13 @@ def build(workers=4):
         **manifest,
         'revision': merged_bank['revision'],
         'sourceRevision': bank['revision'],
+        'questions': len(merged_bank['questions']),
+        'subjects': [
+            {'id': subject['id'], 'name': subject['name'],
+             'chapters': sum(not ch.get('parentId') for ch in subject['chapters']),
+             'questions': subject_counts[subject['id']]}
+            for subject in merged_bank['subjects']
+        ],
         'coursePacks': packs_summary,
         'catalog': catalog,
         'readingIndex': reading_index,
@@ -181,7 +193,7 @@ def build(workers=4):
               **packed,
               'figures': packed['figures'] + len(list((staging / 'question-figures').glob('*.webp'))),
               'knowledgeSources': len(registry['sources']), 'finalExams': final_exams, 'bytes': total,
-              'bankSha256': sha256(ROOT / 'dist/data/bank.json'),
+              'bankSha256': sha256(staging / 'data/bank.json'),
               'knowledgeSha256': sha256(ROOT / 'dist/data/knowledge.json')}
     (staging / 'build-manifest.json').write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n')
     if destination.exists():

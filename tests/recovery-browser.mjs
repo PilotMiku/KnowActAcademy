@@ -37,7 +37,7 @@ try {
 
   const syncContext = await browser.newContext({ acceptDownloads: true, reducedMotion: 'reduce' });
   const syncPage = await syncContext.newPage(); syncPage.on('pageerror', e => errors.push(e.message));
-  const current = JSON.parse(await readFile('dist/data/bank.json', 'utf8'));
+  const current = JSON.parse(await readFile('_site/data/bank.json', 'utf8'));
   const remote = { version: 1, payload: { format: 'zhixing.progress.v1', bankRevision: current.revision, state: emptyState() } };
   let reads = 0, started;
   const restoring = new Promise(resolve => { started = resolve; });
@@ -78,6 +78,8 @@ try {
   await syncContext.close();
   assert.deepEqual(errors, []);
   assert.equal(report.legacyBackup.questionsBeforeReload, current.questions.length);
+  assert.equal(report.legacyBackup.questionsAfterReload, current.questions.length);
+  assert.equal(report.legacyBackup.revisionBeforeReload, current.revision);
   assert.equal(report.legacyBackup.retainedAttempts, 1);
   assert.deepEqual(errors, []);
   await writeFile('artifacts/recovery-report.json', JSON.stringify(report, null, 2));

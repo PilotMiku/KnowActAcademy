@@ -5,7 +5,7 @@ import { normalizeBank, filterQuestions, examQuestions, isScorable, validateBack
 import { PROGRESS_BACKUP_FORMAT } from '../dist/backup-codec.mjs';
 import { fixture } from "./fixture.mjs";
 
-const bank = normalizeBank(JSON.parse(await readFile(new URL("../dist/data/bank.json", import.meta.url), "utf8")));
+const bank = normalizeBank(JSON.parse(await readFile(new URL("../_site/data/bank.json", import.meta.url), "utf8")));
 const browser = await chromium.launch(browserOptions);
 const errors = [];
 const rootChapterCount = bank.subjects.reduce((sum, subject) => sum + subject.chapters.filter(c => !c.parentId).length, 0);
@@ -28,7 +28,12 @@ try {
       await page.locator("#exam-subject").selectOption(subject.id);
       await chapterInput(page, subject.id, chapter.id).check();
       const expected = filterQuestions(bank, { subjectId: subject.id, chapterId: chapter.id }).filter(q => isScorable(q) && q.type !== "solution").length;
-      assert.match(await page.locator("#exam-availability").innerText(), new RegExp(`共 ${expected} 道`));
+      const availability = await page.locator("#exam-availability").innerText();
+      if (expected) assert.match(availability, new RegExp(`共 ${expected} 道`));
+      else {
+        assert.match(availability, /没有可考试的自动判分题/);
+        assert.ok(await page.getByRole("button", { name: "开始考试" }).isDisabled());
+      }
     }
   }
   await page.locator("#exam-subject").selectOption("calculus");

@@ -6,12 +6,10 @@ import { estimatedDifficulty } from './question-difficulty.mjs';
 import { evidenceLabels, evidenceMeta, evidenceSummary, evidenceMapForBank } from './question-evidence.mjs';
 
 export function createQualityPages({ getBank, getState, route }) {
-  let evidenceCache = { revision: null, map: new Map() };
+  const evidenceCache = new WeakMap();
   function evidenceForBank(bank) {
-    if (bank.revision !== evidenceMeta.revision) return new Map();
-    if (evidenceCache.revision !== bank.revision)
-      evidenceCache = { revision: bank.revision, map: evidenceMapForBank(bank) };
-    return evidenceCache.map;
+    if (!evidenceCache.has(bank)) evidenceCache.set(bank, evidenceMapForBank(bank));
+    return evidenceCache.get(bank);
   }
   function evidenceHref(query, id) {
     const next = new URLSearchParams(query);
@@ -75,9 +73,9 @@ export function createQualityPages({ getBank, getState, route }) {
   function qualityPage() {
     const bank = getBank(), state = getState(), query = route().query;
     const issue = query.get('issue') || 'all';
-    const evidenceAvailable = bank.revision === evidenceMeta.revision && bank.managedBundle !== false;
     const requestedEvidence = query.get('evidence') || 'all';
     const evidence = evidenceForBank(bank);
+    const evidenceAvailable = evidence.size > 0;
     const evidenceFilter = evidenceAvailable && (requestedEvidence === 'all' || Object.hasOwn(evidenceLabels, requestedEvidence)) ? requestedEvidence : 'all';
     const evidenceOf = q => evidence.get(q.id) ?? null;
     const feedback = state.questionFeedback || {};

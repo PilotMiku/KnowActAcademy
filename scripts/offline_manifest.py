@@ -11,7 +11,8 @@ def write_offline_manifest(site, bank, catalog):
     question_assets = {}
     for q in bank['questions']:
         assets = {content_paths[q['id']]}
-        text = q['stem'] + q['analysis'] + ''.join(o['text'] for o in q['options'])
+        answers = q['answer'] if isinstance(q['answer'], list) else [q['answer']]
+        text = '\n'.join([q['stem'], q['analysis'], *(str(a) for a in answers), *(o['text'] for o in q['options'])])
         for version, fid in re.findall(r'/api/question-figure/([a-f0-9]{16})/([a-f0-9]{24})', text):
             path = f'figure-index/{fid[:2]}-{version}.json'
             if path not in indexes:

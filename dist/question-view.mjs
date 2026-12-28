@@ -6,8 +6,8 @@ import { supplementalAnalysis } from './supplemental-analysis.mjs';
 export function feedbackHTML(q, response, { mode = "practice", mistake = null, aids = '', followup = '', methodFeedback = '' }, { icon, attr, button }) {
   const supplement = supplementalAnalysis(q);
   const aiAnswer = q.answerOrigin === 'ai' || q.source?.answerOrigin === 'ai';
-  const analysisTitle = supplement ? supplement.status === 'unresolved' ? '题目核对说明 · 本站整理' : '补充解析 · 本站整理' : aiAnswer ? '参考推导（独立核算，非原书签发答案）' : '思路与解析';
-  const answerTitle = aiAnswer ? '参考答案（非原书签发）：' : '参考答案：';
+  const analysisTitle = supplement ? supplement.status === 'unresolved' ? '题目核对说明 · 本站整理' : '补充解析 · 本站整理' : aiAnswer ? 'AI 参考推导（非原书签发答案）' : '思路与解析';
+  const answerTitle = aiAnswer ? 'AI 参考答案（非原书签发）：' : '参考答案：';
   const analysis = supplement?.body || q.analysis || '这道题暂无解析。';
   if (!isScorable(q)) return `<section class="result-box"><div class="result-summary"><div class="result-label">仅供查阅 · 本题不计分</div><div class="answer-line">原资料标注答案（待核实）：<span data-rich="${attr(Array.isArray(q.answer) ? q.answer.join("、") : q.answer)}"></span></div></div><div class="analysis"><b>${analysisTitle}</b><div class="rich" data-rich="${attr(analysis)}"></div></div><div class="result-footer"></div></section>`;
   const preparing = ["prepare-diagnostic", "prepare-training"].includes(mode);

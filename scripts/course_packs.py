@@ -107,7 +107,8 @@ def compose_bank(base_bank, root=ROOT):
     merged = {
         **base_bank,
         'sourceRevision': base_bank['revision'],
-        'revision': f"{base_bank['revision']}-p{digest.hexdigest()[:8]}",
+        # Existing progress servers accept pdf- followed by hexadecimal digits.
+        'revision': 'pdf-' + digest.hexdigest()[:16],
         'subjects': subjects,
         'questions': questions,
         'coursePacks': summary,

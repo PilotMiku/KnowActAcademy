@@ -6,6 +6,9 @@ import json
 from pathlib import Path
 import re
 import shutil
+import tempfile
+
+from course_packs import validate_pack
 
 ROOT = Path(__file__).resolve().parents[1]
 DIFFICULTY_MAP = {1: 'easy', 2: 'easy', 3: 'medium', 4: 'hard', 5: 'hard'}
@@ -161,18 +164,39 @@ def build_chapters(taxonomy):
 
 
 def import_pack(source_dir, pack_id, symbol='C', include_quarantined=False):
-    source_dir = Path(source_dir)
+    if not re.fullmatch(r'[a-z0-9][a-z0-9-]*', pack_id):
+        raise ValueError('课程包 ID 只能包含小写字母、数字和连字符，且不能以连字符开头')
+    packs = ROOT / 'data' / 'packs'
+    target = packs / pack_id
+    if target.is_symlink() or (target.exists() and not (target / 'pack.json').is_file()):
+        raise ValueError(f'无法替换非课程包目录：{target}')
+    packs.mkdir(parents=True, exist_ok=True)
+    # Stage outside the pack discovery directory. A missing figure or malformed
+    # record must not remove a previously working pack.
+    with tempfile.TemporaryDirectory(dir=packs.parent, prefix='.import-') as temp:
+        staged = Path(temp) / 'new-pack'
+        staged.mkdir()
+        stats = _write_pack(Path(source_dir), pack_id, symbol, include_quarantined, staged)
+        previous = Path(temp) / 'previous-pack'
+        if target.exists():
+            target.rename(previous)
+        try:
+            staged.rename(target)
+        except OSError:
+            if previous.exists():
+                previous.rename(target)
+            raise
+        return stats
+
+
+def _write_pack(source_dir, pack_id, symbol, include_quarantined, out_dir):
     meta = json.loads((source_dir / 'meta.json').read_text(encoding='utf-8'))
     taxonomy = json.loads((source_dir / 'taxonomy.json').read_text(encoding='utf-8'))
     raw_lines = (source_dir / 'questions.jsonl').read_text(encoding='utf-8').splitlines()
     records = [json.loads(line) for line in raw_lines if line.strip()]
 
     chapters, valid_chapter_ids, node_map = build_chapters(taxonomy)
-    out_dir = ROOT / 'data' / 'packs' / pack_id
     target_assets = out_dir / 'assets'
-    if out_dir.exists():
-        shutil.rmtree(out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
     asset_manifest = {}
     source_assets = source_dir / 'assets'
 
@@ -235,6 +259,8 @@ def import_pack(source_dir, pack_id, symbol='C', include_quarantined=False):
             },
         })
 
+    if not questions:
+        raise ValueError('没有可导入的题目，已保留原课程包')
     subject = {
         'id': pack_id,
         'name': meta['name'],
@@ -257,6 +283,7 @@ def import_pack(source_dir, pack_id, symbol='C', include_quarantined=False):
             'assets': len(asset_manifest),
         },
     }
+    validate_pack(pack_data, out_dir)
     payload = json.dumps(pack_data, ensure_ascii=False, indent=2) + '\n'
     (out_dir / 'pack.json').write_text(payload, encoding='utf-8')
     return pack_data['stats']

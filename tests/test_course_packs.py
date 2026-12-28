@@ -4,11 +4,13 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 
 from course_packs import compose_bank, copy_pack_assets, load_packs, verify_pack_assets
+import import_course_pack
 
 
 class CoursePackTests(unittest.TestCase):
@@ -27,7 +29,9 @@ class CoursePackTests(unittest.TestCase):
         self.assertEqual(len(base_bank['subjects']), base_subjects)
 
         self.assertEqual(merged['sourceRevision'], base_rev)
-        self.assertTrue(merged['revision'].startswith(base_rev + '-p'))
+        self.assertRegex(merged['revision'], r'^pdf-[a-f0-9]{16}$')
+        self.assertNotEqual(merged['revision'], base_rev)
+        self.assertEqual(merged['revision'], compose_bank(base_bank, ROOT)[0]['revision'])
         self.assertEqual(len(merged['subjects']), base_subjects + len(summary))
         chem = next(s for s in merged['subjects'] if s['id'] == 'chemistry')
         self.assertEqual(chem['symbol'], 'C')
@@ -43,6 +47,39 @@ class CoursePackTests(unittest.TestCase):
             self.assertEqual(copied, 9)
             verified = verify_pack_assets(ROOT, tmp)
             self.assertEqual(verified, 9)
+
+    def test_import_replaces_only_a_validated_pack(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(import_course_pack, 'ROOT', Path(tmp)):
+            source = Path(tmp) / 'source'
+            source.mkdir()
+            (source / 'meta.json').write_text(json.dumps({'name': 'Course'}))
+            (source / 'taxonomy.json').write_text(json.dumps({
+                'nodes': [{'id': 'chapter', 'level': 1, 'name': 'Chapter'}],
+            }))
+            record = {'id': 'q1', 'type': 'solve', 'stem': {'md': 'Question'},
+                      'answer': {'md': 'Answer'}, 'solution': {'md': 'Solution'}}
+            records = source / 'questions.jsonl'
+            records.write_text(json.dumps(record))
+            with self.assertRaisesRegex(ValueError, '课程包 ID'):
+                import_course_pack.import_pack(source, '../elsewhere')
+            import_course_pack.import_pack(source, 'demo')
+            published = Path(tmp) / 'data/packs/demo/pack.json'
+            before = published.read_bytes()
+            records.write_text(json.dumps({**record, 'stem': {'md': 'New', 'figures': [{'path': 'missing.webp'}]}}))
+            with self.assertRaises(FileNotFoundError):
+                import_course_pack.import_pack(source, 'demo')
+            self.assertEqual(published.read_bytes(), before)
+            records.write_text('\n'.join([json.dumps(record)] * 2))
+            with self.assertRaisesRegex(ValueError, '题号重复'):
+                import_course_pack.import_pack(source, 'demo')
+            self.assertEqual(published.read_bytes(), before)
+            records.write_text(json.dumps({**record, 'quality': {'quarantined': True}}))
+            with self.assertRaisesRegex(ValueError, '没有可导入的题目'):
+                import_course_pack.import_pack(source, 'demo')
+            self.assertEqual(published.read_bytes(), before)
+            records.write_text(json.dumps({**record, 'id': 'q2'}))
+            import_course_pack.import_pack(source, 'demo')
+            self.assertEqual(load_packs(tmp)[0][0]['questions'][0]['id'], 'q2')
 
 
 if __name__ == '__main__':

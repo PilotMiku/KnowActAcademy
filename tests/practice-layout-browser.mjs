@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
 import { chromium, browserOptions, baseURL, revealPracticeOptions, revealQuestionTools } from './browser-helpers.mjs';
 import { filterQuestions } from '../dist/core.mjs';
+import { chapterMethodMixes } from '../dist/method-mix.mjs';
 
 const browser = await chromium.launch(browserOptions), errors = [], report = [], answerScreens = [];
 try {
@@ -216,7 +217,11 @@ try {
   await page.getByRole('button', { name: '选择练习', exact: true }).click();
   await mixEntry.getByRole('button', { name: '开始混练' }).waitFor();
   const topic = page.getByLabel('易混题型混练', { exact: true });
-  assert.equal(await topic.locator('option').count(), 18);
+  const topics = await topic.locator('option').evaluateAll(options => options.map(o => o.value));
+  const mixes = chapterMethodMixes(saved.bank, saved.bank.questions, saved.state.questionAnnotations);
+  assert.deepEqual(topics, ['integrals', ...mixes.map(mix => mix.id)]);
+  assert.ok(topics.includes(JSON.stringify(['chemistry', 'gnc.gas_liquid'])));
+  assert.ok(!topics.includes(JSON.stringify(['chemistry', 'gnc.crystal'])), 'a single topic cannot form a mix');
   await topic.selectOption(JSON.stringify(['linear', 'linear-chapter-1']));
   await mixEntry.getByRole('button', { name: '开始混练' }).click();
   await question.waitFor();

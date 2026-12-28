@@ -25,8 +25,12 @@ def verify():
     index = json.loads((ROOT / 'data/render-index.json').read_text())
     knowledge = json.loads((ROOT / 'data/knowledge-sources.json').read_text())
     report = json.loads((site / 'build-manifest.json').read_text())
+    published = (site / 'data/bank.json').read_bytes()
+    assert json.loads(published) == merged_bank, '完整导出题库与合并题库不一致'
+    assert report['bankSha256'] == hashlib.sha256(published).hexdigest()
+    generated = {ROOT / 'dist/data/manifest.json', ROOT / 'dist/data/bank.json'}
     for source in (ROOT / 'dist').rglob('*'):
-        if source.is_file() and source.name not in {'.DS_Store', 'Thumbs.db'} and not (source.parent.name == 'question-figures' and source.suffix == '.json') and source != ROOT / 'dist/data/manifest.json':
+        if source.is_file() and source.name not in {'.DS_Store', 'Thumbs.db'} and not (source.parent.name == 'question-figures' and source.suffix == '.json') and source not in generated:
             assert source.read_bytes() == (site / source.relative_to(ROOT / 'dist')).read_bytes(), source
     cet = json.loads((site / 'cet-content/catalog.json').read_text())
     assert cet and len({entry['source'] for entry in cet}) == len(cet)
@@ -51,17 +55,29 @@ def verify():
         assert all(body.strip() for body in topics.values()), book['title']
     manifest = json.loads((site / 'data/manifest.json').read_text())
     original_manifest = json.loads((ROOT / 'dist/data/manifest.json').read_text())
-    assert {key: manifest[key] for key in original_manifest if key != 'revision'} == {
-        key: value for key, value in original_manifest.items() if key != 'revision'
-    }
-    assert manifest['revision'] == merged_bank['revision']
-    assert manifest.get('sourceRevision', manifest['revision']) == original_manifest['revision']
+    for key, value in original_manifest.items():
+        if key not in {'revision', 'questions', 'subjects'}:
+            assert manifest[key] == value, key
+    assert manifest['revision'] == report['revision'] == merged_bank['revision']
+    assert manifest['sourceRevision'] == report['sourceRevision'] == original_manifest['revision']
+    assert manifest['coursePacks'] == report['coursePacks'] == packs_summary
+    assert manifest['questions'] == len(merged_bank['questions'])
+    assert report['baseQuestions'] == original_manifest['questions'] == len(bank['questions'])
+    assert manifest['subjects'][:len(bank['subjects'])] == original_manifest['subjects']
+    assert [s['id'] for s in manifest['subjects']] == [s['id'] for s in merged_bank['subjects']]
+    for entry, subject in zip(manifest['subjects'], merged_bank['subjects']):
+        assert entry['name'] == subject['name']
+        assert entry['chapters'] == len([c for c in subject['chapters'] if not c.get('parentId')])
+        assert entry['questions'] == sum(q['subjectId'] == entry['id'] for q in merged_bank['questions'])
     catalog_entry = report['questionCatalog']
+    assert manifest['catalog'] == catalog_entry
     catalog_path = site / catalog_entry['path']
     assert hashlib.sha256(catalog_path.read_bytes()).hexdigest() == catalog_entry['sha256']
     if catalog_entry.get('gzip'):
         assert gzip.decompress(Path(str(catalog_path) + '.gz').read_bytes()) == catalog_path.read_bytes()
     catalog = json.loads(catalog_path.read_text())
+    assert catalog['subjects'] == merged_bank['subjects']
+    assert catalog.get('sourceRevision', catalog['revision']) == bank['revision']
     assert catalog['revision'] == merged_bank['revision'] and len(catalog['questions']) == len(merged_bank['questions'])
     original_questions = {q['id']: q for q in merged_bank['questions']}
     contents = {}

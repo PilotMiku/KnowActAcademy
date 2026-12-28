@@ -127,7 +127,7 @@ try {
   assert.equal(report.historicalClones, 0);
   await context.close();
 
-  const raw = JSON.parse(await readFile('dist/data/bank.json', 'utf8'));
+  const raw = JSON.parse(await readFile('_site/data/bank.json', 'utf8'));
   const prefetchContext = await browser.newContext({ serviceWorkers: 'block' });
   const prefetchPage = await prefetchContext.newPage();
   const ids = ['s-6b82188494c1-q0001', 's-18e7b6afee96-q0003', 's-c5dfb069c99d-q0002'];
@@ -169,6 +169,9 @@ try {
   const fullDownload = exportPage.waitForEvent('download');
   await exportPage.locator('[data-action="export-bank"]').click();
   const full = JSON.parse(await readFile(await (await fullDownload).path(), 'utf8'));
+  assert.equal(full.revision, data.bank.revision);
+  assert.equal(full.sourceRevision, data.bank.sourceRevision);
+  assert.deepEqual(full.questions.map(q => q.id), data.bank.questions.map(q => q.id));
   assert.deepEqual(full.questions.map(q => q.original), raw.questions);
   assert.equal(full.contentCatalog, undefined);
   await exportPage.route('**/data/bank.json', route => route.fulfill({ status: 503, body: '{}' }));

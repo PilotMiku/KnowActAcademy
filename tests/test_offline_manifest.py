@@ -22,13 +22,17 @@ class OfflineManifestTests(unittest.TestCase):
             fid='ab'+'1'*22;version='2'*16;pack='3'*16
             (site/f'figure-index/ab-{version}.json').write_text(json.dumps({'packs':{fid:pack}}))
             (site/f'figure-packs/{pack}.json').write_text('original bytes')
+            answer_image = 'course-pack-assets/s/answer.webp'
+            (site / answer_image).parent.mkdir(parents=True)
+            (site / answer_image).write_bytes(b'answer image')
             bank={'revision':'pdf-test','subjects':[{'id':'s','name':'学科','chapters':[{'id':'root','name':'大章','children':[{'id':'child','name':'小节'}]}]}],
-                  'questions':[{'id':'q','subjectId':'s','chapterId':'child','type':'single','stem':f'<img src="/api/question-figure/{version}/{fid}">','analysis':'','options':[{'id':'A','text':'A'}],'answer':'A'}]}
+                  'questions':[{'id':'q','subjectId':'s','chapterId':'child','type':'solution','stem':f'<img src="/api/question-figure/{version}/{fid}">','analysis':'','options':[],'answer':f'<img src="./{answer_image}">'}]}
             catalog=pack_questions(bank,site)
             manifest=write_offline_manifest(site,bank,catalog)
             root,child=manifest['chapters']
             self.assertEqual(root['assets'],child['assets'])
             self.assertIn(f'figure-packs/{pack}.json',child['assets'])
+            self.assertIn(answer_image, child['assets'])
             self.assertNotIn('data/bank.json',manifest['files'])
             self.assertIn('sw.js',manifest['shell'])
             self.assertEqual(manifest,write_offline_manifest(site,bank,catalog))
