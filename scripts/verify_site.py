@@ -12,6 +12,7 @@ from PIL import Image
 from study_sources import verify_sources
 from final_exam_sources import verify_exam_sources
 from source_archives import load_archives, source_url
+from course_packs import compose_bank, verify_pack_assets
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -20,6 +21,7 @@ def verify():
     verify_sources(ROOT)
     site = ROOT / '_site'
     bank = json.loads((ROOT / 'dist/data/bank.json').read_text())
+    merged_bank, packs_summary = compose_bank(bank, ROOT)
     index = json.loads((ROOT / 'data/render-index.json').read_text())
     knowledge = json.loads((ROOT / 'data/knowledge-sources.json').read_text())
     report = json.loads((site / 'build-manifest.json').read_text())
@@ -56,13 +58,13 @@ def verify():
     if catalog_entry.get('gzip'):
         assert gzip.decompress(Path(str(catalog_path) + '.gz').read_bytes()) == catalog_path.read_bytes()
     catalog = json.loads(catalog_path.read_text())
-    assert catalog['revision'] == bank['revision'] and len(catalog['questions']) == len(bank['questions'])
-    original_questions = {q['id']: q for q in bank['questions']}
+    assert catalog['revision'] == merged_bank['revision'] and len(catalog['questions']) == len(merged_bank['questions'])
+    original_questions = {q['id']: q for q in merged_bank['questions']}
     contents = {}
     for path in (site / 'question-content').glob('*.json'):
         assert hashlib.sha256(path.read_bytes()).hexdigest()[:16] == path.stem
         chunk = json.loads(path.read_text())
-        assert chunk['format'] == 'zhixing.question-chunk.v1' and chunk['revision'] == bank['revision']
+        assert chunk['format'] == 'zhixing.question-chunk.v1' and chunk['revision'] == merged_bank['revision']
         for question in chunk['questions']:
             assert question['id'] not in contents and question == original_questions[question['id']]
             contents[question['id']] = path.stem
@@ -131,15 +133,17 @@ def verify():
     assert report.get('figures', 0) == len(figures) + len(chunk_figures)
     for source in knowledge['sources']:
         assert hashlib.sha256((site / 'knowledge-source' / f"{source['id']}.{source['type']}").read_bytes()).hexdigest() == source['sha256']
+    pack_asset_count = verify_pack_assets(ROOT, site)
+    assert report.get('coursePackAssets', 0) == pack_asset_count
     assert report['finalExams'] == verify_exam_sources(ROOT, site)
     assert report['images'] == len(actual)
-    assert report['questions'] == len(bank['questions'])
+    assert report['questions'] == len(merged_bank['questions'])
     assert not (site / 'backend').exists()
     assert not list(site.rglob('*.sqlite3'))
     offline = json.loads((site / 'offline-manifest.json').read_text())
     version = offline.pop('version')
     assert hashlib.sha256(json.dumps(offline, ensure_ascii=False, separators=(',', ':'), sort_keys=True).encode()).hexdigest() == version
-    assert offline['bankRevision'] == bank['revision']
+    assert offline['bankRevision'] == merged_bank['revision']
     assert 'data/bank.json' not in offline['files']
     for name, record in offline['files'].items():
         assert not Path(name).is_absolute() and '..' not in Path(name).parts
@@ -148,7 +152,7 @@ def verify():
     assert all(path in offline['files'] for path in offline['shell'])
     assert all(path in offline['files'] for chapter in offline['chapters'] for path in chapter['assets'])
     pdf_location = '随站点发布' if report.get('sourcePDFsIncluded', True) else '通过固定的历史来源链接查看'
-    print(f"静态校验通过：{len(bank['questions'])} 道题，{len(chunk_figures) + len(figures)} 张共享插图，"
+    print(f"静态校验通过：{len(merged_bank['questions'])} 道题（主库 {len(bank['questions'])} + 课程包 {len(merged_bank['questions']) - len(bank['questions'])}，{pack_asset_count} 张课程包插图），{len(chunk_figures) + len(figures)} 张共享插图，"
           f"{len(actual)} 张旧版题图；{len(index['documents'])} 份数学 PDF {pdf_location}，"
           f"{len(knowledge['sources'])} 份知识资料，{len(cet)} 份四六级资料。")
 

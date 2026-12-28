@@ -37,7 +37,7 @@ def pack_questions(bank, destination, target_bytes=128 * 1024):
         size += entry_size
     flush()
     fields = ['id', 'subjectId', 'chapterId', 'type', 'answer', 'tags', 'sourceLabel',
-              'searchText', 'answerVerified', 'sourceIncomplete', 'analysisMissing', 'concepts', 'acceptedAnswers', 'difficulty']
+              'searchText', 'answerVerified', 'answerOrigin', 'sourceIncomplete', 'analysisMissing', 'concepts', 'acceptedAnswers', 'difficulty']
     catalog = {**bank, 'contentCatalog': {'format': 'zhixing.question-catalog.v1', 'revision': bank['revision']}}
     catalog['questions'] = []
     for q in bank['questions']:
@@ -47,7 +47,7 @@ def pack_questions(bank, destination, target_bytes=128 * 1024):
         record.update(stem=q.get('sourceLabel') or q['id'], analysis='',
                       options=[{'id': o['id'], 'text': o['id']} for o in q['options']],
                       contentChunk=pointers[q['id']])
-        if q.get('source', {}).get('format') in {'pdf', 'html'}:
+        if q.get('source', {}).get('format') in {'pdf', 'html', 'pack'}:
             record['source'] = {'format': q['source']['format']}
         catalog['questions'].append(record)
     payload = encode(catalog)

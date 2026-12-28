@@ -19,6 +19,7 @@ from final_exam_sources import publish_exam_sources
 from source_archives import verify_source
 from pack_figures import pack_figures
 from pack_questions import pack_questions
+from course_packs import compose_bank, copy_pack_assets
 from build_cet_notes import build_cet_notes
 from offline_manifest import write_offline_manifest
 from supplemental_analysis import publish as verify_supplemental_analysis
@@ -104,12 +105,21 @@ def build(workers=4):
         shutil.rmtree(staging)
     shutil.copytree(ROOT / 'dist', staging, ignore=shutil.ignore_patterns('.DS_Store', 'Thumbs.db'))
     build_cet_notes(staging)
-    catalog = pack_questions(bank, staging)
+    merged_bank, packs_summary = compose_bank(bank, ROOT)
+    catalog = pack_questions(merged_bank, staging)
+    pack_asset_count = copy_pack_assets(ROOT, staging)
     reading_index = {
         'articles': [{k: article.get(k) for k in ('id', 'title', 'category', 'sources')} for article in knowledge['articles']],
         'sources': {key: {'path': value.get('path', '')} for key, value in knowledge['sources'].items()},
     }
-    (staging / 'data/manifest.json').write_bytes(json.dumps({**manifest, 'catalog': catalog, 'readingIndex': reading_index}, ensure_ascii=False, separators=(',', ':')).encode())
+    (staging / 'data/manifest.json').write_bytes(json.dumps({
+        **manifest,
+        'revision': merged_bank['revision'],
+        'sourceRevision': bank['revision'],
+        'coursePacks': packs_summary,
+        'catalog': catalog,
+        'readingIndex': reading_index,
+    }, ensure_ascii=False, separators=(',', ':')).encode())
     packed = pack_figures(ROOT / 'dist/question-figures', staging, bank)
     for path in (staging / 'question-figures').glob('*.json'):
         path.unlink()
@@ -155,13 +165,17 @@ def build(workers=4):
         shutil.copyfile(ROOT / source['path'], staging / 'knowledge-source' / f"{source['id']}.{source['type']}")
     final_exams = publish_exam_sources(ROOT, staging, workers)
     (staging / '.nojekyll').touch()
-    write_offline_manifest(staging, bank, catalog)
+    write_offline_manifest(staging, merged_bank, catalog)
     total = sum(p.stat().st_size for p in staging.rglob('*') if p.is_file())
     if total > 900 * 1024 * 1024:
         raise ValueError('静态网站超过 900 MiB，请拆分原始资料托管后再部署')
-    report = {'name': '知行学习题库', 'revision': bank['revision'],
+    report = {'name': '知行学习题库', 'revision': merged_bank['revision'],
+              'sourceRevision': bank['revision'],
+              'coursePacks': packs_summary,
+              'coursePackAssets': pack_asset_count,
               'questionCatalog': catalog,
-              'knowledgeRevision': knowledge['revision'], 'questions': len(bank['questions']),
+              'knowledgeRevision': knowledge['revision'], 'questions': len(merged_bank['questions']),
+              'baseQuestions': len(bank['questions']),
               'images': image_count, 'documents': len(index['documents']),
               'sourcePDFsIncluded': not native,
               **packed,
