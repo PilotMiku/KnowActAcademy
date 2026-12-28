@@ -1,0 +1,277 @@
+"""Import a course pack (meta.json, taxonomy.json, questions.jsonl, assets/) into data/packs/<pack_id>/."""
+import argparse
+import hashlib
+import html
+import json
+from pathlib import Path
+import re
+import shutil
+
+ROOT = Path(__file__).resolve().parents[1]
+DIFFICULTY_MAP = {1: 'easy', 2: 'easy', 3: 'medium', 4: 'hard', 5: 'hard'}
+TYPE_MAP = {'solve': 'solution', 'proof': 'solution', 'single': 'single', 'multiple': 'multiple', 'fill': 'fill', 'boolean': 'boolean'}
+
+
+def sha256_bytes(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def sha256_file(path):
+    return sha256_bytes(path.read_bytes())
+
+
+def render_inline_md(text):
+    """Escape HTML and convert simple inline Markdown while keeping LaTeX math untouched."""
+    tokens = []
+    math_re = re.compile(r'(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|(?<!\\)\$(?!\s)(?:\\.|[^$\\])+(?<!\s)\$|`[^`\n]+`)')
+    pos = 0
+    for m in math_re.finditer(text):
+        if m.start() > pos:
+            tokens.append(('text', text[pos:m.start()]))
+        tok = m.group(0)
+        if tok.startswith('`') and tok.endswith('`'):
+            tokens.append(('code', tok[1:-1]))
+        else:
+            tokens.append(('math', tok))
+        pos = m.end()
+    if pos < len(text):
+        tokens.append(('text', text[pos:]))
+
+    out = []
+    for kind, value in tokens:
+        if kind == 'code':
+            out.append(f'<code>{html.escape(value)}</code>')
+        elif kind == 'math':
+            out.append(html.escape(value, quote=False))
+        else:
+            escaped = html.escape(value, quote=False)
+            escaped = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', escaped)
+            escaped = re.sub(r'(?<!\*)\*([^*\n]+)\*(?!\*)', r'<em>\1</em>', escaped)
+            out.append(escaped)
+    return ''.join(out)
+
+
+def is_table_sep(line):
+    return bool(re.fullmatch(r'\s*\|?(?:\s*:?-+:?\s*\|)+\s*:?-+:?\s*\|?\s*', line))
+
+
+def split_table_row(line):
+    s = line.strip()
+    if s.startswith('|'):
+        s = s[1:]
+    if s.endswith('|'):
+        s = s[:-1]
+    return [cell.strip() for cell in s.split('|')]
+
+
+def md_to_html(md_text):
+    """Convert Markdown text (paragraphs, tables, lists) to safe HTML compatible with rich-content.mjs."""
+    text = (md_text or '').replace('\r\n', '\n').strip()
+    if not text:
+        return ''
+    lines = text.split('\n')
+    blocks = []
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        if not line.strip():
+            i += 1
+            continue
+        # Markdown table
+        if '|' in line and i + 1 < len(lines) and is_table_sep(lines[i + 1]):
+            headers = split_table_row(line)
+            i += 2
+            rows = []
+            while i < len(lines) and '|' in lines[i] and lines[i].strip():
+                rows.append(split_table_row(lines[i]))
+                i += 1
+            thead = '<thead><tr>' + ''.join(f'<th>{render_inline_md(c)}</th>' for c in headers) + '</tr></thead>'
+            tbody = '<tbody>' + ''.join(
+                '<tr>' + ''.join(f'<td>{render_inline_md(c)}</td>' for c in r) + '</tr>' for r in rows
+            ) + '</tbody>'
+            blocks.append(f'<table>{thead}{tbody}</table>')
+            continue
+        # Unordered list
+        if re.match(r'^\s*[-*]\s+', line):
+            items = []
+            while i < len(lines) and re.match(r'^\s*[-*]\s+', lines[i]):
+                items.append(re.sub(r'^\s*[-*]\s+', '', lines[i]).strip())
+                i += 1
+            blocks.append('<ul>' + ''.join(f'<li>{render_inline_md(item)}</li>' for item in items) + '</ul>')
+            continue
+        # Paragraph
+        para = []
+        while i < len(lines) and lines[i].strip():
+            if '|' in lines[i] and i + 1 < len(lines) and is_table_sep(lines[i + 1]):
+                break
+            if re.match(r'^\s*[-*]\s+', lines[i]):
+                break
+            para.append(lines[i].strip())
+            i += 1
+        blocks.append('<p>' + '<br>'.join(render_inline_md(p) for p in para) + '</p>')
+    return ''.join(blocks)
+
+
+def figures_to_html(figures, pack_id, source_assets, target_assets, asset_manifest):
+    parts = []
+    for fig in figures or []:
+        rel = Path(fig['path'])
+        src = source_assets / rel.name
+        if not src.is_file():
+            raise FileNotFoundError(f'Missing figure asset: {src}')
+        digest = sha256_file(src)
+        expected = fig.get('sha256')
+        if expected and digest != expected:
+            raise ValueError(f'Asset SHA-256 mismatch for {src}: {digest} != {expected}')
+        target_assets.mkdir(parents=True, exist_ok=True)
+        dst = target_assets / rel.name
+        shutil.copyfile(src, dst)
+        asset_manifest[rel.name] = {'sha256': digest, 'bytes': dst.stat().st_size}
+        alt = html.escape(fig.get('alt') or '题目插图', quote=True)
+        caption = fig.get('caption')
+        cap_html = f'<br><small>{html.escape(caption)}</small>' if caption else ''
+        parts.append(f'<p><img src="./course-pack-assets/{pack_id}/{rel.name}" alt="{alt}">{cap_html}</p>')
+    return ''.join(parts)
+
+
+def build_chapters(taxonomy):
+    nodes = taxonomy['nodes']
+    by_id = {n['id']: n for n in nodes}
+    chapters = []
+    children_map = {}
+    for n in nodes:
+        if n['level'] == 1:
+            chapters.append({
+                'id': n['id'],
+                'name': f"{n['chapter_ref']} {n['name']}" if n.get('chapter_ref') else n['name'],
+                'children': [],
+            })
+        elif n.get('parent_id'):
+            children_map.setdefault(n['parent_id'], []).append({
+                'id': n['id'],
+                'name': n['name'],
+            })
+    valid_ids = set()
+    for ch in chapters:
+        ch['children'] = children_map.get(ch['id'], [])
+        valid_ids.add(ch['id'])
+        for child in ch['children']:
+            valid_ids.add(child['id'])
+    return chapters, valid_ids, by_id
+
+
+def import_pack(source_dir, pack_id, symbol='C', include_quarantined=False):
+    source_dir = Path(source_dir)
+    meta = json.loads((source_dir / 'meta.json').read_text(encoding='utf-8'))
+    taxonomy = json.loads((source_dir / 'taxonomy.json').read_text(encoding='utf-8'))
+    raw_lines = (source_dir / 'questions.jsonl').read_text(encoding='utf-8').splitlines()
+    records = [json.loads(line) for line in raw_lines if line.strip()]
+
+    chapters, valid_chapter_ids, node_map = build_chapters(taxonomy)
+    out_dir = ROOT / 'data' / 'packs' / pack_id
+    target_assets = out_dir / 'assets'
+    if out_dir.exists():
+        shutil.rmtree(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    asset_manifest = {}
+    source_assets = source_dir / 'assets'
+
+    questions = []
+    skipped_quarantined = 0
+    for rec in records:
+        quality = rec.get('quality') or {}
+        is_quarantined = bool(quality.get('quarantined'))
+        if is_quarantined and not include_quarantined:
+            skipped_quarantined += 1
+            continue
+        kp_ids = (rec.get('tags') or {}).get('kp_ids') or []
+        chapter_id = next((k for k in kp_ids if k in valid_chapter_ids), chapters[0]['id'])
+        qtype = TYPE_MAP.get(rec.get('type'), 'solution')
+        stem_html = md_to_html(rec['stem']['md']) + figures_to_html(
+            rec['stem'].get('figures'), pack_id, source_assets, target_assets, asset_manifest
+        )
+        answer_html = md_to_html(rec['answer']['md']) + figures_to_html(
+            rec['answer'].get('figures'), pack_id, source_assets, target_assets, asset_manifest
+        )
+        solution_html = md_to_html(rec['solution']['md']) + figures_to_html(
+            rec['solution'].get('figures'), pack_id, source_assets, target_assets, asset_manifest
+        )
+        raw_diff = (rec.get('tags') or {}).get('difficulty', 3)
+        difficulty = DIFFICULTY_MAP.get(raw_diff, 'medium')
+        src = rec.get('source') or {}
+        ans_origin = (rec.get('answer') or {}).get('origin')
+        source_label = src.get('ref') or rec['id']
+        plain_stem = html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', stem_html)).strip())
+        tags = list(dict.fromkeys([
+            *(rec.get('tags') or {}).get('keywords', []),
+            meta['name'],
+        ]))
+        questions.append({
+            'id': rec['id'],
+            'subjectId': pack_id,
+            'chapterId': chapter_id,
+            'type': qtype,
+            'stem': stem_html,
+            'options': [],
+            'answer': answer_html,
+            'analysis': solution_html,
+            'acceptedAnswers': [],
+            'difficulty': difficulty,
+            'tags': tags,
+            'concepts': [node_map[k]['name'] for k in kp_ids if k in node_map],
+            'sourceLabel': source_label,
+            'searchText': f'{source_label} {plain_stem}',
+            'answerVerified': not is_quarantined,
+            **({'answerOrigin': ans_origin} if ans_origin else {}),
+            'analysisMissing': not bool(solution_html.strip()),
+            'source': {
+                'format': 'pack',
+                'packId': pack_id,
+                'batch': src.get('batch'),
+                'ref': source_label,
+                'rights': src.get('rights'),
+                'url': src.get('url'),
+                **({'answerOrigin': ans_origin} if ans_origin else {}),
+            },
+        })
+
+    subject = {
+        'id': pack_id,
+        'name': meta['name'],
+        'description': meta.get('description', ''),
+        'symbol': symbol,
+        'chapters': chapters,
+    }
+    pack_data = {
+        'format': 'zhixing.course-pack.v1',
+        'id': pack_id,
+        'courseCode': meta.get('code'),
+        'subject': subject,
+        'questions': questions,
+        'assets': dict(sorted(asset_manifest.items())),
+        'notes': meta.get('known_notes', []),
+        'stats': {
+            'sourceTotal': len(records),
+            'included': len(questions),
+            'skippedQuarantined': skipped_quarantined,
+            'assets': len(asset_manifest),
+        },
+    }
+    payload = json.dumps(pack_data, ensure_ascii=False, indent=2) + '\n'
+    (out_dir / 'pack.json').write_text(payload, encoding='utf-8')
+    return pack_data['stats']
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('source', help='Directory containing meta.json, taxonomy.json, questions.jsonl, assets/')
+    parser.add_argument('--id', required=True, help='Subject/pack id (e.g. chemistry)')
+    parser.add_argument('--symbol', default='C', help='Short symbol shown in the course card')
+    parser.add_argument('--include-quarantined', action='store_true', help='Include quarantined records as non-scorable')
+    args = parser.parse_args()
+    stats = import_pack(args.source, args.id, symbol=args.symbol, include_quarantined=args.include_quarantined)
+    print(json.dumps(stats, ensure_ascii=False, indent=2))
+
+
+if __name__ == '__main__':
+    main()
