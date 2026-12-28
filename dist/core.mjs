@@ -188,6 +188,7 @@ export function normalizeBank(input, { allowEmpty = false, allowCatalog = false 
       id,
       name: requireText(s.name ?? s.subject_name, "科目名称"),
       description: string(s.description),
+      ...(s.symbol ? { symbol: string(s.symbol) } : {}),
       chapters,
     };
   });
@@ -290,6 +291,7 @@ export function normalizeBank(input, { allowEmpty = false, allowCatalog = false 
       previewText: string(q.previewText),
       previewHasImages: !!q.previewHasImages,
       answerVerified: q.answerVerified,
+      ...(q.answerOrigin ? { answerOrigin: string(q.answerOrigin) } : {}),
       ...(q.sourceIncomplete || q.original?.sourceIncomplete ? { sourceIncomplete: true } : {}),
       analysisMissing: q.analysisMissing,
       ...(input.contentCatalog ? { contentChunk: requireText(q.contentChunk, '题目内容版本') } : { original: q.original ?? q }),
@@ -305,6 +307,7 @@ export function normalizeBank(input, { allowEmpty = false, allowCatalog = false 
     },
     importedAt: Date.now(),
     revision: input.revision,
+    ...(input.sourceRevision ? { sourceRevision: string(input.sourceRevision) } : {}),
     sections: input.sections,
     managedBundle: input.managedBundle,
     ...(input.contentCatalog ? { contentCatalog: input.contentCatalog } : {}),
@@ -712,7 +715,7 @@ export function validateBackup(input, installedBank = null) {
     (p.questionTimes === undefined || record(p.questionTimes) && Object.entries(p.questionTimes).every(([id, ms]) =>
       p.questionIds.includes(id) && Number.isFinite(ms) && ms >= 0));
   state.sectionSelfChecks = Object.fromEntries(Object.entries(record(data.sectionSelfChecks) ? data.sectionSelfChecks : {}).filter(
-    ([key, row]) => /^(calculus|linear):[\w-]+:\d+$/.test(key) && record(row) &&
+    ([key, row]) => /^[a-z0-9-]+:[\w-]+:\d+$/.test(key) && record(row) &&
       typeof row.answer === "string" && row.answer.length <= 2000 && ["", "known", "review"].includes(row.result)));
   state.suspendedPractice = validPractice(data.suspendedPractice) && !data.suspendedPractice.preparationId
     ? { ...data.suspendedPractice, questionStartedAt: null } : null;
