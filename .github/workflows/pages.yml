@@ -67,9 +67,10 @@ jobs:
           node-version: '22'
           cache: npm
       - name: Install browsers
+        timeout-minutes: 5
         run: |
           npm ci
-          npx playwright install --with-deps --only-shell chromium webkit
+          npx playwright install --with-deps --only-shell ${{ matrix.chromiumOnly && 'chromium' || 'chromium webkit' }}
       - uses: actions/download-artifact@v6
         with:
           name: github-pages

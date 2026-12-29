@@ -208,17 +208,25 @@ for (const [engine,options] of browsers) {
     await date.fill(safeYear+'-05-12');
     await click('.date-trigger');
     const day=find('[data-reel=day]');
-    await page.waitForFunction(()=>document.querySelector('[data-reel=day] [data-reel-window] [data-reel-item]').style.transform);
-    await page.waitForTimeout(2400);
+    // A wheel gesture starts at the visible row, even during the intro.
+    // Wait for the requested day to fill the selection window at any FPS.
+    const waitForDay = value => page.waitForFunction(value=>{
+      const reel = document.querySelector('[data-reel=day]');
+      if (reel.querySelector('input').value !== String(value)) return false;
+      const slot = reel.querySelector('[data-reel-window]');
+      const item = [...slot.children].find(el=>el.textContent === value+'日');
+      return item && Math.abs(item.getBoundingClientRect().top - slot.getBoundingClientRect().top) < .5;
+    },value);
+    await waitForDay(12);
     await day.dispatchEvent('wheel',{deltaY:60});
-    await page.waitForFunction(()=>document.querySelector('[data-reel=day] input').value==='13');
+    await waitForDay(13);
     const r=await day.boundingBox();
     await page.mouse.move(r.x+r.width/2,r.y+r.height/2);
     await page.mouse.down();
     await page.mouse.move(r.x+r.width/2,r.y+r.height/2-84,{steps:8});
     await page.waitForTimeout(110);
     await page.mouse.up();
-    await page.waitForFunction(()=>document.querySelector('[data-reel=day] input').value==='15');
+    await waitForDay(15);
     await click('[data-date-confirm]');
     assert.equal(await date.inputValue(),safeYear+'-05-15');
     await click('.date-trigger');
