@@ -60,7 +60,12 @@ function scrollContent() {
     direction = Math.sign(scrollY - lastY);
     lastY = scrollY;
     clearTimeout(timer);
-    timer = setTimeout(settle,160);
+    // A single software-rendered frame can outlast the idle delay. Let
+    // the next frame process pending scroll events before dropping its strip.
+    const pending = setTimeout(() => requestAnimationFrame(() => {
+      if (timer === pending) settle();
+    }),160);
+    timer = pending;
   }
   function draw(ctx, root, host, region, stale, background, skyOnly) {
     const direct = () => {
