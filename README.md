@@ -10,23 +10,20 @@
 
 [进入学习](https://pilotmiku.github.io/KnowActAcademy/#/) · [开始练题](https://pilotmiku.github.io/KnowActAcademy/#/practice) · [查找期末真题](https://pilotmiku.github.io/KnowActAcademy/#/final-exams) · [English](README.en.md)
 
+[![构建、浏览器测试与发布](https://github.com/PilotMiku/KnowActAcademy/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/PilotMiku/KnowActAcademy/actions/workflows/pages.yml)
+
 </div>
 
-知行学习是一个打开浏览器就能用的学习网站。平时可以跟着课程按小节练题，考前可以先做测评，再集中练习薄弱题型。学习记录默认保存在当前浏览器，离开后可以继续上次的题组。
+直接在浏览器里练题、备考、查资料，无需安装或注册。内置 **8,081 道题**，另有 **41 套期末真题**、线代随机练习和英语四六级听力。进度默认保存在当前浏览器，换设备前请先[导出备份或扫码同步](#离线使用与备份)。
 
 [![知行学习概览，包含今日目标、课程和学习资料入口](docs/images/preview.png)](https://pilotmiku.github.io/KnowActAcademy/#/)
-
-点右上角的齿轮，在「学习显示设置」里调整玻璃浓度、浅色或深色外观和动效。浓度越高，背景越不透光。题干和解析区域默认加深底色，便于阅读公式。
-
-设置里的选项会自动保存。「更多操作」可查看快捷键和学习指南，也可在确认后恢复默认显示。复习日历的考试日期可以用滚轮、拖动或键盘调整，点「完成」后写入计划表单。
-
-导航、卡片、练习按钮、设置菜单和搜索框共用 [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs) 的 WebGL2 渲染引擎。引擎、弹簧动效和日期滚轮随站点一起提供，支持离线使用。开启「减少动态效果」或浏览器不支持 WebGL2 时，页面自动使用 CSS 和 SVG 效果。查看[开源许可](dist/vendor/liquid-glass/LICENSE)。
 
 ## 从哪里开始
 
 | 我想做什么 | 入口与用法 |
 | --- | --- |
 | 跟上今天的课 | 在[题库练习](https://pilotmiku.github.io/KnowActAcademy/#/practice)选择科目和小节，按顺序练习，或按题型、难度筛选。 |
+| 复习普通化学 | 打开[普通化学](https://pilotmiku.github.io/KnowActAcademy/#/practice?subject=chemistry)，从 13 章中选题，写出解题过程后对照参考答案自评。 |
 | 换一组数字再练线代 | 打开[线代随机练习](https://pilotmiku.github.io/KnowActAcademy/#/linear-practice)，从 7 章、70 种题型中选取练习范围，逐空查看判分和解析。 |
 | 找出考试前最需要补的内容 | 在[备考模式](https://pilotmiku.github.io/KnowActAcademy/#/prepare)选章测评，再到[复习日历](https://pilotmiku.github.io/KnowActAcademy/#/calendar)设置考试日期和每天可用的时间。 |
 | 重练做错的题 | 到[错题本](https://pilotmiku.github.io/KnowActAcademy/#/review)按章节或错因筛选，也可以打开[间隔复习](https://pilotmiku.github.io/KnowActAcademy/#/spaced)查看到期题目。 |
@@ -37,7 +34,13 @@
 
 ## 第一次练题
 
-打开[高等数学「1.1 函数」](https://pilotmiku.github.io/KnowActAcademy/#/practice?subject=calculus&chapter=s-6b82188494c1)，点击「顺序练习」即可开始。电脑上用 <kbd>A</kbd> 到 <kbd>D</kbd> 选答案，按 <kbd>Enter</kbd> 确认，用左右方向键切题。手机上可以左右滑动切题。
+打开[高等数学「1.1 函数」](https://pilotmiku.github.io/KnowActAcademy/#/practice?subject=calculus&chapter=s-6b82188494c1)，点击「顺序练习」即可开始。
+
+| 操作 | 电脑 | 手机 |
+| --- | --- | --- |
+| 选择和提交 | 按 <kbd>A</kbd> 至 <kbd>D</kbd> 选答案，按 <kbd>Enter</kbd> 确认 | 点选答案，再点下方「确认答案」 |
+| 切换题目 | 按 <kbd>←</kbd> 或 <kbd>→</kbd> | 在题干或选项上左右滑动，慢滑也可以 |
+| 阅读长公式 | 在公式区域横向滚动 | 在可滚动的公式上横滑，保持当前题目 |
 
 <details>
 <summary>查看答题界面</summary>
@@ -56,6 +59,14 @@
 第三章的极大线性无关组题，建议按题面顺序交替填写系数和下标。例如 `α₄ = 2α₁ − α₃` 的五个空依次填 `4、2、1、-1、3`。也可以将系数和下标分组填写，或省略无关组末尾与被表示向量下标之间的补零。
 
 </details>
+
+## 显示与性能
+
+- **看清公式**　点右上角齿轮，打开「学习显示设置」。可调整字号、行距、深浅色和玻璃浓度。浓度越高，背景越不透光。设置会自动保存。
+- **减少加载和内存占用**　启动时读取题目目录，练习时按需加载正文和插图。内存较小的设备会少保留已看过的内容。网络不稳定时，可以提前下载要练的小节。
+- **液态玻璃**　侧栏、下拉菜单、搜索框和答题栏共用 [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs) 的 WebGL2 引擎。开启「减少动态效果」或浏览器无法使用 WebGL2 时，页面使用 CSS 和 SVG。引擎与日期滚轮均随站点提供，支持离线使用。[查看许可](dist/vendor/liquid-glass/LICENSE)
+
+「更多操作」里有快捷键和学习指南，也可在确认后恢复显示默认值。复习日历支持用滚轮、拖动或方向键选择考试日期，点「完成」后写入计划表单。
 
 ## 离线使用与备份
 
@@ -90,7 +101,7 @@
 | 普通化学 | 302 | 302 | 0 |
 | **合计** | **8,081** | **8,036** | **45** |
 
-仅供查阅的 45 条记录存在内容缺损或答案待核实的情况，不计入评分、掌握度和复习计划。全库已做一致性扫描，仍有部分公式转写待校对，多数答案尚未独立复算。
+数学单选题由系统判分，普通化学解答题由你对照参考答案自评。仅供查阅的 45 条记录存在内容缺损或答案待核实的情况，不计入评分、掌握度和复习计划。全库已做一致性扫描，仍有部分公式转写待校对，多数答案尚未独立复算。
 
 发现问题时，可以在[题目质量与纠错](https://pilotmiku.github.io/KnowActAcademy/#/quality)查看核对情况。向项目反馈时，请附上题号、具体疑点和推导或原卷截图，方便复核。
 
@@ -98,25 +109,27 @@
 
 ## 本地运行
 
-推荐使用与 CI 一致的 Python 3.12 和 Node.js 22。在 macOS 或 Linux 终端中运行以下命令。
+只想练题可以直接[打开网站](https://pilotmiku.github.io/KnowActAcademy/#/)。本地预览只需 Git、Python 和下列 Python 依赖。推荐使用与 CI 一致的 Python 3.12。以下命令适用于 macOS 和 Linux。
 
 ```sh
-git clone https://github.com/PilotMiku/KnowActAcademy.git
+git clone --depth 1 https://github.com/PilotMiku/KnowActAcademy.git
 cd KnowActAcademy
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-npm ci
-npm run build
-npm run dev
+python scripts/build_static.py
+python server.py
 ```
 
-打开 [http://127.0.0.1:4188](http://127.0.0.1:4188)。本地服务器读取 `_site/` 中的静态文件，修改源码后请重新运行 `npm run build` 并刷新页面。常规构建无需 OCR 模型或历史数学原件。
+打开 [本地学习页](http://127.0.0.1:4188)。服务器读取 `_site/`，修改源码后重新运行 `python scripts/build_static.py` 并刷新页面。常规构建无需 OCR 模型或历史数学原件。
 
 <details>
 <summary>运行检查与浏览器测试</summary>
 
+开发测试另需 Node.js 22 和 npm。在已激活的 Python 虚拟环境中运行以下命令。
+
 ```sh
+npm ci
 npm run check:bank
 npm test
 npm run test:python
@@ -126,9 +139,15 @@ npx playwright install chromium webkit
 npm run test:browser
 ```
 
-单独检查移动端切题、滑动和视口变化时，可运行 `npm run test:browser -- mobile-navigation-browser`。测试报告和截图保存在 `artifacts/`。
+只检查部分功能时，在 `npm run test:browser --` 后加测试名。测试报告和截图保存在 `artifacts/`。
 
-[GitHub Actions](.github/workflows/pages.yml) 会检查提交到主分支的拉取请求。主分支通过检查后自动部署到 GitHub Pages。
+| 检查内容 | 测试名 |
+| --- | --- |
+| 手机滑动切题与视口变化 | `mobile-navigation-browser` |
+| 离线更新与扫码同步 | `offline-browser peer-browser` |
+| 液态玻璃、菜单和答题栏 | `glass-renderer-browser glass-controls-browser liquid-glass-browser` |
+
+[GitHub Actions](https://github.com/PilotMiku/KnowActAcademy/actions/workflows/pages.yml) 对同一份构建产物分组测试，单独检查 WebGL2 渲染。推送后可在这里查看进度。主分支的检查全部通过后才会发布到 GitHub Pages。
 
 </details>
 

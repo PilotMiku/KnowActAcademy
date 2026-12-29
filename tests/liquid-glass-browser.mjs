@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { webkit } from 'playwright';
-import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { chromium, browserOptions, baseURL, configureGlassPage } from './browser-helpers.mjs';
 
 const engines = [[chromium, browserOptions]];
 if (existsSync(webkit.executablePath())) engines.push([webkit, { headless:true }]);
@@ -142,18 +142,13 @@ async function assertDropAction(page, action) {
     const width = (await action.boundingBox()).width;
     // Count separate glass silhouettes on a horizontal scanline. The GPU
     // must really melt the arrow into the button while the link stays put.
-    const pieces = count => canvas.evaluate((el, expected) => new Promise((resolve,reject) => {
-      const start = performance.now();
-      function check() {
-        const row = el.getContext('2d').getImageData(0,el.height/2,el.width,1).data;
-        let n = 0;
-        for (let i=3; i<row.length; i+=4) if (row[i]>128 && !(row[i-4]>128)) n++;
-        if (n === expected) resolve();
-        else if (performance.now()-start > 4200) reject(Error('Expected ' + expected + ' shapes, found ' + n));
-        else requestAnimationFrame(check);
-      }
-      check();
-    }),count);
+    const el = await canvas.elementHandle();
+    const pieces = expected => page.waitForFunction(({el,expected}) => {
+      const row = el.getContext('2d').getImageData(0,el.height/2,el.width,1).data;
+      let n = 0;
+      for (let i=3; i<row.length; i+=4) if (row[i]>128 && !(row[i-4]>128)) n++;
+      return n === expected;
+    },{el,expected});
     await pieces(2);
     await action.hover();
     await pieces(1);
@@ -183,6 +178,7 @@ for (const [engine, options] of engines) {
   const browser = await engine.launch(options);
   try {
     const page = await browser.newPage({ viewport:{width:1440,height:900}, colorScheme:'light', reducedMotion:'no-preference' });
+    configureGlassPage(page,engine);
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     page.on('response', response => {
@@ -452,6 +448,7 @@ for (const [engine, options] of engines) {
     assert.equal(await shortcuts.locator('a > svg').count(), 3);
     if (engine === chromium) {
       const touchPage = await browser.newPage({ viewport:{width:390,height:844}, isMobile:true, hasTouch:true });
+      configureGlassPage(touchPage,engine);
       await touchPage.goto(baseURL + '/#/welcome');
       const shortcut = touchPage.locator('.welcome-footer a').first();
       const bounds = await shortcut.boundingBox();

@@ -13,7 +13,8 @@ suites.unshift('mobile-navigation-browser');
 suites.push('usability-review-browser');
 suites.push('collection-navigation-browser');
 suites.push('visual-polish-browser');
-suites.push('liquid-glass-browser', 'glass-renderer-browser', 'glass-controls-browser');
+const glass = ['liquid-glass-browser', 'glass-renderer-browser', 'glass-controls-browser'];
+suites.push(...glass);
 suites.push('supplemental-analysis-browser');
 suites.push('section-knowledge-browser');
 suites.push('difficulty-favorite-browser');
@@ -28,8 +29,9 @@ const requested = process.argv.slice(2);
 if (requested.length === 1 && requested[0] === '--ci-matrix') {
   const groups = Array.from({length:4}, () => []);
   const mobile = 'mobile-navigation-browser';
-  suites.filter(name => name !== mobile).forEach((name, i) => groups[i % groups.length].push(name));
-  const include = [{name:'mobile', suites:mobile}, ...groups.map((group, index) => ({
+  suites.filter(name => name !== mobile && !glass.includes(name))
+    .forEach((name, i) => groups[i % groups.length].push(name));
+  const include = [{name:'mobile', suites:mobile}, {name:'glass', suites:glass.join(' ')}, ...groups.map((group, index) => ({
     name:'batch-' + (index + 1), suites:group.join(' '),
   }))];
   console.log(JSON.stringify({include}));
@@ -78,7 +80,8 @@ async function run(file, env) {
 try {
   const rootLine = await start(python, ['server.py', '--port', '0']);
   const rootURL = rootLine.match(/http:\/\/\S+/)[0].replace(/\/$/, '');
-  await run('tests/pages-smoke.mjs', { LOCAL_NEUMATHE_URL: rootURL });
+  await run('tests/pages-smoke.mjs', { LOCAL_NEUMATHE_URL: rootURL,
+    ...(process.env.ZHIXING_GRAPHICS ? { ZHIXING_GRAPHICS:'native' } : {}) });
   const prefixLine = await start(python, ['server.py', '--port', '0', '--prefix', 'test-repo']);
   const baseURL = prefixLine.match(/http:\/\/\S+/)[0].replace(/\/$/, '');
   const backend = JSON.parse(await start(python, ['tests/live_api.py', new URL(baseURL).origin]));

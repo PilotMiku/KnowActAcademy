@@ -163,6 +163,15 @@ export function renderStudyLayout(root, html, scene = null) {
     });
   }
   if (sameSession) {
+    // Keep the closed menu's glass trigger, but replace every action with
+    // the current question's tools. An open menu owns its items until close.
+    const more = root.querySelector('.practice-question-more:not([open])');
+    const freshMore = template.content.querySelector('.practice-question-more');
+    if (more && freshMore) {
+      freshMore.querySelector('summary').replaceWith(more.querySelector('summary'));
+      more.replaceChildren(...freshMore.childNodes);
+      freshMore.replaceWith(more);
+    }
     const previousDashboard = root.querySelector('.session-preparation');
     const nextDashboard = template.content.querySelector('.session-preparation');
     if (previousDashboard && nextDashboard) nextDashboard.open = previousDashboard.open;

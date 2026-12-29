@@ -68,8 +68,11 @@ try {
   await page.locator('[data-action="offline-update"]').waitFor();
   await page.locator('[data-action="offline-update"]').click();
   await page.waitForFunction(version=>navigator.serviceWorker.controller?.scriptURL.includes(version),nextVersion,{timeout:60000});
-  await page.locator('.offline-package').waitFor();
-  assert.match(await page.locator('.offline-overview').first().innerText(),/bbbbbbbbbbbb/);
+  // The previous document still has a package when controllerchange fires.
+  // Wait for the reloaded page to read the new manifest and package status.
+  await page.locator('.offline-overview').filter({hasText:'离线版本 '+nextVersion.slice(0,12)}).waitFor();
+  await page.locator('.offline-package').filter({hasText:'当前版本'}).waitFor();
+  assert.equal(await page.locator('.offline-package').count(),1);
   assert.equal((await page.evaluate(async()=>(await import('./storage.mjs')).readSavedState())).attempts.length,1);
   await page.locator('[data-action="offline-clean"]').click();
   await page.waitForFunction(async()=>{const names=await caches.keys();return names.filter(name=>name.startsWith('zhixing-offline-v1:')).length===1;});

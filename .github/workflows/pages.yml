@@ -77,6 +77,9 @@ jobs:
       - name: Test the exact Pages archive
         env:
           SUITES: ${{ matrix.suites }}
+          # Exercise the full WebGL engine in its own job. The other jobs
+          # cover ordinary browsers without a software-emulated GPU.
+          ZHIXING_GRAPHICS: ${{ matrix.name == 'glass' && 'webgl' || 'native' }}
         run: |
           mkdir -p _site
           tar -xf "$RUNNER_TEMP/site/artifact.tar" -C _site

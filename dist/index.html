@@ -15,8 +15,7 @@
     <script>
       try {
         const key = "zhixing-ui:" + new URL("./", location.href).pathname;
-        const choice = JSON.parse(localStorage.getItem(key) || "{}").theme || "system";
-        const motion = JSON.parse(localStorage.getItem(key) || "{}").motion;
+        const { theme: choice = "system", motion } = JSON.parse(localStorage.getItem(key) || "{}");
         document.documentElement.dataset.motion = motion === 'reduced' || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'full';
         const dark = choice === "dark" || choice === "system" && matchMedia("(prefers-color-scheme: dark)").matches;
         document.documentElement.dataset.theme = dark ? "dark" : "light";

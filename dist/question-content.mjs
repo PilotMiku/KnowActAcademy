@@ -1,6 +1,6 @@
 import { normalizeBank, getBankIndex } from './core.mjs';
 import { fetchJSON } from './resources.mjs';
-import { loadNativeFigure, nativeFigureID, nativeFigureChunk } from './assets.mjs';
+import { cacheLimits, loadNativeFigure, nativeFigureID, nativeFigureChunk } from './assets.mjs';
 
 const caches = new WeakMap(), fullLoads = new WeakMap();
 const prefetches = new WeakMap();
@@ -36,7 +36,7 @@ export async function loadQuestionContent(bank, ids, request = fetchJSON, { sign
       })();
       cache.chunks.set(chunk, pending);
       pending.catch(() => { if (cache.chunks.get(chunk) === pending) cache.chunks.delete(chunk); });
-      if (cache.chunks.size > 24) cache.chunks.delete(cache.chunks.keys().next().value);
+      if (cache.chunks.size > cacheLimits.chunks) cache.chunks.delete(cache.chunks.keys().next().value);
     }
     return [chunk, await cache.chunks.get(chunk)];
   })));
@@ -46,8 +46,12 @@ export async function loadQuestionContent(bank, ids, request = fetchJSON, { sign
     if (!q) throw new Error('题目正文不完整，请重试');
     cache.questions.set(id, q);
   }
+  if (cache.questions.size <= cacheLimits.questions) return;
   const wanted = new Set([...ids, ...keepIds]);
-  for (const id of cache.questions.keys()) if (cache.questions.size > Math.max(256, ids.length) && !wanted.has(id)) cache.questions.delete(id);
+  for (const id of cache.questions.keys()) {
+    if (cache.questions.size <= cacheLimits.questions) break;
+    if (!wanted.has(id)) cache.questions.delete(id);
+  }
 }
 
 // Speculation never changes the displayed question or writes learning progress.

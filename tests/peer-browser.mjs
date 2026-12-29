@@ -159,7 +159,9 @@ try {
 } catch(error) {
   console.log('Errors', errors);
   console.log(await both(p => p.locator('#dialog').innerText({timeout:1000}).catch(()=>'closed')));
-  await both(p => p.screenshot({path:'artifacts/peer-error-'+p.viewportSize().width+'.png'}));
+  // A blocked compositor must not hide the original assertion or timeout.
+  await both(p => p.screenshot({path:'artifacts/peer-error-'+p.viewportSize().width+'.png',timeout:3000})
+    .catch(e => console.warn('Diagnostic screenshot unavailable:',e.message)));
   throw error;
 } finally {
   if (secondEngine) await mobileBrowser.close();

@@ -46,7 +46,7 @@ async function resizeViewport(page, width, height) {
   await page.waitForFunction(() => window.mobileResizeComplete);
 }
 
-async function swipe(page, name, selector, dx, dy = 0, {cancel = false, edge = false, multi = false} = {}) {
+async function swipe(page, name, selector, dx, dy = 0, {cancel = false, edge = false, multi = false, slow = false} = {}) {
   const target = page.locator(selector).first();
   await target.evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
   const box = await target.boundingBox(), width = page.viewportSize().width;
@@ -60,7 +60,7 @@ async function swipe(page, name, selector, dx, dy = 0, {cancel = false, edge = f
     await client.send('Input.dispatchTouchEvent', {type:'touchStart',touchPoints:points(x,y)});
     for (let step = 1; step <= 8; step++) {
       await client.send('Input.dispatchTouchEvent', {type:'touchMove',touchPoints:points(x + dx * step / 8,y + dy * step / 8)});
-      await page.waitForTimeout(20);
+      await page.waitForTimeout(slow ? 130 : 20);
     }
     await client.send('Input.dispatchTouchEvent', {type:cancel ? 'touchCancel' : 'touchEnd',touchPoints:[]});
     await client.detach();
@@ -250,7 +250,8 @@ for (const [name, engine, options] of engines) {
       await page.locator('.index-btn[data-index="0"]').evaluate(el => el.click());
       await ready(page, 0);
       progress('swipe forward and back');
-      const beforeSwipe = await swipe(page, name, practiceSwipeTarget, -150);
+      // Cover a continuous gesture lasting over a second on slower phones.
+      const beforeSwipe = await swipe(page, name, practiceSwipeTarget, -150, 0, {slow:width === 390});
       await ready(page, 1);
       assert.ok(Math.abs(await page.evaluate(() => scrollY) - beforeSwipe) < 3, 'swipe preserves reading position');
       await swipe(page, name, practiceSwipeTarget, 150);
@@ -301,6 +302,8 @@ for (const [name, engine, options] of engines) {
       await unchanged(page, 1);
       await page.locator('[data-question-note]').blur();
       await revealQuestionTools(page);
+      assert.equal(await page.locator('.glass-popup [data-action="question-feedback"]').getAttribute('data-id'),
+        await page.locator('.practice-question').getAttribute('data-question-id'), 'tools must follow the current question');
       await page.locator('[data-action="shortcut-help"]').click();
       await swipe(page, name, practiceSwipeTarget, -150);
       await unchanged(page, 1);

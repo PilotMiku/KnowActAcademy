@@ -4,6 +4,7 @@ import { normalizeBank, emptyState, validateBackup } from '../dist/core.mjs';
 import { loadQuestionContent, loadedQuestion, materializeBank, prefetchNextQuestions } from '../dist/question-content.mjs';
 import { createBackup } from '../dist/backup-codec.mjs';
 import { fixture } from './fixture.mjs';
+import { cacheLimits } from '../dist/assets.mjs';
 
 function setup() {
   const raw = { ...structuredClone(fixture), revision: 'pdf-abcd', managedBundle: true };
@@ -15,6 +16,37 @@ function setup() {
       options: q.options.map(o => ({ id: o.id, text: o.id })), contentChunk: chunk })) };
   return { raw, catalog, bank: normalizeBank(catalog, { allowCatalog: true }), chunk };
 }
+test('compact catalog options share placeholders without changing full questions or nonstandard IDs', () => {
+  const { catalog } = setup();
+  const entry = catalog.questions[0];
+  const options = ['A','B','C','D'];
+  const plain = { ...entry, options };
+  const custom = { ...entry, id:'custom', options:[{id:'x', text:'x'},'B'] };
+  const { questions } = normalizeBank({ ...catalog, questions:[plain,{ ...plain,id:'second' },custom] },{ allowCatalog:true });
+  assert.equal(questions[0].options,questions[1].options);
+  assert.deepEqual(questions[0].options,options.map(id => ({id,text:id})));
+  assert.deepEqual(questions[2].options.map(o=>o.id),['x','B']);
+  assert.throws(() => normalizeBank({ ...catalog, questions:[{ ...plain, answer:'E' }] },{ allowCatalog:true }),/答案与选项/);
+  assert.equal(normalizeBank(fixture).questions[0].options[1].text,'$1$');
+});
+
+test('the memory limit keeps active questions and allows evicted content to be read again', async () => {
+  const { catalog } = setup();
+  const questions = Array.from({length:cacheLimits.questions+2},(_,i)=>({...catalog.questions[0],id:'q'+i}));
+  const bank = normalizeBank({ ...catalog, questions },{ allowCatalog:true });
+  const request = async () => ({format:'zhixing.question-chunk.v1',revision:bank.revision,
+    questions:questions.map(({id}) => ({...fixture.questions[0],id}))});
+  const ids = questions.map(q=>q.id);
+  await loadQuestionContent(bank,ids.slice(0,-1),request);
+  assert.ok(loadedQuestion(bank,'q1'));
+  await loadQuestionContent(bank,ids.slice(-1),request,{keepIds:['q0']});
+  assert.ok(loadedQuestion(bank,'q0'));
+  assert.ok(loadedQuestion(bank,ids.at(-1)));
+  assert.equal(loadedQuestion(bank,'q1'),undefined);
+  await loadQuestionContent(bank,['q1'],request);
+  assert.equal(loadedQuestion(bank,'q1').answer,'B');
+});
+
 test('catalogs support planning and progress backups while full exports preserve the original question', async () => {
   const { raw, catalog, bank, chunk } = setup();
   assert.throws(() => normalizeBank(catalog), /不能作为完整题库/);

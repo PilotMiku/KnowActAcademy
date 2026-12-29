@@ -120,12 +120,15 @@ export function installGlassControls(app,dialog) {
   },{rootMargin:'80px'});
 
   function update(next=enabled) {
+    // A page draw already calls update synchronously. Avoid scanning that
+    // entire replacement a second time when the observer's microtask runs.
+    observer.takeRecords();
     const current = document.documentElement.dataset.theme;
     const changed = current !== theme;
     theme = current;
     enabled = next;
     for (const controls of [fields,pickers]) for (const [node,field] of controls) {
-      if (node.isConnected && (app.contains(node) || dialog.open)) continue;
+      if (node.isConnected && (app.contains(node) || dialog.open && dialog.contains(node))) continue;
       field.dispose();
       viewport?.unobserve(node);
       visible.delete(node);

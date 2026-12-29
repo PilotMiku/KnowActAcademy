@@ -43,9 +43,18 @@ def pack_questions(bank, destination, target_bytes=128 * 1024):
     for q in bank['questions']:
         record = {k: q[k] for k in fields if k in q}
         record['previewText'] = html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', q.get('stem', ''))).strip())
-        record['previewHasImages'] = '<img' in q.get('stem', '').lower()
-        record.update(stem=q.get('sourceLabel') or q['id'], analysis='',
-                      options=[{'id': o['id'], 'text': o['id']} for o in q['options']],
+        if '<img' in q.get('stem', '').lower():
+            record['previewHasImages'] = True
+        # The v1 reader already supplies these defaults. Positional A, B, …
+        # strings produce the same placeholders without duplicating ID/text.
+        for field in ('acceptedAnswers', 'concepts', 'tags'):
+            if record.get(field) == []:
+                del record[field]
+        if record.get('difficulty') == 'medium':
+            del record['difficulty']
+        options = [o['id'] if o['id'] == chr(65 + i) else {'id': o['id'], 'text': o['id']}
+                   for i, o in enumerate(q['options'])]
+        record.update(stem=q.get('sourceLabel') or q['id'], analysis='', options=options,
                       contentChunk=pointers[q['id']])
         if q.get('source', {}).get('format') in {'pdf', 'html', 'pack'}:
             record['source'] = {'format': q['source']['format']}

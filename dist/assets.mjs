@@ -9,6 +9,13 @@ export function questionImageURL(value, base = new URL('./', import.meta.url)) {
 
 export const storageName = 'zhixing-study:' + new URL('./', import.meta.url).pathname;
 
+// Bound only decoded content in memory. IndexedDB, offline downloads and
+// glass rendering keep their normal behavior on smaller devices.
+const smallDevice = globalThis.navigator?.deviceMemory <= 4 || globalThis.navigator?.hardwareConcurrency <= 2;
+export const cacheLimits = smallDevice
+  ? { figures:24, chunks:8, questions:96 }
+  : { figures:64, chunks:24, questions:256 };
+
 const nativeFigureChunks = new Map();
 const nativeFigureIndexes = new Map();
 function cached(cache, url, request, mode, validate) {
@@ -23,7 +30,8 @@ function cached(cache, url, request, mode, validate) {
     })();
     cache.set(url, pending);
     pending.catch(() => { if (cache.get(url) === pending) cache.delete(url); });
-    if (cache.size > 64) cache.delete(cache.keys().next().value);
+    const limit = cache === nativeFigureChunks ? cacheLimits.figures : 64;
+    if (cache.size > limit) cache.delete(cache.keys().next().value);
   }
   const value = cache.get(url);
   cache.delete(url); cache.set(url, value);

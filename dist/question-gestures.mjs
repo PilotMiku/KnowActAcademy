@@ -28,7 +28,7 @@ export function installQuestionGestures(root, { getSession, navigate }) {
     if (!session || !question || event.touches.length !== 1 ||
         touch.clientX < 24 || touch.clientX > innerWidth - 24 ||
         !canStart(event.target, question) || !getSelection()?.isCollapsed) return;
-    gesture = { id:touch.identifier, x:touch.clientX, y:touch.clientY, time:event.timeStamp,
+    gesture = { id:touch.identifier, x:touch.clientX, y:touch.clientY,
       session:session.id, index:session.index, question, horizontal:false };
   }, { passive:true });
   root.addEventListener('touchmove', event => {
@@ -55,7 +55,9 @@ export function installQuestionGestures(root, { getSession, navigate }) {
     const touch = [...event.changedTouches].find(touch => touch.identifier === start.id);
     if (!touch || !start.horizontal || !start.question.isConnected) return;
     const dx = touch.clientX - start.x, dy = touch.clientY - start.y;
-    if (Math.abs(dx) < 60 || Math.abs(dx) <= Math.abs(dy) * 1.6 || event.timeStamp - start.time > 900) return;
+    // A delayed frame can stretch a deliberate swipe. Check the actual
+    // displacement and leave long-press text selections alone.
+    if (Math.abs(dx) < 60 || Math.abs(dx) <= Math.abs(dy) * 1.6 || !getSelection()?.isCollapsed) return;
     // Prevent a swipe on an option/image from also choosing it or opening zoom.
     if (event.cancelable) event.preventDefault();
     const session = getSession();

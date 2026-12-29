@@ -18,14 +18,17 @@ export function resolvedTheme(theme, systemDark = false) {
 export function applyPreferences(state) {
   const theme = resolvedTheme(state.theme, matchMedia("(prefers-color-scheme: dark)").matches);
   const settings = normalizeStudySettings(state.studySettings);
+  const root = document.documentElement;
+  const motion = settings.motion === 'reduced' || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'full';
   applyGlassTint(settings.glassTint);
-  document.documentElement.dataset.theme = theme;
-  document.documentElement.dataset.motion = settings.motion === 'reduced' || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'full';
-  document.documentElement.style.colorScheme = theme;
+  // Writing the same dataset value still wakes the glass observers.
+  if (root.dataset.theme !== theme) root.dataset.theme = theme;
+  if (root.dataset.motion !== motion) root.dataset.motion = motion;
+  root.style.colorScheme = theme;
   document.body.classList.toggle("dark", theme === "dark");
   document.body.classList.toggle("focus-study", settings.focus);
-  document.body.dataset.fontSize = settings.fontSize;
-  document.body.dataset.lineSpacing = settings.lineSpacing;
+  if (document.body.dataset.fontSize !== settings.fontSize) document.body.dataset.fontSize = settings.fontSize;
+  if (document.body.dataset.lineSpacing !== settings.lineSpacing) document.body.dataset.lineSpacing = settings.lineSpacing;
   for (const element of document.querySelectorAll("[data-theme-asset]")) {
     const source = element.dataset[theme === "dark" ? "darkSrc" : "lightSrc"];
     const attribute = element.tagName === "LINK" ? "href" : "src";

@@ -171,7 +171,9 @@ export function saveStorage(bank, state, { journal, beforeCommit, forgetBases = 
     return { ref: exam, status: exam.status };
   });
   const snapshot = {
-    bank: bank === savedBank ? null : structuredClone(bank),
+    // Managed catalogs are replaced as a whole. IndexedDB clones them on
+    // put(), so avoid a second full copy during first load and upgrades.
+    bank: bank === savedBank ? null : bank.managedBundle && bank.contentCatalog ? bank : structuredClone(bank),
     state: structuredClone({ ...state, attempts: [], exams: [] }),
     attempts: structuredClone(state.attempts.slice(start)),
     count: state.attempts.length, start, replace, array: state.attempts, last: state.attempts.at(-1),

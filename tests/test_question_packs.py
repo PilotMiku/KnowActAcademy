@@ -39,5 +39,6 @@ class QuestionPackTests(unittest.TestCase):
                 body = json.loads((root / 'question-content' / (entry['contentChunk']+'.json')).read_bytes())
                 self.assertEqual(next(q for q in body['questions'] if q['id'] == original['id']), original)
                 self.assertEqual(entry['analysis'], '')
+                self.assertEqual(entry['options'], ['A'])
                 self.assertEqual(entry['source'], {'format': original['source']['format']})
             self.assertLess(result['bytes'], len(json.dumps(bank, ensure_ascii=False).encode()))

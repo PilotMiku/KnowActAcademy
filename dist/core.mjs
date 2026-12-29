@@ -144,6 +144,10 @@ const typeAliases = {
   解答题: "solution",
   计算题: "solution",
 };
+// The catalog only carries option IDs. Full question chunks always keep
+// their own original labels, even when the IDs are also A through D.
+const catalogOptions = Object.freeze(['A','B','C','D'].map(id => Object.freeze({id,text:id})));
+
 export function normalizeBank(input, { allowEmpty = false, allowCatalog = false } = {}) {
   if (input?.contentCatalog && (!allowCatalog || input.contentCatalog.format !== 'zhixing.question-catalog.v1' ||
       input.contentCatalog.revision !== input.revision))
@@ -222,7 +226,9 @@ export function normalizeBank(input, { allowEmpty = false, allowCatalog = false 
     if (!Array.isArray(options) && typeof options === "object")
       options = Object.entries(options).map(([id, text]) => ({ id, text }));
     if (!Array.isArray(options)) throw new Error(`${at}选项格式错误`);
-    options = options.map((o, j) =>
+    const standard = input.contentCatalog && options.length === catalogOptions.length &&
+      catalogOptions.every(({id}, j) => options[j] === id);
+    options = standard ? catalogOptions : options.map((o, j) =>
       typeof o === "string"
         ? { id: String.fromCharCode(65 + j), text: o }
         : {
@@ -237,10 +243,10 @@ export function normalizeBank(input, { allowEmpty = false, allowCatalog = false 
       ];
     if (["single", "multiple", "boolean"].includes(type) && options.length < 2)
       throw new Error(`${at}至少需要两个选项`);
-    if (
+    if (!standard && (
       new Set(options.map((o) => o.id)).size !== options.length ||
       options.some((o) => !o.id || !o.text.trim())
-    )
+    ))
       throw new Error(`${at}选项 ID 重复或选项内容为空`);
     let answer = q.answer ?? q.correct_answer;
     if (answer === undefined || answer === null || answer === "")

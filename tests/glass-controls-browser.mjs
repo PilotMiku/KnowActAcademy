@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { webkit } from 'playwright';
-import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { chromium, browserOptions, baseURL, configureGlassPage } from './browser-helpers.mjs';
 
 const browsers = [[chromium,browserOptions]];
 if (existsSync(webkit.executablePath())) browsers.push([webkit,{headless:true}]);
@@ -12,7 +12,7 @@ for (const [engine,options] of browsers) {
     const page = await browser.newPage({viewport:{width:390,height:844},colorScheme:'light',hasTouch:true});
     const errors = [];
     page.on('pageerror',e=>errors.push(e.message));
-    page.setDefaultTimeout(8000);
+    configureGlassPage(page,engine,8000);
     const find = s=>page.locator(s);
     const press = key=>page.keyboard.press(key);
     const click = s=>find(s).click();

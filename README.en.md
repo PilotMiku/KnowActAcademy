@@ -8,19 +8,24 @@
 
 **Doing is the beginning of knowing. Knowing completes doing.**
 
-Chapter practice · Adaptive exam prep · Spaced review · Study materials
+Calculus · Linear algebra · General chemistry · CET-4 and CET-6
 
-[Open the website](https://pilotmiku.github.io/KnowActAcademy/)
+[Start studying](https://pilotmiku.github.io/KnowActAcademy/#/) · [Practice questions](https://pilotmiku.github.io/KnowActAcademy/#/practice) · [Past finals](https://pilotmiku.github.io/KnowActAcademy/#/final-exams)
+
+[![Build, browser tests and deployment](https://github.com/PilotMiku/KnowActAcademy/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/PilotMiku/KnowActAcademy/actions/workflows/pages.yml)
 
 </div>
 
-KnowAct Academy is a browser-based study app inspired by neumath. Most questions come from the neu 小站 edition. Start without an account. Progress is saved in your browser.
+Practice **8,081 questions**, explore **41 past finals**, generate new linear algebra problems or train your listening skills. Open the site in a browser without installing an app or creating an account. Progress stays in that browser, so [back up or sync your work](#data-and-backups) before switching devices.
+
+[![Study dashboard with daily goals, courses and materials](docs/images/preview.png)](https://pilotmiku.github.io/KnowActAcademy/#/)
 
 ## Choose a study activity
 
 | Activity | What you can do |
 | --- | --- |
 | [Question bank](https://pilotmiku.github.io/KnowActAcademy/#/practice) | Practice calculus and linear algebra across 17 chapters and 182 sections, or explore 13 chapters of general chemistry. Filter by topic or difficulty and resume unfinished sets. |
+| [General chemistry](https://pilotmiku.github.io/KnowActAcademy/#/practice?subject=chemistry) | Work through a problem, compare your solution with the reference answer and grade your work. |
 | [Linear algebra fill-in questions](https://pilotmiku.github.io/KnowActAcademy/#/linear-practice) | Generate questions from 70 templates across seven chapters, get per-blank feedback and view worked solutions. |
 | [Past finals](https://pilotmiku.github.io/KnowActAcademy/#/final-exams) | Browse 41 Northeastern University papers by subject and year. Compare typeset formulas with scans and reference answers. |
 | [Exam prep](https://pilotmiku.github.io/KnowActAcademy/#/prepare) | Choose chapters, diagnose weak areas and revisit earlier mistakes. |
@@ -29,15 +34,15 @@ KnowAct Academy is a browser-based study app inspired by neumath. Most questions
 | [Study materials](https://pilotmiku.github.io/KnowActAcademy/#/knowledge) | Find section summaries, formulas and examples, or resume reading course notes. |
 | [GPA calculator](https://pilotmiku.github.io/KnowActAcademy/#/gpa) | Enter grades and credits to calculate a weighted GPA. |
 
-The fixed bank contains **8,081 questions**, of which **8,036 are gradable**. The [duplicate review](docs/CONFIRMED_DUPLICATES.md) removed 646 extra copies and preserved access from each original section. Generated exercises and past exam papers are counted separately.
+The fixed bank covers 6,529 calculus, 1,250 linear algebra and 302 general chemistry questions. Of these, **8,036 are gradable** and 45 are for reference. The [duplicate review](docs/CONFIRMED_DUPLICATES.md) removed 646 extra copies and preserved access from each original section. Generated exercises and past exam papers are counted separately.
 
-Open **学习显示设置** with the gear icon to change the glass tint, color scheme and motion. The reading area uses a denser background to keep formulas legible.
+## Display and performance
 
-Settings save automatically. Open **更多操作** for shortcuts, the study guide or a confirmation to restore display defaults. In the revision calendar, drag, scroll or use the arrow keys to pick an exam date. Choose **完成** to apply the date to the form.
+- **Reading** — Open **学习显示设置** with the gear icon. Adjust font size, spacing, color scheme and glass tint. Higher tint makes the background more opaque. Settings save automatically.
+- **Loading** — The site opens a compact catalog and fetches questions and figures as you practice. Devices with less available memory cache fewer previously viewed questions. You can [download sections](https://pilotmiku.github.io/KnowActAcademy/#/offline) before going offline.
+- **Liquid Glass** — Navigation, menus, search and the answer toolbar share the [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs) WebGL2 engine. The site uses CSS and SVG when reduced motion is enabled or WebGL2 is unavailable. The engine and date wheels are bundled for offline use. See the [MIT notices](dist/vendor/liquid-glass/LICENSE).
 
-Navigation, cards, practice buttons, setting menus and search fields share the [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs) WebGL2 engine. The engine, spring animations and date wheels ship with the site for offline use. With reduced motion enabled or WebGL2 unavailable, the site falls back to CSS and SVG. See the [MIT notices](dist/vendor/liquid-glass/LICENSE).
-
-![KnowAct Academy website preview](docs/images/preview.png)
+Open **更多操作** for shortcuts, the study guide or a confirmation to restore display defaults. In the revision calendar, drag, scroll or use the arrow keys to pick an exam date. Choose **完成** to apply the date to the form.
 
 ## Linear algebra practice
 
@@ -51,23 +56,24 @@ For the maximal independent subset question in Chapter 3, the grader accepts bot
 
 - **Daily practice** starts with ten questions by default when no chapter is selected. Choose a fixed set size or continue through a chapter. Mix related techniques in sets of up to eight questions.
 - **Review** mistakes by chapter or cause, select questions to retry and build mock exams with custom chapter weights. The weekly report links weak sections to targeted practice.
-- **Navigation** remembers sidebar and list positions, filters and selected years within a tab. Use A–D to select, Enter to confirm and arrow keys to navigate, or swipe on mobile.
+- **Navigation** remembers list positions, filters and selected years within a tab. Use A–D to select, Enter to confirm and arrow keys to navigate. On mobile, swipe across the question or an option at your own pace. Swiping inside a wide formula scrolls the formula.
 - **Offline use** lets you download chapters and sections with their formula images. Export your study data separately before switching devices.
 
 ## Run locally
 
-Python 3.12 and Node.js 22 match the CI environment.
+For a local preview on macOS or Linux, use Git and Python 3.12 with the dependencies below.
 
 ```sh
+git clone --depth 1 https://github.com/PilotMiku/KnowActAcademy.git
+cd KnowActAcademy
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-npm ci
-npm run build
-npm run dev
+python scripts/build_static.py
+python server.py
 ```
 
-Open `http://127.0.0.1:4188`. The standard build runs without OCR models or original historical exam files.
+Open the [local preview](http://127.0.0.1:4188). The server reads `_site/`. Run `python scripts/build_static.py` again after changing the source and refresh the page. The standard build runs without OCR models or original historical exam files.
 
 ### Updating the linear algebra engine
 
@@ -84,7 +90,10 @@ npm run test:browser -- linear-practice-browser
 
 ## Verification
 
+Use Node.js 22 and npm for development checks. Keep the Python virtual environment active.
+
 ```sh
+npm ci
 npm run check:bank
 npm test
 npm run test:python
@@ -94,7 +103,15 @@ npx playwright install chromium webkit
 npm run test:browser
 ```
 
-Test reports and screenshots are saved in the ignored `artifacts/` directory. Pull requests run the checks. Successful checks on the main branch trigger deployment to GitHub Pages.
+For focused checks, append one or more suite names to `npm run test:browser --`. Reports and screenshots go to `artifacts/`.
+
+| Coverage | Suite names |
+| --- | --- |
+| Mobile gestures and viewport changes | `mobile-navigation-browser` |
+| Offline updates and peer sync | `offline-browser peer-browser` |
+| Liquid Glass, menus and answer toolbar | `glass-renderer-browser glass-controls-browser liquid-glass-browser` |
+
+[GitHub Actions](https://github.com/PilotMiku/KnowActAcademy/actions/workflows/pages.yml) tests the same site archive across jobs, including a dedicated WebGL2 job. GitHub Pages publishes the main branch after all checks pass.
 
 ## Data and backups
 
@@ -112,11 +129,13 @@ This uses a direct WebRTC data channel. No external signaling or relay service i
 - **Grading eligibility** depends on the source material. The audit covered every record. The 45 entries with missing content or unverified answers remain available for reference and are excluded from grading, mastery and review plans. [Audit and independent checks](docs/QUESTION_AUDIT.md)
 - **Difficulty** uses a five-star scale. Your rating takes priority over editorial and automatic estimates. Regenerate estimates with `python3 scripts/question_difficulty.py`. [Rating rules](docs/QUESTION_DIFFICULTY.md)
 - **Formula transcription** covers 369 verified formulas and symbols used 1,255 times across 685 questions. After editing `data/readable-formulas.json`, run `python3 scripts/readable_formulas.py`.
-- **Question formats** include single-choice questions in the fixed bank. Imported banks can also contain multiple-choice, true/false, fill-in and written-response questions.
+- **Question formats** include automatically graded math questions and self-graded written chemistry problems. Imported banks can also contain multiple-choice, true/false and fill-in questions.
 
 </details>
 
 ## Project documentation
+
+KnowAct Academy was inspired by neumath. Most questions come from the neu 小站 edition.
 
 - [Development and implementation notes](docs/REVIEW.md)
 - [Deploying the sync backend](backend/README.md)

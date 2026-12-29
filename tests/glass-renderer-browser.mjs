@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { webkit } from 'playwright';
-import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { chromium, browserOptions, baseURL, configureGlassPage, softwareWebGL } from './browser-helpers.mjs';
 
 const engines = [[chromium, browserOptions]];
 if (existsSync(webkit.executablePath())) engines.push([webkit, { headless:true }]);
@@ -10,6 +10,7 @@ for (const [engine, options] of engines) {
   const browser = await engine.launch(options);
   try {
     const page = await browser.newPage({viewport:{width:390,height:844}});
+    configureGlassPage(page,engine);
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.addInitScript(() => {
@@ -27,7 +28,9 @@ for (const [engine, options] of engines) {
     });
     await page.goto(baseURL + '/#/practice');
     await page.locator('.practice-start').waitFor();
-    if (await page.evaluate(() => window.hasGPU && !document.documentElement.hasAttribute('data-light-effects'))) {
+    const active = await page.evaluate(() => window.hasGPU && !document.documentElement.hasAttribute('data-light-effects'));
+    if (softwareWebGL && engine === chromium) assert.ok(active,'The dedicated graphics job must run WebGL2');
+    if (active) {
       await page.waitForFunction(() => document.querySelectorAll(':is(.local-header,.local-tabs)[data-glass-ready]').length === 2);
       assert.equal(await page.evaluate(() => window.engines.size),1,'one WebGL2 context for every surface');
       for (const bar of ['.local-header','.local-tabs']) {
@@ -41,11 +44,17 @@ for (const [engine, options] of engines) {
         assert.equal(await canvas.evaluate(el => getComputedStyle(el).pointerEvents),'none');
       }
       await page.locator('#subject-filter-button[data-glass-ready]').waitFor();
-      // The picker mirrors finish a 600ms crossfade after the page entrance.
-      await page.waitForFunction(() => performance.now() - window.lastDraw >= 350, null, {timeout:5000});
+      // Slow shader compilation can leave a long gap between two draws.
+      // Require consecutive quiet frames as well as the end of the crossfade.
+      await page.waitForFunction(() => {
+        window.quietFrames = window.lastDraw === window.observedDraw ? window.quietFrames + 1 : 0;
+        window.observedDraw = window.lastDraw;
+        return window.quietFrames >= 3 && performance.now() - window.lastDraw >= 350;
+      });
       const count = await page.evaluate(() => window.draws);
       // A delayed notification without any geometry change is still idle.
       await page.evaluate(() => window.dispatchEvent(new Event('resize')));
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       await page.waitForTimeout(350);
       assert.equal(await page.evaluate(() => window.draws),count,'no continuous rendering while idle');
       await page.emulateMedia({colorScheme:'dark'});
