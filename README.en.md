@@ -36,13 +36,20 @@ Practice **8,081 questions**, explore **41 past finals**, generate new linear al
 
 The fixed bank covers 6,529 calculus, 1,250 linear algebra and 302 general chemistry questions. Of these, **8,036 are gradable** and 45 are for reference. The [duplicate review](docs/CONFIRMED_DUPLICATES.md) removed 646 extra copies and preserved access from each original section. Generated exercises and past exam papers are counted separately.
 
+## Review calendar
+
+In the [review calendar](https://pilotmiku.github.io/KnowActAcademy/#/calendar), choose a subject and chapters, then enter your available study time for weekdays and weekends. Leave the weekend field blank to use the weekday budget. Drag, scroll or use the arrow keys to pick an exam date. Choose **完成** to apply the date, then **生成复习日历** to save the plan.
+
+If your schedule changes, expand **调整考试日期与复习范围**, edit the plan and choose **保存并重新安排**. To cancel the schedule, choose **移除复习计划** and confirm. Your answers, mistakes and notes stay in your study history.
+
 ## Display and performance
 
-- **Reading** — Open **学习显示设置** with the gear icon. Adjust font size, spacing, color scheme and glass tint. Higher tint makes the background more opaque. Settings save automatically.
+- **Reading** — Open **学习显示设置** with the gear icon. Adjust font size, spacing, color scheme and glass tint. Higher tint makes the background more opaque. Settings save automatically. Open **更多操作** for shortcuts, the study guide or a confirmation to restore display defaults.
 - **Loading** — The site opens a compact catalog and fetches questions and figures as you practice. Devices with less available memory cache fewer previously viewed questions. You can [download sections](https://pilotmiku.github.io/KnowActAcademy/#/offline) before going offline.
-- **Liquid Glass** — Navigation, menus, search and the answer toolbar share the [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs) WebGL2 engine. The site uses CSS and SVG when reduced motion is enabled or WebGL2 is unavailable. The engine and date wheels are bundled for offline use. See the [MIT notices](dist/vendor/liquid-glass/LICENSE).
+- **Navigation** — The header and mobile tab bar reuse their glass canvases across pages. The renderer briefly caches static backgrounds while scrolling and reuses labels and icons during sidebar drags. Refraction and highlights still follow your gestures.
+- **Reduced motion** — If scrolling or dragging feels slow, go to **学习显示设置 → 动态效果** and select **减少动态效果**. The site uses CSS and SVG when reduced motion is enabled or WebGL2 is unavailable.
 
-Open **更多操作** for shortcuts, the study guide or a confirmation to restore display defaults. In the revision calendar, drag, scroll or use the arrow keys to pick an exam date. Choose **完成** to apply the date to the form.
+Navigation, menus, search and the answer toolbar share the [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs) WebGL2 engine. The engine and date wheels are bundled for offline use. See the [MIT notices](dist/vendor/liquid-glass/LICENSE).
 
 ## Linear algebra practice
 
@@ -108,8 +115,9 @@ For focused checks, append one or more suite names to `npm run test:browser --`.
 | Coverage | Suite names |
 | --- | --- |
 | Mobile gestures and viewport changes | `mobile-navigation-browser` |
+| Saving a review plan, confirming removal and restoring a backup | `calendar-motion-browser` |
 | Offline updates and peer sync | `offline-browser peer-browser` |
-| Liquid Glass, menus and answer toolbar | `glass-renderer-browser glass-controls-browser liquid-glass-browser` |
+| Navigation canvas reuse, Liquid Glass, menus and answer toolbar | `glass-renderer-browser glass-controls-browser liquid-glass-browser` |
 
 [GitHub Actions](https://github.com/PilotMiku/KnowActAcademy/actions/workflows/pages.yml) tests the same site archive across jobs, including dedicated WebGL2 checks for navigation and controls. GitHub Pages publishes the main branch after all checks pass.
 
@@ -117,7 +125,7 @@ For focused checks, append one or more suite names to `npm run test:browser --`.
 
 **Data Backup** supports full backups, lightweight progress backups, and optional synchronization with a self-hosted server. It records when you last started an export. Lightweight backups require a compatible built-in question bank. The two versions listed in the [duplicate review](docs/CONFIRMED_DUPLICATES.md) migrate automatically. Export a backup before switching devices or clearing browser data.
 
-Backups include corrections, notes, exam templates, reading history, CET listening progress, paper answers and writing drafts. Store these plaintext files privately. Use **合并备份文件** to merge, or **恢复学习数据** to replace the current workspace. The separate self-hosted service still uses manual upload and replacement and excludes CET data.
+Backups include review plans, corrections, notes, exam templates, reading history, CET listening progress, paper answers and writing drafts. Store these plaintext files privately. Use **合并备份文件** to merge, or **恢复学习数据** to replace the current workspace. The separate self-hosted service still uses manual upload and replacement and excludes CET data.
 
 For manual device-to-device sync, open **数据备份** on both devices over HTTPS on the same Wi-Fi. Choose **发起同步** on one device and **扫一扫** on the other. Scan the offer and return codes, or transfer the codes as images or text. They expire after five minutes. Compare the six digits before consenting to exchange personal records. Review changes and approve on both devices. Wait for both saves to finish. **同步记录** holds the three most recent local undo snapshots and copies of conflicting edits.
 

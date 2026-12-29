@@ -2,6 +2,15 @@ import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
 
+async function openRevisionEditor(page) {
+  await page.locator('.revision-editor > summary').click();
+  // The form controls have stable bounds while the editor still clips them.
+  // Let the height animation finish before Playwright scrolls a control into view.
+  await page.locator('.revision-editor[open]').evaluate(async editor => {
+    await Promise.all(editor.getAnimations().map(animation => animation.finished));
+  });
+}
+
 const browser = await chromium.launch(browserOptions), errors = [], report = {};
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
@@ -31,7 +40,7 @@ try {
   report.calendarAndReload = true;
 
   await page.evaluate(() => { window.oldCalendarBar = document.querySelector('[data-progress-key="revision-coverage"]'); });
-  await page.locator('.revision-editor > summary').click();
+  await openRevisionEditor(page);
   const dailyMinutes = page.locator('[name="minutesPerDay"]');
   await dailyMinutes.fill('40');
   // Let the change event update the scope preview before targeting Save.
@@ -85,9 +94,9 @@ try {
   await page.locator('.revision-overview').waitFor();
   const covered = await page.locator('.revision-overview').innerText();
   assert.match(covered, /今天已练 1 道不同题/);
-  await page.locator('.revision-editor > summary').click();
+  await openRevisionEditor(page);
   await page.locator('[data-action="revision-remove"]').click();
-  await page.locator('[data-action="confirm-dialog"]').click();
+  await page.getByRole('dialog', { name: '移除复习计划？' }).locator('[data-action="confirm-dialog"]').click();
   await page.locator('.revision-overview').waitFor({ state: 'detached' });
   await page.locator('#revision-plan-form').waitFor();
   assert.equal(await page.locator('.revision-overview').count(), 0);

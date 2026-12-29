@@ -60,18 +60,25 @@
 
 </details>
 
+## 复习日历
+
+打开[复习日历](https://pilotmiku.github.io/KnowActAcademy/#/calendar)，选择科目和章节，分别填写工作日和周末的可用时间。周末留空时沿用工作日的安排。选择考试日期时可滚动鼠标滚轮、拖动日期或按方向键，点「完成」填入日期，再点「生成复习日历」保存计划。
+
+考试改期或每天能用的时间变了，展开「调整考试日期与复习范围」，修改后点「保存并重新安排」。如果只想取消日程，点「移除复习计划」并确认。已有作答、错题和笔记都会保留。
+
 ## 显示与性能
 
-- **看清公式**　点右上角齿轮，打开「学习显示设置」。可调整字号、行距、深浅色和玻璃浓度。浓度越高，背景越不透光。设置会自动保存。
+- **看清公式**　点右上角齿轮，打开「学习显示设置」。可调整字号、行距、深浅色和玻璃浓度。浓度越高，背景越不透光。设置会自动保存。「更多操作」里有快捷键和学习指南，也可在确认后恢复显示默认值。
 - **减少加载和内存占用**　启动时读取题目目录，练习时按需加载正文和插图。内存较小的设备会少保留已看过的内容。网络不稳定时，可以提前下载要练的小节。
-- **液态玻璃**　侧栏、下拉菜单、搜索框和答题栏共用 [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs) 的 WebGL2 引擎。开启「减少动态效果」或浏览器无法使用 WebGL2 时，页面使用 CSS 和 SVG。引擎与日期滚轮均随站点提供，支持离线使用。[查看许可](dist/vendor/liquid-glass/LICENSE)
+- **导航栏**　切换页面时，顶部栏和手机底栏会复用玻璃画布。滚动时短暂缓存静止背景，拖动侧栏选中项时复用文字和图标，减少重复绘制。折射和高光仍会跟随手势更新。
+- **减少动态效果**　如果滚动或拖动不够流畅，可在「学习显示设置 → 动态效果」中选择「减少动态效果」。开启该选项或浏览器无法使用 WebGL2 时，页面使用 CSS 和 SVG。
 
-「更多操作」里有快捷键和学习指南，也可在确认后恢复显示默认值。复习日历支持用滚轮、拖动或方向键选择考试日期，点「完成」后写入计划表单。
+导航栏、下拉菜单、搜索框和答题栏共用 [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs) 的 WebGL2 引擎。引擎与日期滚轮均随站点提供，支持离线使用。[查看许可](dist/vendor/liquid-glass/LICENSE)
 
 ## 离线使用与备份
 
 - **准备离线练习**　联网时打开[离线题库](https://pilotmiku.github.io/KnowActAcademy/#/offline)，按章或小节下载题目正文和公式图片。
-- **备份到文件**　打开[同步与备份](https://pilotmiku.github.io/KnowActAcademy/#/data)导出完整备份。轻量备份只含进度，需要兼容的内置题库。[去重前的两个版本](docs/CONFIRMED_DUPLICATES.md)可自动迁移。两种文件都包含笔记、错题、四六级听力与真题记录、作文草稿，均为明文。清理浏览器前请妥善另存。
+- **备份到文件**　打开[同步与备份](https://pilotmiku.github.io/KnowActAcademy/#/data)导出完整备份。轻量备份只含进度，需要兼容的内置题库。[去重前的两个版本](docs/CONFIRMED_DUPLICATES.md)可自动迁移。两种文件都包含复习计划、笔记、错题、四六级听力与真题记录、作文草稿，均为明文。清理浏览器前请妥善另存。
 - **合并或恢复**　「合并备份文件」会先预览，再保留两端的作答。「恢复学习数据」会用备份替换当前空间。旧备份没有四六级记录时会保留本机四六级进度。
 - **自建服务**　原有[服务器同步](backend/README.md)仍可选，上传和恢复都采用覆盖方式，不包含四六级进度。
 
@@ -144,8 +151,9 @@ npm run test:browser
 | 检查内容 | 测试名 |
 | --- | --- |
 | 手机滑动切题与视口变化 | `mobile-navigation-browser` |
+| 复习计划的保存、移除确认与备份恢复 | `calendar-motion-browser` |
 | 离线更新与扫码同步 | `offline-browser peer-browser` |
-| 液态玻璃、菜单和答题栏 | `glass-renderer-browser glass-controls-browser liquid-glass-browser` |
+| 导航栏画布复用、液态玻璃、菜单和答题栏 | `glass-renderer-browser glass-controls-browser liquid-glass-browser` |
 
 [GitHub Actions](https://github.com/PilotMiku/KnowActAcademy/actions/workflows/pages.yml) 对同一份构建产物分组测试，单独检查 WebGL2 渲染。推送后可在这里查看进度。主分支的检查全部通过后才会发布到 GitHub Pages。
 
