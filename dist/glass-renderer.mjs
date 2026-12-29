@@ -208,11 +208,10 @@ function createSurface(engine, host, kind, paint) {
   const dye = kind === 'shortcut' && getComputedStyle(host).getPropertyValue('--quick-color').trim();
   const tinted = drop || kind === 'primary' || !!dye;
   const tint = dye ? engine.resolveColor(dye).slice(0,3) : [.025,.385,.96];
-  // The Play example uses GlassButton with tint={0}, i.e. liquid glass.
-  // Keep the moving selection independent of its stationary backdrop.
-  const navigation = kind === 'bar' || kind === 'tabs' || host.matches('.local-nav');
-  const panel = kind === 'panel';
-  const material = panel ? 'frosted' : !navigation && kind === 'track' ? 'hybrid' : null;
+  // Use GlassCard's frosted face on navigation. The moving selection
+  // keeps its own clear lens and pointer physics.
+  const frosted = kind === 'panel' || kind === 'bar' || kind === 'tabs' || host.matches('.local-nav');
+  const material = frosted ? 'frosted' : kind === 'track' ? 'hybrid' : null;
   const canvas = document.createElement('canvas');
   canvas.className = 'glass-optics';
   canvas.setAttribute('aria-hidden','true');
@@ -244,10 +243,10 @@ function createSurface(engine, host, kind, paint) {
   const view = {
     canvas, ctx, dirty:true, visible:true, hovered:false, button, choices:false,
     flash:kind === 'tabs' ? .25 : undefined,
-    parts:drop ? ['drops'] : panel ? ['face','pass'] : material ? ['face','pass','lit'] : [],
+    parts:drop ? ['drops'] : frosted ? ['face','pass'] : material ? ['face','pass','lit'] : [],
     redraw,
     step(dt,still,mouse) {
-      if (navigation || panel || !view.visible || still) return false;
+      if (frosted || !view.visible || still) return false;
       // A route change can swallow pointerleave. Check the current target
       // once per frame and restore the resting light once on exit.
       const hovered = mouse && host.matches(':hover');
@@ -281,9 +280,7 @@ function createSurface(engine, host, kind, paint) {
       const rect = host.getBoundingClientRect();
       const pad = button ? Math.ceil(.04*width+.08*height)+2 : 0;
       const w = width + 2*pad, h = height + 2*pad;
-      // An XL button is 64px high. The vertical rail needs the same rim
-      // width as the toolbar even when it spans the entire viewport.
-      const unit = (navigation ? Math.min(height,64) : height) / DESIGN_HEIGHT;
+      const unit = height / DESIGN_HEIGHT;
       const p = clamp(press.x);
       const scale = 1 + .08*p;
       const grow = height * .08;
@@ -294,7 +291,7 @@ function createSurface(engine, host, kind, paint) {
       const bevel = lerp(DESIGN_HEIGHT*.42,62,p);
       const round = radius >= Math.min(width,height)/2 - .5;
       const over = host.hasAttribute('data-over-content');
-      const face = material ? faceOf(material,width,height,dark) : undefined;
+      const face = material ? faceOf(material,width,height,dark,kind === 'tabs') : undefined;
       if (face && !view.hovered) face.follow = 0;
       const box = new DOMRect(rect.left - pad,rect.top - pad,w,h);
       return {
@@ -309,7 +306,7 @@ function createSurface(engine, host, kind, paint) {
         band:round ? undefined : bevel*.35,
         shadow:0, shadowSoftness:34, shadowOffset:22, strength:1,
         color:tinted ? tint : surface, surface, edgeClear:.2, face,
-        tune:kind === 'shortcut' && !tinted ? { reflection:.54, saturation:1.12 } : undefined,
+        tune:!tinted && !face ? { reflection:.54, saturation:1.12 } : undefined,
         cursorLight:view.hovered, pointerLight:kind !== 'tabs',
         screenX:rect.left+rect.width/2, screenY:rect.top+rect.height/2,
         // The clear date shortcut picks up the tinted buttons on either side.
@@ -321,7 +318,6 @@ function createSurface(engine, host, kind, paint) {
         } : undefined,
         refraction:tinted ? undefined : {
           front:false,
-          cssPixels:navigation,
           paint(back, front, kept) {
             // The engine also receives no-op resize events. Reuse its texture
             // when the viewport, scene and sampling position are unchanged.
@@ -333,8 +329,8 @@ function createSurface(engine, host, kind, paint) {
             if (kept && next?.reuse && next.canvas === previous?.canvas) return false;
           },
           refract:lerp(44,37,p), magnify:0, dispersion:.12, blurCenter:.35, blurEdge:2.2,
-          frost:navigation ? (over ? .6 : 0) : face ? 0 : dark ? .36 : .44,
-          blur:navigation ? (over ? 3 : 0) : face ? FROSTED.frost : 0,
+          frost:face ? 0 : dark ? .36 : .44,
+          blur:face ? FROSTED.frost : 0,
         },
       };
     },

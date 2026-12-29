@@ -57,10 +57,6 @@ emit('engine', get('engine.ts').replace("window.addEventListener('resize', inval
   .replace('pointer.x = e.clientX', 'if (scope && (e.target === scope || !scope.contains(e.target))) return\n      pointer.x = e.clientX')
   // The page painter can supply a taller texture for scrolling. Send its
   // vertical scale and origin alongside the existing mip level adjustment.
-  // The wallpaper is painted at CSS resolution. Sample it once per CSS
-  // pixel on Retina screens while keeping the rim at device resolution.
-  .replace('const soft = Math.max(0, r.blur ?? 0)', `if (r.cssPixels && dpr >= 2) return 1
-    const soft = Math.max(0, r.blur ?? 0)`)
   .replace('uniform float uBackSkip;', 'uniform vec3 uBackSample;')
   .replace('textureLod(uBack, st, max(lod - uBackSkip,',
     'textureLod(uBack, vec2(st.x, st.y * uBackSample.y + uBackSample.z), max(lod - uBackSample.x,')

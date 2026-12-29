@@ -59,12 +59,14 @@ for (const [engine, options] of engines) {
       assert.equal(await page.evaluate(() => window.engines.size),1,'one WebGL2 context for every surface');
       for (const bar of ['.local-header','.local-tabs']) {
         const canvas = page.locator(bar + ' .glass-optics');
-        const [corner, rim, face] = await canvas.evaluate(el => {
+        const [corner, rim, face, opacity] = await canvas.evaluate(el => {
           const ctx = el.getContext('2d');
           const alpha = (x,y) => ctx.getImageData(x,y,1,1).data[3];
-          return [alpha(0,0),alpha(el.width/2,2),alpha(el.width/2,el.height/2)];
+          return [alpha(0,0),alpha(el.width/2,2),alpha(el.width/2,el.height/2),Number(getComputedStyle(el).opacity)];
         });
         assert.ok(corner < 60 && rim > 200 && face > 200, 'The bar is a painted capsule');
+        assert.ok(Math.abs(opacity - (bar === '.local-header' ? .8 : .55)) < .001, bar + ' glass opacity ' + opacity);
+        assert.equal(await page.locator(bar).evaluate(el => getComputedStyle(el).opacity),'1');
         assert.equal(await canvas.evaluate(el => getComputedStyle(el).pointerEvents),'none');
       }
       await page.locator('#subject-filter-button[data-glass-ready]').waitFor();

@@ -10,27 +10,22 @@
   box-shadow:0 0 0 1px var(--line),var(--nav-glass-shadow);
 }
 .welcome-footer { box-shadow:var(--nav-glass-shadow); }
+/* Lighten only the two backdrop layers, keeping labels and the moving lens intact. */
+:where(.local-header,.local-nav,.local-tabs,.welcome-footer) { --nav-glass-fade:5%; }
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) and
     (color:color-mix(in srgb,white,black)) {
   :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions) {
+    /* Match GlassCard's FROSTED.frost for the real backdrop and CSS fallback. */
+    --nav-glass-blur:10px;
     --nav-glass-coat:var(--nav-glass-coverage);
-    --glass-fill:clamp(var(--glass-min,5%),calc(var(--nav-glass-coat) + var(--glass-adjust,0%)),96%);
+    --glass-fill:clamp(var(--glass-min,5%),calc(var(--nav-glass-coat) + var(--glass-adjust,0%) - var(--nav-glass-fade,0%)),96%);
     --nav-glass-filter:blur(var(--nav-glass-blur)) var(--nav-glass-tone);
     background-color:transparent;
     box-shadow:var(--nav-glass-shadow);
     -webkit-backdrop-filter:var(--nav-glass-filter);
     backdrop-filter:var(--nav-glass-filter) var(--glass-lens,);
   }
-  /* GlassButton's clear centre lets the wallpaper show through. Only
-     soften the backdrop when the bar actually crosses page content. */
-  :where(.local-header,.local-nav,.local-tabs,.welcome-footer) {
-    --nav-glass-blur:0px;
-    --nav-glass-coat:20%;
-    --glass-min:0%;
-  }
-  :is(.local-header,.local-tabs)[data-over-content],.local-nav.open {
-    --nav-glass-blur:3px;
-    --nav-glass-coat:var(--nav-glass-coverage);
+  :is(.local-header,.local-tabs)[data-over-content] {
     --glass-min:22%;
   }
   @media (max-width:600px) {
@@ -43,6 +38,9 @@
   .local-tabs[data-over-content] a:not(.active) span,
   .local-header[data-over-content] :is(.local-view-title,.local-brand strong) {
     text-shadow:0 0 3px var(--surface),0 1px 2px var(--surface);
+  }
+  .local-nav {
+    --nav-glass-coat:calc(var(--nav-glass-coverage) + 7%);
   }
   .local-nav.open {
     --nav-glass-coat:var(--nav-glass-menu-coverage);
@@ -183,13 +181,13 @@
   border-radius:inherit;
 }
 :is(.local-header,.local-nav,.local-tabs,.question-actions,.welcome-footer)[data-glass-ready] > .glass-optics {
-  opacity:clamp(0%,calc(85% - var(--glass-adjust,0%)),95%);
+  opacity:clamp(0%,calc(85% - var(--glass-adjust,0%) - var(--nav-glass-fade,0%)),95%);
 }
 :is(.local-header,.local-nav,.local-tabs,.question-actions,.welcome-footer)[data-glass-ready]::before {
   opacity:.58;
 }
 :is(.local-nav,.local-tabs,[data-glass-ready=track])[data-glass-ready] > .glass-optics {
-  opacity:clamp(0%,calc(60% - var(--glass-adjust,0%)),85%);
+  opacity:clamp(0%,calc(60% - var(--glass-adjust,0%) - var(--nav-glass-fade,0%)),85%);
 }
 .local-nav.open[data-glass-ready] > .glass-optics {opacity:.15}
 .nav-submenu {display:none}

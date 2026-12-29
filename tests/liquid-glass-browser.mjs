@@ -31,7 +31,7 @@ async function assertGlassRim(surface) {
   assert.equal(rim.pointerEvents, 'none');
   assert.ok(rim.opacity > 0);
 }
-async function assertNavigationGlass(surface, refracts, expectedBlur = 0) {
+async function assertNavigationGlass(surface, refracts, expectedBlur = 10) {
   await assertGlassRim(surface);
   if (refracts) await surface.evaluate(() => new Promise(resolve => {
     requestAnimationFrame(() => requestAnimationFrame(resolve));
@@ -58,12 +58,11 @@ async function assertCurvedRefraction(page, toolbar) {
   const { x, y, width, height } = await toolbar.boundingBox();
   const clip = { x, y, width, height };
   const pattern = await page.addStyleTag({ content:
-    `/* A 24px ramp measures displacement even on sharp glass, where a
-         two-colour step saturates at both the straight and curved edges. */
+    `/* Compare the sampled pixels before the rim and tint alter their brightness. */
     body::before,.local-header::before,.local-header::after,.local-header > * { visibility:hidden; }
     body { background:
-      linear-gradient(90deg,#222 calc(100% - ${x + 24}px),#eee calc(100% - ${x}px)) right top / 12% 100% no-repeat,
-      linear-gradient(#222 ${y}px,#eee ${y + 24}px ${y + height - 24}px,#222 ${y + height}px) center top / 20% 100% no-repeat,
+      linear-gradient(90deg,#222 calc(100% - ${x + 8}px),#eee 0) right top / 12% 100% no-repeat,
+      linear-gradient(#222 ${y + 7}px,#eee 0 ${y + height - 7}px,#222 0) center top / 20% 100% no-repeat,
       linear-gradient(90deg,#eee calc(50% - ${width / 4}px),#222 0 calc(50% + ${width / 4}px),#eee 0)
       !important; }`,
   });
@@ -231,7 +230,7 @@ for (const [engine, options] of engines) {
       });
       assert.ok(scrolled > bounds.height, `Dashboard scrolled only ${scrolled}px, less than one toolbar height`);
       await page.locator('.local-header[data-over-content]').waitFor();
-      await assertNavigationGlass(toolbar, engine === chromium, 3);
+      await assertNavigationGlass(toolbar, engine === chromium);
       const settings = toolbar.locator('[data-action="display-settings"]');
       await assertTransparent(search);
       await assertTransparent(settings);
@@ -390,7 +389,7 @@ for (const [engine, options] of engines) {
     const tabs = page.getByRole('navigation', { name:'快捷导航' });
     await assertTransparent(search);
     assert.deepEqual(await tabs.getByRole('link').allTextContents(), ['学习', '练习', '资料', '我的']);
-    await assertNavigationGlass(tabs, engine === chromium, 3);
+    await assertNavigationGlass(tabs, engine === chromium);
     const selectedTab = tabs.getByRole('link', { name:'学习' });
     await assertControlFill(selectedTab);
     const { y, height } = await selectedTab.boundingBox();
@@ -404,7 +403,7 @@ for (const [engine, options] of engines) {
     await page.locator('.practice-start').waitFor();
     await toolbar.getByRole('button', { name:'打开导航' }).click();
     await sidebar.waitFor();
-    await assertNavigationGlass(sidebar, engine === chromium, 3);
+    await assertNavigationGlass(sidebar, engine === chromium);
     const menuContent = sidebar.locator('.local-nav-content');
     assert.ok(await menuContent.evaluate(el => el.scrollHeight <= el.clientHeight),
       'all menu groups fit at 320 × 568 without reducing touch targets');
