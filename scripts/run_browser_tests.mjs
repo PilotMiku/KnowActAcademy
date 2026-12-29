@@ -8,8 +8,9 @@ const suites = ['welcome-browser', 'brand-theme-browser', 'local-bank-browser', 
 suites.push('calendar-motion-browser', 'peer-browser');
 suites.push('second-round-browser', 'offline-browser');
 suites.push('keyboard-navigation-browser', 'cet-browser');
-// Surface cross-platform viewport failures at the start of the full run.
-suites.unshift('mobile-navigation-browser');
+// Mobile navigation and scroll restoration both exercise WebKit.
+const mobile = ['mobile-navigation-browser', 'list-position-browser'];
+suites.unshift(...mobile);
 suites.push('usability-review-browser');
 suites.push('collection-navigation-browser');
 suites.push('visual-polish-browser');
@@ -18,8 +19,8 @@ suites.push(...glass);
 suites.push('supplemental-analysis-browser');
 suites.push('section-knowledge-browser');
 suites.push('difficulty-favorite-browser');
-suites.push('list-position-browser');
-suites.push('question-audit-browser');
+const audit = 'question-audit-browser';
+suites.push(audit);
 suites.push('neu-clarity-browser');
 suites.push('learning-followup-browser', 'final-exams-browser', 'linear-practice-browser');
 suites.push('practice-round-browser', 'revision-focus-browser');
@@ -27,10 +28,10 @@ suites.push('gpa-browser', 'cet6-audio-browser', 'interface-motion-browser');
 const requested = process.argv.slice(2);
 // Derive the CI matrix from the local suite list so new tests cannot be omitted.
 if (requested.length === 1 && requested[0] === '--ci-matrix') {
-  const groups = Array.from({length:4}, () => []);
-  // Mobile navigation and scroll restoration both exercise WebKit.
-  const mobile = ['mobile-navigation-browser', 'list-position-browser'];
-  suites.filter(name => !mobile.includes(name) && !glass.includes(name))
+  // The full-catalog audit takes about a minute. Assign it to the lightest
+  // batch instead of pairing it with the welcome and reliability checks.
+  const groups = [[], [], [], [audit]];
+  suites.filter(name => name !== audit && !mobile.includes(name) && !glass.includes(name))
     .forEach((name, i) => groups[i % groups.length].push(name));
   // On CPU renderers the navigation tests alone can take several minutes.
   const [navigation, ...controls] = glass;

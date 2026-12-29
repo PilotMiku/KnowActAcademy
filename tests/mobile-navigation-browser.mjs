@@ -181,6 +181,9 @@ for (const [name, engine, options] of engines) {
       progress('open practice');
       const height = width === 320 ? 568 : 844;
       const page = await browser.newPage({viewport:{width,height}, isMobile:true, hasTouch:true, deviceScaleFactor:3});
+      // On Linux CI WebKit composites the 3x viewport on the CPU. Let the
+      // menu animation settle before tapping. Each stage still has a watchdog.
+      if (name === 'webkit' && process.env.GITHUB_ACTIONS === 'true') page.setDefaultTimeout(90000);
       activePage = page; activeCase = {engine:name,width};
       await page.addInitScript(() => {
         const events = window.mobileViewportEvents = [];
@@ -304,7 +307,8 @@ for (const [name, engine, options] of engines) {
       await revealQuestionTools(page);
       assert.equal(await page.locator('.glass-popup [data-action="question-feedback"]').getAttribute('data-id'),
         await page.locator('.practice-question').getAttribute('data-question-id'), 'tools must follow the current question');
-      await page.locator('[data-action="shortcut-help"]').click();
+      await page.locator('[data-action="shortcut-help"]').tap();
+      await page.locator('#dialog[open]').waitFor();
       await swipe(page, name, practiceSwipeTarget, -150);
       await unchanged(page, 1);
       await page.locator('#dialog [data-action="close-dialog"]').first().tap();

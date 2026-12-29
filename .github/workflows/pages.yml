@@ -62,6 +62,19 @@ jobs:
       matrix: ${{ fromJSON(needs.build.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          # The complete site comes from the build job. Keep the original
+          # audio fixture used by the CET upload test and the source data
+          # used for comparisons, without downloading the media twice.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/dist/cet-content/
+            !/dist/question-figures/
+            !/dist/cet-papers/cet6/*
+            /dist/cet-papers/cet6/202303.m4a
+            !/question-bank/期末考试/
+            !/question-bank-markdown/
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
