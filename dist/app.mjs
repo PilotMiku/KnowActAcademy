@@ -2465,7 +2465,11 @@ document.addEventListener("keydown", (event) => {
 function updateKeyboardInset() {
   const editing = document.activeElement?.matches('textarea,input:not([type="checkbox"])');
   const inset = editing && window.visualViewport && visualViewport.scale === 1 ? Math.max(0, innerHeight - visualViewport.height - visualViewport.offsetTop) : 0;
-  document.documentElement.style.setProperty('--keyboard-inset', inset + 'px');
+  // The glass engine observes root styles. Focusing a navigation link
+  // should leave every surface alone when the keyboard stays closed.
+  const style = document.documentElement.style;
+  if ((style.getPropertyValue('--keyboard-inset') || '0px') !== inset + 'px')
+    style.setProperty('--keyboard-inset', inset + 'px');
 }
 window.visualViewport?.addEventListener('resize', updateKeyboardInset);
 window.visualViewport?.addEventListener('scroll', updateKeyboardInset);

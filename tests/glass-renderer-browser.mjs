@@ -60,6 +60,11 @@ for (const [engine, options] of engines) {
         assert.equal(await canvas.evaluate(el => getComputedStyle(el).pointerEvents),'none');
       }
       await page.locator('#subject-filter-button[data-glass-ready]').waitFor();
+      const tabs = page.locator('.local-tabs');
+      const rootStyle = () => page.locator('html').getAttribute('style');
+      const beforeFocus = await rootStyle();
+      await tabs.locator('a').first().focus();
+      assert.equal(await rootStyle(),beforeFocus,'focusing a link should not invalidate every glass surface');
       // Slow shader compilation can leave a long gap between two draws.
       // Require consecutive quiet frames as well as the end of the crossfade.
       await page.waitForFunction(() => {
@@ -75,7 +80,8 @@ for (const [engine, options] of engines) {
       assert.equal(await page.evaluate(() => window.draws),count,'no continuous rendering while idle');
       await page.emulateMedia({colorScheme:'dark'});
       await page.waitForFunction(before => window.draws > before,count);
-      const tabs = page.locator('.local-tabs');
+      const surfaces = await page.evaluateHandle(() =>
+        [...document.querySelectorAll(':is(.local-header,.local-tabs) > .glass-optics')]);
       const first = await tabs.locator('a').first().boundingBox();
       const last = await tabs.locator('a').last().boundingBox();
       const y = first.y+first.height/2;
@@ -89,6 +95,9 @@ for (const [engine, options] of engines) {
       await page.waitForURL('**/#/account');
       await tabs.locator('.glass-selection').waitFor({state:'detached'});
       assert.equal(await tabs.evaluate(el => el.style.scale),'');
+      assert.ok(await surfaces.evaluate(nodes => nodes.length === 2 && nodes.every(el => el.isConnected)),
+        'the header and tab bar keep their glass canvases across navigation');
+      await surfaces.dispose();
       assert.equal(await page.evaluate(() => window.engines.size),1);
       await page.setViewportSize({width:1280,height:800});
       await page.locator('.local-tabs .glass-optics').waitFor({state:'detached'});

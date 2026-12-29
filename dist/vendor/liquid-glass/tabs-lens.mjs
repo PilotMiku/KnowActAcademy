@@ -105,6 +105,42 @@ export function mountTabsLens(canvas, orientation) {
             mr.x = b.r ?? Math.min(b.w, b.h) / 2;
             mx.v = my.v = mw.v = mh.v = mr.v = 0;
         };
+        let dragSlots, labels;
+        const resetDrag = ()=>{
+            dragSlots = labels = null;
+        };
+        const paintLabels = (back)=>{
+            const { width, height } = back.canvas;
+            if (!vertical || !pressed || !moved || !root.hasPointerCapture(finger) || !root.hasAttribute('data-glass-traveling') || width * height > 1000000) return paintOptions(back, null, root, selectedColor, through, again);
+            const transform = back.getTransform();
+            const key = [
+                width,
+                height,
+                transform.a,
+                transform.d,
+                transform.e,
+                transform.f
+            ].join('/');
+            if (labels?.key !== key) {
+                const layer = document.createElement('canvas');
+                layer.width = width;
+                layer.height = height;
+                const ctx = layer.getContext('2d');
+                if (!ctx) return paintOptions(back, null, root, selectedColor, through, again);
+                ctx.setTransform(transform);
+                paintOptions(ctx, null, root, selectedColor, through, ()=>{
+                    labels = null;
+                    again();
+                });
+                labels = {
+                    key,
+                    layer
+                };
+            }
+            back.resetTransform();
+            back.drawImage(labels.layer, 0, 0);
+            back.setTransform(transform);
+        };
         const options = ()=>[
                 ...root.querySelectorAll('a[href]')
             ].map((el)=>{
@@ -160,6 +196,7 @@ export function mountTabsLens(canvas, orientation) {
             return best;
         };
         const stop = ()=>{
+            resetDrag();
             active = false;
             press.x = press.v = 0;
             apart = leaving = false;
@@ -257,7 +294,7 @@ export function mountTabsLens(canvas, orientation) {
                 let goal = target;
                 const dragging = dragX !== null || dragY !== null;
                 if (dragging) {
-                    const all = options();
+                    const all = dragSlots ??= options();
                     const px = dragX ?? mx.x;
                     const py = dragY ?? my.x;
                     const near = nearest(px, py, all);
@@ -282,7 +319,7 @@ export function mountTabsLens(canvas, orientation) {
                 wasTraveling = traveling;
                 const open = pressed || traveling || apart;
                 if (!open || leaving) delete root.dataset.glassTraveling;
-                else if ('glassMoving' in root.dataset) root.dataset.glassTraveling = '';
+                else if ('glassMoving' in root.dataset && !('glassTraveling' in root.dataset)) root.dataset.glassTraveling = '';
                 const e = stepSpring(press, open ? 1 : 0, SPRINGS.press, dt);
                 const g = stepSpring(bud, leaving ? 0 : 1, SPRINGS.press, dt);
                 if (leaving && bud.x < 0.02) {
@@ -324,7 +361,7 @@ export function mountTabsLens(canvas, orientation) {
                             bottom: padBottom
                         }, pillShape, pc);
                     }
-                    paintOptions(frosted ? null : back, front, root, selectedColor, through, again);
+                    paintLabels(back);
                 };
                 return {
                     left: -padX,
@@ -441,6 +478,7 @@ export function mountTabsLens(canvas, orientation) {
             };
         };
         const sync = (slide)=>{
+            resetDrag();
             const keepColor = selectedColor;
             const old = target;
             const next = measure();
@@ -472,7 +510,7 @@ export function mountTabsLens(canvas, orientation) {
         const appear = ()=>{
             holdTimer = 0;
             if (!pressed || active || !target || !view.visible) return;
-            const all = options();
+            const all = dragSlots ??= options();
             if (!all.length) return;
             const x = dragX ?? downX;
             const y = dragY ?? downY;
@@ -535,6 +573,7 @@ export function mountTabsLens(canvas, orientation) {
             clearTimeout(holdTimer);
             holdTimer = 0;
             pressed = false;
+            resetDrag();
             if (moved && (dragX !== null || dragY !== null) && e.type === 'pointerup') {
                 const near = nearest(dragX ?? mx.x, dragY ?? my.x);
                 if (near && !near.el.querySelector('[data-glass-highlight]')) {
@@ -614,7 +653,10 @@ export function mountTabsLens(canvas, orientation) {
             root.toggleAttribute('data-glass-over-text', textBehind(root));
         };
         const onScroll = (e)=>{
-            if (e.target instanceof Element && root.contains(e.target) && !pressed) sync(false);
+            if (e.target instanceof Element && root.contains(e.target)) {
+                resetDrag();
+                if (!pressed) sync(false);
+            }
             if (e.target instanceof Element) looked = '';
             clearTimeout(looking);
             looking = window.setTimeout(look, 120);
@@ -630,6 +672,7 @@ export function mountTabsLens(canvas, orientation) {
         io.observe(root);
         const ro = new ResizeObserver(()=>{
             looked = '';
+            resetDrag();
             look();
             syncOrientation();
             if (!active) sync(false);

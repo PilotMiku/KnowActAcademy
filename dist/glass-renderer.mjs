@@ -28,19 +28,126 @@ const surfaces = [
 
 const spring = x => ({ x, v:0 });
 const theme = () => document.documentElement.dataset.theme === 'dark';
+const skyHeight = () => Math.min(innerHeight,1180);
+
+// A moving header and tab bar expose only a few new rows per frame. Keep
+// a short strip of the page at the engine's own sampling scale. The lens
+// is still rendered at the current position every frame.
+function scrollContent() {
+  const bars = new Map();
+  const skip = el => el.matches('input,textarea,select,[contenteditable],.question-actions,canvas,.navigation-capsule');
+  let main, panels, timer, lastY = scrollY, direction;
+  const invalidate = () => {
+    for (const bar of bars.values()) bar?.strips.forEach(strip => { strip.key = null; });
+  };
+  const observer = new MutationObserver(invalidate);
+  function unobserve() {
+    observer.disconnect();
+    main?.removeEventListener('scroll',invalidate,true);
+    main?.removeEventListener('load',invalidate,true);
+    main = panels = null;
+    bars.clear();
+  }
+  function stop() {
+    clearTimeout(timer);
+    timer = null;
+    unobserve();
+  }
+  function settle() {
+    // Match the original clip and subpixel text at rest.
+    for (const bar of bars.values()) bar?.redraw();
+    stop();
+  }
+  function scroll() {
+    direction = Math.sign(scrollY - lastY);
+    lastY = scrollY;
+    clearTimeout(timer);
+    timer = setTimeout(settle,160);
+  }
+  function draw(ctx, root, host, region, stale, background) {
+    const direct = () => {
+      background(ctx,region);
+      drawDom(ctx,root,{origin:region,region,cacheKey:String(theme()),onStale:stale,skip});
+    };
+    if (!timer || !direction) return direct();
+    if (root !== main) {
+      unobserve();
+      main = root;
+      panels = [...main.querySelectorAll('[data-glass-ready="panel"]')];
+      main.addEventListener('scroll',invalidate,true);
+      main.addEventListener('load',invalidate,true);
+      observer.observe(main,{subtree:true,childList:true,characterData:true,
+        attributeFilter:['class','style','hidden','open','src']});
+    }
+    const overlaps = el => {
+      const b = el.getBoundingClientRect();
+      return b.bottom > region.top && b.top < region.bottom && b.right > region.left && b.left < region.right;
+    };
+    // A nested glass panel can change independently of its DOM contents.
+    let bar = bars.get(host);
+    if (bar === null || panels.some(overlaps)) return direct();
+    const {left,top,width,height} = region;
+    const {a:sx,d:sy} = ctx.getTransform();
+    const {width:w,height:h} = ctx.canvas;
+    // At half resolution, odd and even scroll positions need separate
+    // samples. Reuse either without resampling text across half a pixel.
+    const half = sy === .5;
+    const extra = Math.min(Math.round(96*sy), Math.floor((half ? 400000 : 800000)/w)-h);
+    if (extra < 16) return direct();
+    const y = top + scrollY;
+    if (!bar) {
+      bar = {redraw:stale,strips:[]};
+      bars.set(host,bar);
+    }
+    const slot = half ? Math.round(y) & 1 : 0;
+    let strip = bar.strips[slot];
+    if (!strip) {
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h + extra;
+      strip = bar.strips[slot] = {canvas,ctx:canvas.getContext('2d')};
+    }
+    const key = [left+scrollX,w,h,sx,sy,theme()].join('/');
+    let offset = (y - strip.y)*sy;
+    // A sticky element can cross the bottom bar and leave it again during
+    // the same scroll. Resume sampling as soon as it clears the glass.
+    if (strip.pinned?.some(overlaps)) return direct();
+    if (strip.key === key && offset >= 0 && offset <= extra) {
+      if (Math.abs(offset - Math.round(offset)) > .01) return direct();
+    } else {
+      if (!strip.ctx || strip.canvas.width !== w || strip.canvas.height !== h+extra) return direct();
+      offset = direction < 0 ? extra : 0;
+      const area = new DOMRect(left,top-offset/sy,width,height+extra/sy);
+      const found = {pinned:[],loose:false,touched:false};
+      strip.ctx.setTransform(sx,0,0,sy,0,0);
+      background(strip.ctx,area);
+      drawDom(strip.ctx,main,{origin:area,region:area,pinnedIn:region,cacheKey:String(theme()),skip,found,
+        onStale:()=>{ invalidate(); stale(); }});
+      if (found.loose) bars.set(host,null);
+      strip.key = found.touched ? null : key;
+      strip.y = y - offset/sy;
+      strip.pinned = found.pinned;
+    }
+    ctx.save();
+    ctx.resetTransform();
+    ctx.drawImage(strip.canvas,0,-Math.round(offset));
+    ctx.restore();
+  }
+  return { scroll, draw, stop };
+}
 
 // CSS pseudo-elements are not part of the kit's DOM painter. Paint the same
 // sky once per viewport/theme, including the fade under the reading area.
-function backdrop(refresh) {
+function backdrop(refresh,content) {
   const sky = new Image(), flight = new Image();
   const wallpaper = document.createElement('canvas');
   let key;
-  sky.onload = flight.onload = () => { key = null; refresh(); };
+  sky.onload = flight.onload = () => { key = null; content.stop(); refresh(); };
   sky.src = new URL('./assets/glass-sky.svg',import.meta.url).href;
   flight.src = new URL('./assets/flight.svg',import.meta.url).href;
   function paintSky(ctx, x, y, h) {
     const width = document.documentElement.clientWidth;
-    const height = Math.min(innerHeight,1180);
+    const height = skyHeight();
     const next = [width,height,theme()].join('/');
     if (key !== next) {
       const style = getComputedStyle(document.body);
@@ -81,18 +188,24 @@ function backdrop(refresh) {
     }
     if (y < height && y+h > 0) ctx.drawImage(wallpaper,-x,-y,width,height);
   }
-  return (ctx, host, kind, region, stale) => {
-    const { left, top, width, height } = region;
+  function background(ctx, {left,top,width,height}, sky = true) {
     ctx.fillStyle = theme() ? '#101113' : '#f4f5f7';
     ctx.fillRect(0,0,width,height);
-    if (kind === 'shortcut') return;
+    if (sky) paintSky(ctx,left,top+scrollY,height);
+  }
+  return (ctx, host, kind, region, stale) => {
+    const { left, top } = region;
+    if (kind === 'shortcut') return background(ctx,region,false);
     const main = document.querySelector('.local-main');
     if (!main) {
+      background(ctx,region,false);
       const welcome = host.closest('.welcome-shell');
       if (welcome) drawDom(ctx,welcome,{ origin:region,region,skip:el => el === host,onStale:stale });
       return;
     }
-    paintSky(ctx,left,top+scrollY,height);
+    if (host.hasAttribute('data-over-content'))
+      return content.draw(ctx,main,host,region,stale,background);
+    background(ctx,region);
     if (kind === 'clear') {
       const parent = host.parentElement.closest('[data-glass-ready]');
       const pane = parent?.querySelector(':scope > .glass-optics');
@@ -105,11 +218,6 @@ function backdrop(refresh) {
         ctx.drawImage(flight,x,y,rect.width,rect.height);
         ctx.globalAlpha = 1;
       }
-    } else if (host.hasAttribute('data-over-content')) {
-      // Only the narrow strip under a floating bar is read, locally. Avoid
-      // capturing form values, the floating dock or any of our own lenses.
-      drawDom(ctx,main,{ origin:region,region,cacheKey:String(theme()),onStale:stale,
-        skip:el => el.matches('input,textarea,select,[contenteditable],.question-actions,canvas,.navigation-capsule') });
     }
   };
 }
@@ -260,7 +368,8 @@ export function installGlassRenderer(root) {
   const invalidate = () => {
     for (const view of views.values()) view.redraw();
   };
-  const paint = backdrop(invalidate);
+  const content = scrollContent();
+  const paint = backdrop(invalidate,content);
   const show = (host,view) => {
     const visible = view.inViewport && (!dialog.open || dialog.contains(host));
     if (view.visible === visible) return;
@@ -312,6 +421,7 @@ export function installGlassRenderer(root) {
     engine.wake();
   });
   function refresh(active) {
+    content.stop();
     // The kit clears this live binding when it releases a lost context.
     // Keep subsequent pages on CSS until the next document load.
     active = active && !!canRead;
@@ -341,14 +451,22 @@ export function installGlassRenderer(root) {
     selection.update(active ? root : null);
     engine.wake();
   }
+  let pastSky = false;
   window.addEventListener('scroll',() => {
     // wake() coalesces all invalidations into one frame, including the
     // contrast update. A second animation frame would lag behind scrolling.
     if (!enabled) return;
+    content.scroll();
     selection.invalidate();
+    const below = scrollY >= skyHeight();
     for (const [host,view] of views) {
-      if (view.visible && host.matches('.local-header,.local-tabs,.local-nav,.toolbar-search')) view.redraw();
+      if (!view.visible) continue;
+      // The sidebar only samples the wallpaper. Keep its final solid
+      // texture until the wallpaper comes back into view.
+      if (host.matches('.local-header,.local-tabs,.toolbar-search') ||
+          (host.matches('.local-nav') && !(pastSky && below))) view.redraw();
     }
+    pastSky = below;
   }, { passive:true });
   root.addEventListener('animationend', e => {
     if (e.animationName === 'panel-in' && enabled) invalidate();

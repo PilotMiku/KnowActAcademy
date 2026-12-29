@@ -93,7 +93,7 @@ export function installNavigationFeedback(root) {
       const rect = hovered.getBoundingClientRect();
       hovered.style.setProperty('--glass-pointer-x', `${pointer.clientX - rect.left}px`);
       hovered.style.setProperty('--glass-pointer-y', `${pointer.clientY - rect.top}px`);
-      hovered.setAttribute('data-glass-hover', '');
+      if (!hovered.hasAttribute('data-glass-hover')) hovered.setAttribute('data-glass-hover', '');
     });
   }, { passive:true });
   root.addEventListener('pointerout', event => {

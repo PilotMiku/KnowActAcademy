@@ -122,7 +122,7 @@ export function installCapsule(root, motion, selection) {
     }
     const { rect, start, range, half, pill } = drag;
     drag.lens?.move(event);
-    if (!pill) return;
+    if (!pill || drag.lens) return;
     const shift = Math.max(0, Math.min(event.clientX - rect.left - half - start, range));
     const stretch = Math.min(.14, Math.abs(event.clientX - (drag.lastX ?? drag.x)) / 180);
     if (event.clientX !== drag.lastX) {

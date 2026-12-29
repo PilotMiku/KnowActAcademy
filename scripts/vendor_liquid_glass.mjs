@@ -34,10 +34,12 @@ emit('engine', get('engine.ts').replace("window.addEventListener('resize', inval
     lastViewport = next
     invalidateAll()
   },`));
-emit('dom-snapshot', get('dom-snapshot.ts'));
+// Entry animations keep their CSS name long after the last frame. Let
+// stationary controls carry their existing backdrop when the page scrolls.
+emit('dom-snapshot', get('dom-snapshot.ts').replace("style.animationName !== 'none' ||",
+  "(style.animationName !== 'none' && (!element.getAnimations || element.getAnimations().some(a => a.pending || a.playState === 'running'))) ||"));
 emit('tab-bar-motion', get('glass-tab-bar-motion.ts'));
-// A screen change replaces the navigation element. Rebind the renderer to
-// the new links without resetting the motion or taking ownership of routing.
+// A route can replace the navigation element. Keep motion independent of routing.
 const bar = get('glass-tab-bar.tsx');
 emit('tab-lens', [
   "import { drawAround, drawDom } from './dom-snapshot'",
@@ -83,6 +85,40 @@ emit('tabs-lens', [
     const glass = 'hybrid', overGlass = true, frosted = false
     const mount = () => {`,
   section(lens,'const canvas = canvasRef.current','  }, [disabled, orientation, glass]')
+    // Captured sidebar drags keep every label in place. Keep a single layer
+    // at the engine's own resolution until release or a layout change.
+    .replace('const options = () =>', `let dragSlots, labels
+    const resetDrag = () => { dragSlots = labels = null }
+    const paintLabels = (back) => {
+      const { width, height } = back.canvas
+      if (!vertical || !pressed || !moved || !root.hasPointerCapture(finger) ||
+          !root.hasAttribute('data-glass-traveling') || width * height > 1000000)
+        return paintOptions(back, null, root, selectedColor, through, again)
+      const transform = back.getTransform()
+      const key = [width, height, transform.a, transform.d, transform.e, transform.f].join('/')
+      if (labels?.key !== key) {
+        const layer = document.createElement('canvas')
+        layer.width = width
+        layer.height = height
+        const ctx = layer.getContext('2d')
+        if (!ctx) return paintOptions(back, null, root, selectedColor, through, again)
+        ctx.setTransform(transform)
+        paintOptions(ctx, null, root, selectedColor, through, () => { labels = null; again() })
+        labels = { key, layer }
+      }
+      back.resetTransform()
+      back.drawImage(labels.layer, 0, 0)
+      back.setTransform(transform)
+    }
+    const options = () =>`)
+    .replace('paintOptions(frosted ? null : back, front, root, selectedColor, through, again)', 'paintLabels(back)')
+    // Release still tests against the live positions.
+    .replaceAll('const all = options()', 'const all = dragSlots ??= options()')
+    .replace('const stop = () => {', 'const stop = () => { resetDrag()')
+    .replace('pressed = false\n      if (moved', 'pressed = false; resetDrag()\n      if (moved')
+    .replace('const sync = (slide: boolean) => {', 'const sync = (slide: boolean) => { resetDrag()')
+    .replace("looked = ''\n      look()", "looked = ''; resetDrag()\n      look()")
+    .replace("else if ('glassMoving' in root.dataset)", "else if ('glassMoving' in root.dataset && !('glassTraveling' in root.dataset))")
     .replaceAll('[role="radio"], [role="tab"]','a[href]')
     .replace("root.style.touchAction = vertical ? 'pan-x' : 'pan-y'",'') // CSS permits scrolling on compact layouts.
     .replace('visible: false,','visible: !!root.offsetWidth,')
@@ -97,7 +133,7 @@ emit('tabs-lens', [
     addEventListener('blur', cancel)
     const onKey = () =>`)
     .replace('engine.remove(view)', "removeEventListener('blur', cancel); engine.remove(view)")
-    .replace('if (e.target instanceof Element) looked', 'if (e.target instanceof Element && root.contains(e.target) && !pressed) sync(false); if (e.target instanceof Element) looked'),
+    .replace('if (e.target instanceof Element) looked', 'if (e.target instanceof Element && root.contains(e.target)) { resetDrag(); if (!pressed) sync(false) } if (e.target instanceof Element) looked'),
   `  }
     const dispose = mount()
     return { sync: slide => syncRef.current?.(slide), dispose }

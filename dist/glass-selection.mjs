@@ -131,6 +131,7 @@ export function createSelection(engine) {
       }
       const next = root?.querySelector('.local-tabs');
       if (motion && next?.offsetWidth) {
+        tab?.invalidate();
         bind(next);
         motion.select([...next.querySelectorAll('a')].findIndex(a => a.classList.contains('active')));
       } else stop();

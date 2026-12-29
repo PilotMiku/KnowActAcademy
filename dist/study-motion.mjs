@@ -117,11 +117,12 @@ export function renderStudyLayout(root, html, scene = null) {
   }
   // The links have a fixed order across pages. Keep the navigation glass,
   // its scroll position and its moving selection through a route change.
-  const sidebar = root.querySelector('.local-nav');
-  const freshSidebar = template.content.querySelector('.local-nav');
-  if (sidebar && freshSidebar) {
-    const links = sidebar.querySelectorAll('a');
-    freshSidebar.querySelectorAll('a').forEach((fresh,i) => {
+  for (const selector of ['.local-nav', '.local-tabs']) {
+    const nav = root.querySelector(selector);
+    const freshNav = template.content.querySelector(selector);
+    if (!nav || !freshNav) continue;
+    const links = nav.querySelectorAll('a');
+    freshNav.querySelectorAll('a').forEach((fresh,i) => {
       const link = links[i];
       link.classList.toggle('active',fresh.classList.contains('active'));
       if (fresh.hasAttribute('aria-current')) link.setAttribute('aria-current',fresh.getAttribute('aria-current'));
@@ -134,8 +135,17 @@ export function renderStudyLayout(root, html, scene = null) {
       }
     });
     if (!sameSession || !existingMain) {
-      sidebar.className = freshSidebar.className;
-      freshSidebar.replaceWith(sidebar);
+      nav.className = freshNav.className;
+      freshNav.replaceWith(nav);
+    }
+  }
+  // Keep the header's glass surface, but replace its page-specific controls.
+  if (!sameSession || !existingMain) {
+    const header = root.querySelector('.local-header');
+    const fresh = template.content.querySelector('.local-header');
+    if (header && fresh) {
+      header.querySelector('.local-navbar').replaceWith(fresh.querySelector('.local-navbar'));
+      fresh.replaceWith(header);
     }
   }
   if (sameSession && root.contains(focused) &&

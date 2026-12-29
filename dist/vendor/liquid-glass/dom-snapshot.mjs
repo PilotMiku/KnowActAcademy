@@ -874,7 +874,7 @@ export function drawDom(ctx, root, options) {
             if (isDeferred) found.touched = true;
             else if (!found.loose) {
                 const inline = element.style;
-                found.loose = style.animationName !== 'none' || image !== 'none' && style.backgroundAttachment.includes('fixed') || !!inline && !!(inline.transform || inline.translate || inline.rotate || inline.scale);
+                found.loose = style.animationName !== 'none' && (!element.getAnimations || element.getAnimations().some((a)=>a.pending || a.playState === 'running')) || image !== 'none' && style.backgroundAttachment.includes('fixed') || !!inline && !!(inline.transform || inline.translate || inline.rotate || inline.scale);
             }
         }
         const box = {
