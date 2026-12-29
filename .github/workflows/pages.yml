@@ -80,11 +80,18 @@ jobs:
           node-version: '22'
           cache: npm
       - name: Install browsers
-        # On a slow Ubuntu mirror the Chromium fonts alone can take six
-        # minutes. The 20-minute job limit still covers setup and tests.
         timeout-minutes: 10
         run: |
           npm ci
+          # A slow Azure mirror can keep streaming without triggering APT's
+          # idle timeout. Prefer the runner's existing Ubuntu archive instead.
+          # https://github.com/actions/runner-images/issues/14823
+          mirrors=/etc/apt/apt-mirrors.txt
+          if [[ -f "$mirrors" ]]; then
+            sudo sed -Ei \
+              -e 's|^(https?://archive\.ubuntu\.com/ubuntu/?[[:blank:]]+)priority:[0-9]+|\1priority:1|' \
+              -e 's|^(https?://azure\.archive\.ubuntu\.com/ubuntu/?[[:blank:]]+)priority:[0-9]+|\1priority:2|' "$mirrors"
+          fi
           npx playwright install --with-deps --only-shell ${{ matrix.chromiumOnly && 'chromium' || 'chromium webkit' }}
       - uses: actions/download-artifact@v6
         with:
