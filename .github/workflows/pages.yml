@@ -80,7 +80,9 @@ jobs:
           node-version: '22'
           cache: npm
       - name: Install browsers
-        timeout-minutes: 5
+        # On a slow Ubuntu mirror the Chromium fonts alone can take six
+        # minutes. The 20-minute job limit still covers setup and tests.
+        timeout-minutes: 10
         run: |
           npm ci
           npx playwright install --with-deps --only-shell ${{ matrix.chromiumOnly && 'chromium' || 'chromium webkit' }}
