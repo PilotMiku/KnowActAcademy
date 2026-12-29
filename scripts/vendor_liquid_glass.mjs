@@ -43,13 +43,25 @@ emit('engine', get('engine.ts').replace("window.addEventListener('resize', inval
         continue
       }
       if (early.size && waits(v, now))`)
-  // Page surfaces report hover directly. Keep the kit's lighting for other
-  // controls, including held pointers and the active modal.
-  .replace('v.step(dt, still)', 'v.step(dt, still, pointer.active)')
+  // Keep the capped step for pointer physics. Popup springs also need
+  // elapsed time so a dropped frame doesn't prolong their hit target motion.
+  .replace('const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60',
+    `const elapsed = last ? (now - last) / 1000 : 1 / 60
+    const dt = Math.min(elapsed, 1 / 30)`)
+  .replace('v.step(dt, still)', 'v.step(dt, still, pointer.active, elapsed)')
+  // Page surfaces report hover directly. A picker or field only follows
+  // the pointer inside its host. Held pointers still drive their own light.
   .replace('const light = relight || (slid && !spared)', `const light = (relight || (slid && !spared)) &&
-        ((v.hovered ?? (!scope || hostOf(v)?.matches(':hover'))) ||
+        ((v.hovered ?? hostOf(v)?.matches(':hover')) ||
           (beam.over instanceof Node && hostOf(v)?.contains(beam.over)))`)
   .replace('pointer.x = e.clientX', 'if (scope && (e.target === scope || !scope.contains(e.target))) return\n      pointer.x = e.clientX')
+  // The page painter can supply a taller texture for scrolling. Send its
+  // vertical scale and origin alongside the existing mip level adjustment.
+  .replace('uniform float uBackSkip;', 'uniform vec3 uBackSample;')
+  .replace('textureLod(uBack, st, max(lod - uBackSkip,',
+    'textureLod(uBack, vec2(st.x, st.y * uBackSample.y + uBackSample.z), max(lod - uBackSample.x,')
+  .replace("set('uBackSkip', skip)", "set('uBackSample', skip, v.strip?.scale ?? 1, v.strip?.origin ?? 0)")
+  .replace('upload(p.back, layers.back.canvas,', 'upload(p.back, v.strip?.canvas ?? layers.back.canvas,')
   .replace('add: (v) => {', `setScope(root: HTMLElement | null) {
       if (scope === root) return
       scope = root
@@ -107,18 +119,22 @@ emit('tabs-lens', [
     const glass = 'hybrid', overGlass = true, frosted = false
     const mount = () => {`,
   section(lens,'const canvas = canvasRef.current','  }, [disabled, orientation, glass]')
-    // Captured sidebar drags keep every label in place. Keep a single layer
-    // at the engine's own resolution until release or a layout change.
+    // The kit can bound a clear lens's refraction including its blur and
+    // dispersion. Upload just that rectangle as it moves across the track.
+    .replace('refraction: {', 'refraction: { part: true,')
+    // The sidebar's labels are stationary during both a drag and the spring
+    // to the next link. Refresh on hover, selection or layout changes.
     .replace('const options = () =>', `let dragSlots, labels
     const resetDrag = () => { dragSlots = labels = null }
     const paintLabels = (back) => {
       const { width, height } = back.canvas
-      if (!vertical || !pressed || !moved || !root.hasPointerCapture(finger) ||
-          !root.hasAttribute('data-glass-traveling') || width * height > 1000000)
+      if (!vertical || !root.hasAttribute('data-glass-moving') || width * height > 1000000)
         return paintOptions(back, null, root, selectedColor, through, again)
       const transform = back.getTransform()
-      const key = [width, height, transform.a, transform.d, transform.e, transform.f].join('/')
-      if (labels?.key !== key) {
+      const hover = root.querySelector('a:hover')
+      const key = [width, height, transform.a, transform.d, transform.e, transform.f,
+        selectedColor, root.hasAttribute('data-glass-traveling')].join('/')
+      if (labels?.key !== key || labels.hover !== hover) {
         const layer = document.createElement('canvas')
         layer.width = width
         layer.height = height
@@ -126,7 +142,7 @@ emit('tabs-lens', [
         if (!ctx) return paintOptions(back, null, root, selectedColor, through, again)
         ctx.setTransform(transform)
         paintOptions(ctx, null, root, selectedColor, through, () => { labels = null; again() })
-        labels = { key, layer }
+        labels = { key, hover, layer }
       }
       back.resetTransform()
       back.drawImage(labels.layer, 0, 0)
@@ -144,7 +160,14 @@ emit('tabs-lens', [
     // Folded groups have no slot, and a menu owns its own touch gestures.
     .replaceAll('[role="radio"], [role="tab"]','a[href]:not([role="menuitem"])')
     .replace('h: b.height }\n      })', 'h: b.height }\n      }).filter(o => o.w && o.h)')
-    .replace('reduced.matches || !target || !view.visible', 'reduced.matches || !view.visible')
+    // A newly visible navigation track can receive input before the
+    // intersection observer reports the change in layout.
+    .replace('reduced.matches || !target || !view.visible) return', `reduced.matches) return
+      if (!view.visible) {
+        if (!root.offsetWidth) return
+        view.visible = true
+        sync(false)
+      }`)
     .replace('if (!option) return', `if (!option) return
       if (!target && vertical) {
         const start = options().find(o => o.el === option)
@@ -219,6 +242,35 @@ emit('popup', [
     .replace('cardCover = light ? CARD.tint : dark.tint',
       "cardCover = (light ? CARD.tint : dark.tint) * (opening === 'stretch' ? .5 : 1)")
     .replace('blurMix: CARD.frostMix', "blurMix: opening === 'stretch' ? 1 : CARD.frostMix")
+    // The springs have closed-form solutions. Use the full interval only
+    // during an existing transition, never the idle time before a click.
+    .replace('step: (dt, still) => {', 'step: (dt, still, _pointer, elapsed) => {')
+    .replace('wasOpen = now', `const wasMoving = moving
+        if (wasMoving && now === wasOpen) dt = elapsed
+        wasOpen = now`)
+    // Both canvases must paint the resting shape, even if one large step
+    // ended the motion and the engine would otherwise skip the last draw.
+    .replace('const morphing = advance(dt, snap)', `const morphing = advance(dt, snap)
+        if (wasMoving && !morphing) {
+          view.repaint = true
+          if (panelView) panelView.repaint = true
+        }`)
+    // A closed inline Select moves with its card. Refresh the picture once
+    // after scrolling, using the kit's existing stagger and disposal timer.
+    .replace('const onScroll = (ev: Event) => {', `const onScroll = (ev: Event) => {
+      if (!content && opening === 'stretch' && !moving && !pressed) {
+        if (ev.target instanceof Element && !ev.target.contains(el)) return
+        if (ev.target === document && scene === document.body) {
+          clearTimeout(page.timer)
+          if (!view.visible) { page.stale = true; return }
+          whenSettled(timer => page.timer = timer, () => {
+            page.stale = true
+            view.repaint = true
+            e.wake()
+          })
+          return
+        }
+      }`)
     .replace('drawDom(pc, document.body,', 'drawDom(pc, scene,')
     .replace('drawAround(around, document.body,', 'drawAround(around, scene,')
     .replace('const aged = now - page.at > 120', 'const aged = scene === document.body ? now - page.at > 120 : recoloured')

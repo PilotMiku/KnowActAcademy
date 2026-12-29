@@ -412,7 +412,7 @@ uniform vec4 uFrostPass;
 #else
 const vec4 uFrostPass = vec4(0.0);
 #endif
-` + `uniform float uBackSkip;
+` + `uniform vec3 uBackSample;
 uniform float uCssPx;
 uniform sampler2D uAround;
 uniform vec4 uAroundBox;
@@ -432,7 +432,7 @@ out vec4 outColor;
   return clamp(vec2(q.x / uSize.x, 1.0 - q.y / uSize.y), vec2(0.0005), vec2(0.9995));
 }
 vec3 backdrop(vec2 st, float lod) {
-  vec4 c = textureLod(uBack, st, max(lod - uBackSkip, 0.0));
+  vec4 c = textureLod(uBack, vec2(st.x, st.y * uBackSample.y + uBackSample.z), max(lod - uBackSample.x, 0.0));
   return c.rgb + (1.0 - c.a) * uSurface;
 }
 ` + `vec3 around(vec2 d, float spread) {
@@ -3186,7 +3186,7 @@ function createEngine() {
         set('uBlurEdge', r?.blurEdge ?? 0);
         set('uBlurShift', Math.log2(Math.max(unit * dpr / 2.27, 1e-3)));
         set('uFrost', r?.frost ?? 0);
-        set('uBackSkip', skip);
+        set('uBackSample', skip, v.strip?.scale ?? 1, v.strip?.origin ?? 0);
         set('uFrostBlur', Math.max(0, r?.blur ?? 0) / unit);
         set('uFrostMix', clamp(r?.blurMix ?? 1));
         const radial = Math.max(0, r?.radial ?? 0);
@@ -3367,7 +3367,7 @@ function createEngine() {
         const at = place(devW, devH);
         gl.activeTexture(gl.TEXTURE0);
         const levels = !!r && !sharp(m, dpr, count);
-        if (p && layers) p.held = upload(p.back, layers.back.canvas, true, part, levels, m.face ? strips.face : strips.clear);
+        if (p && layers) p.held = upload(p.back, v.strip?.canvas ?? layers.back.canvas, true, part, levels, m.face ? strips.face : strips.clear);
         else gl.bindTexture(gl.TEXTURE_2D, p?.back.tex ?? blank.back);
         if (p?.back.tex) {
             if (levels && !layers && !p.levels) {
@@ -3545,7 +3545,8 @@ function createEngine() {
             if (p?.ready === undefined && p && finished(p)) warm(p);
         }
         released.clear();
-        const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60;
+        const elapsed = last ? (now - last) / 1000 : 1 / 60;
+        const dt = Math.min(elapsed, 1 / 30);
         last = now;
         const still = reduced.matches;
         const target = pointer.active && !still ? 1 : 0;
@@ -3580,7 +3581,7 @@ function createEngine() {
                 if (v.visible) waiting = true;
                 continue;
             }
-            const stepped = v.step(dt, still, pointer.active);
+            const stepped = v.step(dt, still, pointer.active, elapsed);
             const pulled = stepPull(v, dt, still);
             const moving = stepped || pulled;
             const lit = stepLight(v, dt, still);
@@ -3601,7 +3602,7 @@ function createEngine() {
                 }
             }
             const spared = slid && !relight && untouched(v);
-            const light = (relight || slid && !spared) && ((v.hovered ?? (!scope || hostOf(v)?.matches(':hover'))) || beam.over instanceof Node && hostOf(v)?.contains(beam.over));
+            const light = (relight || slid && !spared) && ((v.hovered ?? hostOf(v)?.matches(':hover')) || beam.over instanceof Node && hostOf(v)?.contains(beam.over));
             if (spared && melts) regroup = true;
             if (moving || glowing || v.dirty || again || light || fading) {
                 const kept = !(moving || glowing || v.dirty || again || light);

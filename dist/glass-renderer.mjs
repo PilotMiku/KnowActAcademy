@@ -28,15 +28,14 @@ const spring = x => ({ x, v:0 });
 const theme = () => document.documentElement.dataset.theme === 'dark';
 const skyHeight = () => Math.min(innerHeight,1180);
 
-// A moving header and tab bar expose only a few new rows per frame. Keep
-// a short strip of the page at the engine's own sampling scale. The lens
-// is still rendered at the current position every frame.
+// Keep a short strip of the page on the GPU. Moving the sampling window
+// changes a uniform, without copying, uploading or mipmapping a new frame.
 function scrollContent() {
   const bars = new Map();
   const skip = el => el.matches('input,textarea,select,[contenteditable],.question-actions,canvas,.navigation-capsule');
   let main, timer, lastY = scrollY, direction;
   const invalidate = () => {
-    for (const bar of bars.values()) bar.strips.forEach(strip => { strip.key = null; });
+    for (const strip of bars.values()) if (!strip.skyOnly) strip.key = null;
   };
   const observer = new MutationObserver(invalidate);
   function unobserve() {
@@ -63,10 +62,10 @@ function scrollContent() {
     clearTimeout(timer);
     timer = setTimeout(settle,160);
   }
-  function draw(ctx, root, host, region, stale, background) {
+  function draw(ctx, root, host, region, stale, background, skyOnly) {
     const direct = () => {
       background(ctx,region);
-      drawDom(ctx,root,{origin:region,region,cacheKey:String(theme()),onStale:stale,skip});
+      if (!skyOnly) drawDom(ctx,root,{origin:region,region,cacheKey:String(theme()),onStale:stale,skip});
     };
     if (!timer || !direction) return direct();
     if (root !== main) {
@@ -82,43 +81,37 @@ function scrollContent() {
       const b = el.getBoundingClientRect();
       return b.bottom > region.top && b.top < region.bottom && b.right > region.left && b.left < region.right;
     };
-    let bar = bars.get(host);
     const {left,top,width,height} = region;
     const {a:sx,d:sy} = ctx.getTransform();
     const {width:w,height:h} = ctx.canvas;
-    // At half resolution, odd and even scroll positions need separate
-    // samples. Reuse either without resampling text across half a pixel.
-    const half = sy === .5;
-    const extra = Math.min(Math.round(96*sy), Math.floor((half ? 400000 : 800000)/w)-h);
+    // The sidebar sees only wallpaper. A single narrow strip can hold
+    // its full scroll range. Cap storage for unusually large viewports.
+    const extra = Math.min(Math.ceil((skyOnly ? skyHeight() : 128)*sy), Math.floor(400000/w)-h);
     if (extra < 16) return direct();
     const y = top + scrollY;
-    if (!bar) {
-      bar = {redraw:stale,strips:[]};
-      bars.set(host,bar);
-    }
-    const slot = half ? Math.round(y) & 1 : 0;
-    let strip = bar.strips[slot];
-    if (!strip) {
+    let strip = bars.get(host);
+    if (!strip || strip.canvas.width !== w || strip.canvas.height !== h+extra || strip.skyOnly !== skyOnly) {
       const canvas = document.createElement('canvas');
       canvas.width = w;
       canvas.height = h + extra;
-      strip = bar.strips[slot] = {canvas,ctx:canvas.getContext('2d')};
+      const painter = canvas.getContext('2d');
+      if (!painter) return direct();
+      strip = {canvas,ctx:painter,redraw:stale,skyOnly};
+      bars.set(host,strip);
     }
     const key = [left+scrollX,w,h,sx,sy,theme()].join('/');
     let offset = (y - strip.y)*sy;
     // A sticky element can cross the bottom bar and leave it again during
     // the same scroll. Resume sampling as soon as it clears the glass.
     if (strip.pinned?.some(overlaps)) return direct();
-    if (strip.key === key && offset >= 0 && offset <= extra) {
-      if (Math.abs(offset - Math.round(offset)) > .01) return direct();
-    } else {
-      if (!strip.ctx || strip.canvas.width !== w || strip.canvas.height !== h+extra) return direct();
+    const reuse = strip.key === key && offset >= 0 && offset <= extra;
+    if (!reuse) {
       offset = direction < 0 ? extra : 0;
       const area = new DOMRect(left,top-offset/sy,width,height+extra/sy);
       const found = {pinned:[],loose:false,touched:false};
       strip.ctx.setTransform(sx,0,0,sy,0,0);
       background(strip.ctx,area);
-      drawDom(strip.ctx,main,{origin:area,region:area,pinnedIn:region,cacheKey:String(theme()),skip,found,
+      if (!skyOnly) drawDom(strip.ctx,main,{origin:area,region:area,pinnedIn:region,cacheKey:String(theme()),skip,found,
         onStale:()=>{ invalidate(); stale(); }});
       // Optical canvases are skipped. Reuse the underlying panel as soon
       // as moving content settles, even partway through the same scroll.
@@ -126,10 +119,8 @@ function scrollContent() {
       strip.y = y - offset/sy;
       strip.pinned = found.pinned;
     }
-    ctx.save();
-    ctx.resetTransform();
-    ctx.drawImage(strip.canvas,0,-Math.round(offset));
-    ctx.restore();
+    // Uploads flip Y. The texture's bottom edge is the shader's origin.
+    return {canvas:strip.canvas,scale:h/(h+extra),origin:(extra-offset)/(h+extra),reuse};
   }
   return { scroll, draw, stop };
 }
@@ -199,8 +190,9 @@ function backdrop(refresh,content) {
       if (welcome) drawDom(ctx,welcome,{ origin:region,region,skip:el => el === host,onStale:stale });
       return;
     }
-    if (host.hasAttribute('data-over-content'))
-      return content.draw(ctx,main,host,region,stale,background);
+    const sidebar = host.matches('.local-nav');
+    if (sidebar || host.hasAttribute('data-over-content'))
+      return content.draw(ctx,main,host,region,stale,background,sidebar);
     background(ctx,region);
   };
 }
@@ -211,8 +203,10 @@ function createSurface(engine, host, kind, paint) {
   const dye = kind === 'shortcut' && getComputedStyle(host).getPropertyValue('--quick-color').trim();
   const tinted = drop || kind === 'primary' || !!dye;
   const tint = dye ? engine.resolveColor(dye).slice(0,3) : [.025,.385,.96];
-  const panel = kind === 'panel';
-  const hybrid = kind === 'track' || kind === 'tabs';
+  // Use GlassCard's frosted face on navigation. The moving selection
+  // keeps its own clear lens and pointer physics.
+  const frosted = kind === 'panel' || kind === 'bar' || kind === 'tabs' || host.matches('.local-nav');
+  const material = frosted ? 'frosted' : kind === 'track' ? 'hybrid' : null;
   const canvas = document.createElement('canvas');
   canvas.className = 'glass-optics';
   canvas.setAttribute('aria-hidden','true');
@@ -242,10 +236,10 @@ function createSurface(engine, host, kind, paint) {
   const view = {
     canvas, ctx, dirty:true, visible:true, hovered:false, button, choices:false,
     flash:kind === 'tabs' ? .25 : undefined,
-    parts:drop ? ['drops'] : panel || hybrid ? ['face','pass','lit'] : [],
+    parts:drop ? ['drops'] : frosted ? ['face','pass'] : material ? ['face','pass','lit'] : [],
     redraw,
     step(dt,still,mouse) {
-      if (panel || !view.visible || still) return false;
+      if (frosted || !view.visible || still) return false;
       // A route change can swallow pointerleave. Check the current target
       // once per frame and restore the resting light once on exit.
       const hovered = mouse && host.matches(':hover');
@@ -290,7 +284,7 @@ function createSurface(engine, host, kind, paint) {
       const bevel = lerp(DESIGN_HEIGHT*.42,62,p);
       const round = radius >= Math.min(width,height)/2 - .5;
       const over = host.hasAttribute('data-over-content');
-      const face = panel || hybrid ? faceOf(panel ? 'frosted' : 'hybrid',width,height,dark,kind === 'tabs') : undefined;
+      const face = material ? faceOf(material,width,height,dark,kind === 'tabs') : undefined;
       if (face && !view.hovered) face.follow = 0;
       const box = new DOMRect(rect.left - pad,rect.top - pad,w,h);
       return {
@@ -323,11 +317,13 @@ function createSurface(engine, host, kind, paint) {
             const key = [dark,over,innerWidth,innerHeight,box.left,box.top+scrollY,w,h].join('/');
             if (kept && picture === key) return false;
             picture = key;
-            paint(back,host,kind,box,redraw);
+            const previous = view.strip;
+            const next = view.strip = paint(back,host,kind,box,redraw);
+            if (kept && next?.reuse && next.canvas === previous?.canvas) return false;
           },
           refract:lerp(44,37,p), magnify:0, dispersion:.12, blurCenter:.35, blurEdge:2.2,
-          frost:face ? 0 : over ? (dark ? .65 : .48) : (dark ? .36 : .44),
-          blur:face ? FROSTED.frost : over ? 4 : 0,
+          frost:face ? 0 : dark ? .36 : .44,
+          blur:face ? FROSTED.frost : 0,
         },
       };
     },

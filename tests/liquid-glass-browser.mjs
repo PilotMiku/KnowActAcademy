@@ -31,7 +31,7 @@ async function assertGlassRim(surface) {
   assert.equal(rim.pointerEvents, 'none');
   assert.ok(rim.opacity > 0);
 }
-async function assertNavigationGlass(surface, refracts, expectedBlur) {
+async function assertNavigationGlass(surface, refracts, expectedBlur = 10) {
   await assertGlassRim(surface);
   if (refracts) await surface.evaluate(() => new Promise(resolve => {
     requestAnimationFrame(() => requestAnimationFrame(resolve));
@@ -48,10 +48,7 @@ async function assertNavigationGlass(surface, refracts, expectedBlur) {
   assert.equal(background, 'rgba(0, 0, 0, 0)');
   assert.equal(border, '0px');
   assert.notEqual(shadow, 'none');
-  const open = await surface.evaluate(el => el.classList.contains('open'));
-  const coversContent = await surface.evaluate(el => el.hasAttribute('data-over-content'));
-  const blur = expectedBlur ?? (open ? 2.5 : coversContent ? 1.4 : 1);
-  assert.ok(lens.startsWith('blur(' + blur + 'px) saturate('), lens);
+  assert.ok(lens.startsWith('blur(' + expectedBlur + 'px) saturate('), lens);
   assert.equal(lens.includes('#glass-lens-'), refracts);
 }
 async function assertCurvedRefraction(page, toolbar) {
@@ -234,9 +231,12 @@ for (const [engine, options] of engines) {
       assert.ok(scrolled > bounds.height, `Dashboard scrolled only ${scrolled}px, less than one toolbar height`);
       await page.locator('.local-header[data-over-content]').waitFor();
       await assertNavigationGlass(toolbar, engine === chromium);
-      await assertControlFill(search);
-      assert.match(await search.innerText(), /搜索题目、学习资料/);
-      await assertTransparent(toolbar.locator('[data-action="display-settings"]'));
+      const settings = toolbar.locator('[data-action="display-settings"]');
+      await assertTransparent(search);
+      await assertTransparent(settings);
+      assert.equal(await search.innerText(), '');
+      assert.equal(await search.locator('svg').count(), 1);
+      assert.equal((await search.boundingBox()).width, (await settings.boundingBox()).width);
       assert.deepEqual(await toolbar.boundingBox(), bounds);
       await page.evaluate(() => scrollTo({ top:0, behavior:'instant' }));
       await page.waitForFunction(() => !document.querySelector('.local-header[data-over-content]'));
@@ -346,7 +346,7 @@ for (const [engine, options] of engines) {
     await page.mouse.move(press.x + press.width / 2, press.y + press.height / 2);
     await toolbar.locator('xpath=self::*[@data-glass-hover]').waitFor();
     await assertControlFill(search);
-    assert.equal(await search.locator('canvas').count(),0,'the search pill shares the header glass');
+    assert.equal(await search.locator('canvas').count(),0,'the search button shares the header glass');
     assert.equal(await search.evaluate(el=>{
       const css = getComputedStyle(el);
       return css.backdropFilter || css.webkitBackdropFilter || 'none';

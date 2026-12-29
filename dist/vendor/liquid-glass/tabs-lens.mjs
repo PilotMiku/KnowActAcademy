@@ -111,17 +111,20 @@ export function mountTabsLens(canvas, orientation) {
         };
         const paintLabels = (back)=>{
             const { width, height } = back.canvas;
-            if (!vertical || !pressed || !moved || !root.hasPointerCapture(finger) || !root.hasAttribute('data-glass-traveling') || width * height > 1000000) return paintOptions(back, null, root, selectedColor, through, again);
+            if (!vertical || !root.hasAttribute('data-glass-moving') || width * height > 1000000) return paintOptions(back, null, root, selectedColor, through, again);
             const transform = back.getTransform();
+            const hover = root.querySelector('a:hover');
             const key = [
                 width,
                 height,
                 transform.a,
                 transform.d,
                 transform.e,
-                transform.f
+                transform.f,
+                selectedColor,
+                root.hasAttribute('data-glass-traveling')
             ].join('/');
-            if (labels?.key !== key) {
+            if (labels?.key !== key || labels.hover !== hover) {
                 const layer = document.createElement('canvas');
                 layer.width = width;
                 layer.height = height;
@@ -134,6 +137,7 @@ export function mountTabsLens(canvas, orientation) {
                 });
                 labels = {
                     key,
+                    hover,
                     layer
                 };
             }
@@ -386,6 +390,7 @@ export function mountTabsLens(canvas, orientation) {
                     edgeClear: 0,
                     face: frosted ? faceOf(glass, 2 * hx, 2 * hy, root.dataset.glassTone === 'dark') : undefined,
                     refraction: {
+                        part: true,
                         tab: frosted ? {
                             lift: Math.max(pc, 1e-4),
                             size: Math.max(0, p),
@@ -594,7 +599,12 @@ export function mountTabsLens(canvas, orientation) {
         };
         const onDown = (e)=>{
             byKey = false;
-            if (!e.isPrimary || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.button !== 0 || finger !== -1 || reduced.matches || !view.visible) return;
+            if (!e.isPrimary || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.button !== 0 || finger !== -1 || reduced.matches) return;
+            if (!view.visible) {
+                if (!root.offsetWidth) return;
+                view.visible = true;
+                sync(false);
+            }
             const option = e.target instanceof Element ? e.target.closest('a[href]:not([role="menuitem"])') : null;
             if (!option) return;
             if (!target && vertical) {

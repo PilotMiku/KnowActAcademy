@@ -120,8 +120,45 @@ for (const [engine, options] of engines) {
       await page.mouse.move(card.x+card.width*.6,card.y+70,{steps:12});
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
       assert.equal(await page.evaluate(()=>pageDraws),0,'moving across a card should not repaint the navigation');
+      // Count actual uploads against frames presented, independent of the
+      // machine's refresh rate. The glass must move even on a cache hit.
+      const scroll = await page.evaluate(async () => {
+        const frame = () => new Promise(requestAnimationFrame);
+        const gl = WebGL2RenderingContext.prototype;
+        const upload = gl.texSubImage2D;
+        let uploads = 0;
+        gl.texSubImage2D = function(...args) {
+          uploads++;
+          return upload.apply(this,args);
+        };
+        window.watch = ':is(.local-nav,.local-header) > .glass-optics';
+        window.pageDraws = 0;
+        try {
+          for (let top=24; top<=112; top+=4) {
+            scrollTo({top,behavior:'instant'});
+            await frame();
+          }
+          await frame();
+          return {uploads,draws:window.pageDraws};
+        } finally {
+          gl.texSubImage2D = upload;
+          scrollTo({top:0,behavior:'instant'});
+        }
+      });
+      assert.ok(scroll.draws > 1 && scroll.uploads < scroll.draws,
+        'scrolling should reuse uploaded glass backdrops '+JSON.stringify(scroll));
+      await page.waitForFunction(()=>!document.querySelector('[data-glass-scrolling]'));
       await page.locator('.local-nav a[href="#/practice"]').click();
       const picker = await page.locator('#chapter-filter-button[data-glass-ready] canvas').elementHandle();
+      await page.mouse.move(30,90);
+      await waitForIdle();
+      await page.evaluate(() => {
+        window.watch = '.glass-picker > canvas';
+        window.pageDraws = 0;
+      });
+      await page.mouse.move(800,90,{steps:10});
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
+      assert.equal(await page.evaluate(()=>pageDraws),0,'closed pickers ignore distant pointer movement');
       await page.evaluate(()=>{
         const el = document.querySelector('.practice-start');
         window.backgroundMotion = el.animate([{opacity:1},{opacity:.98}],{duration:10000,iterations:Infinity});

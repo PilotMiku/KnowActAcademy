@@ -13,7 +13,8 @@
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) and
     (color:color-mix(in srgb,white,black)) {
   :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions) {
-    --nav-glass-blur:1px;
+    /* Match GlassCard's FROSTED.frost for the real backdrop and CSS fallback. */
+    --nav-glass-blur:10px;
     --nav-glass-coat:var(--nav-glass-coverage);
     --glass-fill:clamp(var(--glass-min,5%),calc(var(--nav-glass-coat) + var(--glass-adjust,0%)),96%);
     --nav-glass-filter:blur(var(--nav-glass-blur)) var(--nav-glass-tone);
@@ -23,7 +24,6 @@
     backdrop-filter:var(--nav-glass-filter) var(--glass-lens,);
   }
   :is(.local-header,.local-tabs)[data-over-content] {
-    --nav-glass-blur:1.4px;
     --glass-min:22%;
   }
   @media (max-width:600px) {
@@ -43,7 +43,6 @@
   .local-nav.open {
     --nav-glass-coat:var(--nav-glass-menu-coverage);
     --glass-min:46%;
-    --nav-glass-blur:2.5px;
   }
   :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions)::before,
   :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions)::after {

@@ -41,10 +41,20 @@ export async function revealPreparationOptions(page) {
   if (!await options.evaluate(el => el.open)) await options.locator(':scope > summary').click();
 }
 
+// A menu can own focus and have a layout box while its items are still
+// transparent and scaled to the trigger. Wait for their real hit area.
+export async function waitForGlassMenu(page) {
+  await page.waitForFunction(() => {
+    const menu = document.querySelector('.glass-popup[data-open] [role=menu]');
+    return menu && menu.clientWidth > 0 && getComputedStyle(menu).opacity === '1' &&
+      !menu.style.getPropertyValue('--glass-zoom') && !menu.style.getPropertyValue('--glass-ride-y');
+  });
+}
+
 export async function revealQuestionTools(page) {
   const tools = page.locator('.practice-question-more');
   await tools.waitFor({ state: 'attached' });
   const trigger = tools.locator(':scope > summary');
   if (await trigger.getAttribute('aria-expanded') !== 'true') await trigger.click();
-  await tools.locator('.glass-popup[data-open] [role=menu]').waitFor();
+  await waitForGlassMenu(page);
 }

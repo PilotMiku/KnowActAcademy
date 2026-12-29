@@ -184,8 +184,8 @@ function installPreview(setLens) {
     if (!control || control.matches(excluded) ||
         control.closest('.question-actions,.listening-button-group,.glass-popup,.local-nav,.cet-level,.cet-views')) return;
     current = control;
-    // The search pill already sits on the header's refracting surface.
-    const kind = control.matches('.primary,[data-action="goal"],.toolbar-search:has(kbd)') ? 'tinted'
+    // Toolbar buttons share the header's refraction, including on hover.
+    const kind = control.matches('.primary,[data-action="goal"],.local-header .icon-btn') ? 'tinted'
       : control.matches('.text-btn') ? 'label' : 'clear';
     control.dataset.glassPreview = kind;
     if (kind === 'clear') setLens(control);

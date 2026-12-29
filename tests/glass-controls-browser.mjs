@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { webkit } from 'playwright';
-import { chromium, browserOptions, baseURL, configureGlassPage } from './browser-helpers.mjs';
+import { chromium, browserOptions, baseURL, configureGlassPage, waitForGlassMenu } from './browser-helpers.mjs';
 
 const browsers = [[chromium,browserOptions]];
 if (existsSync(webkit.executablePath())) browsers.push([webkit,{headless:true}]);
@@ -19,6 +19,11 @@ for (const [engine,options] of browsers) {
     const noOverflow = async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     const settings = '.local-header [data-action=display-settings]';
     const list = '.glass-popup[data-open]';
+    async function chooseDisplayAction(name) {
+      await click('#display-actions');
+      await waitForGlassMenu(page);
+      await page.getByRole('menuitem',{name,exact:true}).click();
+    }
     async function assertPickerGlass(trigger) {
       for (const selector of [trigger,list]) {
         const {filter,opacity} = await find(selector).evaluate(el => {
@@ -82,16 +87,13 @@ for (const [engine,options] of browsers) {
     await click('#display-font-button');
     await find(list+' [role=option]').last().click();
     assert.equal(await find('#display-font').inputValue(),'larger');
-    await click('#display-actions');
-    await find(list+' [role=menuitem]').first().waitFor();
-    await page.getByRole('menuitem',{name:'快捷键说明'}).click();
+    await chooseDisplayAction('快捷键说明');
     await find('#dialog-title').filter({hasText:'切题与答题操作'}).waitFor();
     await press('Escape');
     await page.reload();
     await find('html[data-theme=dark] body[data-font-size=larger]').waitFor();
     await click(settings);
-    await click('#display-actions');
-    await page.getByRole('menuitem',{name:'恢复默认显示'}).click();
+    await chooseDisplayAction('恢复默认显示');
     await find('#dialog-title').filter({hasText:'恢复默认显示'}).waitFor();
     assert.equal(await find('html').getAttribute('data-theme'),'dark');
     await click('[data-action=confirm-dialog]');
@@ -102,7 +104,9 @@ for (const [engine,options] of browsers) {
     const sidebar = find('.local-nav');
     const practice = sidebar.locator('a[href="#/practice"]');
     if (gpu) {
-      await sidebar.locator('.glass-selection').waitFor({state:'attached'});
+      // The selection canvas is already attached to the hidden mobile menu.
+      // Wait for the desktop track to paint before measuring drag targets.
+      await find('.local-nav[data-glass-ready=track] > .glass-optics').waitFor();
       const from = await sidebar.locator('a.active').boundingBox();
       const to = await practice.boundingBox();
       await page.mouse.move(from.x+from.width/2,from.y+from.height/2);

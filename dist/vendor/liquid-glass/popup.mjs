@@ -1281,11 +1281,17 @@ function createMorph(matchWidth, opening, from, scene = document.body) {
             choices: grows,
             pull: true,
             grow: 1,
-            step: (dt, still)=>{
+            step: (dt, still, _pointer, elapsed)=>{
                 const now = isOpen();
                 const snap = still || now !== wasOpen && byKey;
+                const wasMoving = moving;
+                if (wasMoving && now === wasOpen) dt = elapsed;
                 wasOpen = now;
                 const morphing = advance(dt, snap);
+                if (wasMoving && !morphing) {
+                    view.repaint = true;
+                    if (panelView) panelView.repaint = true;
+                }
                 return stepSwell(dt, snap) || morphing;
             },
             lens: (refresh)=>{
@@ -1446,6 +1452,22 @@ function createMorph(matchWidth, opening, from, scene = document.body) {
         const ro = new ResizeObserver(dirty);
         ro.observe(el);
         const onScroll = (ev)=>{
+            if (!content && opening === 'stretch' && !moving && !pressed) {
+                if (ev.target instanceof Element && !ev.target.contains(el)) return;
+                if (ev.target === document && scene === document.body) {
+                    clearTimeout(page.timer);
+                    if (!view.visible) {
+                        page.stale = true;
+                        return;
+                    }
+                    whenSettled((timer)=>page.timer = timer, ()=>{
+                        page.stale = true;
+                        view.repaint = true;
+                        e.wake();
+                    });
+                    return;
+                }
+            }
             if (!(ev.target instanceof Element)) {
                 for (const p of [
                     ...pages,

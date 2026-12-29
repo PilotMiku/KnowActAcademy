@@ -4,7 +4,7 @@
 .local-header[data-over-content] .local-brand img {scale:.88}
 .local-header[data-over-content] .local-brand {gap:5px}
 .local-header[data-over-content] .local-view-title {letter-spacing:-.015em}
-html[data-light-effects] :is(.local-header,.local-tabs,.local-nav,.welcome-footer) { --nav-glass-blur:1px; --glass-min:75% }
+html[data-light-effects] :is(.local-header,.local-tabs,.local-nav,.welcome-footer) { --glass-min:75% }
 html[data-light-effects] .welcome-sky * { animation:none!important }
 .boot .ui-skeleton-list { width:min(320px,75vw); margin:1rem auto }
 .completion-badge { display:inline-block; position:relative; padding:.35rem .85rem; color:var(--accent); background:var(--accent-light); border-radius:16px; font-size:1.45rem; font-weight:700; font-variant-numeric:tabular-nums }

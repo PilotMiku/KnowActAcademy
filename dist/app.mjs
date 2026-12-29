@@ -1021,9 +1021,7 @@ function draw() {
   const toolbarTitle = practice ? "章节练习" : routes[page];
   const brand = `<a class="local-brand" href="#/welcome" aria-label="知行学习 欢迎页">${brandIcon(document.documentElement.dataset.theme)}<strong>知行学习</strong></a>`;
   const toolbar = practiceToolbar(practice, activeSession === exam ? exam : null, toolbarTitle);
-  const searchHint = page === 'dashboard' ? '<span>搜索题目、学习资料</span><kbd>' +
-    (/Mac/.test(navigator.platform) ? '⌘ K' : 'Ctrl K') + '</kbd>' : '';
-  const utilityActions = button(icon("search", 19) + searchHint, "search", 'aria-label="搜索题目与知识点"', "icon-btn navigation-control toolbar-search") +
+  const utilityActions = button(icon("search", 19), "search", 'aria-label="搜索题目与知识点"', "icon-btn navigation-control toolbar-search") +
     button(icon("settings", 19), "display-settings", 'aria-label="学习显示设置"', "icon-btn navigation-control");
   const theme = button(icon(document.body.classList.contains("dark") ? "sun" : "moon", 19), "toggle-theme", 'aria-label="切换明暗主题"', "icon-btn navigation-control");
   const menu = button(icon("menu", 20), "toggle-menu",
