@@ -135,7 +135,7 @@ npm test
 npm run test:python
 npm run build
 npm run verify
-npx playwright install chromium webkit
+npx playwright install --only-shell chromium webkit
 npm run test:browser
 ```
 
@@ -161,7 +161,7 @@ npm run test:browser
 ```sh
 sh scripts/build_la_dsl.sh
 npm run build
-npx playwright install chromium
+npx playwright install --only-shell chromium
 npm run test:browser -- linear-practice-browser
 ```
 

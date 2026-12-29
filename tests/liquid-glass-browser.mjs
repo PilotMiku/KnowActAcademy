@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { webkit } from 'playwright';
-import { chromium, browserOptions, baseURL, configureGlassPage } from './browser-helpers.mjs';
+import { chromium, browserOptions, baseURL, configureGlassPage, softwareWebGL } from './browser-helpers.mjs';
 
 const engines = [[chromium, browserOptions]];
 if (existsSync(webkit.executablePath())) engines.push([webkit, { headless:true }]);
@@ -291,6 +291,7 @@ for (const [engine, options] of engines) {
     await page.locator('#revision-plan-form').waitFor();
     await page.goto(baseURL + '/#/');
     await page.locator('.dashboard-heading').waitFor();
+    if (softwareWebGL && engine === chromium) await page.locator('.local-header[data-glass-ready]').waitFor();
     await toolbar.locator('[data-action="display-settings"]').click();
     const tint = page.locator('#display-glass');
     assert.equal(await tint.inputValue(), '20');

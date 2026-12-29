@@ -3,8 +3,8 @@ import { existsSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 
 export { chromium };
-// CI's WebGL job compiles the same shaders on a CPU. Keep normal device
-// timeouts for local runs and allow for cold compilation in that job.
+// CI's WebGL jobs compile the same shaders on a CPU. Allow for cold
+// compilation there while keeping normal device timeouts for local runs.
 export const softwareWebGL = process.env.ZHIXING_GRAPHICS === 'webgl';
 export function configureGlassPage(page, timeout = 30000) {
   page.setDefaultTimeout(softwareWebGL ? 90000 : timeout);

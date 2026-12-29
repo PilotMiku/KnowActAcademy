@@ -31,9 +31,14 @@ if (requested.length === 1 && requested[0] === '--ci-matrix') {
   const mobile = 'mobile-navigation-browser';
   suites.filter(name => name !== mobile && !glass.includes(name))
     .forEach((name, i) => groups[i % groups.length].push(name));
-  const include = [{name:'mobile', suites:mobile}, {name:'glass', suites:glass.join(' ')}, ...groups.map((group, index) => ({
-    name:'batch-' + (index + 1), suites:group.join(' '),
-  }))];
+  // On CPU renderers the navigation tests alone can take several minutes.
+  const [navigation, ...controls] = glass;
+  const include = [
+    {name:'mobile', suites:mobile},
+    {name:'glass-navigation', graphics:'webgl', suites:navigation},
+    {name:'glass-controls', graphics:'webgl', suites:controls.join(' ')},
+    ...groups.map((group, index) => ({name:'batch-' + (index + 1), suites:group.join(' ')})),
+  ];
   console.log(JSON.stringify({include}));
   process.exit(0);
 }

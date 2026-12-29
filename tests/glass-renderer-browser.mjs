@@ -18,10 +18,26 @@ for (const [engine, options] of engines) {
       if (!window.hasGPU) return;
       window.draws = 0;
       window.engines = new Set();
-      const draw = WebGL2RenderingContext.prototype.drawArrays;
-      WebGL2RenderingContext.prototype.drawArrays = function(...args) {
-        draw.apply(this,args);
+      const gl = WebGL2RenderingContext.prototype;
+      const { viewport, drawArrays } = gl;
+      // The engine warms each shader once in a 1x1 viewport, sometimes
+      // after the page settles. Repeated draws still count, at any size.
+      const pixel = new WeakSet(), warmed = new WeakSet();
+      gl.viewport = function(x,y,w,h) {
+        if (w === 1 && h === 1) pixel.add(this);
+        else pixel.delete(this);
+        viewport.call(this,x,y,w,h);
+      };
+      gl.drawArrays = function(...args) {
+        drawArrays.apply(this,args);
         window.engines.add(this);
+        if (pixel.has(this)) {
+          const program = this.getParameter(this.CURRENT_PROGRAM);
+          if (program && !warmed.has(program)) {
+            warmed.add(program);
+            return;
+          }
+        }
         window.draws++;
         window.lastDraw = performance.now();
       };

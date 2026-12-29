@@ -69,7 +69,7 @@ jobs:
       - name: Install browsers
         run: |
           npm ci
-          npx playwright install --with-deps chromium webkit
+          npx playwright install --with-deps --only-shell chromium webkit
       - uses: actions/download-artifact@v6
         with:
           name: github-pages
@@ -77,9 +77,7 @@ jobs:
       - name: Test the exact Pages archive
         env:
           SUITES: ${{ matrix.suites }}
-          # Exercise the full WebGL engine in its own job. The other jobs
-          # cover ordinary browsers without a software-emulated GPU.
-          ZHIXING_GRAPHICS: ${{ matrix.name == 'glass' && 'webgl' || 'native' }}
+          ZHIXING_GRAPHICS: ${{ matrix.graphics || 'native' }}
         run: |
           mkdir -p _site
           tar -xf "$RUNNER_TEMP/site/artifact.tar" -C _site

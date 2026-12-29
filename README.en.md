@@ -84,7 +84,7 @@ After updating the dependency in [go.mod](tools/la-dsl-web/go.mod) and its check
 ```sh
 sh scripts/build_la_dsl.sh
 npm run build
-npx playwright install chromium
+npx playwright install --only-shell chromium
 npm run test:browser -- linear-practice-browser
 ```
 
@@ -99,7 +99,7 @@ npm test
 npm run test:python
 npm run build
 npm run verify
-npx playwright install chromium webkit
+npx playwright install --only-shell chromium webkit
 npm run test:browser
 ```
 
@@ -111,7 +111,7 @@ For focused checks, append one or more suite names to `npm run test:browser --`.
 | Offline updates and peer sync | `offline-browser peer-browser` |
 | Liquid Glass, menus and answer toolbar | `glass-renderer-browser glass-controls-browser liquid-glass-browser` |
 
-[GitHub Actions](https://github.com/PilotMiku/KnowActAcademy/actions/workflows/pages.yml) tests the same site archive across jobs, including a dedicated WebGL2 job. GitHub Pages publishes the main branch after all checks pass.
+[GitHub Actions](https://github.com/PilotMiku/KnowActAcademy/actions/workflows/pages.yml) tests the same site archive across jobs, including dedicated WebGL2 checks for navigation and controls. GitHub Pages publishes the main branch after all checks pass.
 
 ## Data and backups
 
