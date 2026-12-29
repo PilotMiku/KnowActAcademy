@@ -20,8 +20,11 @@ for (const [engine, options] of engines) {
       window.engines = new Set();
       const paint = CanvasRenderingContext2D.prototype.drawImage;
       CanvasRenderingContext2D.prototype.drawImage = function(...args) {
+        paint.apply(this,args);
         if (window.watch && this.canvas.matches(window.watch)) window.pageDraws++;
-        return paint.apply(this,args);
+        // On software WebGL the copy to a visible canvas can finish long
+        // after drawArrays returned. Measure quiet time from that copy too.
+        if (this.canvas.isConnected) window.lastDraw = performance.now();
       };
       const gl = WebGL2RenderingContext.prototype;
       const { viewport, drawArrays } = gl;
@@ -71,11 +74,22 @@ for (const [engine, options] of engines) {
       await tabs.locator('a').first().focus();
       assert.equal(await rootStyle(),beforeFocus,'focusing a link should not invalidate every glass surface');
       // Reflection updates can be deferred by 400ms and fade for 600ms.
-      // Check a full fade interval as well as consecutive quiet frames.
+      // A route's panel-in animation refreshes the backdrop at its end.
+      // Start a fresh observation after that and the selection have settled.
       const waitForIdle = () => page.waitForFunction(() => {
-        window.quietFrames = window.lastDraw === window.observedDraw ? window.quietFrames + 1 : 0;
-        window.observedDraw = window.lastDraw;
-        return window.quietFrames >= 3 && performance.now() - window.lastDraw >= 600;
+        if (document.querySelector('[data-glass-moving],[data-glass-scrolling]') ||
+            document.getAnimations().some(a => a.animationName === 'panel-in')) {
+          window.quietSince = 0;
+          return false;
+        }
+        const now = performance.now();
+        if (!window.quietSince || window.lastDraw > window.quietSince) {
+          window.quietSince = now;
+          window.quietFrames = 0;
+        }
+        if (++window.quietFrames < 3 || now - window.quietSince < 600) return false;
+        window.quietSince = 0;
+        return true;
       });
       await waitForIdle();
       const count = await page.evaluate(() => window.draws);

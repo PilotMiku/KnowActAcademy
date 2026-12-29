@@ -32,6 +32,10 @@ try {
   await page.keyboard.press('Escape');
   await page.locator('#learning-panel').waitFor({state:'hidden'});
   await page.locator('.method-hint summary').click();
+  // The button has its final bounds while the opening disclosure still clips it.
+  await page.locator('.method-hint[open]').evaluate(async details => {
+    await Promise.all(details.getAnimations().map(animation => animation.finished));
+  });
   assert.equal(await page.locator('.hint-step:visible').count(),0);
   await page.locator('[data-action="reveal-hint"]').click();
   assert.equal(await page.locator('.hint-step:visible').count(),1);
