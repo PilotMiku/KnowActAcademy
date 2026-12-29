@@ -83,6 +83,7 @@ export function mountPicker(node) {
       select.focus({preventScroll:true});
     });
   }
+  if (select) host.classList.add('glass-picker');
   // Adjacent controls shouldn't feed their changing reflections to each other.
   host.dataset.glassSkip = host.dataset.glassHost = '';
   control.setAttribute('aria-expanded','false');
@@ -178,6 +179,7 @@ export function mountPicker(node) {
         items.push(item);
       }
     } else {
+      panel.classList.add('glass-picker');
       for (const option of select.options) {
         const item = document.createElement('button');
         item.type = 'button';

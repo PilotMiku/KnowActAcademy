@@ -28,7 +28,8 @@
 .welcome-caption { color:var(--muted); font-size:12px; letter-spacing:.15em; }
 .welcome-main { width:100%; align-self:center; padding:22px 24px 56px; text-align:center; position:relative; }
 .welcome-flight { position:relative; width:clamp(82px,10.8vh,109px); margin:0 auto 12px; color:var(--blue); }
-.plane-launch { display:block; width:100%; padding:0; border:none; background:none; color:inherit; border-radius:24%; }
+.plane-launch { display:block; position:relative; width:100%; padding:0; border:none; background:none; color:inherit; border-radius:24%; }
+.plane-trail { position:absolute; inset:0; }
 .plane-launch svg { display:block; width:100%; overflow:visible; pointer-events:none; }
 .plane-launch:focus-visible { outline:2px solid var(--blue); outline-offset:6px; }
 .plane-launch:is(:hover,:focus-visible) { filter:drop-shadow(0 0 10px #59caff99); }
@@ -36,7 +37,8 @@
 .flight-track { position:absolute; left:50%; top:50%; width:1px; height:1px; overflow:visible; pointer-events:none; }
 .flight-track path { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; opacity:0; }
 .welcome-flight[data-flying] .plane-wake { opacity:0; }
-.welcome-flight[data-flying] .welcome-plane { animation-play-state:paused; }
+.welcome-flight[data-flying] .welcome-plane,
+[data-glass-scrolling] .goal-flight .welcome-plane { animation-play-state:paused; }
 .plane-wake { transition:opacity .22s; }
 .welcome-plane { transform-box:fill-box; transform-origin:center; filter:drop-shadow(0 7px 7px #236bff40); }
 .welcome-quote { width:max-content; max-width:100%; margin:0 auto; }

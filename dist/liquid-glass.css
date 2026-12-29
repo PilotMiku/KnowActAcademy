@@ -479,11 +479,6 @@ body.dark .daily-tasks::before {filter:saturate(1.12) brightness(.82);opacity:.5
     z-index:-2;
     opacity:clamp(0%,calc(60% - var(--glass-adjust,0%)),90%);
   }
-  #app [data-glass-ready=clear] {
-    box-shadow:none;
-    background-color:var(--nav-control-hover);
-  }
-  #app [data-glass-ready=clear] > .glass-optics {opacity:clamp(0%,calc(86% - var(--glass-adjust,0%)),100%)}
   #app [data-glass-ready=primary],#app [data-glass-ready=drop] {
     background:none;
     box-shadow:none;
@@ -491,7 +486,7 @@ body.dark .daily-tasks::before {filter:saturate(1.12) brightness(.82);opacity:.5
     transform:none;
     scale:none;
   }
-  #app :is([data-glass-ready=primary],[data-glass-ready=drop],[data-glass-ready=clear]) > .glass-optics {
+  #app :is([data-glass-ready=primary],[data-glass-ready=drop]) > .glass-optics {
     filter:drop-shadow(0 4px 4px #14234c26);
   }
   #app [data-glass-ready=drop] .drop-glass,

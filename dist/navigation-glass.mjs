@@ -184,7 +184,8 @@ function installPreview(setLens) {
     if (!control || control.matches(excluded) ||
         control.closest('.question-actions,.listening-button-group,.glass-popup,.local-nav,.cet-level,.cet-views')) return;
     current = control;
-    const kind = control.matches('.primary,[data-action="goal"]') ? 'tinted'
+    // The search pill already sits on the header's refracting surface.
+    const kind = control.matches('.primary,[data-action="goal"],.toolbar-search:has(kbd)') ? 'tinted'
       : control.matches('.text-btn') ? 'label' : 'clear';
     control.dataset.glassPreview = kind;
     if (kind === 'clear') setLens(control);

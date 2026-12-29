@@ -18,6 +18,11 @@ for (const [engine, options] of engines) {
       if (!window.hasGPU) return;
       window.draws = 0;
       window.engines = new Set();
+      const paint = CanvasRenderingContext2D.prototype.drawImage;
+      CanvasRenderingContext2D.prototype.drawImage = function(...args) {
+        if (window.watch && this.canvas.matches(window.watch)) window.pageDraws++;
+        return paint.apply(this,args);
+      };
       const gl = WebGL2RenderingContext.prototype;
       const { viewport, drawArrays } = gl;
       // The engine warms each shader once in a 1x1 viewport, sometimes
@@ -65,13 +70,14 @@ for (const [engine, options] of engines) {
       const beforeFocus = await rootStyle();
       await tabs.locator('a').first().focus();
       assert.equal(await rootStyle(),beforeFocus,'focusing a link should not invalidate every glass surface');
-      // Slow shader compilation can leave a long gap between two draws.
-      // Require consecutive quiet frames as well as the end of the crossfade.
-      await page.waitForFunction(() => {
+      // Reflection updates can be deferred by 400ms and fade for 600ms.
+      // Check a full fade interval as well as consecutive quiet frames.
+      const waitForIdle = () => page.waitForFunction(() => {
         window.quietFrames = window.lastDraw === window.observedDraw ? window.quietFrames + 1 : 0;
         window.observedDraw = window.lastDraw;
-        return window.quietFrames >= 3 && performance.now() - window.lastDraw >= 350;
+        return window.quietFrames >= 3 && performance.now() - window.lastDraw >= 600;
       });
+      await waitForIdle();
       const count = await page.evaluate(() => window.draws);
       // A delayed notification without any geometry change is still idle.
       await page.evaluate(() => window.dispatchEvent(new Event('resize')));
@@ -102,6 +108,18 @@ for (const [engine, options] of engines) {
       await page.setViewportSize({width:1280,height:800});
       await page.locator('.local-tabs .glass-optics').waitFor({state:'detached'});
       await page.locator('.local-header .glass-optics').waitFor();
+      await page.locator('.local-nav a[href="#/"]').click();
+      await page.locator('.course-tabs[data-glass-ready]').waitFor();
+      const card = await page.locator('.daily-tasks').boundingBox();
+      await page.mouse.move(card.x+42,card.y+55);
+      await waitForIdle();
+      await page.evaluate(() => {
+        window.pageDraws = 0;
+        window.watch = ':is(.local-nav,.local-header,.course-tabs) > .glass-optics';
+      });
+      await page.mouse.move(card.x+card.width*.6,card.y+70,{steps:12});
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
+      assert.equal(await page.evaluate(()=>pageDraws),0,'moving across a card should not repaint the navigation');
       await page.locator('.local-nav a[href="#/practice"]').click();
       const picker = await page.locator('#chapter-filter-button[data-glass-ready] canvas').elementHandle();
       await page.evaluate(()=>{
@@ -114,13 +132,7 @@ for (const [engine, options] of engines) {
       assert.equal(await picker.evaluate(c=>c.isConnected),true,'background retains the painted selector');
       const before = await page.evaluate(()=>{
         window.pageDraws = 0;
-        const proto = CanvasRenderingContext2D.prototype;
-        const draw = proto.drawImage;
-        proto.drawImage = function(...args) {
-          if (this.canvas.closest('#app')) pageDraws++;
-          return draw.apply(this,args);
-        };
-        window.restoreDraw = () => { proto.drawImage = draw; };
+        window.watch = '#app canvas';
         return scrollY;
       });
       await page.mouse.move(30,100);
@@ -133,7 +145,7 @@ for (const [engine, options] of engines) {
       await page.waitForFunction(()=>backgroundMotion.playState==='running' && pageDraws>0);
       assert.equal(await picker.evaluate(c=>c.isConnected),true);
       await picker.dispose();
-      await page.evaluate(()=>{restoreDraw();backgroundMotion.cancel()});
+      await page.evaluate(()=>{window.watch=null; backgroundMotion.cancel()});
       await page.emulateMedia({reducedMotion:'reduce'});
       await page.waitForFunction(() => !document.querySelector('.glass-optics,[data-glass-ready]'));
       await page.emulateMedia({reducedMotion:'no-preference'});

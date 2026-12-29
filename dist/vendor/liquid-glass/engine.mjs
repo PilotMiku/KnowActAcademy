@@ -3580,7 +3580,7 @@ function createEngine() {
                 if (v.visible) waiting = true;
                 continue;
             }
-            const stepped = v.step(dt, still);
+            const stepped = v.step(dt, still, pointer.active);
             const pulled = stepPull(v, dt, still);
             const moving = stepped || pulled;
             const lit = stepLight(v, dt, still);
@@ -3601,7 +3601,7 @@ function createEngine() {
                 }
             }
             const spared = slid && !relight && untouched(v);
-            const light = (relight || slid && !spared) && (!scope || hostOf(v)?.matches(':hover') || beam.over instanceof Node && hostOf(v)?.contains(beam.over));
+            const light = (relight || slid && !spared) && ((v.hovered ?? (!scope || hostOf(v)?.matches(':hover'))) || beam.over instanceof Node && hostOf(v)?.contains(beam.over));
             if (spared && melts) regroup = true;
             if (moving || glowing || v.dirty || again || light || fading) {
                 const kept = !(moving || glowing || v.dirty || again || light);

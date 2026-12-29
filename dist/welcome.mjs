@@ -145,7 +145,12 @@ function welcomeSky() {
 }
 
 export function paperPlane() {
-  return `<svg aria-hidden="true" viewBox="72 0 96 80" focusable="false">
+  // Keep the stationary trail separate so the browser can move the whole
+  // aircraft without laying out the SVG paths on every animation frame.
+  return `<svg class="plane-trail" aria-hidden="true" viewBox="72 0 96 80" focusable="false">
+        <path class="plane-wake" d="M-12 50 C12 78 43 65 52 49 C65 25 35 25 41 45 S76 67 100 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.2" stroke-dasharray="2 5"/>
+        </svg>
+        <svg class="welcome-plane" aria-hidden="true" viewBox="72 0 96 80" focusable="false">
         <defs>
           <linearGradient id="paper-fold" x2=".7" y2="1">
             <stop stop-color="#d6fbff"/><stop offset=".56" stop-color="#69caff"/><stop offset="1" stop-color="#2675ed"/>
@@ -154,14 +159,11 @@ export function paperPlane() {
             <stop stop-color="#80eeff"/><stop offset=".5" stop-color="#328bff"/><stop offset="1" stop-color="#2840db"/>
           </linearGradient>
         </defs>
-        <path class="plane-wake" d="M-12 50 C12 78 43 65 52 49 C65 25 35 25 41 45 S76 67 100 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.2" stroke-dasharray="2 5"/>
-        <g class="welcome-plane">
           <path fill="url(#paper-fold)" d="M72 25 Q71 24 74 23 L168 0 105 42Z"/>
           <path fill="#1547b7" d="M105 42 168 0 101 72Z"/>
           <path fill="#84d6ff" d="M101 72 115 47 138 54Z"/>
           <path fill="url(#paper-wing)" d="M115 47 168 0 145 78 Q144 80 142 78Z"/>
           <path fill="#efffff" d="M115 47 168 0 117 47 144 79Z"/>
-        </g>
         </svg>`;
 }
 

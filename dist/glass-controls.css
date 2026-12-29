@@ -5,6 +5,17 @@
   opacity:clamp(46%,calc(66% + var(--glass-adjust,0%)),96%);
 }
 .glass-popup > .glass-control-canvas {opacity:clamp(76%,calc(84% + var(--glass-adjust,0%)),98%)}
+/* Select uses the navigation tint. Give the list a little more coverage
+   so text underneath does not compete with the option labels. */
+.glass-picker {
+  --picker-fill:clamp(30%,calc(var(--nav-glass-coverage) + var(--glass-adjust,0%)),96%);
+  --picker-filter:blur(2px) var(--nav-glass-tone);
+}
+.glass-popup.glass-picker {
+  --picker-fill:clamp(48%,calc(var(--nav-glass-coverage) + 10% + var(--glass-adjust,0%)),98%);
+  --picker-filter:blur(5px) var(--nav-glass-tone);
+}
+.glass-trigger.glass-picker > .glass-control-canvas {opacity:var(--picker-fill)}
 .glass-select,.date-control {position:relative;min-width:0}
 #dialog .glass-select > select,#app .date-control > input {
   position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none;
@@ -46,6 +57,11 @@ html:has(#dialog[open] .display-settings) {overflow:hidden;scrollbar-gutter:stab
     background:color-mix(in srgb,var(--surface) clamp(76%,calc(84% + var(--glass-adjust,0%)),98%),transparent);
     -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   }
+  html body .glass-picker:is(.glass-trigger,.glass-popup[data-glass-off]) {
+    background:color-mix(in srgb,var(--nav-glass-body) var(--picker-fill),transparent);
+    /* The kit resets the host filter when its canvas becomes ready. */
+    -webkit-backdrop-filter:var(--picker-filter)!important;backdrop-filter:var(--picker-filter)!important;
+  }
 }
 .glass-popup :is([role=listbox],[role=menu]) {
   position:relative;overflow:auto;overscroll-behavior:contain;border-radius:18px;outline:none;
@@ -62,14 +78,17 @@ html[data-theme=dark] .glass-popup [data-highlighted] {background:rgb(255 255 25
 .glass-popup [role=separator] {height:1px;margin:5px 14px;background:var(--line)}
 .glass-popup [data-action=restore-display] {color:var(--danger,#bf373d)}
 .glass-popup[data-ending-style] {pointer-events:none}
-/* The list has its final size from frame one. Frost the animated shape
-   above the canvas, leaving the same 6px rim as the panel padding. */
-.glass-popup:not([data-glass-off]) > [data-glass-card-shadow] {
+/* The list has its final size from frame one. Only the shadow follows the
+   actual glass outline. Select blurs behind its canvas to keep the rim sharp. */
+.glass-popup:not(.glass-picker,[data-glass-off]) > [data-glass-card-shadow] {
   z-index:-1;
 }
-.glass-popup:not([data-glass-off]) > [data-glass-card-shadow]::before {
+.glass-popup:not(.glass-picker,[data-glass-off]) > [data-glass-card-shadow]::before {
   content:"";position:absolute;inset:6px;border-radius:inherit;
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.glass-popup.glass-picker:not([data-glass-off]) > [data-glass-card-shadow] {
+  -webkit-backdrop-filter:var(--picker-filter);backdrop-filter:var(--picker-filter);
 }
 .glass-field {
   --field-h:44px;height:var(--field-h);padding-inline:16px;flex:1;cursor:text;
@@ -144,7 +163,7 @@ html[data-motion=full] .glass-field[data-filled] [data-glass-drop] span {transit
 }
 @media (forced-colors:active),(prefers-reduced-transparency:reduce),(prefers-contrast:more) {
   .glass-field,.glass-trigger,.date-trigger,.glass-popup[data-glass-off] {background:var(--surface)!important;border:1px solid var(--field-edge)}
-  html body .glass-popup[data-glass-off] {-webkit-backdrop-filter:none;backdrop-filter:none}
+  html body .glass-picker,html body .glass-popup[data-glass-off] {--picker-filter:none;-webkit-backdrop-filter:none;backdrop-filter:none}
   .glass-popup [data-highlighted] {outline:2px solid currentColor;outline-offset:-3px}
 }
 

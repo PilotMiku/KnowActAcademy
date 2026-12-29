@@ -346,6 +346,11 @@ for (const [engine, options] of engines) {
     await page.mouse.move(press.x + press.width / 2, press.y + press.height / 2);
     await toolbar.locator('xpath=self::*[@data-glass-hover]').waitFor();
     await assertControlFill(search);
+    assert.equal(await search.locator('canvas').count(),0,'the search pill shares the header glass');
+    assert.equal(await search.evaluate(el=>{
+      const css = getComputedStyle(el);
+      return css.backdropFilter || css.webkitBackdropFilter || 'none';
+    }),'none','hover must not refract the header a second time');
     await page.mouse.down();
     await finishTransitions(search);
     assert.notEqual(await search.evaluate(el => getComputedStyle(el).transform), 'none');

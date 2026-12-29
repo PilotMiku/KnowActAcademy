@@ -81,7 +81,7 @@ export function installVisualEffects(root) {
   const currentSky = () => root.querySelector('.welcome-sky');
   function placeGlint(event) {
     const surface = event.target.closest(
-      '[data-glass-preview],.option:not(:disabled),.question-nav,.course-tab,.welcome-enter,.btn.primary,' +
+      '[data-glass-preview=clear],[data-glass-preview=label],.option:not(:disabled),.question-nav,.course-tab,.welcome-enter,.btn.primary,' +
       '.guide-options a,.chapter-card,.learning-guide,.daily-tasks,.practice-start'
     );
     if (!surface?.isConnected) return;

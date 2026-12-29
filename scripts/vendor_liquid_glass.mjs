@@ -43,8 +43,12 @@ emit('engine', get('engine.ts').replace("window.addEventListener('resize', inval
         continue
       }
       if (early.size && waits(v, now))`)
+  // Page surfaces report hover directly. Keep the kit's lighting for other
+  // controls, including held pointers and the active modal.
+  .replace('v.step(dt, still)', 'v.step(dt, still, pointer.active)')
   .replace('const light = relight || (slid && !spared)', `const light = (relight || (slid && !spared)) &&
-        (!scope || hostOf(v)?.matches(':hover') || (beam.over instanceof Node && hostOf(v)?.contains(beam.over)))`)
+        ((v.hovered ?? (!scope || hostOf(v)?.matches(':hover'))) ||
+          (beam.over instanceof Node && hostOf(v)?.contains(beam.over)))`)
   .replace('pointer.x = e.clientX', 'if (scope && (e.target === scope || !scope.contains(e.target))) return\n      pointer.x = e.clientX')
   .replace('add: (v) => {', `setScope(root: HTMLElement | null) {
       if (scope === root) return
@@ -210,6 +214,11 @@ emit('popup', [
     // Modal controls share a stable scene. Reuse the sampled background
     // until layout, colour or content changes, even when the light moves.
     .replace('from: GlassPopupFrom) {', 'from: GlassPopupFrom, scene = document.body) {')
+    // Select uses the stretch opening. Reduce its solid tint and keep the
+    // blurred sample instead of blending sharp text back through the list.
+    .replace('cardCover = light ? CARD.tint : dark.tint',
+      "cardCover = (light ? CARD.tint : dark.tint) * (opening === 'stretch' ? .5 : 1)")
+    .replace('blurMix: CARD.frostMix', "blurMix: opening === 'stretch' ? 1 : CARD.frostMix")
     .replace('drawDom(pc, document.body,', 'drawDom(pc, scene,')
     .replace('drawAround(around, document.body,', 'drawAround(around, scene,')
     .replace('const aged = now - page.at > 120', 'const aged = scene === document.body ? now - page.at > 120 : recoloured')

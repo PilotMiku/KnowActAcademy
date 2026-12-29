@@ -19,6 +19,22 @@ for (const [engine,options] of browsers) {
     const noOverflow = async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     const settings = '.local-header [data-action=display-settings]';
     const list = '.glass-popup[data-open]';
+    async function assertPickerGlass(trigger) {
+      for (const selector of [trigger,list]) {
+        const {filter,opacity} = await find(selector).evaluate(el => {
+          const canvas = el.querySelector(':scope > canvas');
+          const ready = canvas && !el.hasAttribute('data-glass-off');
+          const surface = ready && el.querySelector('[data-glass-card-shadow]') || el;
+          const css = getComputedStyle(surface);
+          return {
+            filter:css.backdropFilter || css.webkitBackdropFilter,
+            opacity:ready ? Number(getComputedStyle(canvas).opacity) : null,
+          };
+        });
+        assert.match(filter,/blur\([1-6]px\).*saturate/);
+        if (opacity !== null) assert.ok(opacity>0 && opacity<1,'only the optical layer is translucent');
+      }
+    }
     async function assertClearOutsideGlass() {
       // These boxes have their final dimensions before the lens reaches them.
       const blurred = await find(list+' :is([role=listbox],[role=menu],[data-glass-list])').evaluateAll(nodes =>
@@ -46,6 +62,7 @@ for (const [engine,options] of browsers) {
     await click('#display-theme-button');
     await find(list+' [role=option]').first().waitFor();
     await assertClearOutsideGlass();
+    await assertPickerGlass('#display-theme-button');
     if (gpu) {
       await page.waitForFunction(()=>{
         const p=document.querySelector('.glass-popup[data-open]');
@@ -110,6 +127,7 @@ for (const [engine,options] of browsers) {
     assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('role')),'option',
       'Tapping a long picker should browse the options without starting text input');
     await assertClearOutsideGlass();
+    await assertPickerGlass('#chapter-filter-button');
     if (gpu) await page.waitForFunction(()=>document.querySelector('.glass-popup canvas')?.style.width);
     assert.ok(await find(list+' .glass-picker-heading').count()>0);
     await filter.tap();
@@ -253,6 +271,7 @@ for (const [engine,options] of browsers) {
     await page.setViewportSize({width:320,height:640});
     await click(settings);
     await click('#display-theme-button');
+    await assertPickerGlass('#display-theme-button');
     await find(list+'[data-glass-off] [role=option]').nth(1).click();
     assert.equal(await find('#display-theme').inputValue(),'light');
     await noOverflow();

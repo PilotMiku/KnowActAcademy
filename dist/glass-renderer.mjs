@@ -1,6 +1,6 @@
 // Native DOM adapter for Liquid Glass UI's shared WebGL2 engine. The engine,
 // material recipes and spring constants are shipped locally under MIT.
-import { getGlassEngine, canRead, stepSpring, SPRINGS, clamp, smooth, lerp, settled, DESIGN_HEIGHT } from './vendor/liquid-glass/engine.mjs';
+import { getGlassEngine, canRead, stepSpring, SPRINGS, clamp, smooth, lerp, DESIGN_HEIGHT } from './vendor/liquid-glass/engine.mjs';
 import { faceOf, FROSTED } from './vendor/liquid-glass/materials.mjs';
 import { drawAround, drawDom } from './vendor/liquid-glass/dom-snapshot.mjs';
 import { createSelection } from './glass-selection.mjs';
@@ -20,8 +20,6 @@ const surfaces = [
   ['.cet-views', 'track'],
   ['.daily-tasks', 'panel'],
   ['.learning-guide', 'panel'],
-  ['.toolbar-search:has(kbd)', 'clear'],
-  ['.daily-task-label [data-action="goal"]', 'clear'],
   ['.drop-action', 'drop'],
   ['.practice-primary-actions .btn.primary:enabled', 'primary'],
 ];
@@ -36,16 +34,17 @@ const skyHeight = () => Math.min(innerHeight,1180);
 function scrollContent() {
   const bars = new Map();
   const skip = el => el.matches('input,textarea,select,[contenteditable],.question-actions,canvas,.navigation-capsule');
-  let main, panels, timer, lastY = scrollY, direction;
+  let main, timer, lastY = scrollY, direction;
   const invalidate = () => {
-    for (const bar of bars.values()) bar?.strips.forEach(strip => { strip.key = null; });
+    for (const bar of bars.values()) bar.strips.forEach(strip => { strip.key = null; });
   };
   const observer = new MutationObserver(invalidate);
   function unobserve() {
     observer.disconnect();
+    main?.removeAttribute('data-glass-scrolling');
     main?.removeEventListener('scroll',invalidate,true);
     main?.removeEventListener('load',invalidate,true);
-    main = panels = null;
+    main = null;
     bars.clear();
   }
   function stop() {
@@ -55,7 +54,7 @@ function scrollContent() {
   }
   function settle() {
     // Match the original clip and subpixel text at rest.
-    for (const bar of bars.values()) bar?.redraw();
+    for (const bar of bars.values()) bar.redraw();
     stop();
   }
   function scroll() {
@@ -73,19 +72,17 @@ function scrollContent() {
     if (root !== main) {
       unobserve();
       main = root;
-      panels = [...main.querySelectorAll('[data-glass-ready="panel"]')];
+      main.setAttribute('data-glass-scrolling','');
       main.addEventListener('scroll',invalidate,true);
       main.addEventListener('load',invalidate,true);
       observer.observe(main,{subtree:true,childList:true,characterData:true,
-        attributeFilter:['class','style','hidden','open','src']});
+        attributeFilter:['class','style','hidden','open','src','data-glass-ready']});
     }
     const overlaps = el => {
       const b = el.getBoundingClientRect();
       return b.bottom > region.top && b.top < region.bottom && b.right > region.left && b.left < region.right;
     };
-    // A nested glass panel can change independently of its DOM contents.
     let bar = bars.get(host);
-    if (bar === null || panels.some(overlaps)) return direct();
     const {left,top,width,height} = region;
     const {a:sx,d:sy} = ctx.getTransform();
     const {width:w,height:h} = ctx.canvas;
@@ -123,8 +120,9 @@ function scrollContent() {
       background(strip.ctx,area);
       drawDom(strip.ctx,main,{origin:area,region:area,pinnedIn:region,cacheKey:String(theme()),skip,found,
         onStale:()=>{ invalidate(); stale(); }});
-      if (found.loose) bars.set(host,null);
-      strip.key = found.touched ? null : key;
+      // Optical canvases are skipped. Reuse the underlying panel as soon
+      // as moving content settles, even partway through the same scroll.
+      strip.key = found.loose || found.touched ? null : key;
       strip.y = y - offset/sy;
       strip.pinned = found.pinned;
     }
@@ -139,12 +137,11 @@ function scrollContent() {
 // CSS pseudo-elements are not part of the kit's DOM painter. Paint the same
 // sky once per viewport/theme, including the fade under the reading area.
 function backdrop(refresh,content) {
-  const sky = new Image(), flight = new Image();
+  const sky = new Image();
   const wallpaper = document.createElement('canvas');
   let key;
-  sky.onload = flight.onload = () => { key = null; content.stop(); refresh(); };
+  sky.onload = () => { key = null; content.stop(); refresh(); };
   sky.src = new URL('./assets/glass-sky.svg',import.meta.url).href;
-  flight.src = new URL('./assets/flight.svg',import.meta.url).href;
   function paintSky(ctx, x, y, h) {
     const width = document.documentElement.clientWidth;
     const height = skyHeight();
@@ -194,7 +191,6 @@ function backdrop(refresh,content) {
     if (sky) paintSky(ctx,left,top+scrollY,height);
   }
   return (ctx, host, kind, region, stale) => {
-    const { left, top } = region;
     if (kind === 'shortcut') return background(ctx,region,false);
     const main = document.querySelector('.local-main');
     if (!main) {
@@ -206,24 +202,11 @@ function backdrop(refresh,content) {
     if (host.hasAttribute('data-over-content'))
       return content.draw(ctx,main,host,region,stale,background);
     background(ctx,region);
-    if (kind === 'clear') {
-      const parent = host.parentElement.closest('[data-glass-ready]');
-      const pane = parent?.querySelector(':scope > .glass-optics');
-      if (!pane) return;
-      const rect = parent.getBoundingClientRect();
-      const x = rect.left-left, y = rect.top-top;
-      ctx.drawImage(settled(pane),x,y,rect.width,rect.height);
-      if (parent.matches('.daily-tasks') && flight.naturalWidth && innerWidth > 680) {
-        ctx.globalAlpha = theme() ? .55 : 1;
-        ctx.drawImage(flight,x,y,rect.width,rect.height);
-        ctx.globalAlpha = 1;
-      }
-    }
   };
 }
 
 function createSurface(engine, host, kind, paint) {
-  const button = ['drop','primary','clear','shortcut'].includes(kind);
+  const button = ['drop','primary','shortcut'].includes(kind);
   const drop = kind === 'drop';
   const dye = kind === 'shortcut' && getComputedStyle(host).getPropertyValue('--quick-color').trim();
   const tinted = drop || kind === 'primary' || !!dye;
@@ -236,7 +219,7 @@ function createSurface(engine, host, kind, paint) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const press = spring(0), growX = spring(0), growY = spring(0), split = spring(1);
-  let width, height, radius, dark, surface, hovered = false, pressed = false;
+  let width, height, radius, dark, surface, pressed = false;
   let picture;
   const redraw = () => {
     if (!canvas.isConnected) return;
@@ -247,8 +230,6 @@ function createSurface(engine, host, kind, paint) {
   const events = new AbortController();
   const listen = (node, type, fn) => node.addEventListener(type, fn, { passive:true, signal:events.signal });
   if (button) {
-    listen(host,'pointerenter',e => { if (e.pointerType === 'mouse') { hovered = true; engine.wake(); } });
-    listen(host,'pointerleave',() => { hovered = false; engine.wake(); });
     listen(host,'pointerdown',e => { if (e.isPrimary && e.button === 0) { pressed = true; engine.wake(); } });
     const release = () => { if (pressed) { pressed = false; engine.wake(); } };
     for (const type of ['pointerup','pointercancel','blur']) listen(window,type,release);
@@ -259,12 +240,18 @@ function createSurface(engine, host, kind, paint) {
   }
 
   const view = {
-    canvas, ctx, dirty:true, visible:true, button, choices:false,
+    canvas, ctx, dirty:true, visible:true, hovered:false, button, choices:false,
     flash:kind === 'tabs' ? .25 : undefined,
     parts:drop ? ['drops'] : panel || hybrid ? ['face','pass','lit'] : [],
     redraw,
-    step(dt,still) {
-      if (!button || !view.visible || still) return false;
+    step(dt,still,mouse) {
+      if (panel || !view.visible || still) return false;
+      // A route change can swallow pointerleave. Check the current target
+      // once per frame and restore the resting light once on exit.
+      const hovered = mouse && host.matches(':hover');
+      const changed = hovered !== view.hovered;
+      view.hovered = hovered;
+      if (!button) return changed;
       const down = pressed || !!view.held;
       const over = hovered || host.matches(':focus-visible');
       const apart = drop && !over && !down && !host.closest('[data-leaving]');
@@ -278,7 +265,7 @@ function createSurface(engine, host, kind, paint) {
         const merge = String(1 - clamp(split.x));
         if (host.style.getPropertyValue('--merge') !== merge) host.style.setProperty('--merge',merge);
       }
-      return a || b || c || d;
+      return changed || a || b || c || d;
     },
     lens(refresh) {
       if (refresh) {
@@ -304,6 +291,7 @@ function createSurface(engine, host, kind, paint) {
       const round = radius >= Math.min(width,height)/2 - .5;
       const over = host.hasAttribute('data-over-content');
       const face = panel || hybrid ? faceOf(panel ? 'frosted' : 'hybrid',width,height,dark,kind === 'tabs') : undefined;
+      if (face && !view.hovered) face.follow = 0;
       const box = new DOMRect(rect.left - pad,rect.top - pad,w,h);
       return {
         left:-pad-host.clientLeft, top:-pad-host.clientTop, width:w, height:h,
@@ -318,7 +306,7 @@ function createSurface(engine, host, kind, paint) {
         shadow:0, shadowSoftness:34, shadowOffset:22, strength:1,
         color:tinted ? tint : surface, surface, edgeClear:.2, face,
         tune:!tinted && !face ? { reflection:.54, saturation:1.12 } : undefined,
-        cursorLight:!panel, pointerLight:kind !== 'tabs',
+        cursorLight:view.hovered, pointerLight:kind !== 'tabs',
         screenX:rect.left+rect.width/2, screenY:rect.top+rect.height/2,
         // The clear date shortcut picks up the tinted buttons on either side.
         reflection:kind === 'shortcut' && !tinted ? {
@@ -339,7 +327,7 @@ function createSurface(engine, host, kind, paint) {
           },
           refract:lerp(44,37,p), magnify:0, dispersion:.12, blurCenter:.35, blurEdge:2.2,
           frost:face ? 0 : over ? (dark ? .65 : .48) : (dark ? .36 : .44),
-          blur:face ? FROSTED.frost : over ? 4 : kind === 'clear' ? 1.4 : 0,
+          blur:face ? FROSTED.frost : over ? 4 : 0,
         },
       };
     },
@@ -395,14 +383,14 @@ export function installGlassRenderer(root) {
   }
   function measure(host, kind) {
     const w = host.offsetWidth, h = host.offsetHeight;
-    // Leave large panels and compact mobile text/icon buttons to CSS.
-    if (!canRead || !w || !h || w*h > 215000 || (kind === 'clear' && w < 80)) return remove(host);
+    // Leave large panels to CSS.
+    if (!canRead || !w || !h || w*h > 215000) return remove(host);
     const previous = views.get(host);
     if (previous) {
       previous.dirty = true;
       show(host,previous);
       // A route or question can change the scene without moving the bar.
-      if (previous.visible && (host.hasAttribute('data-over-content') || kind === 'clear')) previous.redraw();
+      if (previous.visible && host.hasAttribute('data-over-content')) previous.redraw();
       return;
     }
     const view = kind === 'slider' ? createSlider(engine,host) : createSurface(engine,host,kind,paint);
@@ -472,7 +460,7 @@ export function installGlassRenderer(root) {
       if (!view.visible) continue;
       // The sidebar only samples the wallpaper. Keep its final solid
       // texture until the wallpaper comes back into view.
-      if (host.matches('.local-header,.local-tabs,.toolbar-search') ||
+      if (host.matches('.local-header,.local-tabs') ||
           (host.matches('.local-nav') && !(pastSky && below))) view.redraw();
     }
     pastSky = below;

@@ -175,7 +175,6 @@
 }
 /* A resize can reach layout before the next frame updates the canvas size. */
 :is([data-glass-ready=bar],[data-glass-ready=panel],[data-glass-ready=track],[data-glass-ready=tabs]) > .glass-optics {max-width:calc(100% + 2px)}
-[data-glass-ready=clear] > .glass-optics {max-width:calc(110% + 18px)}
 [data-glass-ready=slider] > .glass-optics {max-width:calc(100% + 36px)}
 :is([data-glass-ready=panel],[data-glass-ready=track],[data-glass-ready=tabs]) > .glass-optics {
   border-radius:inherit;

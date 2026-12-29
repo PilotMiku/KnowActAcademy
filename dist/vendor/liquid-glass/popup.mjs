@@ -927,7 +927,7 @@ function createMorph(matchWidth, opening, from, scene = document.body) {
                 blurEdge: 2.2,
                 frost: lerp(cover, cardCover, card),
                 blur: CARD.blur * card,
-                blurMix: CARD.frostMix
+                blurMix: opening === 'stretch' ? 1 : CARD.frostMix
             },
             screenX: s.body.cx,
             screenY: s.body.cy
@@ -983,7 +983,7 @@ function createMorph(matchWidth, opening, from, scene = document.body) {
         ];
         cover = TINT;
         const dark = kind === 'liquid' ? PANEL_DARK.liquid : PANEL_DARK.controls;
-        cardCover = light ? CARD.tint : dark.tint;
+        cardCover = (light ? CARD.tint : dark.tint) * (opening === 'stretch' ? .5 : 1);
         cardTint = light ? [
             1,
             1,
