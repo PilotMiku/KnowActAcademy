@@ -116,6 +116,13 @@ export function createSelection(engine) {
     move(event) { motion?.move(local(event)); },
     release(choose) { motion?.release(choose); },
     invalidate() { tab?.invalidate(); },
+    selectTab(next) {
+      if (motion && next?.offsetWidth) {
+        tab?.invalidate();
+        bind(next);
+        motion.select([...next.querySelectorAll('a')].findIndex(a => a.classList.contains('active')));
+      } else stop();
+    },
     update(root) {
       if (!ctx) return;
       for (const selector of segments) {
@@ -129,12 +136,7 @@ export function createSelection(engine) {
         }
         lists.get(selector)?.update();
       }
-      const next = root?.querySelector('.local-tabs');
-      if (motion && next?.offsetWidth) {
-        tab?.invalidate();
-        bind(next);
-        motion.select([...next.querySelectorAll('a')].findIndex(a => a.classList.contains('active')));
-      } else stop();
+      selection.selectTab(root?.querySelector('.local-tabs'));
     },
   };
   return selection;

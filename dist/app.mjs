@@ -1,4 +1,4 @@
-import { installVisualEffects, changeTheme, showCompletion } from './interface-motion.mjs';
+import { installVisualEffects, changeTheme, showCompletion, afterPaint } from './interface-motion.mjs';
 import { skeleton } from './feedback.mjs';
 import { preparationSetupHTML, preparationAvailability } from './preparation-setup-view.mjs';
 import { sprintIds } from './study-insights.mjs';
@@ -9,7 +9,7 @@ import { createFinalExamsPage, finalExamsLink } from './final-exams.mjs';
 import { gpaPage, mountGpa } from './gpa.mjs';
 import { createLinearPractice, linearPracticeLink } from './linear-practice.mjs';
 import { createStudyFullscreen } from './study-fullscreen.mjs';
-import { accountPage, practiceToolbar, studySidebar, studyTabs } from './study-navigation.mjs';
+import { accountPage, practiceToolbar, selectStudyPage, studySidebar, studyTabs } from './study-navigation.mjs';
 import { createNavigationGlass, installNavigationFeedback } from './navigation-glass.mjs';
 import { favoriteButton, animateFavorite } from './favorite-button.mjs';
 import { createPagePositions } from './list-position.mjs';
@@ -138,7 +138,8 @@ function ensureKnowledge() {
     const needsIndex = !knowledge.articles.length;
     knowledge = notes;
     const page = route().page;
-    if (storageReady && (page === 'knowledge' || (page === 'dashboard' && needsIndex))) render();
+    // When both resources are in flight, the last one to finish draws the reader.
+    if (storageReady && ((page === 'knowledge' && mathReady) || (page === 'dashboard' && needsIndex))) render();
     const field = document.querySelector('#global-search');
     if (dialog.open && field?.value) updateSearchResults(field.value);
   });
@@ -868,6 +869,22 @@ const linearPractice = createLinearPractice({ render, isActive: () => route().pa
 linearPractice.install(app);
 let renderPending = false;
 let lastView = "";
+let preparedHome;
+
+// The catalog and saved progress already start loading on the welcome page.
+// Build the overview off-screen once, while the action button is running.
+async function prepareHome(shell) {
+  // This image is a CSS background, so parsing the detached markup alone
+  // would leave the first request until after the page switch.
+  const artwork = new Image();
+  artwork.src = new URL('./assets/flight.svg', import.meta.url).href;
+  await Promise.all([workspaceReady, afterPaint()]);
+  if (bankError || !shell.isConnected || !shell.hasAttribute('data-leaving')) return;
+  const template = document.createElement('template');
+  template.innerHTML = dashboard('');
+  return { content:template.content, bank, state, knowledge, version:localEditVersion };
+}
+
 let contentLoad = null;
 let prefetchBank = null;
 function prepareQuestionView(ids) {
@@ -915,6 +932,33 @@ function pageContent(r, countWrong) {
   }
 }
 
+// Give mobile navigation a paint of its own. The placeholder also keeps
+// the bars usable while the math, reading or English modules arrive.
+function renderRoute(r, oldHash) {
+  const {page,query} = r;
+  const tabs = app.querySelector('.local-tabs');
+  if (!tabs || !matchMedia('(max-width:1100px)').matches || !routes[page] ||
+      ['welcome','exam','linear-practice'].includes(page) || query.has('session') || query.has('summary') ||
+      oldHash.split('?')[0] === location.hash.split('?')[0]) return render();
+  pagePositions.leave();
+  const main = app.querySelector('.local-main');
+  const title = routes[page];
+  const hash = location.hash;
+  document.title = title + ' · 知行学习';
+  app.querySelector('.local-view-title').textContent = title;
+  selectStudyPage(app,page);
+  main.removeAttribute('data-enter');
+  main.setAttribute('aria-busy','true');
+  main.innerHTML = `<div class="route-loading" role="status"><strong>${esc(title)}</strong>${skeleton(3)}</div>`;
+  const pending = main.firstElementChild;
+  window.scrollTo({top:0,behavior:'instant'});
+  updateMenu();
+  updateNavigationFeedback(true);
+  afterPaint().then(() => {
+    if (pending.isConnected && hash === location.hash) render();
+  });
+}
+
 function render() {
   if (renderPending) return;
   renderPending = true;
@@ -922,8 +966,9 @@ function render() {
     renderPending = false;
     pagePositions.capture();
     const page = route().page;
+    const switching = app.querySelector('.route-loading');
     if (storageReady && page === 'cet' && !cetModule) {
-      app.innerHTML = `<main class="boot" role="status"><div>正在加载英语练习…${skeleton(3)}</div></main>`;
+      if (!switching) app.innerHTML = `<main class="boot" role="status"><div>正在加载英语练习…${skeleton(3)}</div></main>`;
       cetRequest ??= Promise.all([
         import('./cet-section.mjs'),
         loadStylesheet('./cet.css', document.querySelector('#gpa-styles')),
@@ -938,17 +983,22 @@ function render() {
     }
     const needsAids = studyAidPages.has(page) && !studyAids;
     const needsMath = !mathReady && !['welcome','dashboard','cet','account','data','offline','stats','gpa','calendar'].includes(page);
+    if (switching && page === 'knowledge' && knowledge.loading) {
+      ensureKnowledge();
+      if (!needsMath) return;
+    }
     if (storageReady && (needsAids || needsMath)) {
-      app.innerHTML = `<main class="boot" role="status"><div>正在准备学习内容…${skeleton(3)}</div></main>`;
+      const stillCurrent = () => (!switching || switching.isConnected) && route().page === page;
+      if (!switching) app.innerHTML = `<main class="boot" role="status"><div>正在准备学习内容…${skeleton(3)}</div></main>`;
       if (needsAids) aidsRequest ??= import('./study-aids.mjs').then(module => { studyAids = module; });
       const math = needsMath && loadMath()
         .catch(() => toast('公式组件暂时无法加载，将显示原文'))
         .finally(() => { mathReady = true; });
       Promise.all([needsAids && aidsRequest, math]).then(() => {
-        if (route().page === page) render();
+        if (stillCurrent()) render();
       }, () => {
         aidsRequest = null;
-        if (route().page === page) app.innerHTML = '<main class="boot" role="alert"><p>练习资料暂时无法加载。</p><a href="#/">回到学习概览</a><button class="btn" onclick="location.reload()">重新加载</button></main>';
+        if (stillCurrent()) app.innerHTML = '<main class="boot" role="alert"><p>练习资料暂时无法加载。</p><a href="#/">回到学习概览</a><button class="btn" onclick="location.reload()">重新加载</button></main>';
       });
       return;
     }
@@ -961,6 +1011,8 @@ function draw() {
   if (storageReady) applyPreferences(state);
   const r = route();
   const page = routes[r.page] ? r.page : "dashboard";
+  const home = preparedHome;
+  preparedHome = null;
   const practice = ["practice", "prepare"].includes(page) && r.query.has("session") && !r.query.has("summary") ? state.practice : null;
   if (displayedPractice && displayedPractice !== practice) {
     pausePracticeQuestion(displayedPractice);
@@ -1026,13 +1078,17 @@ function draw() {
   const theme = button(icon(document.body.classList.contains("dark") ? "sun" : "moon", 19), "toggle-theme", 'aria-label="切换明暗主题"', "icon-btn navigation-control");
   const menu = button(icon("menu", 20), "toggle-menu",
     `aria-label="${mobileOpen ? "收起导航" : "打开导航"}" aria-controls="primary-navigation" aria-expanded="${mobileOpen}"`, "icon-btn navigation-control local-menu");
-  const markup = `<div class="local-shell"><header class="local-header"><div class="local-navbar">${brand}${toolbar}<div class="local-header-actions">${studyFullscreen.control()}<div class="local-utility-actions">${utilityActions}</div>${theme}${menu}</div></div></header>${studySidebar(page, countWrong, mobileOpen)}<main id="main" class="local-main" tabindex="-1">${contentNotice || pageContent({ ...r, page }, countWrong)}<div class="save-indicator" data-failed="${saveFailed}"><span data-save-message role="status" aria-live="polite">${esc(saveMessage)}</span>${button("重试保存", "retry-save", saveFailed ? "" : "hidden", "btn small")}</div><footer class="footer"><a href="#/welcome" aria-label="查看起始页">知行学习 · 练习与知识复习</a><a href="#/data">数据与备份</a><a href="#/offline">离线题库</a><a href="#/quality">题目质量与纠错</a>${button("学习指南", "open-guide", "", "text-btn")}</footer></main>${activeSession || page === "linear-practice" ? "" : studyTabs(page)}</div>`;
+  const reuseHome = home && location.hash === '#/' && home.bank === bank && home.state === state &&
+    home.knowledge === knowledge && home.version === localEditVersion;
+  const content = reuseHome ? '' : contentNotice || pageContent({ ...r, page }, countWrong);
+  const markup = `<div class="local-shell"><header class="local-header"><div class="local-navbar">${brand}${toolbar}<div class="local-header-actions">${studyFullscreen.control()}<div class="local-utility-actions">${utilityActions}</div>${theme}${menu}</div></div></header>${studySidebar(page, countWrong, mobileOpen)}<main id="main" class="local-main" tabindex="-1">${content}<div class="save-indicator" data-failed="${saveFailed}"><span data-save-message role="status" aria-live="polite">${esc(saveMessage)}</span>${button("重试保存", "retry-save", saveFailed ? "" : "hidden", "btn small")}</div><footer class="footer"><a href="#/welcome" aria-label="查看起始页">知行学习 · 练习与知识复习</a><a href="#/data">数据与备份</a><a href="#/offline">离线题库</a><a href="#/quality">题目质量与纠错</a>${button("学习指南", "open-guide", "", "text-btn")}</footer></main>${activeSession || page === "linear-practice" ? "" : studyTabs(page)}</div>`;
   const restoreQuestionPosition = renderStudyLayout(app, markup, activeSession ? {
     key: page + ':' + activeSession.id,
     questionId: contentPending ? null : activeSession.questionIds[activeSession.index],
     index: activeSession.index,
     wasGraded: practice ? id => practice.responses[id]?.graded : null,
   } : null);
+  if (reuseHome) app.querySelector('.local-main').prepend(home.content);
   pagePositions.restoreSidebar();
   updateNavigationGlass(app);
   updateNavigationFeedback();
@@ -2145,7 +2201,10 @@ document.addEventListener("click", (event) => {
   if (entry && !event.defaultPrevented && event.button === 0 &&
     !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
     event.preventDefault();
-    enterStudy(entry.closest(".welcome-shell"), () => go("/")).catch((error) => {
+    enterStudy(entry.closest(".welcome-shell"), prepareHome, home => {
+      preparedHome = home;
+      go("/");
+    }).catch((error) => {
       cancelWelcomeExit();
       toast(error.message ?? "请重新进入学习");
     });
@@ -2489,7 +2548,7 @@ matchMedia('(max-width:1100px)').addEventListener('change', event => {
 });
 document.addEventListener('focusin', updateKeyboardInset);
 document.addEventListener('focusout', () => requestAnimationFrame(updateKeyboardInset));
-window.addEventListener("hashchange", () => {
+window.addEventListener("hashchange", event => {
   pendingInvite = takeInvite();
   mobileOpen = false;
   if (route().page !== 'welcome') rememberEntry();
@@ -2498,14 +2557,15 @@ window.addEventListener("hashchange", () => {
   readingController.detach();
   deferredSaves.flush().catch(() => {});
   if (dialog.open) dialog.close();
-  const { page, query } = route();
+  const destination = route();
+  const { page, query } = destination;
   if (page === 'dashboard' && app.querySelector('.course-tabs') && switchCourse(app)) {
     pagePositions.queryChanged();
     updateMenu();
     updateNavigationGlass(app);
     updateNavigationFeedback();
   } else {
-    render();
+    renderRoute(destination, new URL(event.oldURL).hash);
   }
   if (pendingInvite !== null) requestAnimationFrame(openPendingInvite);
   if (query.has('session') || query.has('summary') || ['welcome','exam','linear-practice','cet'].includes(page) ||
@@ -2547,7 +2607,7 @@ matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () => 
 if (route().page === "welcome") render();
 loadConfig().then(api => { configuredAPI = api; });
 
-try {
+async function loadWorkspace() {
   const data = await openStorage();
   bank = data.bank;
   bankError = data.bankError;
@@ -2566,12 +2626,19 @@ try {
       finishExam(state, bank, exam);
   if (data.needsSave || JSON.stringify(state) !== originalState) await persist();
   else setSaveState("已保存到此浏览器");
+  return data.notice;
+}
+
+const workspaceReady = loadWorkspace();
+try {
+  const notice = await workspaceReady;
   if (!location.hash && entryPreferences().entered) history.replaceState(null, "", "#" + resumeRoute(state, Date.now(), bank));
   if (route().page !== "welcome") rememberEntry();
   render();
-  if (data.notice && !bankError) toast(data.notice);
+  if (notice && !bankError) toast(notice);
   openPendingInvite();
 } catch (err) {
+  cancelWelcomeExit();
   if (err instanceof StorageConflictError) render();
   else
   app.innerHTML = `<div class="boot"><span class="boot-mark">∑</span><h1>暂时无法打开学习空间</h1><p>请允许此网站使用浏览器存储，或在普通浏览窗口中重试。</p><p>${esc(err.message)}</p><button class="btn" onclick="location.reload()">重新打开</button></div>`;

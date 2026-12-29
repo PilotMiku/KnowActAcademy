@@ -34,6 +34,20 @@ const tabForPage = {
   'linear-practice':'practice', exam:'practice', calendar:'dashboard', spaced:'dashboard',
 };
 
+// Keep the bottom bar and the menu in sync even if the menu is reopened
+// before the destination's content arrives.
+export function selectStudyPage(root, page) {
+  for (const nav of root.querySelectorAll('.local-tabs,.local-nav')) {
+    const selected = nav.matches('.local-tabs') ? tabForPage[page] ?? 'account' : parents[page] ?? page;
+    for (const link of nav.querySelectorAll('a')) {
+      const key = link.hash.slice(2) || 'dashboard';
+      link.classList.toggle('active', key === selected);
+      if (key === selected) link.setAttribute('aria-current',key === page ? 'page' : 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+}
+
 function navLink([key, symbol, label, path = '/' + key], page, current, wrongCount = 0) {
   const selected = key === current;
   const aria = key === page ? ' aria-current="page"' : selected ? ' aria-current="location"' : '';

@@ -149,18 +149,24 @@ try {
   assert.equal(await page.evaluate(() => location.hash), '');
   await page.getByRole('link', { name: '进入学习', exact: true }).focus();
   await page.evaluate(() => {
-    window.addEventListener('click', () => {
-      const shell = document.querySelector('.welcome-shell');
-      window.entryMotion = { hash: location.hash, durations: shell.getAnimations().map(a => a.effect.getTiming().duration) };
-    }, { once: true });
+    window.entryStages = [];
+    document.addEventListener('animationend', e => {
+      if (['entry-merge','entry-success','draw-tick','entry-sweep'].includes(e.animationName))
+        entryStages.push([e.animationName,location.hash]);
+    });
   });
   await page.keyboard.press('Enter');
-  const entryMotion = await page.evaluate(() => window.entryMotion);
-  assert.equal(entryMotion.hash, '');
-  assert.ok(entryMotion.durations.some(duration => duration > 0 && duration <= 250));
   await page.getByRole('status').filter({ hasText: '正在准备学习空间' }).waitFor();
+  await page.waitForFunction(() => entryStages.some(([name])=>name === 'entry-merge'));
+  assert.equal(await enterLink.innerText(),'正在准备');
+  assert.equal(await enterLink.getAttribute('aria-disabled'),'true');
+  assert.equal(await page.evaluate(() => location.hash),'');
+  assert.equal(await page.locator('.boot').count(),0);
   releaseBank();
   await page.locator('.local-hero').waitFor();
+  const stages = await page.evaluate(() => entryStages);
+  assert.deepEqual(stages.map(([name])=>name).sort(), ['draw-tick','entry-merge','entry-success','entry-sweep']);
+  assert.ok(stages.every(([,hash])=>!hash),'the welcome link changes route only after the wave and the check finish');
   assert.equal(await page.evaluate(() => location.hash), '#/');
   await page.reload();
   await page.locator('.local-hero').waitFor();
@@ -172,9 +178,9 @@ try {
   await page.getByRole('link', { name: '查看起始页', exact: true }).click();
   await page.locator('.welcome-shell').waitFor();
   const repeatedEntry = await page.evaluate(() => {
-    const entry = document.querySelector('.welcome-enter'), shell = entry.closest('.welcome-shell');
+    const entry = document.querySelector('.welcome-enter');
     entry.click(); entry.click();
-    return { hash: location.hash, animations: shell.getAnimations().length };
+    return { hash: location.hash, animations: entry.getAnimations().filter(a => a.animationName === 'entry-merge').length };
   });
   assert.equal(repeatedEntry.hash, '#/welcome');
   assert.equal(repeatedEntry.animations, 1);
@@ -205,12 +211,13 @@ try {
   await page.goto(baseURL + '/#/welcome');
   await page.locator('.welcome-shell').waitFor();
   const reducedEntry = await page.evaluate(() => {
-    const shell = document.querySelector('.welcome-shell');
-    document.querySelector('.welcome-enter').click();
-    return { hash: location.hash, animations: shell.getAnimations().length };
+    const entry = document.querySelector('.welcome-enter');
+    entry.click();
+    return entry.getAnimations({subtree:true}).length;
   });
-  assert.deepEqual(reducedEntry, { hash: '#/', animations: 0 });
+  assert.equal(reducedEntry, 0);
   await page.locator('.local-hero').waitFor();
+  assert.equal(await page.evaluate(()=>location.hash),'#/');
 
   // Exercise actual motion on a touch device, in both orientations and themes.
   // The previous mobile coverage used reduced motion and missed the flicker.

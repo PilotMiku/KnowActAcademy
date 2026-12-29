@@ -116,13 +116,14 @@ export function installNavigationFeedback(root) {
   window.addEventListener('blur', () => { clearHover(); clearTouch(); });
   reduced.addEventListener('change', clearHover);
 
-  return () => {
+  return (switching = false) => {
     if (!hovered?.isConnected) clearHover();
     if (!touch?.control.isConnected) clearTouch();
     header = root.querySelector('.local-header');
     tabs = root.querySelector('.local-tabs');
     requestContrast();
-    updateOptics();
+    if (switching) optics?.selection.selectTab(tabs);
+    else updateOptics();
     updateCapsule();
   };
 }

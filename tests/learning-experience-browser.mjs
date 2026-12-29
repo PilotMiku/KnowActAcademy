@@ -10,6 +10,39 @@ try {
   await page.locator('.welcome-enter').click();
   await page.locator('.learning-guide').waitFor();
   assert.equal(await page.locator('.guide-options a').count(), 3);
+  // Hold math and practice loading while switching through three destinations.
+  // Reading data should start immediately, even with the math script blocked.
+  const tabs = page.locator('.local-tabs');
+  const currentTabs = await tabs.elementHandle();
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  const hold = async route => { await gate; await route.continue(); };
+  await page.route('**/katex.min.js', hold, {times:1});
+  await page.route('**/study-aids.mjs', hold, {times:1});
+  const reading = Promise.all([page.waitForRequest('**/katex.min.js'), page.waitForResponse('**/data/knowledge.json')]);
+  const loaded = Promise.all([page.waitForResponse('**/study-aids.mjs'), page.waitForResponse('**/auto-render.min.js')]);
+  try {
+    await tabs.locator('a[href="#/knowledge"]').click();
+    await reading;
+    assert.equal(await page.locator('.local-nav [aria-current=page]').getAttribute('href'),'#/knowledge');
+    const requested = page.waitForRequest('**/study-aids.mjs');
+    await tabs.locator('a[href="#/practice"]').click();
+    await requested;
+    await page.locator('.local-main[aria-busy=true] .route-loading').waitFor();
+    assert.equal(await tabs.locator('[aria-current=page]').getAttribute('href'),'#/practice');
+    assert.match(await page.title(),/题库练习/);
+    assert.equal(await page.locator('.practice-start,.learning-guide,.boot').count(),0);
+    await tabs.locator('a[href="#/account"]').click();
+    await page.locator('.account-groups').waitFor();
+  } finally { release(); }
+  await loaded;
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  assert.equal(await tabs.locator('a.active').getAttribute('href'),'#/account');
+  assert.equal(await page.locator('.account-groups').count(),1);
+  assert.equal(await currentTabs.evaluate(node=>node.isConnected),true);
+  await currentTabs.dispose();
+  await tabs.locator('a[href="#/"]').click();
+  await page.locator('.learning-guide').waitFor();
   const overviewSettings = page.locator('.local-header [data-action="display-settings"]');
   await overviewSettings.click();
   await page.locator('#display-fullscreen').selectOption('layout');

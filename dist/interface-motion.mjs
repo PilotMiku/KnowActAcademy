@@ -3,6 +3,12 @@ export function motionEnabled() {
   return document.documentElement.dataset.motion !== 'reduced' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+// A microtask or a frame callback alone would still run before paint.
+export function afterPaint() {
+  return document.hidden ? Promise.resolve() :
+    new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
+}
+
 export function rollNumber(node, value) {
   const text = String(value);
   if (node.textContent === text) return;

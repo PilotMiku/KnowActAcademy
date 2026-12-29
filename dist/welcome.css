@@ -74,6 +74,48 @@
   box-shadow:inset 0 1px 2px #ffffff80,0 10px 30px #195bff4d;
 }
 .welcome-enter:hover { color:#fff; box-shadow:inset 0 1px 2px #ffffff80,0 12px 32px #195bff66; }
+.welcome-shell[data-leaving] .welcome-enter { cursor:progress; }
+.welcome-shell[data-leaving] .welcome-enter span i { display:inline-block; font-style:normal; }
+.welcome-shell[data-leaving] .welcome-enter svg { stroke-width:2.5; }
+.welcome-shell[data-leaving] :is(.welcome-sky,.welcome-flight) * { animation-play-state:paused; }
+@keyframes entry-letter { from { opacity:0; filter:blur(10px) brightness(0); } }
+@keyframes entry-spin { to { transform:rotate(1turn); } }
+@keyframes entry-merge { from { transform:scale(.96); } to { transform:scale(1); } }
+@keyframes entry-success {
+  0%,100% { transform:scale(1); }
+  19% { transform:scale(1.09,1.13); }
+  33%,83% { transform:scale(1.055,1.08); }
+  94% { transform:scale(.99); }
+}
+@keyframes entry-sweep {
+  from { transform:scale(.18); opacity:0; }
+  12% { opacity:.88; }
+  64% { opacity:.48; }
+  to { transform:scale(var(--reach)); opacity:0; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  html[data-motion=full] .welcome-shell[data-leaving] .welcome-enter span i {
+    animation:entry-letter .25s ease-out both;
+  }
+  html[data-motion=full] .welcome-shell[data-leaving=pending] .welcome-enter {
+    animation:entry-merge .32s var(--ease-settle) both;
+  }
+  html[data-motion=full] .welcome-shell[data-leaving=pending] .welcome-enter svg {
+    animation:entry-spin .8s linear infinite;
+  }
+  html[data-motion=full] .welcome-shell[data-leaving=success] .welcome-enter {
+    animation:entry-success 1.36s ease-in-out both;
+  }
+  html[data-motion=full] .welcome-shell[data-leaving=success] .welcome-enter path {
+    stroke-dasharray:25;
+    animation:draw-tick .42s cubic-bezier(.65,0,.35,1) .12s both;
+  }
+  html[data-motion=full] .welcome-wave {
+    position:fixed; z-index:2; pointer-events:none; width:320px; height:320px; margin:-160px;
+    background:radial-gradient(circle closest-side,transparent 41%,#0b3fb82e 57%,#0a6cff7a 70%,#5aa9ffad 76%,#d6e9ffde 78%,#5aa9ff47 82%,transparent 99%);
+    animation:entry-sweep 1.08s cubic-bezier(.18,.59,.26,1) .25s both;
+  }
+}
 .welcome-footer {
   grid-template-columns:repeat(3,minmax(0,1fr));
   width:min(420px,calc(100% - var(--toolbar-edge) * 2));

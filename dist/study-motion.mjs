@@ -93,6 +93,10 @@ export function renderStudyLayout(root, html, scene = null) {
   const stem = questionChanged && scene.wasGraded?.(previousScene.questionId) && matchMedia('(max-width:600px)').matches
     ? template.content.querySelector('#practice-question-title') : null;
   const existingMain = root.querySelector('.local-main');
+  // A mobile switch already has the right shell on screen. Moving its
+  // canvases into a template would interrupt a drag and lose link focus.
+  const keepShell = existingMain?.getAttribute('aria-busy') === 'true' &&
+    !scene && !!template.content.querySelector('.local-tabs') && !!root.querySelector('.local-tabs');
   const position = sameSession && existingMain && !stem ? { x:scrollX, y:scrollY,
     top:existingMain.getBoundingClientRect().top + scrollY } : null;
   // The mobile viewport can grow after a tap dismisses the keyboard/toolbars.
@@ -136,11 +140,11 @@ export function renderStudyLayout(root, html, scene = null) {
     });
     if (!sameSession || !existingMain) {
       nav.className = freshNav.className;
-      freshNav.replaceWith(nav);
+      if (!keepShell) freshNav.replaceWith(nav);
     }
   }
   // Keep the header's glass surface, but replace its page-specific controls.
-  if (!sameSession || !existingMain) {
+  if (!keepShell && (!sameSession || !existingMain)) {
     const header = root.querySelector('.local-header');
     const fresh = template.content.querySelector('.local-header');
     if (header && fresh) {
@@ -198,7 +202,11 @@ export function renderStudyLayout(root, html, scene = null) {
     if (main && fresh) main.replaceChildren(...fresh.childNodes);
   }
   // Updating the connected main avoids detaching the focused/sticky page shell.
-  if (!sameSession || !existingMain) root.replaceChildren(template.content);
+  if (keepShell) {
+    const content = template.content.querySelector('.local-main');
+    content.setAttribute('data-switched','');
+    existingMain.replaceWith(content);
+  } else if (!sameSession || !existingMain) root.replaceChildren(template.content);
   if (newFilter && focused.isConnected) focused.focus({preventScroll:true});
   const main = root.querySelector('.local-main');
   if (main) main.toggleAttribute('data-study-session', !!scene);

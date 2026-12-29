@@ -25,8 +25,8 @@ export function createOverviewPages({ getBank, getState, getKnowledge, getFilter
     }
     return `<div class="heatmap" role="img" aria-label="近十五周学习记录">${cells}</div><div class="heat-footer"><span>每一小格，都算数</span><span class="legend">少 <i></i><i></i><i></i> 多</span></div>`;
   }
-  function dashboardCourse() {
-    const activeSubject = subject(getFilters().subjectId) ?? getBank().subjects[0];
+  function dashboardCourse(subjectId = getFilters().subjectId) {
+    const activeSubject = subject(subjectId) ?? getBank().subjects[0];
     return { activeSubject, chapters:chapterCards(false, activeSubject?.id, 3) };
   }
 
@@ -35,10 +35,10 @@ export function createOverviewPages({ getBank, getState, getKnowledge, getFilter
     return switchDashboardCourse(root, activeSubject, chapters);
   }
 
-  function dashboard() {
+  function dashboard(subjectId) {
     const bank = getBank(), state = getState(), knowledge = getKnowledge();
     const now = Date.now(), s = stats(state, now, bank);
-    return compactDashboard({ bank, state, knowledge, now, stats:s, guide:getGuideHTML(), ...dashboardCourse() });
+    return compactDashboard({ bank, state, knowledge, now, stats:s, guide:getGuideHTML(), ...dashboardCourse(subjectId) });
   }
 
   function chapterCards(expanded = true, subjectId = "", limit = Infinity) {

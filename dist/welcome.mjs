@@ -1,5 +1,6 @@
 import { brandIcon, dropAction } from "./ui.mjs";
 import { welcomeNavigation } from "./study-navigation.mjs";
+import { afterPaint, motionEnabled } from "./interface-motion.mjs";
 
 // Fixed seeds keep the sky stable when the page redraws; each star has its own rhythm.
 function starfield() {
@@ -186,6 +187,7 @@ export function welcomePage() {
         <footer><span aria-hidden="true">--</span><cite>陶行知</cite></footer>
       </blockquote>
       ${dropAction("进入学习", "#/", "welcome-enter")}
+      <span class="sr-only" role="status"></span>
     </main>
     ${welcomeNavigation()}
   </div>`;
@@ -197,30 +199,67 @@ export function cancelWelcomeExit() {
   const exit = activeExit;
   if (!exit) return;
   activeExit = null;
-  exit.animation?.cancel();
-  exit.shell.inert = false;
+  exit.wave?.remove();
+  exit.entry.removeAttribute('aria-disabled');
+  exit.label.textContent = exit.rest;
+  exit.icon.innerHTML = exit.arrow;
+  exit.status.textContent = '';
   delete exit.shell.dataset.leaving;
 }
 
-export async function enterStudy(shell, navigate) {
+// Match the Action Button's quick letters, spinner and drawn check. Keep
+// the existing link, its glass canvas and the droplet spring throughout.
+function showAction(exit, phase) {
+  const { shell, entry, label, icon, status } = exit;
+  const pending = phase === 'pending';
+  shell.dataset.leaving = phase;
+  const text = pending ? '正在准备' : '准备就绪';
+  status.textContent = pending ? '正在准备学习空间' : text;
+  label.replaceChildren(...Array.from(text, (char, i) => {
+    const letter = document.createElement('i');
+    letter.textContent = char;
+    letter.style.animationDelay = i * 10 + 'ms';
+    return letter;
+  }));
+  icon.innerHTML = pending
+    ? '<path d="M21 12a9 9 0 1 1-6.22-8.56"/>'
+    : '<path d="M4.5 12.75l6 6 9-13.5"/>';
+  if (!pending && motionEnabled() && !document.documentElement.hasAttribute('data-light-effects')) {
+    // The blue centre sweep scales a single gradient on the compositor.
+    const box = entry.getBoundingClientRect();
+    const x = box.left + box.width/2, y = box.top + box.height/2;
+    const reach = Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    const wave = exit.wave = document.createElement('i');
+    wave.className = 'welcome-wave';
+    wave.setAttribute('aria-hidden','true');
+    wave.style.left = x+'px';
+    wave.style.top = y+'px';
+    wave.style.setProperty('--reach',String(reach / 120));
+    shell.append(wave);
+  }
+  const animations = [entry, exit.wave].filter(Boolean)
+    .flatMap(el => el.getAnimations?.({subtree:true}) ?? []);
+  return Promise.allSettled(animations.filter(a => a.effect.getTiming().iterations !== Infinity)
+    .map(a => a.finished));
+}
+
+export async function enterStudy(shell, prepare, navigate) {
   if (!shell || activeExit) return;
-  const exit = { shell, animation: null };
+  const entry = shell.querySelector('.welcome-enter');
+  const label = entry.querySelector('span'), icon = entry.querySelector('svg');
+  const exit = { shell, entry, label, icon, rest:label.textContent, arrow:icon.innerHTML, status:shell.querySelector('[role=status]') };
   activeExit = exit;
-  shell.dataset.leaving = "true";
-  shell.inert = true;
-  try {
-    if (document.documentElement.dataset.motion !== 'reduced' && !matchMedia("(prefers-reduced-motion: reduce)").matches && shell.animate) {
-      exit.animation = shell.animate(
-        [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(1.09)" }],
-        { duration: 230, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" },
-      );
-      await exit.animation.finished;
-    }
-  } catch {
-    if (activeExit !== exit) return;
+  entry.setAttribute('aria-disabled','true');
+  const [home] = await Promise.all([prepare(shell), showAction(exit, 'pending')]);
+  if (activeExit !== exit) return;
+  // A failed catalog load has its own recovery screen. Never announce success for it.
+  if (home && motionEnabled()) {
+    await showAction(exit, 'success');
+    // Animation.finished resolves before the browser presents the final frame.
+    await afterPaint();
   }
   if (activeExit === exit) {
-    if (shell.isConnected) navigate();
+    if (shell.isConnected) navigate(home);
     else cancelWelcomeExit();
   }
 }

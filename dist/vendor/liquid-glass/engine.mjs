@@ -1476,6 +1476,7 @@ function createEngine() {
     const backSkipOf = (m, dpr)=>{
         const r = m.refraction;
         if (!r || m.blob?.material || clamp(r.blurMix ?? 1) < 1) return 0;
+        if (r.cssPixels && dpr >= 2) return 1;
         const soft = Math.max(0, r.blur ?? 0) * Math.min(1, Math.max(0.05, m.tune?.frostEdge ?? 1)) * dpr;
         return soft > 0 ? clamp(Math.floor(Math.log2(soft * 0.8) - 0.5), 0, BACK_SKIP.most) : 0;
     };
