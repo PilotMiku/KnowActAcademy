@@ -22,7 +22,7 @@ export function bindTabLens(host, pill, view, motion, stop, engine) {
     };
     const liveRef = {
         current: false
-    }, lensGlass = 'frosted';
+    }, lensGlass = 'hybrid';
     let now = null;
     const page = {
         canvas: document.createElement('canvas'),

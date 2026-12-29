@@ -155,7 +155,7 @@ const newPage = ()=>({
         scrolled: false,
         timer: 0
     });
-function createMorph(matchWidth, opening, from) {
+function createMorph(matchWidth, opening, from, scene = document.body) {
     let tempo;
     const quick = ()=>tempoOf(tempo) === 'quick';
     const morphs = opening === 'morph';
@@ -847,7 +847,7 @@ function createMorph(matchWidth, opening, from) {
                         const b = el.getBoundingClientRect();
                         return b.width > 0 && b.height > 0 && b.right > region.left && b.left < region.right && b.bottom > region.top && b.top < region.bottom;
                     });
-                    const aged = now - page.at > 120;
+                    const aged = scene === document.body ? now - page.at > 120 : recoloured;
                     const carried = rides && page.scrolled;
                     page.scrolled = false;
                     let same = false;
@@ -893,7 +893,7 @@ function createMorph(matchWidth, opening, from) {
                                 bottom: at.top + at.height
                             }
                         };
-                        drawDom(pc, document.body, {
+                        drawDom(pc, scene, {
                             origin: {
                                 left: box.L,
                                 top: box.T
@@ -936,7 +936,7 @@ function createMorph(matchWidth, opening, from) {
     const mirrorOf = (box, height)=>({
             height,
             paint: (around, reach)=>{
-                drawAround(around, document.body, {
+                drawAround(around, scene, {
                     left: box.L,
                     top: box.T,
                     width: box.W,

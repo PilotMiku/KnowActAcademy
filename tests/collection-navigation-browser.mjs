@@ -108,7 +108,14 @@ try {
     const content = el.querySelector('.local-nav-content');
     return el.getBoundingClientRect().bottom <= innerHeight && content.scrollHeight > content.clientHeight;
   }),true);
-  await nav.getByRole('link',{ name:'题库管理', exact:true }).focus();
+  const manage = nav.getByRole('button',{ name:'管理', exact:true });
+  assert.equal(await nav.getByRole('link').count(),6);
+  await manage.click();
+  await nav.getByRole('menuitem',{ name:'题库管理', exact:true }).focus();
+  await page.keyboard.press('Escape');
+  assert.equal(await manage.getAttribute('aria-expanded'),'false');
+  assert.equal(await manage.evaluate(el=>document.activeElement===el),true);
+  assert.equal(await toggle.getAttribute('aria-expanded'),'true');
   await page.keyboard.press('Escape');
   assert.equal(await toggle.getAttribute('aria-expanded'),'false');
   assert.equal(await toggle.evaluate(el => document.activeElement === el),true);
@@ -118,7 +125,8 @@ try {
   await page.mouse.click(5,299);
   assert.equal(await toggle.getAttribute('aria-expanded'),'false');
   await toggle.click();
-  await nav.getByRole('link',{ name:'数据备份', exact:true }).click();
+  await manage.click();
+  await nav.getByRole('menuitem',{ name:'数据备份', exact:true }).click();
   await page.locator('.backup-overview').first().waitFor();
   assert.equal(await toggle.getAttribute('aria-expanded'),'false');
   await toggle.click();

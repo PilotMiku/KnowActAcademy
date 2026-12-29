@@ -33,7 +33,25 @@ emit('engine', get('engine.ts').replace("window.addEventListener('resize', inval
     if (next === lastViewport) return
     lastViewport = next
     invalidateAll()
-  },`));
+  },`)
+  // A native modal retains the last frame underneath. No background springs,
+  // reflection fades or pointer lighting need to advance until it closes.
+  .replace('const views = new Set<GlassView>()', `let scope: HTMLElement | null = null
+  const views = new Set<GlassView>()`)
+  .replace('if (early.size && waits(v, now))', `if (scope && !scope.contains(v.canvas)) {
+        turning.delete(v)
+        continue
+      }
+      if (early.size && waits(v, now))`)
+  .replace('const light = relight || (slid && !spared)', `const light = (relight || (slid && !spared)) &&
+        (!scope || hostOf(v)?.matches(':hover') || (beam.over instanceof Node && hostOf(v)?.contains(beam.over)))`)
+  .replace('pointer.x = e.clientX', 'if (scope && (e.target === scope || !scope.contains(e.target))) return\n      pointer.x = e.clientX')
+  .replace('add: (v) => {', `setScope(root: HTMLElement | null) {
+      if (scope === root) return
+      scope = root
+      invalidateAll()
+    },
+    add: (v) => {`));
 // Entry animations keep their CSS name long after the last frame. Let
 // stationary controls carry their existing backdrop when the page scrolls.
 emit('dom-snapshot', get('dom-snapshot.ts').replace("style.animationName !== 'none' ||",
@@ -49,7 +67,7 @@ emit('tab-lens', [
   section(bar,'const SHADE =','/** Runs the lens'),
   `export function bindTabLens(host, pill, view, motion, stop, engine) {
     const canvas = view.canvas, size = { w: host.offsetWidth, h: host.offsetHeight }
-    const liveRef = { current: false }, lensGlass = 'frosted'
+    const liveRef = { current: false }, lensGlass = 'hybrid'
     let now = null`,
   section(bar,'const page = { canvas:','const clearPill ='),
   // The app's plate already stretches with its host. GlassLayer's inverse
@@ -119,7 +137,16 @@ emit('tabs-lens', [
     .replace('const sync = (slide: boolean) => {', 'const sync = (slide: boolean) => { resetDrag()')
     .replace("looked = ''\n      look()", "looked = ''; resetDrag()\n      look()")
     .replace("else if ('glassMoving' in root.dataset)", "else if ('glassMoving' in root.dataset && !('glassTraveling' in root.dataset))")
-    .replaceAll('[role="radio"], [role="tab"]','a[href]')
+    // Folded groups have no slot, and a menu owns its own touch gestures.
+    .replaceAll('[role="radio"], [role="tab"]','a[href]:not([role="menuitem"])')
+    .replace('h: b.height }\n      })', 'h: b.height }\n      }).filter(o => o.w && o.h)')
+    .replace('reduced.matches || !target || !view.visible', 'reduced.matches || !view.visible')
+    .replace('if (!option) return', `if (!option) return
+      if (!target && vertical) {
+        const start = options().find(o => o.el === option)
+        if (start) target = { ...start, r:null }
+      }
+      if (!target) return`)
     .replace("root.style.touchAction = vertical ? 'pan-x' : 'pan-y'",'') // CSS permits scrolling on compact layouts.
     .replace('visible: false,','visible: !!root.offsetWidth,')
     .replace('if (e.button !== 0', 'if (!e.isPrimary || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.button !== 0')
@@ -180,6 +207,12 @@ emit('popup', [
   "import { whenSettled } from './layer.mjs'",
   "import { FROSTED, PANEL_DARK, faceOf, frameOf } from './materials.mjs'",
   section(popup, 'const DESIGN_HEIGHT', 'export type GlassPopup =')
+    // Modal controls share a stable scene. Reuse the sampled background
+    // until layout, colour or content changes, even when the light moves.
+    .replace('from: GlassPopupFrom) {', 'from: GlassPopupFrom, scene = document.body) {')
+    .replace('drawDom(pc, document.body,', 'drawDom(pc, scene,')
+    .replace('drawAround(around, document.body,', 'drawAround(around, scene,')
+    .replace('const aged = now - page.at > 120', 'const aged = scene === document.body ? now - page.at > 120 : recoloured')
     .replace('return { setTrigger, setPanel,', 'return { refresh:dirty, setTrigger, setPanel,'),
   'export { CSS as popupCSS, createMorph }',
 ].join('\n'));

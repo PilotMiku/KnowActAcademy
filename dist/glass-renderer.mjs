@@ -426,8 +426,12 @@ export function installGlassRenderer(root) {
     // Keep subsequent pages on CSS until the next document load.
     active = active && !!canRead;
     enabled = active;
+    engine.setScope(active && dialog.open ? dialog : null);
     const next = new Map();
-    if (active) for (const [selector,kind] of surfaces) {
+    if (active && dialog.open) {
+      // Reuse the suspended page without querying or measuring it for each popup.
+      for (const [host,kind] of observed) if (root.contains(host)) next.set(host,kind);
+    } else if (active) for (const [selector,kind] of surfaces) {
       const host = root.querySelector(selector);
       if (host) next.set(host,kind);
     }
@@ -442,20 +446,25 @@ export function installGlassRenderer(root) {
       remove(host);
     }
     for (const [host, kind] of next) {
+      if (dialog.open && root.contains(host)) {
+        const view = views.get(host);
+        if (view) show(host,view);
+        continue;
+      }
       if (!observed.has(host)) {
         observed.set(host,kind);
         resize.observe(host);
       }
       measure(host,kind);
     }
-    selection.update(active ? root : null);
+    if (!active || !dialog.open) selection.update(active ? root : null);
     engine.wake();
   }
   let pastSky = false;
   window.addEventListener('scroll',() => {
     // wake() coalesces all invalidations into one frame, including the
     // contrast update. A second animation frame would lag behind scrolling.
-    if (!enabled) return;
+    if (!enabled || dialog.open) return;
     content.scroll();
     selection.invalidate();
     const below = scrollY >= skyHeight();

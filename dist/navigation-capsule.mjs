@@ -51,13 +51,15 @@ export function installCapsule(root, motion, selection) {
   // After a route redraw put keyboard focus back on the chosen link.
   const tracks = ['.local-nav', '.local-tabs', '.course-tabs', '.practice-view-switch',
     '.reference-view-tabs', '.cet-level', '.cet-views'];
+  const phone = matchMedia('(max-width:600px)');
   root.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.target.closest('.glass-popup')) return;
     const link = event.target.closest('a');
     const selector = link && tracks.find(s => link.closest(s));
     if (!selector) return;
     const track = link.closest(selector);
-    const links = [...track.querySelectorAll('a')];
+    const links = [...track.querySelectorAll('a')].filter(a=>a.offsetWidth);
     const i = links.indexOf(link);
     const vertical = selector === '.local-nav';
     const index = {
@@ -94,12 +96,16 @@ export function installCapsule(root, motion, selection) {
     if (!event.isPrimary || event.button !== 0) return;
     cancel();
     handledPointer = null;
-    const link = event.target.closest('.local-tabs a');
+    // The shader owns vertical drags when available. On lighter phones use
+    // the same moving CSS capsule as the bottom bar, along the other axis.
+    const link = event.target.closest('.local-tabs a,.local-nav.open:not([data-glass-tabs]) .local-nav-group:first-child > a');
     if (!link || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     const track = link.parentElement;
+    const vertical = track.classList.contains('local-nav-group');
+    if (vertical && (!phone.matches || !motion())) return;
     const rect = track.getBoundingClientRect();
-    const lens = motion() && selection()?.press(track, rect, event);
-    drag = { link, time:event.timeStamp, id:event.pointerId, x:event.clientX, y:event.clientY, track, rect, lens:lens || null };
+    const lens = !vertical && motion() && selection()?.press(track, rect, event);
+    drag = { link, time:event.timeStamp, id:event.pointerId, x:event.clientX, y:event.clientY, track, rect, vertical, lens:lens || null };
   }, { passive:true });
   root.addEventListener('dragstart', event => {
     if (drag && drag.link.contains(event.target)) event.preventDefault();
@@ -107,35 +113,37 @@ export function installCapsule(root, motion, selection) {
 
   window.addEventListener('pointermove', event => {
     if (!drag || event.pointerId !== drag.id) return;
-    const { track, id } = drag;
+    const { track, id, vertical } = drag;
     const dx = Math.abs(event.clientX - drag.x), dy = Math.abs(event.clientY - drag.y);
     if (!drag.links) {
-      if (Math.max(dx,dy) < 10) return;
-      if (dy >= dx) { cancel(); return; }
+      if (Math.max(dx,dy) < 5) return;
+      if (vertical ? dx >= dy : dy >= dx) { cancel(); return; }
       track.setPointerCapture(id);
       drag.links = [...track.querySelectorAll('a')];
       const first = drag.links[0];
-      drag.start = first.offsetLeft;
-      drag.range = drag.links.at(-1).offsetLeft - drag.start;
-      drag.half = first.offsetWidth / 2;
+      drag.centres = drag.links.map(a => vertical ? a.offsetTop + a.offsetHeight/2 : a.offsetLeft + a.offsetWidth/2);
       if (motion()) drag.pill = createPill(track, first);
     }
-    const { rect, start, range, half, pill } = drag;
+    const { rect, centres, pill } = drag;
     drag.lens?.move(event);
     if (!pill || drag.lens) return;
-    const shift = Math.max(0, Math.min(event.clientX - rect.left - half - start, range));
-    const stretch = Math.min(.14, Math.abs(event.clientX - (drag.lastX ?? drag.x)) / 180);
-    if (event.clientX !== drag.lastX) {
-      pill.style.setProperty('--glint', event.clientX < (drag.lastX ?? drag.x) ? '0% 38%' : '100% 38%');
-      drag.lastX = event.clientX;
+    const pos = vertical ? event.clientY : event.clientX;
+    const shift = Math.max(0,Math.min(pos - (vertical ? rect.top : rect.left),centres.at(-1)) - centres[0]);
+    const delta = pos - (drag.last ?? (vertical ? drag.y : drag.x));
+    const stretch = Math.min(.14, Math.abs(delta)/180);
+    if (delta) {
+      pill.style.setProperty('--glint',vertical ? (delta < 0 ? '36% 0%' : '64% 100%') : (delta < 0 ? '0% 38%' : '100% 38%'));
+      drag.last = pos;
     }
-    pill.style.transform = 'translateX(' + shift + 'px) scaleX(' + (1.035 + stretch) + ')';
+    const axis = vertical ? 'Y' : 'X';
+    pill.style.transform = 'translate'+axis+'(' + shift + 'px) scale'+axis+'(' + (1.035 + stretch) + ')';
   }, { passive:true });
 
   window.addEventListener('pointerup', event => {
     if (event.pointerId !== drag?.id) return;
-    const { track, links, rect, link, time, x:startX, y:startY } = drag;
-    const inside = event.clientY >= rect.top && event.clientY <= rect.bottom;
+    const { track, links, rect, link, time, x:startX, y:startY, vertical, centres } = drag;
+    const inside = event.clientY >= rect.top && event.clientY <= rect.bottom &&
+      (!vertical || event.clientX >= rect.left && event.clientX <= rect.right);
     const onLink = link.contains(document.elementFromPoint(event.clientX, event.clientY));
     cancel(links ? inside : onLink);
     if (!links) {
@@ -152,9 +160,9 @@ export function installCapsule(root, motion, selection) {
     // the keyboard click or the navigation we dispatch below.
     handledPointer = event.pointerId;
     if (!inside) return;
-    const x = event.clientX - rect.left;
-    const distance = link => Math.abs(x - link.offsetLeft - link.offsetWidth / 2);
-    const target = links.reduce((a,b) => distance(a) < distance(b) ? a : b);
+    const pos = vertical ? event.clientY - rect.top : event.clientX - rect.left;
+    const distances = centres.map(centre=>Math.abs(centre-pos));
+    const target = links[distances.indexOf(Math.min(...distances))];
     if (target.classList.contains('active') || !track.isConnected) return;
     if (motion()) target.querySelector('svg')?.animate([
       { transform:'scale(1.16)' }, { transform:'scale(.96)' }, { transform:'scale(1)' }
@@ -163,7 +171,7 @@ export function installCapsule(root, motion, selection) {
     target.click();
   });
   root.addEventListener('click', event => {
-    if (handledPointer == null || !event.detail || !event.target.closest('.local-tabs')) return;
+    if (handledPointer == null || !event.detail || !event.target.closest('.local-tabs,.local-nav')) return;
     if (event.pointerId > 0 && event.pointerId !== handledPointer) return;
     handledPointer = null;
     event.preventDefault();

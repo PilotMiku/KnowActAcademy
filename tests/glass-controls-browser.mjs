@@ -107,9 +107,13 @@ for (const [engine,options] of browsers) {
     await find('#chapter-filter').tap();
     const filter = find(list+' input');
     await filter.waitFor();
+    assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('role')),'option',
+      'Tapping a long picker should browse the options without starting text input');
     await assertClearOutsideGlass();
     if (gpu) await page.waitForFunction(()=>document.querySelector('.glass-popup canvas')?.style.width);
     assert.ok(await find(list+' .glass-picker-heading').count()>0);
+    await filter.tap();
+    assert.equal(await filter.evaluate(el=>el===document.activeElement),true);
     await filter.fill('不存在的章节');
     await find(list+' [role=status]').filter({hasText:'没有匹配'}).waitFor();
     await filter.fill('函数');
@@ -117,6 +121,10 @@ for (const [engine,options] of browsers) {
     await press('Escape');
     assert.equal(await find('#chapter-filter').inputValue(),'');
     assert.equal(await page.evaluate(()=>document.activeElement.id),'chapter-filter');
+    await find('.glass-popup').waitFor({state:'detached'});
+    await find('#chapter-filter').press('Enter');
+    assert.equal(await filter.evaluate(el=>el===document.activeElement),true,'keyboard users can type immediately');
+    await press('Escape');
     await find('.glass-popup').waitFor({state:'detached'});
     await find('#subject-filter').press('Enter');
     await press('ArrowDown');
@@ -131,6 +139,8 @@ for (const [engine,options] of browsers) {
     if (gpu) {
       await find('.question-actions[data-glass-ready]').waitFor();
       assert.equal(await group.locator('canvas').count(),1);
+      const alpha = await group.locator('canvas').evaluate(c=>Number(getComputedStyle(c).opacity));
+      assert.ok(alpha>0 && alpha<1,'Only the shared glass surface is translucent');
       assert.equal(await group.locator('button canvas').count(),0);
     }
     assert.equal(await group.locator('button[tabindex="0"]').count(),1);

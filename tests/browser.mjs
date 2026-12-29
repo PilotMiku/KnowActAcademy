@@ -195,6 +195,7 @@ try {
     fullPage: true,
   });
   await mp.getByRole("button", { name: "打开导航" }).click();
+  await mp.locator('.nav-submenu[aria-label="管理"]').click();
   await mp.locator('.local-nav a[href="#/library"]').click();
   await mp
     .getByRole("heading", { name: "题库管理" })

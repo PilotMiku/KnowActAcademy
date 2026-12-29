@@ -54,7 +54,7 @@ export function createSlider(engine, host) {
       const shape = pressedLens(press.x,rest,held,1);
       const x = (width-41)*value.x + 20.5;
       const y = height/2;
-      host.style.setProperty('--fill',x+'px');
+      if (host.style.getPropertyValue('--fill') !== x+'px') host.style.setProperty('--fill',x+'px');
       return {
         left:-pad,top:-pad,width:width+2*pad,height:height+2*pad,
         cx:x+pad-stretch*60*unit,cy:y+pad,unit,bodyX:0,
@@ -76,7 +76,7 @@ export function createSlider(engine, host) {
         },
       };
     },
-    drawn() { host.dataset.glassReady = 'slider'; },
+    drawn() { if (!host.hasAttribute('data-glass-ready')) host.dataset.glassReady = 'slider'; },
     lost() {
       events.abort();
       canvas.remove();

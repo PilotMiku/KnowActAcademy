@@ -46,9 +46,11 @@ export function studySidebar(page, wrongCount, open) {
   const selected = parents[page] ?? page;
   return '<nav id="primary-navigation" class="local-nav' + (open ? ' open' : '') + '" aria-label="主要导航">' +
     '<div class="local-nav-content">' +
-    groups.map(([title, entries]) =>
+    groups.map(([title, entries], index) =>
       '<div class="local-nav-group" role="group" aria-label="' + title + '">' +
       '<span class="local-nav-label" aria-hidden="true">' + title + '</span>' +
+      (index ? '<button type="button" class="nav-submenu" aria-label="' + title + '">' +
+        '<span>' + icon(index === 1 ? 'clock' : 'grid',17) + title + '</span>' + icon('chevron',14) + '</button>' : '') +
       entries.map(entry => navLink(entry, page, selected, wrongCount)).join('') + '</div>'
     ).join('') + '</div></nav>';
 }

@@ -142,7 +142,7 @@ export function mountTabsLens(canvas, orientation) {
             back.setTransform(transform);
         };
         const options = ()=>[
-                ...root.querySelectorAll('a[href]')
+                ...root.querySelectorAll('a[href]:not([role="menuitem"])')
             ].map((el)=>{
                 const a = root.getBoundingClientRect();
                 const b = el.getBoundingClientRect();
@@ -153,7 +153,7 @@ export function mountTabsLens(canvas, orientation) {
                     w: b.width,
                     h: b.height
                 };
-            });
+            }).filter((o)=>o.w && o.h);
         const isColumn = (list)=>list.length >= 2 && Math.min(...list.map((o)=>o.x + o.w / 2)) > Math.max(...list.map((o)=>o.x - o.w / 2)) && Math.max(...list.map((o)=>o.y)) - Math.min(...list.map((o)=>o.y)) > 0.5;
         const syncOrientation = ()=>{
             if (orientation === 'vertical' || orientation === 'horizontal') vertical = orientation === 'vertical';
@@ -594,9 +594,17 @@ export function mountTabsLens(canvas, orientation) {
         };
         const onDown = (e)=>{
             byKey = false;
-            if (!e.isPrimary || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.button !== 0 || finger !== -1 || reduced.matches || !target || !view.visible) return;
-            const option = e.target instanceof Element ? e.target.closest('a[href]') : null;
+            if (!e.isPrimary || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.button !== 0 || finger !== -1 || reduced.matches || !view.visible) return;
+            const option = e.target instanceof Element ? e.target.closest('a[href]:not([role="menuitem"])') : null;
             if (!option) return;
+            if (!target && vertical) {
+                const start = options().find((o)=>o.el === option);
+                if (start) target = {
+                    ...start,
+                    r: null
+                };
+            }
+            if (!target) return;
             clearTimeout(holdTimer);
             clearTimeout(graceTimer);
             if (leaving) stop();

@@ -102,6 +102,38 @@ for (const [engine, options] of engines) {
       await page.setViewportSize({width:1280,height:800});
       await page.locator('.local-tabs .glass-optics').waitFor({state:'detached'});
       await page.locator('.local-header .glass-optics').waitFor();
+      await page.locator('.local-nav a[href="#/practice"]').click();
+      const picker = await page.locator('#chapter-filter-button[data-glass-ready] canvas').elementHandle();
+      await page.evaluate(()=>{
+        const el = document.querySelector('.practice-start');
+        window.backgroundMotion = el.animate([{opacity:1},{opacity:.98}],{duration:10000,iterations:Infinity});
+      });
+      await page.locator('.local-header [data-action="display-settings"]').click();
+      await page.locator('#display-theme-button[data-glass-ready]').waitFor();
+      assert.equal(await page.evaluate(()=>backgroundMotion.playState),'paused');
+      assert.equal(await picker.evaluate(c=>c.isConnected),true,'background retains the painted selector');
+      const before = await page.evaluate(()=>{
+        window.pageDraws = 0;
+        const proto = CanvasRenderingContext2D.prototype;
+        const draw = proto.drawImage;
+        proto.drawImage = function(...args) {
+          if (this.canvas.closest('#app')) pageDraws++;
+          return draw.apply(this,args);
+        };
+        window.restoreDraw = () => { proto.drawImage = draw; };
+        return scrollY;
+      });
+      await page.mouse.move(30,100);
+      await page.mouse.wheel(0,450);
+      await page.mouse.move(345,450,{steps:10});
+      await page.locator('#display-glass').press('ArrowRight');
+      assert.equal(await page.evaluate(()=>scrollY),before,'wheel outside settings leaves the page in place');
+      assert.equal(await page.evaluate(()=>pageDraws),0,'settings do not repaint the retained page');
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(()=>backgroundMotion.playState==='running' && pageDraws>0);
+      assert.equal(await picker.evaluate(c=>c.isConnected),true);
+      await picker.dispose();
+      await page.evaluate(()=>{restoreDraw();backgroundMotion.cancel()});
       await page.emulateMedia({reducedMotion:'reduce'});
       await page.waitForFunction(() => !document.querySelector('.glass-optics,[data-glass-ready]'));
       await page.emulateMedia({reducedMotion:'no-preference'});

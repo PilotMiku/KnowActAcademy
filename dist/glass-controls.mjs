@@ -106,6 +106,12 @@ export function installGlassControls(app,dialog) {
   const inputs = 'input[type=search],#revision-title,#revision-skip';
   const selector = [inputs,groups,pickerSelector].join(',');
   let enabled,layer,popup,loadLayer,loadPopup,theme;
+  let paused, entry;
+
+  function updatePicker(node,picker) {
+    if (enabled && dialog.open && !dialog.contains(node)) return;
+    picker.setEffects(enabled && !entry && visible.has(node) ? popup ?? null : null);
+  }
 
   // Long CET sheets and collapsed sections need no GPU work off screen.
   const visible = new Set();
@@ -115,14 +121,35 @@ export function installGlassControls(app,dialog) {
       if (!picker) continue;
       if (isIntersecting) visible.add(target);
       else visible.delete(target);
-      picker.setEffects(isIntersecting && enabled && (!dialog.open || dialog.contains(target)) ? popup : null);
+      updatePicker(target,picker);
     }
+    loadEffects();
   },{rootMargin:'80px'});
 
   function update(next=enabled) {
     // A page draw already calls update synchronously. Avoid scanning that
     // entire replacement a second time when the observer's microtask runs.
     observer.takeRecords();
+    const settings = dialog.open && dialog.querySelector('.display-settings');
+    if (settings && !paused) {
+      paused = (app.getAnimations?.({subtree:true}) ?? []).filter(a => a.playState === 'running');
+      for (const animation of paused) animation.pause();
+      // Keep the CSS surface during the opening transform. Sampling all
+      // six reflections mid-flight would start another fade after landing.
+      const opening = dialog.getAnimations?.().find(a => a.animationName === 'study-dialog');
+      if (opening) {
+        entry = opening;
+        const settled = () => {
+          if (entry !== opening) return;
+          entry = null;
+          for (const [node,picker] of pickers) updatePicker(node,picker);
+        };
+        opening.finished.then(settled,settled);
+      }
+    } else if (!settings && paused) {
+      for (const animation of paused) if (animation.playState === 'paused') animation.play();
+      paused = entry = null;
+    }
     const current = document.documentElement.dataset.theme;
     const changed = current !== theme;
     theme = current;
@@ -134,39 +161,45 @@ export function installGlassControls(app,dialog) {
       visible.delete(node);
       controls.delete(node);
     }
-    for (const root of dialog.open ? [app,dialog] : [app]) {
-      for (const node of root.querySelectorAll(selector)) {
-        if (fields.has(node) || pickers.has(node)) continue;
-        if (node.matches(groups)) fields.set(node,mountButtonGroup(node));
-        else if (node.matches(inputs)) fields.set(node,mountField(node));
-        else {
-          pickers.set(node,mountPicker(node));
-          if (viewport) viewport.observe(node);
-        }
+    // Keep the page's last painted controls mounted while the modal owns the engine.
+    const root = dialog.open ? dialog : app;
+    for (const node of root.querySelectorAll(selector)) {
+      if (fields.has(node) || pickers.has(node)) continue;
+      if (node.matches(groups)) fields.set(node,mountButtonGroup(node));
+      else if (node.matches(inputs)) fields.set(node,mountField(node));
+      else {
+        pickers.set(node,mountPicker(node));
+        if (viewport) viewport.observe(node);
       }
     }
-    if (enabled && (fields.size || pickers.size) && !loadLayer) {
+    loadEffects();
+    for (const [input,field] of fields) {
+      if (changed) field.setEffects(null);
+      if (!enabled || root.contains(input)) field.setEffects(enabled ? layer : null);
+    }
+    for (const [node,picker] of pickers) {
+      updatePicker(node,picker);
+      if (changed) picker.refresh();
+    }
+  }
+  // The closed phone menu exists on every page, including desktop.
+  // Its two hidden buttons alone should never fetch either shader module.
+  function loadEffects() {
+    if (!enabled) return;
+    if ((fields.size || visible.size) && !loadLayer) {
       loadLayer = import('./vendor/liquid-glass/layer.mjs').then(kit=>{
         addStyles('glass-layer-styles',kit.GLASS_CSS);
         layer = kit;
         update();
       }).catch(console.warn);
     }
-    if (enabled && pickers.size && !loadPopup) {
+    if (visible.size && !loadPopup) {
       loadPopup = Promise.all([loadLayer,import('./vendor/liquid-glass/popup.mjs')])
         .then(([,kit])=>{
           addStyles('glass-popup-styles',kit.popupCSS);
           popup = kit;
           update();
         }).catch(console.warn);
-    }
-    for (const [input,field] of fields) {
-      if (changed) field.setEffects(null);
-      field.setEffects(enabled && (!dialog.open || dialog.contains(input)) ? layer : null);
-    }
-    for (const [node,picker] of pickers) {
-      picker.setEffects(enabled && visible.has(node) && (!dialog.open || dialog.contains(node)) ? popup : null);
-      if (changed) picker.refresh();
     }
   }
   // GPA rows, CET audio players and the trend selector can be replaced

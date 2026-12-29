@@ -10,7 +10,7 @@ const actions = [
 let serial = 0;
 let activePopup;
 const dropdowns = '.practice-question-more,.cet-set-switch,.cet-alternate';
-export const pickerSelector = 'select:not([multiple]):not([size]),.display-settings,' + dropdowns;
+export const pickerSelector = 'select:not([multiple]):not([size]),.display-settings,.nav-submenu,' + dropdowns;
 
 function letters(text) {
   return [...text].map((c,i) => '<span data-glass-char style="--glass-c:'+i+'">'+esc(c)+'</span>').join('');
@@ -19,10 +19,14 @@ function letters(text) {
 export function mountPicker(node) {
   const select = node.matches('select') ? node : null;
   const details = node.matches(dropdowns) ? node : null;
+  const branch = node.matches('.nav-submenu') ? node.parentElement : null;
   const dialog = node.closest('dialog');
   const id = node.id || 'picker-' + ++serial;
   let host, control;
-  if (details) {
+  if (branch) {
+    host = control = node;
+    host.id = id+'-button';
+  } else if (details) {
     control = details.querySelector('summary');
     host = details.matches('.cet-set-switch') ? control.querySelector('span') : control;
     const label = host.textContent.trim();
@@ -97,12 +101,13 @@ export function mountPicker(node) {
     anchor.setAttribute('aria-hidden','true');
     host.prepend(anchor);
     // Tiny answer cells need a list wider than the letter in the control.
-    morph = kit.createMorph(false,select ? 'stretch' : 'morph',dialog ? 'bottom' : 'top');
+    const opening = branch ? 'grow' : select ? 'stretch' : 'morph';
+    morph = kit.createMorph(false,opening,dialog ? 'bottom' : 'top',dialog || document.body);
     morph.setSurface('hybrid');
     unmount = morph.setTrigger(anchor);
   }
 
-  function expand(last=false) {
+  function expand(last=false, focusSearch=true) {
     if (control.matches(':disabled') || (select && !select.options.length)) return;
     activePopup?.close();
     open?.destroy();
@@ -141,7 +146,15 @@ export function mountPicker(node) {
     if (empty) content.append(empty);
     const items = [];
     const groups = new Map();
-    if (details) {
+    if (branch) {
+      // Keep a single set of real links, including the current page and badges.
+      panel.classList.add('glass-nav-popup');
+      for (const link of branch.querySelectorAll(':scope > a')) {
+        link.setAttribute('role','menuitem');
+        list.append(link);
+        items.push(link);
+      }
+    } else if (details) {
       details.open = true;
       panel.classList.add('glass-actions-popup');
       for (const child of [...details.children]) if (child !== control) list.append(child);
@@ -201,7 +214,7 @@ export function mountPicker(node) {
     control.setAttribute('aria-controls',list.id);
     control.setAttribute('aria-expanded','true');
     if (panel.showPopover) panel.popover = 'manual';
-    (details || dialog || document.body).append(panel);
+    (branch || details || dialog || document.body).append(panel);
     panel.showPopover?.();
     const hold = panel.querySelector('[data-glass-hold]');
     let current, closing = false, timeout, detached = false;
@@ -213,16 +226,18 @@ export function mountPicker(node) {
       const minX = (viewport?.offsetLeft || 0)+8, minY = (viewport?.offsetTop || 0)+8;
       const maxX = minX + (viewport?.width || innerWidth)-16;
       const maxY = minY + (viewport?.height || innerHeight)-16;
-      const w = Math.min(maxX-minX,select ? Math.max(a.width,search ? 248 : 124) : details ? 306 : 188);
+      const w = Math.min(maxX-minX,select ? Math.max(a.width,search ? 248 : 124) : branch ? 232 : details ? 306 : 188);
       panel.style.width = w+'px';
-      const below = maxY-a.bottom-12, above = a.top-minY-12;
+      const gap = branch ? 8 : 12;
+      const below = maxY-a.bottom-gap, above = a.top-minY-gap;
       const extra = (search ? search.parentElement.offsetHeight : 0) + 12;
-      const up = select ? below < Math.min(288,list.scrollHeight)+extra && above > below : !!dialog;
-      const room = !select ? maxY-minY : up ? above : below;
+      const anchored = select || branch;
+      const up = anchored ? below < Math.min(288,list.scrollHeight)+extra && above > below : !!dialog;
+      const room = !anchored ? maxY-minY : up ? above : below;
       list.style.maxHeight = Math.min(288,Math.max(40,room-extra))+'px';
       const h = panel.offsetHeight;
       const x = Math.max(minX,Math.min(maxX-w,a.left+(a.width-w)/2));
-      const y = Math.max(minY,Math.min(maxY-h,!select ? a.top+(a.height-h)/2 : up ? a.top-h-12 : a.bottom+12));
+      const y = Math.max(minY,Math.min(maxY-h,!anchored ? a.top+(a.height-h)/2 : up ? a.top-h-gap : a.bottom+gap));
       panel.dataset.side = up ? 'top' : 'bottom';
       const offset = panel.offsetParent?.getBoundingClientRect();
       panel.style.left = (x-(offset?.left || 0))+'px';
@@ -240,7 +255,7 @@ export function mountPicker(node) {
       current.dataset.highlighted = '';
       search?.setAttribute('aria-activedescendant',current.id);
       if (!focus) return;
-      if (!search) current.focus({preventScroll:true});
+      if (!search || document.activeElement !== search) current.focus({preventScroll:true});
       const top = current.getBoundingClientRect().top-list.getBoundingClientRect().top;
       if (top < 0) list.scrollTop += top;
       else if (top+current.offsetHeight > list.clientHeight) list.scrollTop += top+current.offsetHeight-list.clientHeight;
@@ -254,6 +269,14 @@ export function mountPicker(node) {
       if (details) {
         details.open = false;
         details.append(...list.children);
+      }
+      if (branch) {
+        for (const link of items) {
+          link.removeAttribute('role');
+          link.removeAttribute('data-highlighted');
+          link.tabIndex = link.hasAttribute('aria-current') ? 0 : -1;
+          branch.append(link);
+        }
       }
       panel.remove();
       control.setAttribute('aria-expanded','false');
@@ -320,6 +343,12 @@ export function mountPicker(node) {
       if (!panel.contains(e.target) && !host.contains(e.target) && !control.contains(e.target)) close();
     },true);
     listen(dialog,'cancel',e=>{e.preventDefault();close(true)});
+    if (branch) {
+      listen(matchMedia('(max-width:600px)'),'change',destroy);
+      listen(document,'focusin',e=>{
+        if (!panel.contains(e.target) && e.target !== control) close();
+      });
+    }
     listen(window,'resize',place);
     listen(window.visualViewport,'resize',place);
     listen(window.visualViewport,'scroll',place);
@@ -357,7 +386,7 @@ export function mountPicker(node) {
     activePopup = open = {close,destroy};
     const choices = available();
     const chosen = select && items[select.selectedIndex];
-    if (search) search.focus({preventScroll:true});
+    if (search && focusSearch) search.focus({preventScroll:true});
     else if (!choices.length) { list.tabIndex = -1; list.focus({preventScroll:true}); }
     highlight(last ? choices.at(-1) : choices.includes(chosen) ? chosen : choices[0]);
   }
@@ -365,7 +394,13 @@ export function mountPicker(node) {
   trigger.addEventListener('click',e=>{
     e.preventDefault();
     if (control.getAttribute('aria-expanded') === 'true') open.close(true);
-    else expand();
+    else {
+      // Let a tap browse the list without raising the on-screen keyboard.
+      // WebKit can dispatch a compatibility click without a pointer type.
+      const tap = e.pointerType === 'touch' || (e.detail > 0 &&
+        (e.sourceCapabilities?.firesTouchEvents || matchMedia('(pointer:coarse), (max-width:600px)').matches));
+      expand(false,!tap);
+    }
   });
   trigger.addEventListener('keydown',e=>{
     if (e.isComposing || !['ArrowUp','ArrowDown','Enter',' ','F4'].includes(e.key)) return;

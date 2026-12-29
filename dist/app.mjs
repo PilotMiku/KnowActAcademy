@@ -2277,7 +2277,12 @@ document.addEventListener("change", (event) => {
   if (event.target.matches("[data-study-setting]")) {
     const key = event.target.dataset.studySetting;
     if (key === "theme") state.theme = event.target.value;
-    else if (key === 'glassTint') state.studySettings.glassTint = event.target.valueAsNumber;
+    else if (key === 'glassTint') {
+      state.studySettings.glassTint = event.target.valueAsNumber;
+      applyGlassTint(state.studySettings.glassTint);
+      persist();
+      return;
+    }
     else state.studySettings[key] = key === "focus" ? event.target.checked : event.target.value;
     updateTheme(); persist();
     return;
@@ -2347,7 +2352,8 @@ document.addEventListener("change", (event) => {
 });
 document.addEventListener("input", (event) => {
   if (event.target.id === 'display-glass') {
-    applyGlassTint(event.target.valueAsNumber);
+    // Preview the drag locally. The native change event commits it once.
+    applyGlassTint(event.target.valueAsNumber, event.target.closest('.display-settings'));
     dialog.querySelector('#glass-value').value = event.target.value + '%';
     return;
   }

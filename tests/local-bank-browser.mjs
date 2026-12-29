@@ -236,6 +236,7 @@ try {
     true,
   );
   await page.getByRole("button", { name: "打开导航" }).click();
+  await page.locator('.nav-submenu[aria-label="管理"]').click();
   await page.locator('.local-nav a[href="#/library"]').click();
   await page.locator("#drop-zone").waitFor();
   scenarios.push("390px mobile layout, navigation and dark appearance");

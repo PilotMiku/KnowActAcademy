@@ -1,6 +1,8 @@
 export const defaultGlassTint = 20;
-export function applyGlassTint(value = defaultGlassTint) {
-  document.documentElement.style.setProperty('--glass-adjust', (value - defaultGlassTint) + '%');
+// Tint is composited by CSS. Changing the root style would also invalidate
+// every reflection texture in the shared renderer.
+export function applyGlassTint(value = defaultGlassTint, target = document.body) {
+  target.style.setProperty('--glass-adjust', (value - defaultGlassTint) + '%');
 }
 
 export const defaultStudySettings = () => ({ fontSize: "normal", lineSpacing: "normal", focus: false, motion: "system", fullscreen: "auto" });

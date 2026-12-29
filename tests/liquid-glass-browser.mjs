@@ -489,6 +489,26 @@ for (const [engine, options] of engines) {
           document.querySelector('.daily-tasks .drop-action').style.getPropertyValue('--glint-x'));
         await send('touchCancel');
         assert.ok(touchPage.url().endsWith('#/'));
+        const nav = touchPage.locator('.local-nav');
+        await touchPage.locator('.local-menu').tap();
+        await finishTransitions(nav);
+        const branch = nav.locator('.nav-submenu').first();
+        await branch.tap();
+        await nav.getByRole('menuitem',{name:'我的收藏'}).waitFor();
+        await touchPage.keyboard.press('Escape');
+        await nav.locator('.glass-popup').waitFor({state:'detached'});
+        if (await nav.locator('.glass-selection').count()) {
+          const rows = nav.locator('.local-nav-group:first-child > a');
+          const first = await rows.first().boundingBox(), third = await rows.nth(2).boundingBox();
+          await send('touchStart',first.x+50,first.y+20);
+          await send('touchMove',third.x+50,third.y+20);
+          await nav.locator('.glass-selection').waitFor();
+          await send('touchCancel');
+          await nav.locator('.glass-selection').waitFor({state:'hidden'});
+          assert.ok(touchPage.url().endsWith('#/'));
+        }
+        await touchPage.locator('.local-menu').tap();
+        await nav.waitFor({state:'hidden'});
       }
       await drag();
       await send('touchCancel');

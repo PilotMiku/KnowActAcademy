@@ -132,6 +132,7 @@ for (const [engine, options] of [[chromium,browserOptions],[webkit,{headless:tru
     await sidebar.evaluate(node => { node.scrollTop = node.scrollHeight; });
     const mobileTop = await sidebar.evaluate(node => node.scrollTop);
     assert.ok(mobileTop > 0);
+    await sidebar.locator('.nav-submenu[aria-label="管理"]').click();
     await sidebar.locator('a[href="#/quality"]').click();
     await page.waitForURL('**/#/quality');
     await openMenu();

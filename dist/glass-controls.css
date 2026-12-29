@@ -1,7 +1,10 @@
 /* The control is a native form element until its adapter is installed. */
 .glass-control-canvas {
   position:absolute;z-index:-1;max-width:none;max-height:none;width:0;height:0;pointer-events:none;
+  /* Only the optical surface is translucent. Text and icons stay sharp. */
+  opacity:clamp(46%,calc(66% + var(--glass-adjust,0%)),96%);
 }
+.glass-popup > .glass-control-canvas {opacity:clamp(76%,calc(84% + var(--glass-adjust,0%)),98%)}
 .glass-select,.date-control {position:relative;min-width:0}
 #dialog .glass-select > select,#app .date-control > input {
   position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none;
@@ -10,7 +13,7 @@
   display:flex;align-items:center;position:relative;isolation:isolate;min-width:0;gap:8px;
   height:48px;width:100%;padding:0 16px 0 20px;border-radius:999px;
   border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);
-  color:var(--ink);background:color-mix(in srgb,var(--surface) 70%,transparent);
+  color:var(--ink);background:var(--frost);
   font-family:inherit;font-size:15px;font-weight:500;line-height:1.4;
 }
 .glass-trigger,.date-trigger {justify-content:space-between;cursor:pointer;user-select:none}
@@ -18,7 +21,8 @@
 .glass-trigger:focus-visible,.date-trigger:focus-visible,.glass-field [data-glass-drop]:focus-visible {
   outline:2px solid #3291ff;outline-offset:2px;
 }
-#dialog:has(.display-settings) .dialog-body {padding-block:18px}
+html:has(#dialog[open] .display-settings) {overflow:hidden;scrollbar-gutter:stable}
+#dialog:has(.display-settings) .dialog-body {padding-block:18px;overscroll-behavior:contain}
 #dialog .display-settings .field {min-width:0;gap:8px;margin:0}
 #dialog .display-settings .field > label {font-size:14px;font-weight:500;color:var(--ink)}
 #dialog .display-fullscreen {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
@@ -36,6 +40,12 @@
 }
 .glass-popup[data-glass-off] {
   background:var(--surface);box-shadow:var(--overlay-shadow);outline:1px solid var(--line);
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  html body .glass-popup[data-glass-off] {
+    background:color-mix(in srgb,var(--surface) clamp(76%,calc(84% + var(--glass-adjust,0%)),98%),transparent);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  }
 }
 .glass-popup :is([role=listbox],[role=menu]) {
   position:relative;overflow:auto;overscroll-behavior:contain;border-radius:18px;outline:none;
@@ -134,6 +144,7 @@ html[data-motion=full] .glass-field[data-filled] [data-glass-drop] span {transit
 }
 @media (forced-colors:active),(prefers-reduced-transparency:reduce),(prefers-contrast:more) {
   .glass-field,.glass-trigger,.date-trigger,.glass-popup[data-glass-off] {background:var(--surface)!important;border:1px solid var(--field-edge)}
+  html body .glass-popup[data-glass-off] {-webkit-backdrop-filter:none;backdrop-filter:none}
   .glass-popup [data-highlighted] {outline:2px solid currentColor;outline-offset:-3px}
 }
 
@@ -284,8 +295,9 @@ html[data-motion=full] .glass-field[data-filled] [data-glass-drop] span {transit
 }
 #app .question-actions .grow {display:none}
 #app :is(.question-actions,.listening-button-group) button[hidden] {display:none}
-#app .question-actions[data-glass-ready]::before,
-#app .question-actions[data-glass-ready]::after {display:none}
+#app .question-actions[data-glass-ready]::after {
+  -webkit-backdrop-filter:var(--nav-glass-filter);backdrop-filter:var(--nav-glass-filter);
+}
 #app :is(.question-actions,.listening-button-group) .btn {
   display:inline-flex;align-items:center;justify-content:center;position:relative;
   height:40px;min-height:40px;min-width:40px;flex:none;gap:8px;

@@ -2091,6 +2091,7 @@ function createEngine() {
         }
     };
     const shown = new WeakMap();
+    let scope = null;
     const views = new Set();
     const SHEET = {
         step: 256,
@@ -3571,6 +3572,10 @@ function createEngine() {
         let regroup = meltsChanged;
         meltsChanged = false;
         for (const v of views){
+            if (scope && !scope.contains(v.canvas)) {
+                turning.delete(v);
+                continue;
+            }
             if (early.size && waits(v, now)) {
                 if (v.visible) waiting = true;
                 continue;
@@ -3596,7 +3601,7 @@ function createEngine() {
                 }
             }
             const spared = slid && !relight && untouched(v);
-            const light = relight || slid && !spared;
+            const light = (relight || slid && !spared) && (!scope || hostOf(v)?.matches(':hover') || beam.over instanceof Node && hostOf(v)?.contains(beam.over));
             if (spared && melts) regroup = true;
             if (moving || glowing || v.dirty || again || light || fading) {
                 const kept = !(moving || glowing || v.dirty || again || light);
@@ -3702,6 +3707,7 @@ function createEngine() {
     });
     window.addEventListener('pointermove', (e)=>{
         if (e.pointerType !== 'mouse') return;
+        if (scope && (e.target === scope || !scope.contains(e.target))) return;
         pointer.x = e.clientX;
         pointer.y = e.clientY;
         pointer.active = true;
@@ -3997,6 +4003,11 @@ function createEngine() {
     if (!beside) prepare([]);
     return {
         prepare,
+        setScope (root) {
+            if (scope === root) return;
+            scope = root;
+            invalidateAll();
+        },
         add: (v)=>{
             views.add(v);
             own.add(v.canvas);
