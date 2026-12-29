@@ -9,7 +9,7 @@ const key = process.env.ZHIXING_TEST_KEY;
 assert.ok(api && key, 'Run with npm run test:browser');
 const knowledge = JSON.parse(await readFile('dist/data/knowledge.json', 'utf8'));
 const note = knowledge.articles.find(article => article.kind === 'note');
-const bank = normalizeBank(JSON.parse(await readFile('dist/data/bank.json', 'utf8')));
+const bank = normalizeBank(JSON.parse(await readFile('_site/data/bank.json', 'utf8')));
 const browser = await chromium.launch(browserOptions);
 const errors = [];
 async function stateOf(page) {

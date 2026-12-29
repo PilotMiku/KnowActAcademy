@@ -1,5 +1,6 @@
 import { storageName } from "./assets.mjs";
-import { emptyBank, emptyState, upgradeBundledBank } from "./core.mjs";
+import { emptyBank, emptyState, upgradeBundledBank, validateStudyState } from "./core.mjs";
+import { migrateQuestionIds } from "./question-aliases.mjs";
 import { fetchJSON } from "./resources.mjs";
 let db;
 let queue = Promise.resolve();
@@ -11,6 +12,8 @@ let savedAttempts, savedAttemptCount = 0, savedLastAttempt, logReady = false;
 const attemptRange = () => IDBKeyRange.bound("attempt:", "attempt;");
 const attemptKey = index => "attempt:" + String(index).padStart(16, "0");
 let savedVersion = 0;
+let syncStatus;
+export function lastSync() { return syncStatus; }
 let conflict = false;
 let readReady = false;
 const listeners = new Set();
@@ -43,6 +46,7 @@ async function readSnapshot(connection, includeBank = true) {
   return new Promise((resolve, reject) => {
     const tx = connection.transaction('kv'), store = tx.objectStore('kv');
     const bank = includeBank ? store.get('bank') : null, state = store.get('state'), version = store.get('version');
+    const stamp = store.get('peerStamp');
     const count = store.get('attemptCount'), attempts = store.getAll(attemptRange());
     const examCount = store.get('examCount'), exams = store.getAll(examRange());
     tx.oncomplete = () => {
@@ -59,7 +63,7 @@ async function readSnapshot(connection, includeBank = true) {
       }
       delete data._attemptLog;
       delete data._examLog;
-      resolve({ bank: bank?.result ?? emptyBank(), state: data, version: version.result ?? 0,
+      resolve({ bank: bank?.result ?? emptyBank(), state: data, version: version.result ?? 0, syncStatus: stamp.result,
         storedLog, storedExams, needsSave: (includeBank && !bank?.result) || !state.result || !storedLog || !storedExams });
     };
     tx.onabort = tx.onerror = () => reject(tx.error ?? new Error('读取学习数据失败'));
@@ -100,6 +104,7 @@ export async function openStorage() {
   });
   db.onversionchange = () => { db.close(); markConflict(); };
   const result = await readSnapshot(db);
+  syncStatus = result.syncStatus;
   savedVersion = result.version;
   savedAttempts = result.state.attempts;
   savedAttemptCount = savedAttempts.length;
@@ -126,7 +131,10 @@ export async function openStorage() {
         if (manifest.catalog) candidate.contentCatalog = { ...candidate.contentCatalog, sha256: manifest.catalog.sha256 };
         if (candidate.revision !== manifest.revision)
           throw new Error("题库文件版本不一致，请重新构建并部署网站");
-        result.bank = upgradeBundledBank(current, candidate);
+        const next = upgradeBundledBank(current, candidate);
+        if (current.questions.length && current.revision !== next.revision && next.questionAliases)
+          result.state = validateStudyState(migrateQuestionIds(result.state, next), next);
+        result.bank = next;
         result.needsSave = true;
       }
     } catch (error) {
@@ -137,8 +145,18 @@ export async function openStorage() {
   }
   return result;
 }
-export function saveStorage(bank, state) {
+// Read on demand so regular study never loads prior sync snapshots.
+export function readSyncJournal() {
+  return new Promise((resolve, reject) => {
+    const request = db.transaction('kv').objectStore('kv').get('peerSync');
+    request.onsuccess = () => resolve(request.result ?? { bases: [], history: [] });
+    request.onerror = () => reject(request.error);
+  });
+}
+
+export function saveStorage(bank, state, { journal, beforeCommit, forgetBases = false } = {}) {
   if (conflict) return Promise.reject(new StorageConflictError());
+  const stamp = journal?.latest ?? null;
   // Attempts are immutable append-only records. Imports replace their array and
   // atomically rebuild the log; ordinary saves only clone and write new records.
   const replace = !logReady || state.attempts !== savedAttempts || state.attempts.length < savedAttemptCount ||
@@ -171,7 +189,7 @@ export function saveStorage(bank, state) {
       const tx = db.transaction("kv", "readwrite");
       const store = tx.objectStore("kv");
       const version = store.get("version");
-      let stale = false;
+      let stale = false, undo, failure;
       version.onsuccess = () => {
         if ((version.result ?? 0) !== savedVersion) {
           stale = true;
@@ -188,6 +206,19 @@ export function saveStorage(bank, state) {
           store.put(snapshot.state, 'state');
           store.put(snapshot.count, 'attemptCount');
           store.put(savedVersion + 1, 'version');
+          if (journal === null) store.delete('peerSync');
+          else if (journal) store.put(journal, 'peerSync');
+          else if (forgetBases) {
+            // A replacement is not a batch of deliberate removals. Keep the user's
+            // local undo history, but do not propagate deletions from the old space.
+            const previous = store.get('peerSync');
+            previous.onsuccess = () => {
+              if (previous.result) store.put({ ...previous.result, bases: [] }, 'peerSync');
+            };
+          }
+          if (journal !== undefined) store.put(stamp, 'peerStamp');
+          try { undo = beforeCommit?.(); }
+          catch (error) { failure = error; tx.abort(); }
         };
         const removals = [snapshot.replace && attemptRange(), snapshot.replaceExams && examRange()].filter(Boolean);
         let remaining = removals.length;
@@ -201,6 +232,7 @@ export function saveStorage(bank, state) {
         }
       };
       tx.oncomplete = () => {
+        if (journal !== undefined) syncStatus = stamp;
         savedBank = bank;
         savedAttempts = snapshot.array;
         savedAttemptCount = snapshot.count;
@@ -214,8 +246,10 @@ export function saveStorage(bank, state) {
         try { localStorage.setItem(storageName + ":version", String(savedVersion)); } catch { /* Optional notification. */ }
         resolve();
       };
-      tx.onabort = () => reject(stale ? new StorageConflictError() : tx.error ?? new Error("保存失败"));
-      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => {
+        try { undo?.(); }
+        finally { reject(stale ? new StorageConflictError() : failure ?? tx.error ?? new Error("保存失败")); }
+      };
     });
   const pending = queue.catch(() => {}).then(write);
   queue = pending;

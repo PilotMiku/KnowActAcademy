@@ -1,0 +1,1753 @@
+[
+ {
+  "id": "s-0cf298b76641-q0008",
+  "issues": [
+   "题干函数与解析为图片，无法确认被积函数"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": [
+   {
+    "key": "e7ff19f51977e3c2939746bd",
+    "fid": "e7ff19f51977e3c2939746bd",
+    "version": "adb6c5975466c048",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "05a4b095a881bc16f50263cc",
+    "fid": "05a4b095a881bc16f50263cc",
+    "version": "7a06a00c53f76efc",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   }
+  ]
+ },
+ {
+  "id": "s-1a9622e69962-q0001",
+  "issues": [
+   "选项B写作9/3未化简"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": []
+ },
+ {
+  "id": "s-28375703e59c-q0046",
+  "issues": [
+   "原始资料未提供解析"
+  ],
+  "analysisMissing": true,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": []
+ },
+ {
+  "id": "s-35914e93a3d7-q0002",
+  "issues": [
+   "原始资料未提供解析"
+  ],
+  "analysisMissing": true,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": [
+   {
+    "key": "72cebd074393de82d5bd7c6c",
+    "fid": "72cebd074393de82d5bd7c6c",
+    "version": "fcececf51a368b1e",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   }
+  ]
+ },
+ {
+  "id": "s-35914e93a3d7-q0038",
+  "issues": [
+   "选项C为图片且解析对选项的说明与答案对应关系不清"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": [
+   {
+    "key": "f5a6049bf95b94a25464b394",
+    "fid": "f5a6049bf95b94a25464b394",
+    "version": "85ceecb0ef7ea194",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "c5d1580343567f4d4e1e2e58",
+    "fid": "c5d1580343567f4d4e1e2e58",
+    "version": "d00a3e765058b237",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "511be9176e9c12808112174e",
+    "fid": "511be9176e9c12808112174e",
+    "version": "4ad708bb6db8ad2a",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   }
+  ]
+ },
+ {
+  "id": "s-3b18eecdd531-q0051",
+  "issues": [
+   "题干与解析均缺失可读的极限表达式，答案无法核实"
+  ],
+  "analysisMissing": false,
+  "answerVerified": false,
+  "sourceIncomplete": null,
+  "editorial": {
+   "assessment": "review-only",
+   "reason": "历史 PDF 题干与解析均没有可恢复的公式。",
+   "sourceSha256": "d59e83eb0be77687b44622acc5cf923366d5b8c7119141e4b209b6ab7303d6a1"
+  },
+  "reviewEntry": true,
+  "dupOf": null,
+  "raster": true,
+  "imgs": []
+ },
+ {
+  "id": "s-3ccdff3355c4-q0025",
+  "issues": [
+   "原始资料未提供解析"
+  ],
+  "analysisMissing": true,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": []
+ },
+ {
+  "id": "s-5ab605e621bb-q0019",
+  "issues": [
+   "分母 sin x+1 在若干点为零使函数无定义，按无穷大定义仍成立，表述略欠严谨"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": []
+ },
+ {
+  "id": "s-5cc65edb6428-q0007",
+  "issues": [
+   "题干中积分变量与上限同记为x，记号不规范，按哑变量理解方得所给选项",
+   "原始资料未提供解析"
+  ],
+  "analysisMissing": true,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": []
+ },
+ {
+  "id": "s-5cc65edb6428-q0024",
+  "issues": [
+   "原始资料未提供解析"
+  ],
+  "analysisMissing": true,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": []
+ },
+ {
+  "id": "s-5cc65edb6428-q0040",
+  "issues": [
+   "题干公式排版损坏，出现大量乱码字符，需复核"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": []
+ },
+ {
+  "id": "s-5cc65edb6428-q0041",
+  "issues": [
+   "解析含未定义LaTeX命令导致乱码"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": []
+ },
+ {
+  "id": "s-5cc65edb6428-q0047",
+  "issues": [
+   "题干积分变量与上限同记为x，记号不规范"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": [
+   {
+    "key": "04478aecd83e7b9c2057dde3",
+    "fid": "04478aecd83e7b9c2057dde3",
+    "version": "a9b4b60bddbaef8b",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "8fab1d2cb7f8ac495e9f16b9",
+    "fid": "8fab1d2cb7f8ac495e9f16b9",
+    "version": "ff02260a503cac3c",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "5b05d3f120039a9f2bb08807",
+    "fid": "5b05d3f120039a9f2bb08807",
+    "version": "e293f25c4acc75ac",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   }
+  ]
+ },
+ {
+  "id": "s-6b82188494c1-q0016",
+  "issues": [
+   "题干只问周期未限定最小正周期，选项 A、B、C 也都是周期，选项不唯一"
+  ],
+  "analysisMissing": false,
+  "answerVerified": false,
+  "sourceIncomplete": null,
+  "editorial": {
+   "assessment": "review-only",
+   "reason": "题干未限定最小正周期，四个选项均为周期。",
+   "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521"
+  },
+  "reviewEntry": true,
+  "dupOf": null,
+  "raster": true,
+  "imgs": []
+ },
+ {
+  "id": "s-6b82188494c1-q0031",
+  "issues": [
+   "另一份解析结论为非奇非偶函数，与答案及主解析矛盾"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": [
+   {
+    "key": "9ac68624b8abdc87ab2020b5",
+    "fid": "9ac68624b8abdc87ab2020b5",
+    "version": "b3f5a8a7a0dd189f",
+    "has_webp": true,
+    "sec4": false,
+    "readable": false
+   },
+   {
+    "key": "a9127fd846c41fa691f8f517",
+    "fid": "a9127fd846c41fa691f8f517",
+    "version": "900ba795b23dcba0",
+    "has_webp": true,
+    "sec4": false,
+    "readable": false
+   },
+   {
+    "key": "90c87702a1da3891ee890225",
+    "fid": "90c87702a1da3891ee890225",
+    "version": "5df6b5257011e98e",
+    "has_webp": true,
+    "sec4": false,
+    "readable": false
+   },
+   {
+    "key": "a53a1d48fd71956b7838c2ca",
+    "fid": "a53a1d48fd71956b7838c2ca",
+    "version": "5d17dd972fa3442f",
+    "has_webp": true,
+    "sec4": false,
+    "readable": false
+   },
+   {
+    "key": "3ed7bc21f89f4a75290dfd69",
+    "fid": "3ed7bc21f89f4a75290dfd69",
+    "version": "af2dd878cf0e2009",
+    "has_webp": true,
+    "sec4": false,
+    "readable": false
+   }
+  ]
+ },
+ {
+  "id": "s-6b82188494c1-q0048",
+  "issues": [
+   "选项 D 中 36x^4 疑为 36x^3 的转写错误"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": []
+ },
+ {
+  "id": "s-6cccc78ecc73-q0019",
+  "issues": [
+   "选项不完整，充要条件应为1<λ<2，选项D仅保证无穷远处收敛"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": []
+ },
+ {
+  "id": "s-7f0c2b8999dd-q0030",
+  "issues": [
+   "解析注明原图换元后积分上限有误已作修正"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": []
+ },
+ {
+  "id": "s-7f0c2b8999dd-q0031",
+  "issues": [
+   "解析注明该题经过破坏性修改（绕x轴改为绕y轴），需复核"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": [
+   {
+    "key": "04ccda574fbfc91d35e1bdd9",
+    "fid": "04ccda574fbfc91d35e1bdd9",
+    "version": "a9b4b60bddbaef8b",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "ca156cf7b5e255666e8521a8",
+    "fid": "ca156cf7b5e255666e8521a8",
+    "version": "a4b17fb4eb5f6fa7",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "64435143dd2bfb648e3f9fae",
+    "fid": "64435143dd2bfb648e3f9fae",
+    "version": "ad6ce9f7acdef12d",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "9a81c0d7521c9414b5f7e9a3",
+    "fid": "9a81c0d7521c9414b5f7e9a3",
+    "version": "b3f5a8a7a0dd189f",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "e27885d063e6d4364c7726aa",
+    "fid": "e27885d063e6d4364c7726aa",
+    "version": "44853c798f74d4fa",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   }
+  ]
+ },
+ {
+  "id": "s-7f5535efc30a-q0012",
+  "issues": [
+   "解析含未定义LaTeX命令导致乱码"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": []
+ },
+ {
+  "id": "s-7f5535efc30a-q0016",
+  "issues": [
+   "解析含未定义LaTeX命令导致乱码"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": [
+   {
+    "key": "c25a5780521ee6bd0135d01c",
+    "fid": "c25a5780521ee6bd0135d01c",
+    "version": "05b1ff96de71583e",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   }
+  ]
+ },
+ {
+  "id": "s-84aefb2c6fa0-q0007",
+  "issues": [
+   "选项省略密度因子ρ，解析按单位密度约定说明"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": {
+   "assessment": "verified",
+   "reason": "恢复原解析中缺损的薄层重力表达式，说明密度约定。",
+   "sourceSha256": "419d62e274b6957f4f1cca952311145a79bf5141d356f9baf818317d2ef900c8"
+  },
+  "reviewEntry": true,
+  "dupOf": null,
+  "raster": true,
+  "imgs": []
+ },
+ {
+  "id": "s-84aefb2c6fa0-q0011",
+  "issues": [
+   "题干开头残留符号“/”"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": []
+ },
+ {
+  "id": "s-84aefb2c6fa0-q0021",
+  "issues": [
+   "解析注明原图“成正比”与公式矛盾，已更正为“成反比”"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": []
+ },
+ {
+  "id": "s-98c1b4bdba53-q0004",
+  "issues": [
+   "选项A、C、D的公式文本被截断显示不完整"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": [
+   {
+    "key": "becb58e732a47e7750b58807",
+    "fid": "becb58e732a47e7750b58807",
+    "version": "d67723683e30f445",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   }
+  ]
+ },
+ {
+  "id": "s-98c1b4bdba53-q0007",
+  "issues": [
+   "选项与解析均为图片，无法核对具体表达式"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": [
+   {
+    "key": "400737e5c11ab2da54dc1d27",
+    "fid": "400737e5c11ab2da54dc1d27",
+    "version": "586232625ca85b66",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "209d247e1f53f5c99ed445a4",
+    "fid": "209d247e1f53f5c99ed445a4",
+    "version": "5e91b717514bd290",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "8b9e29a0e322309aa6af63fb",
+    "fid": "8b9e29a0e322309aa6af63fb",
+    "version": "117172ed4c7e8ff5",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "7a0a133e95f067a922100ade",
+    "fid": "7a0a133e95f067a922100ade",
+    "version": "4666c6417f547326",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "3b6257ecedeac1c1854d9cb8",
+    "fid": "3b6257ecedeac1c1854d9cb8",
+    "version": "8153ab35f6d07003",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   }
+  ]
+ },
+ {
+  "id": "s-9ec99f1bbaaa-q0006",
+  "issues": [
+   "解析中出现 LaTeX 转写错误 Undefined control sequence \\xlongequal"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": [
+   {
+    "key": "c4cccb29dfd7f44e9435d2fc",
+    "fid": "c4cccb29dfd7f44e9435d2fc",
+    "version": "5e79c5afd381c6f3",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "7285e0818c1d126d0a248998",
+    "fid": "7285e0818c1d126d0a248998",
+    "version": "fcececf51a368b1e",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "8f319ffd45a423b911667818",
+    "fid": "8f319ffd45a423b911667818",
+    "version": "ff02260a503cac3c",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "42ad440090ca833d83e10237",
+    "fid": "42ad440090ca833d83e10237",
+    "version": "79c332a94c4e37fb",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "e8f7b61b218855e450f09b33",
+    "fid": "e8f7b61b218855e450f09b33",
+    "version": "4dd7c3a9600878da",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "539f07038e3bc1bf1516834f",
+    "fid": "539f07038e3bc1bf1516834f",
+    "version": "9f0176b4c4c53a1b",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "1ffd939ae40f48c25237b294",
+    "fid": "1ffd939ae40f48c25237b294",
+    "version": "1142712481d00eac",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "14d348b3f75431f66b333217",
+    "fid": "14d348b3f75431f66b333217",
+    "version": "3f981261854c79aa",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   }
+  ]
+ },
+ {
+  "id": "s-be1e86f6a61f-q0001",
+  "issues": [
+   "选项为图片，无法核对具体表达式"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": [
+   {
+    "key": "1ce7bceb264b16e5c7e75733",
+    "fid": "1ce7bceb264b16e5c7e75733",
+    "version": "1b9223c7f4e351d1",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "33aa8fab4441aa31339a629d",
+    "fid": "33aa8fab4441aa31339a629d",
+    "version": "1aca6eff367d52dd",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "06b57df1a5cdc4264de95cf4",
+    "fid": "06b57df1a5cdc4264de95cf4",
+    "version": "843b718ff29a7b27",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "0b12e86086f6fcb673531b66",
+    "fid": "0b12e86086f6fcb673531b66",
+    "version": "c3665fe20d95afcb",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "8c825087ebc6e5d417fbe8e0",
+    "fid": "8c825087ebc6e5d417fbe8e0",
+    "version": "ebde2105f180885a",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   }
+  ]
+ },
+ {
+  "id": "s-be1e86f6a61f-q0002",
+  "issues": [
+   "选项为图片，无法核对具体表达式"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": [
+   {
+    "key": "dd75d4a68d961a10c1a503c5",
+    "fid": "dd75d4a68d961a10c1a503c5",
+    "version": "a18ad627f4c30e13",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "fa003b014aff7f2b092154fe",
+    "fid": "fa003b014aff7f2b092154fe",
+    "version": "c2a4745b103a8c0c",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "62228ac6a250b6b336d91565",
+    "fid": "62228ac6a250b6b336d91565",
+    "version": "bfe58dd53b5cceda",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "5884d8448807fba29e29543f",
+    "fid": "5884d8448807fba29e29543f",
+    "version": "151ada5ac1f3485a",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "c1c83703bb2907fe41f18321",
+    "fid": "c1c83703bb2907fe41f18321",
+    "version": "ce4f9ba9279e91d7",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   }
+  ]
+ },
+ {
+  "id": "s-be1e86f6a61f-q0006",
+  "issues": [
+   "选项与解析均为图片，无法核对具体表达式"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": "s-be1e86f6a61f-q0003",
+  "raster": true,
+  "imgs": [
+   {
+    "key": "5ef9ff4af671914ac6a7e522",
+    "fid": "5ef9ff4af671914ac6a7e522",
+    "version": "2ea921e43d4b1d7f",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "cac6ae6ba0fa26bb717a6ac4",
+    "fid": "cac6ae6ba0fa26bb717a6ac4",
+    "version": "a4b17fb4eb5f6fa7",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "d688f296be3365aa7ae9ee62",
+    "fid": "d688f296be3365aa7ae9ee62",
+    "version": "d08e132aa8b1e30c",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "ca6f87689da4e5392c65600d",
+    "fid": "ca6f87689da4e5392c65600d",
+    "version": "a4b17fb4eb5f6fa7",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "5dfe67bfcec59688b1fe0a48",
+    "fid": "5dfe67bfcec59688b1fe0a48",
+    "version": "e28343d45b1c13a2",
+    "has_webp": true,
+    "sec4": false,
+    "readable": false
+   }
+  ]
+ },
+ {
+  "id": "s-c5dfb069c99d-q0028",
+  "issues": [
+   "题干与解析中极限符号转写为 xrightarrow 乱码"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": []
+ },
+ {
+  "id": "s-c5dfb069c99d-q0034",
+  "issues": [
+   "解析中极限符号转写为 xrightarrow 乱码"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": []
+ },
+ {
+  "id": "s-d28f19b9bca8-q0014",
+  "issues": [
+   "解析中出现 LaTeX 转写错误 Missing \\begin{aligned}"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": []
+ },
+ {
+  "id": "s-db036868f61c-q0013",
+  "issues": [
+   "答案以∞表示发散，与题干“值为”的表述略不匹配"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": []
+ },
+ {
+  "id": "s-f31bfb7ac1b6-q0004",
+  "issues": [
+   "选项为图片，无法核对具体表达式"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": true,
+  "imgs": [
+   {
+    "key": "631581c95b8e4458af9a73a2",
+    "fid": "631581c95b8e4458af9a73a2",
+    "version": "0b75f0cc34192788",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "1e3b2a9362cb7138871aa6b0",
+    "fid": "1e3b2a9362cb7138871aa6b0",
+    "version": "9f6b004c0ae9c3c4",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "b5c8c5f27dadc84c4e1ecf74",
+    "fid": "b5c8c5f27dadc84c4e1ecf74",
+    "version": "62cc291675a537b4",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "7eb79ca8828192ac5b5ee42a",
+    "fid": "7eb79ca8828192ac5b5ee42a",
+    "version": "73d0b5ed4b637198",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   }
+  ]
+ },
+ {
+  "id": "u-calculus-076601839f3b4be5",
+  "issues": [
+   "解析对参考选项B的严谨性提出质疑，选项表述存疑"
+  ],
+  "analysisMissing": false,
+  "answerVerified": false,
+  "sourceIncomplete": null,
+  "editorial": {
+   "assessment": "review-only",
+   "reason": "等分数增加时误差不保证单调缩小，现有选项没有严谨的黎曼和收敛表述。",
+   "sourceSha256": "64d93cb57a08a8fc63eedcfd1cd44efdf586c871d7da95dd2621a985e70a1f0b"
+  },
+  "reviewEntry": true,
+  "dupOf": null,
+  "raster": false,
+  "imgs": [
+   {
+    "key": "c758331464afe4497a1d0c51",
+    "fid": "c758331464afe4497a1d0c51",
+    "version": "c0ec50048b57fdf8",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "8bae1272dd76cc66fa1be966",
+    "fid": "8bae1272dd76cc66fa1be966",
+    "version": "117172ed4c7e8ff5",
+    "has_webp": true,
+    "sec4": false,
+    "readable": false
+   },
+   {
+    "key": "180163bfba8a9278368cafbe",
+    "fid": "180163bfba8a9278368cafbe",
+    "version": "67bc4d5a2acf51a4",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "1e70481347c83aad07e32252",
+    "fid": "1e70481347c83aad07e32252",
+    "version": "9f6b004c0ae9c3c4",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "213b4ea5ef6c417f30265f79",
+    "fid": "213b4ea5ef6c417f30265f79",
+    "version": "c16b32d86892b578",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "c556d5c05f3ec5c6f93c2943",
+    "fid": "c556d5c05f3ec5c6f93c2943",
+    "version": "d00a3e765058b237",
+    "has_webp": true,
+    "sec4": false,
+    "readable": false
+   }
+  ]
+ },
+ {
+  "id": "u-calculus-14b42cea942f9746",
+  "issues": [
+   "该题缺少解析"
+  ],
+  "analysisMissing": true,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": false,
+  "imgs": [
+   {
+    "key": "456d65b1e6fa3db1fac63578",
+    "fid": "456d65b1e6fa3db1fac63578",
+    "version": "bf771494b10d7028",
+    "has_webp": true,
+    "sec4": false,
+    "readable": false
+   },
+   {
+    "key": "585abf4d6f7235728ec86894",
+    "fid": "585abf4d6f7235728ec86894",
+    "version": "151ada5ac1f3485a",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "673a59d4e7863128543a9e1a",
+    "fid": "673a59d4e7863128543a9e1a",
+    "version": "b651fa0986e6a576",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "02801352502551d8c1101d27",
+    "fid": "02801352502551d8c1101d27",
+    "version": "77f6571994edd788",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "7c506949d93805c072c07cf8",
+    "fid": "7c506949d93805c072c07cf8",
+    "version": "8cd51f6da962da14",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   }
+  ]
+ },
+ {
+  "id": "u-calculus-1910cf36c58b3989",
+  "issues": [
+   "补充题原始资料未提供解析"
+  ],
+  "analysisMissing": true,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": "s-28375703e59c-q0030",
+  "raster": false,
+  "imgs": [
+   {
+    "key": "378b9ca8f21416e5604ff411",
+    "fid": "378b9ca8f21416e5604ff411",
+    "version": "31655e8549d31360",
+    "has_webp": true,
+    "sec4": false,
+    "readable": false
+   },
+   {
+    "key": "6554f32ecd208fccb9e111cb",
+    "fid": "6554f32ecd208fccb9e111cb",
+    "version": "4dec91a9cd137117",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "0cc05ef33392722513840e3c",
+    "fid": "0cc05ef33392722513840e3c",
+    "version": "cc97f19171e4e993",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "588d8de3bb8180ba1df500b1",
+    "fid": "588d8de3bb8180ba1df500b1",
+    "version": "151ada5ac1f3485a",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "7f6ed9e7540f26ddd8dd5b10",
+    "fid": "7f6ed9e7540f26ddd8dd5b10",
+    "version": "7a67122cfe3890fb",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   }
+  ]
+ },
+ {
+  "id": "u-calculus-3114f055c4bea93e",
+  "issues": [
+   "原始资料未提供解析"
+  ],
+  "analysisMissing": true,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": "s-3b18eecdd531-q0003",
+  "raster": false,
+  "imgs": [
+   {
+    "key": "da72c30a85d6a69b9a98cf2e",
+    "fid": "da72c30a85d6a69b9a98cf2e",
+    "version": "046302fde663cfe9",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "b3477155b2b406b522c7d2e5",
+    "fid": "b3477155b2b406b522c7d2e5",
+    "version": "9cc20875620b196b",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "4f39f69dded15542854bae0c",
+    "fid": "4f39f69dded15542854bae0c",
+    "version": "7af49b67b0574d1d",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "973061816a0742eb8a88327f",
+    "fid": "973061816a0742eb8a88327f",
+    "version": "251577339106fae4",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "2f7145986abf4d0a997bb4d1",
+    "fid": "2f7145986abf4d0a997bb4d1",
+    "version": "34ddcb2ab48eb39d",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "ef586c8bb748ad010b46bf03",
+    "fid": "ef586c8bb748ad010b46bf03",
+    "version": "2f2281bc417989c5",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "ba2d847de86a03692942d559",
+    "fid": "ba2d847de86a03692942d559",
+    "version": "1e444fb8c1ed976b",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "f461957b4f5773238b6ae59f",
+    "fid": "f461957b4f5773238b6ae59f",
+    "version": "c25e44caa7815ce8",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "68e1e5ecd922bf52746e01bf",
+    "fid": "68e1e5ecd922bf52746e01bf",
+    "version": "302cb7e126a4531d",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   }
+  ]
+ },
+ {
+  "id": "u-calculus-4d65575ed13047d3",
+  "issues": [
+   "补充题原始资料未提供解析"
+  ],
+  "analysisMissing": true,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": "s-28375703e59c-q0046",
+  "raster": false,
+  "imgs": [
+   {
+    "key": "c35b5b4d710b1bd932698f76",
+    "fid": "c35b5b4d710b1bd932698f76",
+    "version": "fefc3699c3d8d85c",
+    "has_webp": true,
+    "sec4": false,
+    "readable": false
+   },
+   {
+    "key": "a7e6b206bdaa85243c0af4f1",
+    "fid": "a7e6b206bdaa85243c0af4f1",
+    "version": "9730da3e3a5a65c1",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "fdb9353db34a26d804ba2efe",
+    "fid": "fdb9353db34a26d804ba2efe",
+    "version": "0a47c3ab250c2657",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "ac29b04de29c9b9773fa0d6f",
+    "fid": "ac29b04de29c9b9773fa0d6f",
+    "version": "72733fef0d2a8a7e",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "7fb0b8671dbfd7b23c2d2828",
+    "fid": "7fb0b8671dbfd7b23c2d2828",
+    "version": "7a67122cfe3890fb",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   }
+  ]
+ },
+ {
+  "id": "u-calculus-4d7f20bf71e27d61",
+  "issues": [
+   "补充题原始资料未提供解析"
+  ],
+  "analysisMissing": true,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": "s-381a88a83f16-q0002",
+  "raster": false,
+  "imgs": [
+   {
+    "key": "dcdd220d508e96cf6b83d6c0",
+    "fid": "dcdd220d508e96cf6b83d6c0",
+    "version": "4e99ce0e6f27edf7",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "44c9e61cdbf2d9c9e01dfefa",
+    "fid": "44c9e61cdbf2d9c9e01dfefa",
+    "version": "b681e0094409f471",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "edd25cc949e650ef50fbbcbe",
+    "fid": "edd25cc949e650ef50fbbcbe",
+    "version": "10ba2fee3602801a",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "1a42e8106b5b2dd1615b88a2",
+    "fid": "1a42e8106b5b2dd1615b88a2",
+    "version": "d5affb9f3cae360f",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "dfab529f5b338ac67dc776d4",
+    "fid": "dfab529f5b338ac67dc776d4",
+    "version": "1773c970aeed046a",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "f664b896b60d805ec44a8516",
+    "fid": "f664b896b60d805ec44a8516",
+    "version": "808eaa7306a9a1c0",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   }
+  ]
+ },
+ {
+  "id": "u-calculus-5321a23892789bfe",
+  "issues": [
+   "补充题原始资料未提供解析"
+  ],
+  "analysisMissing": true,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": false,
+  "imgs": [
+   {
+    "key": "a3b5b79a6da09aace32d8eb3",
+    "fid": "a3b5b79a6da09aace32d8eb3",
+    "version": "8979b7701ec63fbf",
+    "has_webp": true,
+    "sec4": false,
+    "readable": false
+   }
+  ]
+ },
+ {
+  "id": "u-calculus-67154e9abf199a16",
+  "issues": [
+   "补充题原始资料未提供解析"
+  ],
+  "analysisMissing": true,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": {
+   "assessment": "verified",
+   "reason": "对照原图与独立推导，修订现行选项，使原参考字母对应唯一正确的选项。",
+   "sourceSha256": "73e3a378f0bcea60694c35a752b9b4a3e5bd8c390d7836e7d559568cb8066474"
+  },
+  "reviewEntry": true,
+  "dupOf": "s-381a88a83f16-q0008",
+  "raster": false,
+  "imgs": [
+   {
+    "key": "d900f3775962d189fd1a7362",
+    "fid": "d900f3775962d189fd1a7362",
+    "version": "da4182531fc3614f",
+    "has_webp": true,
+    "sec4": false,
+    "readable": false
+   },
+   {
+    "key": "0fe58a93d29bce892c623c60",
+    "fid": "0fe58a93d29bce892c623c60",
+    "version": "604a7cd436fb7eed",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "689115ec570dca399145ed23",
+    "fid": "689115ec570dca399145ed23",
+    "version": "302cb7e126a4531d",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   }
+  ]
+ },
+ {
+  "id": "u-calculus-7349b7f4565b8b6c",
+  "issues": [
+   "题干水深与选项均为图片，无法核对数值；无文字解析"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": false,
+  "imgs": [
+   {
+    "key": "1746bd8a1cccf197ef97076f",
+    "fid": "1746bd8a1cccf197ef97076f",
+    "version": "4ed0faa15e9b39e0",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "40fef066cafb6b176d7958d2",
+    "fid": "40fef066cafb6b176d7958d2",
+    "version": "586232625ca85b66",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "2b497e7efea273390f1c3e03",
+    "fid": "2b497e7efea273390f1c3e03",
+    "version": "d4965f5776aa0ea3",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "24ce072672b6085a35760ede",
+    "fid": "24ce072672b6085a35760ede",
+    "version": "0af476193f7356d6",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "9218cf6c3723339d9eaf1afa",
+    "fid": "9218cf6c3723339d9eaf1afa",
+    "version": "7502963d3971dc59",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "ce2af476116d5b426e5b5fac",
+    "fid": "ce2af476116d5b426e5b5fac",
+    "version": "b312484e7a741d77",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "f73b95bda5a7768d34b8eb1c",
+    "fid": "f73b95bda5a7768d34b8eb1c",
+    "version": "f4d57ca4b9ad9660",
+    "has_webp": true,
+    "sec4": false,
+    "readable": false
+   }
+  ]
+ },
+ {
+  "id": "u-calculus-aef848d177bedda6",
+  "issues": [
+   "补充题原始资料未提供解析"
+  ],
+  "analysisMissing": true,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": "s-28375703e59c-q0040",
+  "raster": false,
+  "imgs": [
+   {
+    "key": "7d4d09882313e1d4b86196db",
+    "fid": "7d4d09882313e1d4b86196db",
+    "version": "3319faaca41a1c93",
+    "has_webp": true,
+    "sec4": false,
+    "readable": false
+   },
+   {
+    "key": "04f0e14e06f68b9edd1eeed9",
+    "fid": "04f0e14e06f68b9edd1eeed9",
+    "version": "a9b4b60bddbaef8b",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "23e4e9e499a5e88cc2923941",
+    "fid": "23e4e9e499a5e88cc2923941",
+    "version": "764e821d7d0b1c50",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "04e4ed3b6896676abeacebe7",
+    "fid": "04e4ed3b6896676abeacebe7",
+    "version": "a9b4b60bddbaef8b",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "08c86f19f4cf7b220685848e",
+    "fid": "08c86f19f4cf7b220685848e",
+    "version": "2320427cb5b59f05",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   }
+  ]
+ },
+ {
+  "id": "u-calculus-cc39afb1bd9314fe",
+  "issues": [
+   "补充题原始资料未提供解析"
+  ],
+  "analysisMissing": true,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": "s-3ccdff3355c4-q0025",
+  "raster": false,
+  "imgs": [
+   {
+    "key": "50908eba661ec1ae569f39fb",
+    "fid": "50908eba661ec1ae569f39fb",
+    "version": "3188e2c7ed6cacbd",
+    "has_webp": true,
+    "sec4": false,
+    "readable": false
+   },
+   {
+    "key": "e8fbc27223990e76fc482a3d",
+    "fid": "e8fbc27223990e76fc482a3d",
+    "version": "4dd7c3a9600878da",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "bc0a3d35e512cf0ef2a14728",
+    "fid": "bc0a3d35e512cf0ef2a14728",
+    "version": "36055f5d68289684",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "2c40bc2108be6ecf92bb3bf8",
+    "fid": "2c40bc2108be6ecf92bb3bf8",
+    "version": "67a0c41c9754e35a",
+    "has_webp": true,
+    "sec4": false,
+    "readable": false
+   }
+  ]
+ },
+ {
+  "id": "u-calculus-cc90fde42981c883",
+  "issues": [
+   "补充题原始资料未提供解析"
+  ],
+  "analysisMissing": true,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": "s-28375703e59c-q0034",
+  "raster": false,
+  "imgs": [
+   {
+    "key": "c4b6a12216249e2850dfc36d",
+    "fid": "c4b6a12216249e2850dfc36d",
+    "version": "5e79c5afd381c6f3",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "1931ead9f5267132b34deb55",
+    "fid": "1931ead9f5267132b34deb55",
+    "version": "78713f9313835e24",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "617bbf99e1a6585699b40c30",
+    "fid": "617bbf99e1a6585699b40c30",
+    "version": "a70673634b3d0b4e",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "9f38b71007a109d287f2f705",
+    "fid": "9f38b71007a109d287f2f705",
+    "version": "07c64427750c73fc",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "700213cdb3273bde536c6339",
+    "fid": "700213cdb3273bde536c6339",
+    "version": "e4b7e95892a20da5",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   }
+  ]
+ },
+ {
+  "id": "u-calculus-f299b852bd5366db",
+  "issues": [
+   "补充题原始资料未提供解析"
+  ],
+  "analysisMissing": true,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": "s-381a88a83f16-q0011",
+  "raster": false,
+  "imgs": [
+   {
+    "key": "ba27900888b31c49a47fd52c",
+    "fid": "ba27900888b31c49a47fd52c",
+    "version": "1e444fb8c1ed976b",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "b85d63d7a744c2ac0b0d784b",
+    "fid": "b85d63d7a744c2ac0b0d784b",
+    "version": "a9bd10a499446302",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "8dd014bb34dcc67a94e7f968",
+    "fid": "8dd014bb34dcc67a94e7f968",
+    "version": "a8bf124829300d66",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "fc92528ef0953e246034e15f",
+    "fid": "fc92528ef0953e246034e15f",
+    "version": "6e53e34be3618eb6",
+    "has_webp": true,
+    "sec4": false,
+    "readable": true
+   },
+   {
+    "key": "351512d029635d329802f33a",
+    "fid": "351512d029635d329802f33a",
+    "version": "cee8ea71a1f4c3f8",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "7b9a7b1e63d0c532985b325c",
+    "fid": "7b9a7b1e63d0c532985b325c",
+    "version": "c8ef629a3c29719f",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "5b5f63b37b226eccb6030f08",
+    "fid": "5b5f63b37b226eccb6030f08",
+    "version": "e293f25c4acc75ac",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   }
+  ]
+ },
+ {
+  "id": "u-calculus-f99ac15cc0f4bf04",
+  "issues": [
+   "解析结果含sgn x，选项未讨论x的符号，表述略欠严谨"
+  ],
+  "analysisMissing": false,
+  "answerVerified": true,
+  "sourceIncomplete": null,
+  "editorial": null,
+  "reviewEntry": false,
+  "dupOf": null,
+  "raster": false,
+  "imgs": [
+   {
+    "key": "04efe991bf36d4ad6f9f9299",
+    "fid": "04efe991bf36d4ad6f9f9299",
+    "version": "a9b4b60bddbaef8b",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "fe3df06208dc5d6d663bd1d1",
+    "fid": "fe3df06208dc5d6d663bd1d1",
+    "version": "6981d5fdee2aec9e",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "bdc098f9b91269f59118385a",
+    "fid": "bdc098f9b91269f59118385a",
+    "version": "3d08c0290bf4685c",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "a0998c286d1580a2274e0575",
+    "fid": "a0998c286d1580a2274e0575",
+    "version": "3bbba1f378a53e0c",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "107442870220ed8827753c13",
+    "fid": "107442870220ed8827753c13",
+    "version": "165c15cda5170055",
+    "has_webp": true,
+    "sec4": true,
+    "readable": false
+   },
+   {
+    "key": "54fe451124ec4c1266624269",
+    "fid": "54fe451124ec4c1266624269",
+    "version": "fd802011cbb3bba9",
+    "has_webp": true,
+    "sec4": false,
+    "readable": false
+   }
+  ]
+ }
+]

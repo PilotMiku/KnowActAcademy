@@ -63,7 +63,12 @@ def verify():
     assert manifest['coursePacks'] == report['coursePacks'] == packs_summary
     assert manifest['questions'] == len(merged_bank['questions'])
     assert report['baseQuestions'] == original_manifest['questions'] == len(bank['questions'])
-    assert manifest['subjects'][:len(bank['subjects'])] == original_manifest['subjects']
+    retired = set(merged_bank.get('questionAliases', {}))
+    assert report['removedDuplicates'] == len(retired)
+    assert manifest['questions'] == report['baseQuestions'] + sum(p['questions'] for p in packs_summary) - len(retired)
+    for original, active in zip(original_manifest['subjects'], manifest['subjects']):
+        count = sum(q['subjectId'] == original['id'] and q['id'] in retired for q in bank['questions'])
+        assert active == {**original, 'questions': original['questions'] - count}
     assert [s['id'] for s in manifest['subjects']] == [s['id'] for s in merged_bank['subjects']]
     for entry, subject in zip(manifest['subjects'], merged_bank['subjects']):
         assert entry['name'] == subject['name']
@@ -77,6 +82,8 @@ def verify():
         assert gzip.decompress(Path(str(catalog_path) + '.gz').read_bytes()) == catalog_path.read_bytes()
     catalog = json.loads(catalog_path.read_text())
     assert catalog['subjects'] == merged_bank['subjects']
+    for field in ('questionAliases', 'previousRevisions'):
+        assert catalog.get(field) == merged_bank.get(field)
     assert catalog.get('sourceRevision', catalog['revision']) == bank['revision']
     assert catalog['revision'] == merged_bank['revision'] and len(catalog['questions']) == len(merged_bank['questions'])
     original_questions = {q['id']: q for q in merged_bank['questions']}
@@ -135,7 +142,7 @@ def verify():
             assert source == original_figures[fid], '插图内容发生变化：' + fid
             chunk_figures[fid] = source
     expected_figures, indexes = set(), {}
-    for question in bank['questions']:
+    for question in merged_bank['questions']:
         content = question['stem'] + question['analysis'] + ''.join(o['text'] for o in question['options'])
         for version, fid in re.findall(r'/api/question-figure/([a-f0-9]{16})/([a-f0-9]{24})', content):
             expected_figures.add(fid)
@@ -172,7 +179,7 @@ def verify():
     assert all(path in offline['files'] for path in offline['shell'])
     assert all(path in offline['files'] for chapter in offline['chapters'] for path in chapter['assets'])
     pdf_location = '随站点发布' if report.get('sourcePDFsIncluded', True) else '通过固定的历史来源链接查看'
-    print(f"静态校验通过：{len(merged_bank['questions'])} 道题（主库 {len(bank['questions'])} + 课程包 {len(merged_bank['questions']) - len(bank['questions'])}，{pack_asset_count} 张课程包插图），{len(chunk_figures) + len(figures)} 张共享插图，"
+    print(f"静态校验通过：{len(merged_bank['questions'])} 道题（主库 {len(bank['questions'])} − 重复 {len(retired)} + 课程包 {sum(p['questions'] for p in packs_summary)}，{pack_asset_count} 张课程包插图），{len(chunk_figures) + len(figures)} 张共享插图，"
           f"{len(actual)} 张旧版题图；{len(index['documents'])} 份数学 PDF {pdf_location}，"
           f"{len(knowledge['sources'])} 份知识资料，{len(cet)} 份四六级资料。")
 

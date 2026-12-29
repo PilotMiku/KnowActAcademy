@@ -145,7 +145,9 @@ try {
   assert.equal(await page.locator('[data-date]:visible').count(), 1);
   await page.locator('[data-date="2023.03"] > summary').click();
   await page.locator('[data-date="2023.03"] a[href*="2023-03-3"]').waitFor();
+  assert.ok((await search.boundingBox()).width >= 80, 'the clear button must leave room for search text');
   await search.fill('');
+  assert.ok((await search.boundingBox()).width >= 80);
   const recent = page.locator('[data-date="2026.12"]');
   await recent.locator(':scope > summary').click();
   await recent.locator('[data-check="0"] > summary').click();
@@ -167,6 +169,9 @@ try {
   assert.equal(await page.locator('.cet-question input').count(),0);
   await page.getByRole('button',{name:'重试',exact:true}).click();
   await listening.getByText(/How to run one's business successfully/).waitFor();
+  const group = listening.locator('.listening-button-group');
+  assert.equal(await group.locator('[data-grade]').isVisible(),true);
+  assert.equal(await group.locator('[data-reset]').isVisible(),false);
   await listening.evaluate(card => {
     for (let n=0; n<25; n++) {
       card.querySelector('input[value=A]').click();
@@ -174,6 +179,8 @@ try {
     }
     card.querySelector('[data-grade]').click();
   });
+  assert.equal(await group.locator('[data-grade]').isVisible(),false);
+  assert.equal(await group.locator('[data-reset]').isVisible(),true);
   await listening.getByRole('link',{name:'只重做错题'}).click();
   await listening.getByText(/错题 1 \//).waitFor();
   assert.ok(page.url().includes('set='+id));

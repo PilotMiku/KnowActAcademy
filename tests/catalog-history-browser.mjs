@@ -7,9 +7,18 @@ try {
   const migration = await browser.newContext();
   const old = await migration.newPage();
   await old.goto(baseURL + '/config.json');
-  await old.evaluate(async () => {
+  const source = JSON.parse(await readFile('dist/data/bank.json', 'utf8'));
+  const reviewed = JSON.parse(await readFile('data/confirmed-duplicates.json', 'utf8'));
+  const q = source.questions.find(q => reviewed[q.id] && reviewed[q.id][1]['ABCD'.indexOf(q.answer)] !== q.answer);
+  const [kept, order] = reviewed[q.id];
+  const retained = source.questions.find(row => row.id === kept);
+  await old.evaluate(async ({ q, retained, revision }) => {
     const { normalizeBank, emptyState, createExam } = await import('./core.mjs');
-    const bank = normalizeBank(await (await fetch('./data/bank.json')).json()), state = emptyState(), q = bank.questions[0];
+    const installed = await (await fetch('./data/bank.json')).json();
+    const bank = normalizeBank({ ...installed, revision, questionAliases: undefined, questions: [q, retained] });
+    const state = emptyState();
+    state.favorites = [q.id, retained.id];
+    state.questionNotes[q.id] = { text:'迁移前的笔记', reasons:['method'], updatedAt:5 };
     const exam = createExam([q.id], 30, q.subjectId);
     Object.assign(exam, { status: 'submitted', submittedAt: Date.now(), results: { [q.id]: true }, score: 100 });
     state.exams = [exam]; state._attemptLog = 1;
@@ -26,14 +35,21 @@ try {
       tx.oncomplete = resolve; tx.onerror = () => reject(tx.error);
     });
     db.onversionchange = () => { db.close(); window.v2Closed = true; };
-  });
+  }, { q, retained, revision:source.revision });
   const upgraded = await migration.newPage();
   await upgraded.goto(baseURL + '/#/exams');
   await upgraded.locator('.exam-card').waitFor();
   const migrated = await upgraded.evaluate(async () => (await import('./storage.mjs')).readSavedData());
   assert.equal(await old.evaluate(() => window.v2Closed), true);
   assert.equal(migrated.state.attempts[0].id, 'v2-kept');
+  assert.equal(migrated.state.attempts[0].questionId, kept);
+  assert.equal(migrated.state.attempts[0].answer, order['ABCD'.indexOf(q.answer)]);
+  assert.equal(migrated.state.attempts[0].answer, retained.answer);
+  assert.deepEqual(migrated.state.favorites, [kept]);
+  assert.equal(migrated.state.questionNotes[kept].text, '迁移前的笔记');
+  assert.deepEqual(migrated.state.exams[0].questionIds, [kept]);
   assert.equal(migrated.state.exams[0].score, 100);
+  assert.equal(migrated.bank.questions.length, source.questions.length - Object.keys(reviewed).length + 302);
   assert.ok(migrated.bank.contentCatalog);
   report.v2Migration = true;
   await migration.close();
@@ -49,13 +65,15 @@ try {
   const data = await page.evaluate(async () => (await import('./storage.mjs')).readSavedData());
   assert.ok(data.bank.contentCatalog);
   await revealPracticeOptions(page);
-  assert.match(await page.locator('.practice-start .question-count-note').innerText(), /PDF 3,716 题、补充 4,709 题/);
+  assert.match(await page.locator('.practice-start .question-count-note').innerText(), /PDF 3,650 题、补充 4,129 题/);
   await page.locator('.practice-options > summary').click();
-  const recount = JSON.parse(await readFile('data/question-counts.json', 'utf8'));
+  const recount = JSON.parse(await readFile('_site/data/bank.json', 'utf8'));
   await page.locator('.practice-view-switch a').filter({ hasText: '章节目录' }).click();
   for (const subject of recount.subjects) for (const chapter of subject.chapters.filter(c => !c.parentId)) {
     const card = page.locator('.chapter-card').filter({ has: page.locator(`a.chapter-title[href="#/practice?subject=${subject.id}&chapter=${chapter.id}"]`) });
-    assert.equal(await card.locator('.pill').innerText(), `${chapter.counts.total} 题`);
+    const scope = new Set([chapter.id, ...(chapter.children ?? []).map(c=>c.id)]);
+    const actual = recount.questions.filter(q => q.subjectId === subject.id && (scope.has(q.chapterId) || q.alsoInChapters?.some(id => scope.has(id))));
+    assert.equal(await card.locator('.pill').innerText(), `${actual.length} 题`);
   }
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('[data-action="toggle-theme"]').click();

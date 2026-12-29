@@ -1,247 +1,360 @@
-// CSS samples the real page. Only the known wallpaper and lighting are traced
-// here, so no page text, snapshots or external assets are needed by the GPU.
-const vertex = `
-attribute vec2 position;
-varying vec2 uv;
-void main() {
-  uv = position * vec2(.5, -.5) + .5;
-  gl_Position = vec4(position, 0., 1.);
-}`;
+// Native DOM adapter for Liquid Glass UI's shared WebGL2 engine. The engine,
+// material recipes and spring constants are shipped locally under MIT.
+import { getGlassEngine, canRead, stepSpring, SPRINGS, clamp, smooth, lerp, settled, DESIGN_HEIGHT } from './vendor/liquid-glass/engine.mjs';
+import { faceOf, FROSTED } from './vendor/liquid-glass/materials.mjs';
+import { drawAround, drawDom } from './vendor/liquid-glass/dom-snapshot.mjs';
+import { createSelection } from './glass-selection.mjs';
+import { createSlider } from './glass-slider.mjs';
 
-const fragment = `
-precision highp float;
-varying vec2 uv;
-uniform sampler2D sky;
-uniform vec2 size;
-uniform vec3 page; // left, top and page width in CSS pixels
-uniform vec2 pointer;
-uniform float dark;
-uniform float tab;
-uniform float selection;
+// A bounded group of surfaces per screen. Never allocate a view per question,
+// chapter or answer. Other controls retain their shared CSS/SVG preview.
+const surfaces = [
+  ['.local-header', 'bar'],
+  ['.local-tabs', 'tabs'],
+  ['.local-nav', 'track'],
+  ['.welcome-footer', 'bar'],
+  ['.course-tabs', 'track'],
+  ['.practice-view-switch', 'track'],
+  ['.reference-view-tabs', 'track'],
+  ['.cet-level', 'track'],
+  ['.cet-views', 'track'],
+  ['.daily-tasks', 'panel'],
+  ['.learning-guide', 'panel'],
+  ['.toolbar-search:has(kbd)', 'clear'],
+  ['.daily-task-label [data-action="goal"]', 'clear'],
+  ['.drop-action', 'drop'],
+  ['.practice-primary-actions .btn.primary:enabled', 'primary'],
+];
 
-void main() {
-  // Signed distance to the line segment at the centre of a capsule.
-  float r = size.y * .5;
-  vec2 p = uv * size;
-  vec2 v = p - vec2(clamp(p.x, r, size.x-r), r);
-  float d = length(v);
-  float depth = r-d;
-  vec2 dir = v / max(.001, d);
-  float slope = 1. - smoothstep(0., r*.88, depth);
-  vec3 normal = normalize(vec3(dir * slope, 1.06-slope));
-  vec3 ray = refract(vec3(0.,0.,-1.), normal, 1./1.48);
-  vec2 offset = ray.xy * (r*.92 / max(.4,-ray.z));
-  vec2 at = (page.xy + p + offset) / vec2(page.z,192.);
-  vec2 spread = offset * .065 / vec2(page.z,192.);
-  vec3 refraction = vec3(texture2D(sky,at+spread).r,
-                         texture2D(sky,at).g, texture2D(sky,at-spread).b);
-  float daylight = (1.-tab) * (1.-smoothstep(65.,165.,page.y));
-  float fresnel = pow(1.-normal.z, 3.);
-  vec2 delta = pointer-p;
-  float proximity = 1.-smoothstep(0.,155.,length(delta));
-  vec2 light = normalize(vec2(-.62,-.85)+proximity*.76*delta/max(1.,length(delta)));
-  float incidence = dot(dir,light);
-  float glint = pow(abs(incidence),5.) * (.52+.48*step(0.,incidence));
-  float rim = exp(-abs(depth-1.65)*1.6);
-  float focus = exp(-abs(depth-5.2)*.54);
-  float gleam = rim*(.25+glint*.95) + focus*glint*.58 +
-                fresnel*.22 + proximity*(.13+.62*slope);
-  vec3 ice = mix(vec3(.91,.98,1.),vec3(.74,.87,1.),dark);
-  vec3 tint = mix(vec3(.30,.64,1.),vec3(.60,.48,1.),uv.x);
-  // Refract the blue reflection from the selected tab into the rim.
-  float lens = tab*(1.-smoothstep(10.,size.x*.24,abs(p.x+offset.x-selection)));
-  float band = .5+.5*cos(uv.x*17. + uv.y*2.5);
-  tint = mix(tint,vec3(.12,.56,1.),lens);
-  vec3 color = mix(tint,refraction,daylight);
-  float alpha = slope*(.11+band*.13+daylight*.54+lens*.28);
-  // A narrow, darker return inside the rim separates it from the bright face.
-  float shade = exp(-abs(depth-3.4)*.86) * (.14+.12*(1.-glint));
-  color = mix(color*alpha, vec3(.045,.11,.25), shade);
-  alpha += (1.-alpha)*shade;
-  float shine = clamp(gleam*(1.-.25*dark),0.,.94);
-  color = mix(color,ice,shine);
-  alpha += (1.-alpha)*shine;
-  gl_FragColor = vec4(color,alpha)*smoothstep(0.,1.,depth);
-}`;
+const spring = x => ({ x, v:0 });
+const theme = () => document.documentElement.dataset.theme === 'dark';
 
-// The four elliptical bands use the same coordinates and theme colours as
-// theme.css. A single small texture covers all viewport widths.
-function wallpaper() {
+// CSS pseudo-elements are not part of the kit's DOM painter. Paint the same
+// sky once per viewport/theme, including the fade under the reading area.
+function backdrop(refresh) {
+  const sky = new Image(), flight = new Image();
+  const wallpaper = document.createElement('canvas');
+  let key;
+  sky.onload = flight.onload = () => { key = null; refresh(); };
+  sky.src = new URL('./assets/glass-sky.svg',import.meta.url).href;
+  flight.src = new URL('./assets/flight.svg',import.meta.url).href;
+  function paintSky(ctx, x, y, h) {
+    const width = document.documentElement.clientWidth;
+    const height = Math.min(innerHeight,1180);
+    const next = [width,height,theme()].join('/');
+    if (key !== next) {
+      const style = getComputedStyle(document.body);
+      const token = name => style.getPropertyValue('--' + name).trim();
+      wallpaper.width = Math.min(1600,width);
+      wallpaper.height = height;
+      const bg = wallpaper.getContext('2d');
+      bg.scale(wallpaper.width / width,1);
+      if (sky.naturalWidth) {
+        bg.globalAlpha = Number(token('sky-opacity'));
+        bg.drawImage(sky,0,-height*.22,width,height*1.22);
+        bg.globalAlpha = 1;
+        bg.globalCompositeOperation = 'destination-in';
+        const fade = bg.createLinearGradient(0,height*.46,0,height*.99);
+        fade.addColorStop(0,'black');
+        fade.addColorStop(1,'transparent');
+        bg.fillStyle = fade;
+        bg.fillRect(0,0,width,height);
+      }
+      bg.globalCompositeOperation = 'destination-over';
+      for (const [color, cx, cy, radius] of [['ambient-blue',0,0,.78],['ambient-violet',width,120,.58]]) {
+        bg.save();
+        bg.translate(cx,cy);
+        bg.scale(width*radius,600);
+        const glow = bg.createRadialGradient(0,0,0,0,0,1);
+        // Canvas gradients interpolate unpremultiplied RGB. Fade to the
+        // same hue so a translucent blue doesn't turn grey at the edges.
+        const hue = token(color);
+        glow.addColorStop(0,hue);
+        glow.addColorStop(1,hue+'00');
+        bg.fillStyle = glow;
+        bg.fillRect(-1,-1,2,2);
+        bg.restore();
+      }
+      bg.fillStyle = token('bg');
+      bg.fillRect(0,0,width,height);
+      key = next;
+    }
+    if (y < height && y+h > 0) ctx.drawImage(wallpaper,-x,-y,width,height);
+  }
+  return (ctx, host, kind, region, stale) => {
+    const { left, top, width, height } = region;
+    ctx.fillStyle = theme() ? '#101113' : '#f4f5f7';
+    ctx.fillRect(0,0,width,height);
+    if (kind === 'shortcut') return;
+    const main = document.querySelector('.local-main');
+    if (!main) {
+      const welcome = host.closest('.welcome-shell');
+      if (welcome) drawDom(ctx,welcome,{ origin:region,region,skip:el => el === host,onStale:stale });
+      return;
+    }
+    paintSky(ctx,left,top+scrollY,height);
+    if (kind === 'clear') {
+      const parent = host.parentElement.closest('[data-glass-ready]');
+      const pane = parent?.querySelector(':scope > .glass-optics');
+      if (!pane) return;
+      const rect = parent.getBoundingClientRect();
+      const x = rect.left-left, y = rect.top-top;
+      ctx.drawImage(settled(pane),x,y,rect.width,rect.height);
+      if (parent.matches('.daily-tasks') && flight.naturalWidth && innerWidth > 680) {
+        ctx.globalAlpha = theme() ? .55 : 1;
+        ctx.drawImage(flight,x,y,rect.width,rect.height);
+        ctx.globalAlpha = 1;
+      }
+    } else if (host.hasAttribute('data-over-content')) {
+      // Only the narrow strip under a floating bar is read, locally. Avoid
+      // capturing form values, the floating dock or any of our own lenses.
+      drawDom(ctx,main,{ origin:region,region,cacheKey:String(theme()),onStale:stale,
+        skip:el => el.matches('input,textarea,select,[contenteditable],.question-actions,canvas,.navigation-capsule') });
+    }
+  };
+}
+
+function createSurface(engine, host, kind, paint) {
+  const button = ['drop','primary','clear','shortcut'].includes(kind);
+  const drop = kind === 'drop';
+  const dye = kind === 'shortcut' && getComputedStyle(host).getPropertyValue('--quick-color').trim();
+  const tinted = drop || kind === 'primary' || !!dye;
+  const tint = dye ? engine.resolveColor(dye).slice(0,3) : [.025,.385,.96];
+  const panel = kind === 'panel';
+  const hybrid = kind === 'track' || kind === 'tabs';
   const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 192;
+  canvas.className = 'glass-optics';
+  canvas.setAttribute('aria-hidden','true');
   const ctx = canvas.getContext('2d');
-  const style = getComputedStyle(document.body);
-  const token = key => style.getPropertyValue('--' + key).trim();
-  const wash = ctx.createLinearGradient(0,0,512,0);
-  wash.addColorStop(0,token('ambient-blue'));
-  wash.addColorStop(.48,token('bg'));
-  wash.addColorStop(1,token('ambient-violet'));
-  ctx.fillStyle = wash;
-  ctx.fillRect(0,0,512,192);
-  for (const [x,y,w,h,name,start,peak,end] of [
-    [.05,-100,.48,200,'sky-arc',.58,.82,1.02],
-    [.05,-100,.48,200,'sky-sheen',.67,.82,.84],
-    [.95,-114,.46,214,'sky-orchid',.64,.85,1.12],
-    [.95,-114,.46,214,'sky-sheen',.67,.84,.87],
-  ]) {
-    ctx.save();
-    ctx.translate(x*512,y);
-    ctx.scale(w*512,h);
-    const gradient = ctx.createRadialGradient(0,0,start,0,0,end);
-    gradient.addColorStop(0,'transparent');
-    gradient.addColorStop((peak-start)/(end-start),token(name));
-    gradient.addColorStop(1,'transparent');
-    ctx.fillStyle = gradient;
-    ctx.fillRect(-2,-2,4,4);
-    ctx.restore();
-  }
-  return canvas;
-}
-
-function pipeline(gl) {
-  const program = gl.createProgram();
-  for (const [type, source] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]) {
-    const shader = gl.createShader(type);
-    gl.shaderSource(shader,source);
-    gl.compileShader(shader);
-    gl.attachShader(program,shader);
-    gl.deleteShader(shader);
-  }
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program,gl.LINK_STATUS)) {
-    gl.deleteProgram(program);
-    return null;
-  }
-  gl.useProgram(program);
-  const position = gl.getAttribLocation(program,'position');
-  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(position);
-  gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
-  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-  for (const edge of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])
-    gl.texParameteri(gl.TEXTURE_2D,edge,gl.CLAMP_TO_EDGE);
-  const uniform = name => gl.getUniformLocation(program,name);
-  const size = uniform('size'), page = uniform('page'), pointer = uniform('pointer');
-  const dark = uniform('dark'), tab = uniform('tab'), selection = uniform('selection');
-  let texture, previous;
-  return (rect, scene, x, y, focus) => {
-    // Initial ResizeObserver and canvas insertion notifications may arrive
-    // several frames late. Redraw only when an actual shader input changed.
-    const inputs = [scene.sky, gl.drawingBufferWidth, gl.drawingBufferHeight,
-      rect.width, rect.height, rect.left, rect.top + scrollY, document.documentElement.clientWidth, x, y, focus];
-    if (previous && inputs.every((value, i) => Object.is(value, previous[i]))) return;
-    previous = inputs;
-    if (texture !== scene.sky) {
-      texture = scene.sky;
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,texture);
-      gl.uniform1f(dark,Number(scene.dark));
-    }
-    gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);
-    gl.uniform2f(size,rect.width,rect.height);
-    gl.uniform3f(page,rect.left,rect.top+scrollY,document.documentElement.clientWidth);
-    gl.uniform2f(pointer,x,y);
-    gl.uniform1f(tab,Number(focus !== null));
-    gl.uniform1f(selection,focus ?? 0);
-    gl.drawArrays(gl.TRIANGLES,0,3);
+  if (!ctx) return;
+  const press = spring(0), growX = spring(0), growY = spring(0), split = spring(1);
+  let width, height, radius, dark, surface, hovered = false, pressed = false;
+  let picture;
+  const redraw = () => {
+    if (!canvas.isConnected) return;
+    picture = null;
+    view.repaint = true;
+    engine.wake();
   };
-}
+  const events = new AbortController();
+  const listen = (node, type, fn) => node.addEventListener(type, fn, { passive:true, signal:events.signal });
+  if (button) {
+    listen(host,'pointerenter',e => { if (e.pointerType === 'mouse') { hovered = true; engine.wake(); } });
+    listen(host,'pointerleave',() => { hovered = false; engine.wake(); });
+    listen(host,'pointerdown',e => { if (e.isPrimary && e.button === 0) { pressed = true; engine.wake(); } });
+    const release = () => { if (pressed) { pressed = false; engine.wake(); } };
+    for (const type of ['pointerup','pointercancel','blur']) listen(window,type,release);
+    listen(host,'keydown',e => { if (e.key === ' ' || e.key === 'Enter') { pressed = true; engine.wake(); } });
+    listen(host,'keyup',release);
+    listen(host,'blur',release);
+    listen(host,'focus',() => engine.wake());
+  }
 
-// Keep at most one canvas per visible bar across route changes. Nothing draws
-// while idle. A lost context leaves the CSS material fully operational.
-export function installGlassRenderer(root) {
-  const skip = matchMedia('(prefers-reduced-transparency:reduce), (forced-colors:active), (prefers-contrast:more)');
-  if (!window.WebGLRenderingContext || !window.ResizeObserver || navigator.connection?.saveData) return () => {};
-  const slots = [{selector:'.local-header'}, {selector:'.local-tabs',isTab:true}];
-  let scene, frame;
-  const schedule = () => { frame ??= requestAnimationFrame(paint); };
-  const resize = new ResizeObserver(schedule);
-
-  function setup(slot) {
-    const canvas = document.createElement('canvas');
-    canvas.className = 'glass-optics';
-    canvas.setAttribute('aria-hidden','true');
-    const gl = canvas.getContext('webgl',{ alpha:true, antialias:false, depth:false,
-      stencil:false, premultipliedAlpha:true, powerPreference:'low-power' });
-    if (!gl) return;
-    slot.canvas = canvas;
-    slot.draw = pipeline(gl);
-    canvas.addEventListener('webglcontextlost', event => {
-      event.preventDefault();
-      slot.draw = null;
+  const view = {
+    canvas, ctx, dirty:true, visible:true, button, choices:false,
+    flash:kind === 'tabs' ? .25 : undefined,
+    parts:drop ? ['drops'] : panel || hybrid ? ['face','pass','lit'] : [],
+    redraw,
+    step(dt,still) {
+      if (!button || !view.visible || still) return false;
+      const down = pressed || !!view.held;
+      const over = hovered || host.matches(':focus-visible');
+      const apart = drop && !over && !down && !host.closest('[data-leaving]');
+      const a = stepSpring(press,Number(down),SPRINGS.press,dt);
+      const b = stepSpring(growX,Number(over),SPRINGS.hoverX,dt);
+      const c = stepSpring(growY,Number(over),SPRINGS.hoverY,dt);
+      const d = drop && stepSpring(split,Number(apart),apart ? SPRINGS.dropletOut : SPRINGS.dropletIn,dt);
+      // The original press and hover springs move the silhouette, leaving
+      // link bounds unchanged even when the arrow rejoins the button.
+      if (drop) {
+        const merge = String(1 - clamp(split.x));
+        if (host.style.getPropertyValue('--merge') !== merge) host.style.setProperty('--merge',merge);
+      }
+      return a || b || c || d;
+    },
+    lens(refresh) {
+      if (refresh) {
+        width = host.offsetWidth;
+        height = host.offsetHeight;
+        radius = Math.min(parseFloat(getComputedStyle(host).borderTopLeftRadius) || 0,width/2,height/2);
+        dark = theme();
+        surface = dark ? [.067,.118,.208] : [1,1,1];
+      }
+      if (!width || !height) return null;
+      const rect = host.getBoundingClientRect();
+      const pad = button ? Math.ceil(.04*width+.08*height)+2 : 0;
+      const w = width + 2*pad, h = height + 2*pad;
+      const unit = height / DESIGN_HEIGHT;
+      const p = clamp(press.x);
+      const scale = 1 + .08*p;
+      const grow = height * .08;
+      const t = drop ? clamp(split.x,0,1.06) : 0;
+      const pull = height * 1.25 * t * scale;
+      const hy = height/2 * scale + grow*growY.x;
+      const hx = width/2 * scale + grow*growX.x - pull/2;
+      const bevel = lerp(DESIGN_HEIGHT*.42,62,p);
+      const round = radius >= Math.min(width,height)/2 - .5;
+      const over = host.hasAttribute('data-over-content');
+      const face = panel || hybrid ? faceOf(panel ? 'frosted' : 'hybrid',width,height,dark,kind === 'tabs') : undefined;
+      const box = new DOMRect(rect.left - pad,rect.top - pad,w,h);
+      return {
+        left:-pad-host.clientLeft, top:-pad-host.clientTop, width:w, height:h,
+        unit, cx:w/2, cy:h/2, hx, hy, radius:round ? 999 : radius*hy*2/height,
+        bodyX:-pull/2,
+        droplet:t > .001 ? {
+          x:(width-height)/2*scale + grow*(growX.x-growY.x), r:hy,
+          k:Math.min(height*.34*smooth(0,.15,t)*(1-smooth(.8,1,t)),4*(Math.hypot(hy,pull/2)-hy)),
+        } : undefined,
+        bevel:round ? bevel : Math.min(bevel,1.2*radius/unit),
+        band:round ? undefined : bevel*.35,
+        shadow:0, shadowSoftness:34, shadowOffset:22, strength:1,
+        color:tinted ? tint : surface, surface, edgeClear:.2, face,
+        tune:!tinted && !face ? { reflection:.54, saturation:1.12 } : undefined,
+        cursorLight:!panel, pointerLight:kind !== 'tabs',
+        screenX:rect.left+rect.width/2, screenY:rect.top+rect.height/2,
+        // The clear date shortcut picks up the tinted buttons on either side.
+        reflection:kind === 'shortcut' && !tinted ? {
+          height, live:false,
+          paint(around,reach) {
+            drawAround(around,host.parentElement,box,reach,{skip:el=>el===host,onStale:redraw});
+          },
+        } : undefined,
+        refraction:tinted ? undefined : {
+          front:false,
+          paint(back, front, kept) {
+            // The engine also receives no-op resize events. Reuse its texture
+            // when the viewport, scene and sampling position are unchanged.
+            const key = [dark,over,innerWidth,innerHeight,box.left,box.top+scrollY,w,h].join('/');
+            if (kept && picture === key) return false;
+            picture = key;
+            paint(back,host,kind,box,redraw);
+          },
+          refract:lerp(44,37,p), magnify:0, dispersion:.12, blurCenter:.35, blurEdge:2.2,
+          frost:face ? 0 : over ? (dark ? .65 : .48) : (dark ? .36 : .44),
+          blur:face ? FROSTED.frost : over ? 4 : kind === 'clear' ? 1.4 : 0,
+        },
+      };
+    },
+    drawn() {
+      if (!host.hasAttribute('data-glass-ready')) host.dataset.glassReady = kind;
+    },
+    lost() {
+      delete host.dataset.glassReady;
+      host.style.removeProperty('--merge');
+      events.abort();
       canvas.remove();
-    });
-    canvas.addEventListener('webglcontextrestored', () => {
-      slot.draw = pipeline(gl);
-      schedule();
-    });
-  }
-
-  function paint() {
-    frame = null;
-    for (const slot of slots) {
-      const el = slot.node;
-      if (!el?.isConnected || skip.matches || document.documentElement.hasAttribute('data-light-effects') || !el.offsetWidth) {
-        slot.canvas?.remove();
-        continue;
-      }
-      if (slot.failed) continue;
-      try {
-        renderBar(slot,el);
-      } catch (error) {
-        slot.canvas?.remove();
-        slot.failed = true;
-        console.warn('导航已切换到 CSS 玻璃效果',error);
-      }
-    }
-  }
-
-  function renderBar(slot,el) {
-    if (!slot.attempted) {
-      slot.attempted = true;
-      setup(slot);
-    }
-    if (!slot.draw) return;
-    const dark = document.documentElement.dataset.theme === 'dark';
-    if (!scene || scene.dark !== dark) scene = { dark, sky:wallpaper() };
-    const { canvas } = slot;
-    const rect = el.getBoundingClientRect();
-    const scale = Math.min(devicePixelRatio,2,Math.sqrt(220000/(rect.width*rect.height)));
-    const w = Math.max(1, Math.floor(rect.width*scale)), h = Math.max(1,Math.floor(rect.height*scale));
-    if (canvas.width !== w) canvas.width = w;
-    if (canvas.height !== h) canvas.height = h;
-    if (canvas.parentNode !== el) el.prepend(canvas);
-    const motion = document.documentElement.dataset.motion !== 'reduced';
-    const hover = motion && el.hasAttribute('data-glass-hover');
-    const coord = axis => hover ? parseFloat(el.style.getPropertyValue('--glass-pointer-'+axis)) : -500;
-    const selected = slot.isTab && ((motion && el.querySelector('.navigation-capsule')) || el.querySelector('a.active'));
-    const focus = selected ? selected.getBoundingClientRect() : null;
-    slot.draw(rect,scene,coord('x'),coord('y'),focus ? focus.left-rect.left+focus.width/2 : null);
-    if (selected && selected.classList.contains('navigation-capsule') && selected.getAnimations().some(animation => animation.playState === 'running')) schedule();
-  }
-  const hover = new MutationObserver(schedule);
-  new MutationObserver(schedule).observe(document.documentElement,{attributeFilter:['data-theme','data-motion']});
-  skip.addEventListener('change',schedule);
-  window.addEventListener('resize',schedule);
-  let nearTop = true;
-  window.addEventListener('scroll', () => {
-    if (nearTop || scrollY < 180) schedule();
-    nearTop = scrollY < 180;
-  },{passive:true});
-  return () => {
-    hover.disconnect();
-    for (const slot of slots) {
-      const node = root.querySelector(slot.selector);
-      if (slot.node !== node) {
-        if (slot.node) resize.unobserve(slot.node);
-        slot.node = node;
-        if (node) resize.observe(node);
-      }
-      if (node) hover.observe(node,{attributeFilter:['style','data-glass-hover'],
-        childList:!!slot.isTab, subtree:!!slot.isTab});
-    }
-    schedule();
+    },
   };
+  host.prepend(canvas);
+  engine.add(view);
+  return view;
+}
+
+export function installGlassRenderer(root) {
+  const engine = getGlassEngine();
+  if (!engine) return;
+  const selection = createSelection(engine);
+  const views = new Map();
+  const dialog = document.querySelector('#dialog');
+  let enabled = false;
+  const invalidate = () => {
+    for (const view of views.values()) view.redraw();
+  };
+  const paint = backdrop(invalidate);
+  const show = (host,view) => {
+    const visible = view.inViewport && (!dialog.open || dialog.contains(host));
+    if (view.visible === visible) return;
+    view.visible = visible;
+    if (visible) view.dirty = true;
+  };
+  const visibility = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      const view = views.get(target);
+      if (!view) continue;
+      view.inViewport = isIntersecting;
+      show(target,view);
+    }
+    engine.wake();
+  });
+  function remove(host) {
+    const view = views.get(host);
+    if (!view) return;
+    visibility.unobserve(host);
+    engine.remove(view);
+    view.lost();
+    views.delete(host);
+  }
+  function measure(host, kind) {
+    const w = host.offsetWidth, h = host.offsetHeight;
+    // Leave large panels and compact mobile text/icon buttons to CSS.
+    if (!canRead || !w || !h || w*h > 215000 || (kind === 'clear' && w < 80)) return remove(host);
+    const previous = views.get(host);
+    if (previous) {
+      previous.dirty = true;
+      show(host,previous);
+      // A route or question can change the scene without moving the bar.
+      if (previous.visible && (host.hasAttribute('data-over-content') || kind === 'clear')) previous.redraw();
+      return;
+    }
+    const view = kind === 'slider' ? createSlider(engine,host) : createSurface(engine,host,kind,paint);
+    if (!view) return;
+    view.inViewport = true;
+    show(host,view);
+    views.set(host,view);
+    visibility.observe(host);
+  }
+  const observed = new Map();
+  const resize = new ResizeObserver(entries => {
+    for (const {target} of entries) {
+      const kind = observed.get(target);
+      if (kind) measure(target,kind);
+    }
+    engine.wake();
+  });
+  function refresh(active) {
+    // The kit clears this live binding when it releases a lost context.
+    // Keep subsequent pages on CSS until the next document load.
+    active = active && !!canRead;
+    enabled = active;
+    const next = new Map();
+    if (active) for (const [selector,kind] of surfaces) {
+      const host = root.querySelector(selector);
+      if (host) next.set(host,kind);
+    }
+    const slider = active && dialog.open && dialog.querySelector('.glass-range');
+    if (slider) next.set(slider,'slider');
+    if (active && dialog.open) for (const button of dialog.querySelectorAll('.date-shortcuts [data-days]'))
+      next.set(button,'shortcut');
+    for (const host of observed.keys()) {
+      if (next.has(host)) continue;
+      resize.unobserve(host);
+      observed.delete(host);
+      remove(host);
+    }
+    for (const [host, kind] of next) {
+      if (!observed.has(host)) {
+        observed.set(host,kind);
+        resize.observe(host);
+      }
+      measure(host,kind);
+    }
+    selection.update(active ? root : null);
+    engine.wake();
+  }
+  window.addEventListener('scroll',() => {
+    // wake() coalesces all invalidations into one frame, including the
+    // contrast update. A second animation frame would lag behind scrolling.
+    if (!enabled) return;
+    selection.invalidate();
+    for (const [host,view] of views) {
+      if (view.visible && host.matches('.local-header,.local-tabs,.local-nav,.toolbar-search')) view.redraw();
+    }
+  }, { passive:true });
+  root.addEventListener('animationend', e => {
+    if (e.animationName === 'panel-in' && enabled) invalidate();
+  });
+  new MutationObserver(() => {
+    if (enabled) refresh(true);
+  }).observe(dialog,{attributeFilter:['open'],childList:true});
+  return { refresh, selection };
 }

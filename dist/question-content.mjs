@@ -25,7 +25,7 @@ export async function loadQuestionContent(bank, ids, request = fetchJSON, { sign
         const data = await request(`./question-content/${chunk}.json`, { cache: 'force-cache' });
         if (data.format !== 'zhixing.question-chunk.v1' || data.revision !== bank.revision || !Array.isArray(data.questions))
           throw new Error('题目内容版本不一致，请刷新后重试');
-        const full = normalizeBank({ ...bank, contentCatalog: undefined, questions: data.questions });
+        const full = normalizeBank({ ...bank, contentCatalog: undefined, questionAliases: undefined, questions: data.questions });
         for (const q of full.questions) {
           const entry = index.get(q.id);
           if (!entry || entry.contentChunk !== chunk || q.subjectId !== entry.subjectId || q.chapterId !== entry.chapterId ||

@@ -57,8 +57,10 @@ export function sectionReferencePage(bank,query,selfChecks) {
   const tabs = referenceViewTabs(bank,'sections');
   const counts = new Map();
   for (const question of bank.questions) {
-    const key = question.subjectId + ':' + question.chapterId;
-    counts.set(key,(counts.get(key) || 0) + 1);
+    for (const section of [question.chapterId, ...(question.alsoInChapters ?? [])]) {
+      const key = question.subjectId + ':' + section;
+      counts.set(key,(counts.get(key) || 0) + 1);
+    }
   }
   const content = (row,standalone = false) => sectionCardContent(row,{questionCount:counts.get(row.subjectId + ':' + row.sectionId) || 0,standalone,selfChecks});
   const subjectName = id => bank.subjects.find(s => s.id === id)?.name || id;

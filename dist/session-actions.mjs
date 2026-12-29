@@ -86,6 +86,7 @@ export function createSessionActions({ getBank, getState, getFilters, route, sub
         pausePracticeQuestion(p);
         const i = p.questionIds.findIndex((id) => isScorable(getBankIndex(bank).questions.get(id)) && typeof p.responses[id]?.correct !== "boolean");
         p.index = Math.max(0, i);
+        p.updatedAt = Date.now();
         p.questionStartedAt = null;
         await persist();
         go("/prepare?session=1");
@@ -144,7 +145,10 @@ export function createSessionActions({ getBank, getState, getFilters, route, sub
               : [...(Array.isArray(old) ? old : []), value]
             : value;
         if (exam) target[q.id] = answer;
-        else target.answer = answer;
+        else {
+          target.answer = answer;
+          state.practice.updatedAt = Date.now();
+        }
         updateSelectedOptions(answer);
         if (exam) updateExamProgress(exam);
         await persist();
@@ -166,7 +170,10 @@ export function createSessionActions({ getBank, getState, getFilters, route, sub
         else pausePracticeQuestion(target);
         target.index = i;
         if (currentExam()) resumeExamQuestion(target);
-        else target.questionStartedAt = null;
+        else {
+          target.questionStartedAt = null;
+          target.updatedAt = Date.now();
+        }
         await persist();
         render();
         break;
@@ -184,6 +191,7 @@ export function createSessionActions({ getBank, getState, getFilters, route, sub
         if (!summary && action !== "finish-preparation" && p.index < p.questionIds.length - 1) {
           pausePracticeQuestion(p);
           p.index++;
+          p.updatedAt = Date.now();
           p.questionStartedAt = null;
           await persist();
           render();

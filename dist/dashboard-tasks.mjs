@@ -1,6 +1,6 @@
 import { remainingRoundIds } from './practice-round.mjs';
 import { paperPlane } from "./welcome.mjs";
-import { icon, esc, attr, button } from "./ui.mjs";
+import { icon, esc, attr, button, dropAction } from "./ui.mjs";
 import { getBankIndex } from "./core.mjs";
 import { currentPreparationPractice, diagnosticProgress, practiceProgress } from "./preparation.mjs";
 import { spacedReview } from "./study.mjs";
@@ -71,7 +71,7 @@ export function dailyTasksHTML(bank, state, stats, now) {
     items.push(`<article><strong>待复习 ${tasks.due} 题</strong><p>先巩固快忘记的题，再练新题</p>${button("复习到期题", "start-spaced", "", items.length ? "btn" : "btn primary")}</article>`);
   }
   if (!items.length)
-    items.push(`<article class="start-today"><a class="btn primary" href="#/practice">选择今天的练习 ${icon('arrow',16)}</a><a class="text-btn" href="#/calendar">制定复习日历</a></article>`);
+    items.push(`<article class="start-today">${dropAction("选择今天的练习", "#/practice", "btn primary")}<a class="text-btn" href="#/calendar">制定复习日历</a></article>`);
   const heading = tasks.calendar && !tasks.calendar.dailyCapacity
     ? tasks.calendar.days[0].budget ? '今天时间较短' : '今天是休息日'
     : tasks.remaining ? `还差 <em>${tasks.remaining}</em> 题` : '今日目标已完成';
@@ -80,12 +80,12 @@ export function dailyTasksHTML(bank, state, stats, now) {
     ? `计划范围已练 ${tasks.completed} 道不同题 · 今日安排 ${tasks.goal} 道 · 今日可用 ${tasks.calendar.days[0].budget} 分钟`
     : `今日有效作答 ${tasks.completed} 题次 · 目标 ${tasks.goal} 题`;
   const edit = tasks.calendar ? '<a class="text-btn" href="#/calendar">查看复习计划</a>'
-    : button('调整每日目标', 'goal', '', 'text-btn');
+    : button('调整目标', 'goal', 'aria-label="调整每日目标"', 'text-btn');
   return `<section class="card daily-tasks" aria-label="今日学习安排">
     <div class="daily-task-head">
-      <div class="daily-task-label">${icon('target',17)} ${label}</div>
+      <div class="daily-task-label">${icon('target',17)} ${label}${edit}</div>
       <h2>${heading}</h2>
-      <p>${detail}</p>${edit}
+      <p>${detail}</p>
       <div class="goal-flight" aria-hidden="true">${paperPlane()}</div>
     </div>
     <div class="progress-bar" data-progress-key="daily-goal" role="progressbar" aria-label="每日目标题量" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"><span style="width:${percent}%"></span></div>

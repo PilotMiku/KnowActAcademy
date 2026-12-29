@@ -1,0 +1,344 @@
+/* The control is a native form element until its adapter is installed. */
+.glass-control-canvas {
+  position:absolute;z-index:-1;max-width:none;max-height:none;width:0;height:0;pointer-events:none;
+}
+.glass-select,.date-control {position:relative;min-width:0}
+#dialog .glass-select > select,#app .date-control > input {
+  position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none;
+}
+.glass-trigger,.glass-field,.date-trigger {
+  display:flex;align-items:center;position:relative;isolation:isolate;min-width:0;gap:8px;
+  height:48px;width:100%;padding:0 16px 0 20px;border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);
+  color:var(--ink);background:color-mix(in srgb,var(--surface) 70%,transparent);
+  font-family:inherit;font-size:15px;font-weight:500;line-height:1.4;
+}
+.glass-trigger,.date-trigger {justify-content:space-between;cursor:pointer;user-select:none}
+.glass-trigger > svg {opacity:.62;transform:rotate(90deg);stroke-width:2}
+.glass-trigger:focus-visible,.date-trigger:focus-visible,.glass-field [data-glass-drop]:focus-visible {
+  outline:2px solid #3291ff;outline-offset:2px;
+}
+#dialog:has(.display-settings) .dialog-body {padding-block:18px}
+#dialog .display-settings .field {min-width:0;gap:8px;margin:0}
+#dialog .display-settings .field > label {font-size:14px;font-weight:500;color:var(--ink)}
+#dialog .display-fullscreen {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#dialog .display-fullscreen :is(label,.format-note) {grid-column:1/-1}
+#dialog .display-fullscreen .btn {grid-column:2;grid-row:2;min-height:44px;white-space:nowrap}
+#dialog .display-fullscreen .format-note {margin:0}
+#dialog:has(.display-settings) .dialog-actions {padding-top:14px;border-top:1px solid var(--line);align-items:center}
+#display-actions {width:auto;margin-right:auto;height:42px;padding-inline:17px;font-size:14px;font-weight:600}
+#display-actions > span {display:flex;align-items:center}
+#display-actions svg {margin-right:8px}
+.glass-popup {
+  margin:0;padding:6px;inset:auto;position:fixed;isolation:isolate;overflow:visible;
+  border:0;border-radius:24px;color:var(--ink);background:transparent;
+  font-family:inherit;font-size:15px;z-index:90;
+}
+.glass-popup[data-glass-off] {
+  background:var(--surface);box-shadow:var(--overlay-shadow);outline:1px solid var(--line);
+}
+.glass-popup :is([role=listbox],[role=menu]) {
+  position:relative;overflow:auto;overscroll-behavior:contain;border-radius:18px;outline:none;
+}
+.glass-popup button {
+  display:flex;align-items:center;gap:10px;text-align:left;background:transparent;color:inherit;
+  border:0;border-radius:16px;width:100%;height:40px;padding-inline:14px;font:inherit;
+  font-weight:500;cursor:pointer;outline:none;
+}
+.glass-popup [role=option] {justify-content:space-between}
+.glass-popup [aria-selected=true] {font-weight:600}
+.glass-popup [data-highlighted] {background:rgb(0 0 0 / .08)}
+html[data-theme=dark] .glass-popup [data-highlighted] {background:rgb(255 255 255 / .12)}
+.glass-popup [role=separator] {height:1px;margin:5px 14px;background:var(--line)}
+.glass-popup [data-action=restore-display] {color:var(--danger,#bf373d)}
+.glass-popup[data-ending-style] {pointer-events:none}
+/* The list has its final size from frame one. Frost the animated shape
+   above the canvas, leaving the same 6px rim as the panel padding. */
+.glass-popup:not([data-glass-off]) > [data-glass-card-shadow] {
+  z-index:-1;
+}
+.glass-popup:not([data-glass-off]) > [data-glass-card-shadow]::before {
+  content:"";position:absolute;inset:6px;border-radius:inherit;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.glass-field {
+  --field-h:44px;height:var(--field-h);padding-inline:16px;flex:1;cursor:text;
+  overflow:clip;overflow-clip-margin:14px;
+}
+.field > .glass-field {flex:0 0 var(--field-h)}
+.revision-fields {align-items:start}
+.revision-fields .field {position:relative;min-width:0;gap:8px}
+.revision-fields .field > label {font-size:13px}
+#app .revision-fields :is(input[type=number],select) {border-radius:999px;padding-inline:18px}
+.glass-field:has(input:focus-visible:not([aria-invalid=true]))::before {
+  content:"";position:absolute;inset:-3px;pointer-events:none;border-radius:inherit;
+  outline:2px solid #3291ff;
+}
+.glass-field[data-filled]:has(input:focus-visible)::before {right:calc(1.25 * var(--field-h) - 3px)}
+.glass-field:has(#global-search) {--field-h:48px}
+.glass-field > svg {flex-shrink:0;opacity:.62}
+:is(#app,#dialog) .glass-field > input {
+  flex:1;width:0;max-width:none;min-width:0;min-height:0;height:100%;padding:0;margin:0;
+  border:none;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+  outline:none;border-radius:0;color:inherit;font-weight:500;font-size:15px;
+}
+.glass-field input::placeholder {font-weight:400;color:currentColor;opacity:.55}
+.glass-field input::-webkit-search-cancel-button {display:none}
+.glass-field::after {content:"";display:block;width:0;margin-left:-8px;flex:none}
+.glass-field[data-filled]::after {width:calc(1.25 * var(--field-h) - 8px)}
+.glass-field [data-glass-drop] {
+  display:grid;place-items:center;position:absolute;right:-1px;top:50%;transform:translateY(-50%);
+  width:var(--field-h);height:var(--field-h);border-radius:50%;padding:0;color:inherit;
+  background:transparent;border:0;cursor:pointer;
+}
+.glass-field [data-glass-drop] span {display:grid;place-items:center;opacity:.7}
+.glass-field [data-glass-drop][aria-hidden=true] {pointer-events:none}
+.glass-field [data-glass-drop][aria-hidden=true] span {opacity:0;scale:.4;filter:blur(6px)}
+.glass-field:has([aria-invalid=true]) {outline:2px solid var(--danger,#d83d39)}
+.glass-input-error {
+  position:absolute;left:10px;top:calc(100% + 6px);z-index:3;pointer-events:none;
+  color:#fff;background:#c73531;box-shadow:0 3px 12px #43222221;font-size:13px;
+  padding:7px 14px;border-radius:999px;
+}
+html[data-motion=full] .glass-field::after {transition:width .3s cubic-bezier(.2,.8,.2,1)}
+html[data-motion=full] .glass-field::before {transition:right .3s cubic-bezier(.2,.8,.2,1)}
+html[data-motion=full] .glass-field [data-glass-drop] span {
+  transition:opacity .15s,scale .15s,filter .15s;transition-timing-function:cubic-bezier(.2,.8,.2,1);
+}
+html[data-motion=full] .glass-field[data-filled] [data-glass-drop] span {transition-duration:.3s;transition-delay:.15s}
+.cet-section .section-head:has(.cet-paper-filters) {
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;
+}
+.cet-section .cet-paper-filters {width:min(456px,100%);justify-self:end}
+.cet-section .cet-paper-filters label:first-child {flex:1 1 212px;min-width:0}
+.cet-section .cet-paper-filters label+label {flex:none}
+.cet-section .cet-paper-filters select {min-height:44px}
+.cet-note-search .glass-field {max-width:22rem}
+@media (max-width:600px) {
+  .cet-section .section-head:has(.cet-paper-filters) {grid-template-columns:minmax(0,1fr);gap:10px}
+  .cet-section .cet-paper-filters {width:100%}
+  .cet-section .cet-paper-filters label:first-child {flex-basis:196px}
+  .cet-section .cet-paper-filters label+label {width:96px}
+}
+@media (max-width:375px) {
+  .cet-section .cet-paper-filters label+label {display:flex;gap:10px;width:auto;max-width:none}
+}
+@media (max-width:640px) {
+  :is(#app,#dialog) .glass-field > input {font-size:16px}
+  #dialog .display-settings {gap:13px}
+  #dialog:has(.display-settings) .dialog-actions {padding-block:12px}
+}
+@media (max-width:360px) {
+  #dialog .display-fullscreen .btn {font-size:12px;padding-inline:10px}
+  #dialog .glass-trigger {padding-inline:13px}
+}
+@media (forced-colors:active),(prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+  .glass-field,.glass-trigger,.date-trigger,.glass-popup[data-glass-off] {background:var(--surface)!important;border:1px solid var(--field-edge)}
+  .glass-popup [data-highlighted] {outline:2px solid currentColor;outline-offset:-3px}
+}
+
+/* Date Reel keeps the centre band flat. Each of its two text layers is
+   projected by the same drum, with only the sharp layer clipped to the band. */
+.date-trigger {height:44px;font-size:14px}
+.date-trigger svg {color:var(--muted)}
+#dialog:has(.date-picker) {width:min(440px,calc(100vw - 32px))}
+#dialog:has(.date-picker) .dialog-body {padding:12px 16px}
+.date-drums {position:relative;display:flex;justify-content:center;width:min(298px,100%);margin:auto;isolation:isolate}
+.date-drums::before {
+  content:"";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:var(--row);
+  border-radius:12px;background:rgb(0 0 0 / .05);pointer-events:none;z-index:1;
+}
+[data-theme=dark] .date-drums::before {background:rgb(255 255 255 / .1)}
+[data-reel] {position:relative;flex:1;cursor:grab;touch-action:none;font-size:18px;font-variant-numeric:tabular-nums;user-select:none}
+[data-reel=year] {flex:1.3}
+.date-drums[data-dragging] [data-reel] {cursor:grabbing}
+[data-reel-drum] {position:absolute;inset:0;pointer-events:none;color:var(--muted)}
+[data-reel-window] {z-index:2;top:calc(50% - var(--row)/2);height:var(--row);overflow:hidden;font-weight:500;color:var(--ink)}
+[data-reel-item] {
+  position:absolute;inset-inline:0;top:50%;text-align:center;white-space:nowrap;will-change:transform;
+  height:var(--row);line-height:var(--row);margin-top:calc(var(--row)/-2);opacity:0;
+}
+#dialog [data-reel] input {
+  position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:inherit;pointer-events:none;
+}
+[data-reel]:has(input:focus-visible:not([data-pressed])) [data-reel-window] {
+  outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px;
+}
+.date-shortcuts {display:flex;gap:8px;justify-content:center;margin-top:18px}
+#dialog .date-shortcuts button {
+  isolation:isolate;position:relative;min-height:38px;padding-inline:15px;
+  white-space:nowrap;border-radius:999px;background:var(--quick-color,var(--surface));color:white;
+  font-weight:600;border:0;box-shadow:inset 0 1px 1px #ffffff75,0 3px 8px #14234c22;
+}
+#dialog .date-shortcuts [data-days="7"] {--quick-color:#e05900}
+#dialog .date-shortcuts [data-days="30"] {color:var(--ink)}
+#dialog .date-shortcuts [data-days="60"] {--quick-color:#9224ee}
+#dialog .date-shortcuts button[data-glass-ready] {
+  background:none;box-shadow:none;transform:none;scale:none;overflow:visible;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+#dialog .date-shortcuts .glass-optics {filter:drop-shadow(0 3px 3px #14234c26)}
+#dialog .date-picker p {text-align:center;min-height:24px;margin:12px auto 0;font-variant-numeric:tabular-nums}
+#dialog .date-picker[data-invalid] :is(p,[data-reel-window]) {color:var(--danger,#c73531)}
+@media(max-width:360px){#dialog .date-shortcuts button {padding-inline:9px}}
+
+/* The select value is native. Its shell and the list are the two halves of
+   GlassPopup. The same shell fits into compact playback and answer rows. */
+.glass-select-field {
+  --picker-pad:18px;--picker-chevron:16px;display:inline-flex;
+  padding:0;max-width:100%;height:44px;font-size:14px;
+}
+:is(#app,#dialog) .glass-select-field > select {
+  appearance:none;-webkit-appearance:none;min-height:0;min-width:0;max-width:none;
+  width:100%;height:100%;margin:0;flex:1 1 auto;
+  padding:0 calc(var(--picker-pad) + var(--picker-chevron) + 4px) 0 var(--picker-pad);
+  cursor:inherit;font:inherit;line-height:normal;color:inherit;border:0;border-radius:inherit;
+  background:none;box-shadow:none;outline:none;text-overflow:ellipsis;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+.glass-select-field > svg {
+  position:absolute;right:calc(var(--picker-pad) - 1px);width:var(--picker-chevron);
+  height:var(--picker-chevron);pointer-events:none;
+}
+.glass-select-field:has(select:focus-visible) {outline:2px solid #3291ff;outline-offset:2px}
+.glass-select-field:has(select:disabled) {opacity:.45;cursor:not-allowed}
+.glass-select-field:has(> select[hidden]) {display:none}
+.glass-select-field:has(select:user-invalid) {outline:2px solid var(--danger)}
+.glass-trigger[data-glass-tone=dark],.glass-popup[data-glass-tone=dark] {color:#fff}
+.glass-trigger[data-glass-tone=light],.glass-popup[data-glass-tone=light] {color:#171717}
+.glass-popup [hidden] {display:none!important}
+.glass-popup [role=option] {height:auto;min-height:40px;line-height:1.4;padding-block:7px}
+.glass-popup [role=option] span {min-width:0;overflow-wrap:anywhere}
+.glass-popup [role=option] svg {flex:none}
+.glass-popup [data-disabled] {cursor:not-allowed;opacity:.4}
+.glass-picker-search {
+  display:flex;align-items:center;gap:10px;height:41px;margin:0 14px 6px;
+  border-bottom:1px solid color-mix(in srgb,currentColor 10%,transparent);
+}
+.glass-picker-search svg {opacity:.6;flex:none}
+.glass-picker-search > input {
+  flex:1;min-width:0;height:100%;border:none;background:none;outline:none;
+  padding:0;font:inherit;font-size:16px;color:inherit;box-shadow:none;
+}
+.glass-picker-search > input::placeholder {color:currentColor;opacity:.6}
+.glass-picker-heading {
+  --glass-base:.55;font-size:12px;font-weight:500;padding:8px 14px 4px;opacity:.55;
+}
+.glass-picker-empty:not(:empty) {font-size:14px;padding:24px 14px;text-align:center;opacity:.65}
+.round-picker .glass-select-field {flex:1;min-width:110px}
+.review-budget .glass-select-field {max-width:220px}
+.final-exam-tools .glass-select-field {width:auto;margin-left:5px}
+.gpa-row .glass-select-field {height:42px;--picker-pad:12px}
+.cet-paper-filters .glass-select-field {--picker-pad:10px;font-size:13px}
+.cet-note-jump .glass-select-field {flex:1;max-width:min(100%,32rem)}
+.cet-player .glass-select-field,.cet-question-actions .glass-select-field,.cet-exam-listening-nav .glass-select-field {
+  height:38px;width:auto;--picker-pad:10px;--picker-chevron:13px;font-size:13px;vertical-align:middle;
+}
+.cet-exam-listening-nav .glass-select-field {min-width:60px}
+.cet-question-actions .glass-select-field {min-width:96px}
+.cet-player .glass-select-field {min-width:75px}
+:is(.cet-answer-cell,.cet-bank-answer-grid) .glass-select-field {
+  --picker-pad:7px;--picker-chevron:11px;height:34px;font-size:14px;color:var(--ink);
+}
+.cet-bank-answer-grid label[data-state=correct] .glass-select-field {outline:2px solid var(--green)}
+.cet-bank-answer-grid label[data-state=wrong] .glass-select-field {outline:2px solid var(--danger)}
+@media (max-width:600px) {
+  .glass-select-field {--picker-pad:13px;--picker-chevron:14px}
+  .cet-answer-cell .glass-select-field,.cet-bank-answer-grid .glass-select-field {--picker-pad:4px}
+  .cet-bank-answer-grid label {gap:1px;grid-template-columns:1.2rem minmax(0,1fr)}
+}
+#app .glass-menu-trigger {
+  display:inline-flex;justify-content:center;width:fit-content;height:40px;min-height:40px;
+  padding:0 16px;gap:8px;font-size:14px;font-weight:600;list-style:none;border-radius:999px;
+}
+#app .glass-menu-trigger::-webkit-details-marker {display:none}
+#app .practice-question-more {border:0;margin-top:10px}
+#app .practice-question-more > summary {color:var(--ink)}
+#app .glass-actions-popup [role=menu] :is(.practice-question-tools,.question-editorial,.cet-listening-sets) {
+  display:block;margin:0;padding:0;border:none;
+}
+#app .glass-actions-popup .source-info {
+  margin:4px 14px;padding:4px 0 10px;line-height:1.5;font-size:12px;
+  color:inherit;opacity:.65;border-bottom:1px solid var(--line);overflow-wrap:anywhere;
+}
+#app .glass-actions-popup .question-editorial + .practice-question-tools::before {
+  content:"";display:block;height:1px;margin:5px 14px;background:var(--line);
+}
+#app .glass-actions-popup [role=menuitem] svg {flex:none;width:16px;height:16px}
+#app .glass-actions-popup [role=menuitem] {
+  display:flex;align-items:center;text-align:left;justify-content:flex-start;
+  padding:8px 14px;gap:10px;margin:0;min-height:40px;height:auto;width:100%;font:inherit;
+  font-weight:500;color:inherit;white-space:normal;overflow-wrap:anywhere;
+  background:transparent;border:0;box-shadow:none;border-radius:16px;transform:none;scale:none;
+}
+#app .glass-actions-popup [role=menuitem][data-highlighted] {background:color-mix(in srgb,currentColor 9%,transparent)}
+#app .glass-actions-popup .cet-listening-set small {margin-left:auto}
+#app .glass-actions-popup .cet-listening-set.current {color:var(--accent);font-weight:600}
+
+/* GlassButtonGroup, large. Only the shared lens moves. */
+#app :is(.question-actions,.listening-button-group) {
+  display:flex;align-items:center;justify-content:center;isolation:isolate;
+  flex-wrap:nowrap;gap:0;padding:4px;border-radius:999px;
+  width:fit-content;max-width:100%;margin-inline:auto;
+  user-select:none;-webkit-user-select:none;color:var(--ink);
+}
+#app .question-actions .grow {display:none}
+#app :is(.question-actions,.listening-button-group) button[hidden] {display:none}
+#app .question-actions[data-glass-ready]::before,
+#app .question-actions[data-glass-ready]::after {display:none}
+#app :is(.question-actions,.listening-button-group) .btn {
+  display:inline-flex;align-items:center;justify-content:center;position:relative;
+  height:40px;min-height:40px;min-width:40px;flex:none;gap:8px;
+  border:0;border-radius:999px;padding:0 18px;margin:0;
+  font-size:15px;font-weight:600;line-height:1.2;white-space:nowrap;
+  background:none;color:inherit;box-shadow:none;transform:none;scale:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+#app :is(.question-actions,.listening-button-group) .btn.primary {color:var(--nav-control-ink)}
+#app .question-actions .btn.coral {color:var(--danger)}
+#app :is(.question-actions,.listening-button-group) button:is(:disabled,[aria-disabled=true]) {opacity:.4;cursor:default}
+#app :is(.question-actions,.listening-button-group) .btn:focus-visible {outline:2px solid #3291ff;outline-offset:-2px}
+#app :is(.question-actions,.listening-button-group) .btn::before {display:none}
+#app :is(.question-actions,.listening-button-group) button ~ button::after {
+  content:"";pointer-events:none;position:absolute;left:0;top:25%;height:50%;
+  width:1px;background:var(--ink);opacity:.2;
+}
+#app .question-actions svg {width:18px;height:18px;stroke-width:2;flex:none}
+#app .question-actions button:first-of-type {gap:0}
+.glass-reveal {display:block;overflow:hidden;width:calc(3em + 8px);text-align:right}
+@media (hover:hover) and (min-width:601px) {
+  #app .question-actions button:first-of-type:not(:hover,:focus-visible,[data-show-word]) {padding-inline:0}
+  .question-actions button:first-of-type:not(:hover,:focus-visible,[data-show-word]) .glass-reveal {width:0;opacity:0}
+  html[data-motion=full] #app .question-actions button:first-of-type,
+  html[data-motion=full] .question-actions .glass-reveal {
+    transition:width .32s cubic-bezier(.4,0,.6,1),opacity .32s cubic-bezier(.4,0,.6,1),padding .32s cubic-bezier(.4,0,.6,1);
+  }
+}
+#app .listening-button-group {
+  position:relative;background:var(--frost);border:1px solid var(--line);box-shadow:var(--key-shadow);margin:0;
+}
+#app .listening-button-group .btn {font-size:14px;padding-inline:14px}
+#app .cet-exam-listening-nav .btn {font-size:13px;padding-inline:10px;height:34px;min-height:34px}
+@media (max-width:650px) {
+  #app .cet-question-actions {display:flex;justify-content:space-between;flex-wrap:wrap}
+  #app .listening-button-group .btn {padding-inline:10px;font-size:13px}
+  #app .cet-question-actions .listening-button-group {margin-inline:auto}
+}
+@media (max-width:600px) {
+  #app .question-actions {max-width:calc(100% - 2 * var(--toolbar-edge))}
+  #app .question-actions .btn {height:44px;min-height:44px;font-size:14px;padding-inline:13px;gap:5px}
+  #app .question-actions svg {width:16px;height:16px}
+}
+@media (max-width:420px) {
+  #app .question-actions[data-long-label] .btn {padding-inline:6px;font-size:13px;gap:3px}
+}
+@media (max-width:380px) {
+  #app .question-actions .btn {font-size:13px;padding-inline:8px;gap:4px}
+  #app .question-actions button:first-of-type {padding-inline:0}
+  #app .question-actions .glass-reveal {width:0;opacity:0}
+  #app .question-actions:not([data-long-label]) button:first-of-type:focus-visible .glass-reveal {width:3.2em;opacity:1}
+}
+@media (forced-colors:active),(prefers-contrast:more),(prefers-reduced-transparency:reduce) {
+  .glass-select-field,.glass-menu-trigger,#app .listening-button-group {background:var(--surface);border:1px solid var(--field-edge)}
+  #app .glass-actions-popup [data-highlighted] {outline:2px solid currentColor}
+}

@@ -2000,7 +2000,7 @@ h2 { font-size:19px; }
 }
 @media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
   html:not([data-motion="reduced"]) [data-glass-hover] {
-    --glass-pointer-light:color-mix(in srgb,var(--nav-glass-specular,var(--nav-glass-light)) 77%,transparent);
+    --glass-pointer-light:var(--nav-glass-rim);
   }
 }
 .navigation-control:active:not(:disabled) { color:var(--nav-control-ink); }

@@ -111,11 +111,11 @@ export async function mountListening(body, level, entries, sets) {
       <span class="cet-loop-range" role="status">未设置</span></div>` : ''}
     <div id="cet-numbers" hidden></div>
     <div class="cet-question"></div><div class="flex cet-question-actions">
-    <button class="btn" type="button" data-prev>上一题</button>
     <label>跳题 <select aria-label="跳到听力题">${questions.map(i => `<option value="${i}">第 ${i + 1} 题</option>`).join('')}</select></label>
+    <div class="listening-button-group"><button class="btn" type="button" data-prev>上一题</button>
     <button class="btn primary" type="button" data-next>下一题</button>
     <button class="btn" type="button" data-grade>交卷判分</button>
-    <button class="btn" type="button" data-reset hidden>${retry ? '重新做本组错题' : '重新作答'}</button></div>
+    <button class="btn" type="button" data-reset hidden>${retry ? '重新做本组错题' : '重新作答'}</button></div></div>
     <p class="cet-answer-feedback"></p>
     <div class="cet-results"><p role="status" class="cet-result"></p><div class="cet-review-list"></div></div>
     <p class="cet-exam-source">答案来源：${esc(set.source)}</p>

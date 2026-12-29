@@ -46,6 +46,38 @@ for (const [engine, options] of [[chromium,browserOptions],[webkit,{headless:tru
     });
     assert.equal(await page.evaluate(()=>scrollY),400,'leaving the saved route cancels a pending restore');
     await page.setViewportSize({width:1280,height:540});
+    await page.goto(baseURL+'/#/');
+    await page.locator('.course-tabs').waitFor();
+    await page.evaluate(async () => {
+      const tabs = document.querySelector('.course-tabs');
+      await Promise.all(tabs.getAnimations().map(a => a.finished));
+      const top = tabs.getBoundingClientRect().top + scrollY;
+      scrollTo({top:top-140, behavior:'instant'});
+      const y = scrollY;
+      const before = tabs.getBoundingClientRect().top;
+      window.subjectJumps = [];
+      function check() {
+        if (!tabs.isConnected || Math.abs(scrollY-y) > 1 || Math.abs(tabs.getBoundingClientRect().top-before) > 1)
+          window.subjectJumps.push({y:scrollY, top:tabs.getBoundingClientRect().top});
+        window.subjectFrame = requestAnimationFrame(check);
+      }
+      check();
+    });
+    for (const subject of ['linear','chemistry','calculus']) {
+      const link = page.locator(`.course-tab[href="#/?subject=${subject}"]`);
+      await link.evaluate(el => el.focus({preventScroll:true}));
+      await page.keyboard.press('Enter');
+      await page.locator(`.course-tab.active[href="#/?subject=${subject}"]`).waitFor();
+      assert.ok(await link.evaluate(el => el === document.activeElement));
+      assert.ok(await page.locator('.chapter-title').first().evaluate((el,id) => el.hash.includes('subject='+id), subject));
+    }
+    await page.goBack();
+    await page.locator('.course-tab.active[href*="chemistry"]').waitFor();
+    await page.locator('.course-tabs .navigation-capsule').waitFor({state:'detached'});
+    assert.deepEqual(await page.evaluate(() => {
+      cancelAnimationFrame(window.subjectFrame);
+      return window.subjectJumps;
+    }), [], 'Changing subjects and going back keep the same tab strip in place on every frame');
     await page.goto(baseURL+'/#/practice');
     const sidebar = page.locator('.local-nav-content');
     await page.locator('#subject-filter').waitFor();

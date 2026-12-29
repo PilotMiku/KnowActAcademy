@@ -3,7 +3,7 @@ import { questionPreviewHTML, questionPage } from './question-discovery.mjs';
 import { esc, attr, button, head } from './ui.mjs';
 import { supplementalAnalysis, analysisReview } from './supplemental-analysis.mjs';
 import { estimatedDifficulty } from './question-difficulty.mjs';
-import { evidenceLabels, evidenceMeta, evidenceSummary, evidenceMapForBank } from './question-evidence.mjs';
+import { evidenceLabels, evidenceMeta, evidenceMapForBank } from './question-evidence.mjs';
 
 export function createQualityPages({ getBank, getState, route }) {
   const evidenceCache = new WeakMap();
@@ -18,7 +18,7 @@ export function createQualityPages({ getBank, getState, route }) {
     next.delete('page');
     return '#/quality' + (next.size ? '?' + next : '');
   }
-  function evidenceCards(query, current) {
+  function evidenceCards(query, current, evidenceSummary) {
     const entries = [['all', '全部证据', evidenceSummary.total], ...Object.entries(evidenceLabels).map(([id, label]) => [id, label, evidenceSummary.counts[id] ?? 0])];
     return entries.map(([id, label, count]) => `<a class="evidence-chip ${current === id ? 'active' : ''}" href="${attr(evidenceHref(query, id))}" ${current === id ? 'aria-current="true"' : ''}><span>${esc(label)}</span><b>${count}</b></a>`).join('');
   }
@@ -76,6 +76,9 @@ export function createQualityPages({ getBank, getState, route }) {
     const requestedEvidence = query.get('evidence') || 'all';
     const evidence = evidenceForBank(bank);
     const evidenceAvailable = evidence.size > 0;
+    const evidenceSummary = { total: evidence.size, counts: {} };
+    for (const status of evidence.values())
+      evidenceSummary.counts[status] = (evidenceSummary.counts[status] ?? 0) + 1;
     const evidenceFilter = evidenceAvailable && (requestedEvidence === 'all' || Object.hasOwn(evidenceLabels, requestedEvidence)) ? requestedEvidence : 'all';
     const evidenceOf = q => evidence.get(q.id) ?? null;
     const feedback = state.questionFeedback || {};
@@ -106,7 +109,7 @@ export function createQualityPages({ getBank, getState, route }) {
     return `${head('题目质量与纠错', '按题保留疑问、来源和核对记录。个人核对不会修改原题答案或评分资格。', button('导出纠错清单', 'export-feedback', '', 'btn'))}
       <div class="stat-cards">${counts.map(([label, count]) => `<section class="card big-stat"><p>${label}</p><b>${count}</b></section>`).join('')}</div>
       <section class="card quality-help">${supplemented || partial || unresolved ? `<p>原资料缺少主解析的题目中，${supplemented} 题已有完整的本站补充推导；另有 ${partial} 题只补充了现存题干，${unresolved} 题因原题缺损无法可靠补全。补充解析与原文分开保存，题目疑点仍保留核对标记。</p>` : ''}<p>发现问题时，可从题目页或下面的列表记录公式、答案、解析和图片疑问。所有记录保存在你的学习数据中，可随备份导出。</p><p class="format-note">编辑学习标注已覆盖 ${bank.questions.filter(q => editorialGuidance[q.id]).length} 题；内置题库已覆盖五星难度初评，可添加个人难度、知识点和方法标注。自动初评根据知识点与可识别的解题要点估计，尚未经实测校准，仅为练习建议。数学证据状态与难度校准观察都不改变评分资格、练习排序或备考权重。</p></section>
-      ${evidenceAvailable ? `<section class="card quality-evidence"><div class="card-head"><h2>数学证据覆盖</h2><span class="pill">${evidenceSummary.total} 题</span></div><p>证据状态说明题目是否经过独立复算或本站补充推导，不等同于答案正确性认证；符号计算结果只作筛查线索，不计入独立复算。编辑记录更新于 ${esc(evidenceMeta.updated)}，补充解析更新于 ${esc(evidenceMeta.supplementalUpdated)}。</p><div class="evidence-chips">${evidenceCards(query, evidenceFilter)}</div></section>` : '<section class="card quality-evidence"><div class="card-head"><h2>数学证据覆盖</h2><span class="pill">不可用</span></div><p>当前题库不是内置题库，暂无逐题数学证据索引。</p></section>'}
+      ${evidenceAvailable ? `<section class="card quality-evidence"><div class="card-head"><h2>数学证据覆盖</h2><span class="pill">${evidenceSummary.total} 题</span></div><p>证据状态说明题目是否经过独立复算或本站补充推导，不等同于答案正确性认证；符号计算结果只作筛查线索，不计入独立复算。编辑记录更新于 ${esc(evidenceMeta.updated)}，补充解析更新于 ${esc(evidenceMeta.supplementalUpdated)}。</p><div class="evidence-chips">${evidenceCards(query, evidenceFilter, evidenceSummary)}</div></section>` : '<section class="card quality-evidence"><div class="card-head"><h2>数学证据覆盖</h2><span class="pill">不可用</span></div><p>当前题库不是内置题库，暂无逐题数学证据索引。</p></section>'}
       ${calibrationHTML(bank, state)}
       <div class="quality-filters">
         <div class="field quality-filter"><label for="quality-issue">查看问题</label><select id="quality-issue" data-filter="issue">${[['all', '全部问题记录'], ['answer', '答案待核实 / 原件缺损'], ['analysis', '解析待补全'], ['supplemented', '已有本站补充解析'], ['open', '个人待核对'], ['reviewed', '个人已核对']].map(([id, label]) => `<option value="${id}" ${issue === id ? 'selected' : ''}>${label}</option>`).join('')}</select></div>

@@ -46,7 +46,8 @@ def write_offline_manifest(site, bank, catalog):
                 for child, ancestor in flattened:
                     if ancestor == current and child['id'] not in ids:
                         ids.add(child['id']); pending.append(child['id'])
-            questions = [q for q in bank['questions'] if q['subjectId'] == subject['id'] and q['chapterId'] in ids]
+            questions = [q for q in bank['questions'] if q['subjectId'] == subject['id']
+                         and (q['chapterId'] in ids or not ids.isdisjoint(q.get('alsoInChapters', [])))]
             assets = sorted(set().union(*(question_assets[q['id']] for q in questions))) if questions else []
             chapters.append({'id': subject['id'] + ':' + chapter['id'], 'subjectId': subject['id'],
                              'chapterId': chapter['id'], 'name': chapter['name'], 'parentId': parent,

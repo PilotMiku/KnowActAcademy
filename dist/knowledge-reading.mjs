@@ -60,6 +60,9 @@ export function createReadingController({ getState, canSave, schedule, toast }) 
     if (!positions[id] && position.chapter === "all" && window.scrollY === 0) return;
     if (JSON.stringify(positions[id]) !== JSON.stringify(position)) {
       positions[id] = position;
+      // A second device may be reading the same last article. Record actual movement.
+      const entry = getState().readingHistory?.find(row => row.id === id);
+      if (entry) entry.at = Date.now();
       if (scheduleSave) schedule();
     }
   }

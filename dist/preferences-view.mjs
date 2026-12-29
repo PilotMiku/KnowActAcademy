@@ -16,8 +16,8 @@ export function displaySettingsHTML(state, fullscreen) {
     </div>
     <div class="field"><label for="display-theme">外观</label><select id="display-theme" data-study-setting="theme">${options([["system","跟随系统"],["light","浅色"],["dark","深色"]], state.theme)}</select></div>
     <div class="field glass-setting">
-      <label for="display-glass">导航玻璃浓度 <output for="display-glass" id="glass-value">${tint}%</output></label>
-      <input type="range" id="display-glass" min="0" max="100" step="1" value="${tint}" data-study-setting="glassTint" aria-describedby="glass-scale">
+      <label for="display-glass">玻璃浓度 <output for="display-glass" id="glass-value">${tint}%</output></label>
+      <div class="glass-range"><input type="range" id="display-glass" min="0" max="100" step="1" value="${tint}" data-study-setting="glassTint" aria-describedby="glass-scale"></div>
       <div id="glass-scale"><span>通透</span><span>默认 ${defaultGlassTint}%</span><span>浓郁</span></div>
     </div>
     <div class="field"><label for="display-font">阅读字号</label><select id="display-font" data-study-setting="fontSize">${options([["normal","标准"],["large","大"],["larger","更大"]], settings.fontSize)}</select></div>

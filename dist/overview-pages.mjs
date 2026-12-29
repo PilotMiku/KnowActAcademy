@@ -3,7 +3,7 @@ import { getAttemptIndex } from "./attempt-index.mjs";
 import { stats, dayKey, getBankIndex, isScorable } from "./core.mjs";
 import { questionCounts, questionCountDescription } from "./question-counts.mjs";
 import { learningSummary } from './learning-summary.mjs';
-import { compactDashboard, weakSectionsHTML } from './dashboard-view.mjs';
+import { compactDashboard, switchDashboardCourse, weakSectionsHTML } from './dashboard-view.mjs';
 import { icon, esc, attr, button, head } from "./ui.mjs";
 
 // Read current data at render time, including after imports and server restores.
@@ -25,11 +25,20 @@ export function createOverviewPages({ getBank, getState, getKnowledge, getFilter
     }
     return `<div class="heatmap" role="img" aria-label="近十五周学习记录">${cells}</div><div class="heat-footer"><span>每一小格，都算数</span><span class="legend">少 <i></i><i></i><i></i> 多</span></div>`;
   }
+  function dashboardCourse() {
+    const activeSubject = subject(getFilters().subjectId) ?? getBank().subjects[0];
+    return { activeSubject, chapters:chapterCards(false, activeSubject?.id, 3) };
+  }
+
+  function switchCourse(root) {
+    const { activeSubject, chapters } = dashboardCourse();
+    return switchDashboardCourse(root, activeSubject, chapters);
+  }
+
   function dashboard() {
     const bank = getBank(), state = getState(), knowledge = getKnowledge();
     const now = Date.now(), s = stats(state, now, bank);
-    const activeSubject = subject(getFilters().subjectId) ?? bank.subjects[0];
-    return compactDashboard({ bank, state, knowledge, activeSubject, now, stats:s, guide:getGuideHTML(), chapters:chapterCards(false, activeSubject?.id, 3) });
+    return compactDashboard({ bank, state, knowledge, now, stats:s, guide:getGuideHTML(), ...dashboardCourse() });
   }
 
   function chapterCards(expanded = true, subjectId = "", limit = Infinity) {
@@ -96,5 +105,5 @@ export function createOverviewPages({ getBank, getState, getKnowledge, getFilter
       .join("")}</section>${weakSectionsHTML(summary)}${insightsHTML(bank,state,summary)}`;
   }
 
-  return { dashboard, chapterCards, statsPage };
+  return { dashboard, switchCourse, chapterCards, statsPage };
 }

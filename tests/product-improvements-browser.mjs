@@ -44,6 +44,7 @@ try {
   await page.locator('#feedback-text').fill('个人核对依据 <script>window.feedbackRan=true</script>');
   await page.locator('#feedback-status').selectOption('reviewed');
   await page.locator('[data-action="save-feedback"]').click();
+  await revealQuestionTools(page);
   await page.locator('[data-action="question-annotation"]').click();
   await page.locator('#annotation-difficulty').selectOption('hard');
   await page.locator('#annotation-concepts').fill('测试知识点，代入法');

@@ -1,4 +1,4 @@
-import { brandIcon } from "./ui.mjs";
+import { brandIcon, dropAction } from "./ui.mjs";
 import { welcomeNavigation } from "./study-navigation.mjs";
 
 // Fixed seeds keep the sky stable when the page redraws; each star has its own rhythm.
@@ -117,22 +117,6 @@ export function drawGalaxy(canvas) {
   }
 }
 
-// Keep the backdrop outside the route container so changing questions preserves it.
-export function mountStudySky(app) {
-  if (document.querySelector(".study-sky")) return;
-  const sky = document.createElement("div");
-  sky.className = "study-sky";
-  sky.setAttribute("aria-hidden", "true");
-  sky.innerHTML = `<canvas class="welcome-galaxy"></canvas>
-    <svg viewBox="0 0 1440 900" preserveAspectRatio="none" focusable="false">
-      <path d="M-55 635 Q180 -120 1190 -10 M-40 725 Q220 -178 1250 10 M370 970 Q1420 870 1490 205"/>
-      <path class="study-trails" d="M-55 635 Q180 -120 1190 -10 M-40 725 Q220 -178 1250 10 M370 970 Q1420 870 1490 205"/>
-    </svg>
-    <div class="welcome-starfield">${starfield()}</div>`;
-  app.before(sky);
-  drawGalaxy(sky.querySelector("canvas"));
-}
-
 function welcomeSky() {
   return `<div class="welcome-sky" aria-hidden="true">
     <div class="welcome-nebula welcome-nebula--blue"></div><div class="welcome-nebula welcome-nebula--violet"></div>
@@ -199,7 +183,7 @@ export function welcomePage() {
         <h1><span>行是知之始</span><span>知是行之成</span></h1>
         <footer><span aria-hidden="true">--</span><cite>陶行知</cite></footer>
       </blockquote>
-      <a class="welcome-enter" href="#/">进入学习<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      ${dropAction("进入学习", "#/", "welcome-enter")}
     </main>
     ${welcomeNavigation()}
   </div>`;

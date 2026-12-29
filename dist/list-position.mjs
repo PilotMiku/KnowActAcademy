@@ -83,9 +83,16 @@ export function createPagePositions(app) {
     } catch { /* The in-memory history still works. */ }
   });
 
+  function sameList(route) {
+    return (route.page === 'dashboard' || route.parts.length === 1) &&
+      route.page !== 'cet' && route.page !== 'exam' &&
+      displayed?.split('?')[0] === (location.hash || '#/').split('?')[0] &&
+      !['doc','page','session','summary'].some(key => route.query.has(key));
+  }
+
   function restore(route, explicit) {
     const hash = location.hash || '#/';
-    const previous = displayed;
+    const source = sameList(route) ? displayed : hash;
     displayed = null;
     const main = app.querySelector('.local-main');
     if (!main || main.querySelector('.question-placeholder')) return;
@@ -94,10 +101,7 @@ export function createPagePositions(app) {
         (route.page === 'knowledge' && route.parts.length > 1)) return;
 
     displayed = hash;
-    const sameList = route.parts.length === 1 && route.page !== 'cet' &&
-      previous?.split('?')[0] === hash.split('?')[0] &&
-      !route.query.has('doc') && !route.query.has('page');
-    const saved = positions.get(sameList ? previous : hash);
+    const saved = positions.get(source);
     if (saved) {
       const year = main.querySelector('.cet-section select[aria-label="真题年份"]');
       if (year && saved.year && [...year.options].some(option => option.value === saved.year)) {
@@ -127,7 +131,7 @@ export function createPagePositions(app) {
     return base;
   }
 
-  return { capture, restore, destination, rememberSidebar, restoreSidebar,
+  return { capture, restore, sameList, destination, rememberSidebar, restoreSidebar,
     leave() { capture(); displayed = null; },
     queryChanged() { if (displayed) displayed = location.hash; } };
 }

@@ -5,7 +5,7 @@ import { normalizeBank, filterQuestions } from "../dist/core.mjs";
 import { preparationQuestions, preparationProfile } from "../dist/preparation.mjs";
 import { fixture } from "./fixture.mjs";
 
-const bank = normalizeBank(JSON.parse(await readFile("dist/data/bank.json", "utf8")));
+const bank = normalizeBank(JSON.parse(await readFile("_site/data/bank.json", "utf8")));
 const browser = await chromium.launch(browserOptions);
 const errors = [];
 async function stateOf(page) {

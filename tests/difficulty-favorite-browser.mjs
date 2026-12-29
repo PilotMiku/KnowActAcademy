@@ -30,7 +30,6 @@ try {
   await page.waitForFunction(()=>[...document.querySelectorAll('.question-main img')].every(img=>!img.dataset.figureLoading && img.complete && img.naturalWidth>0));
   const rating = page.locator('.practice-question-meta .difficulty-details');
   assert.ok(await rating.isVisible());
-  await revealQuestionTools(page);
   assert.match(await page.locator('.difficulty-badge').getAttribute('aria-label'),/自动初评/);
   assert.equal(await page.locator('.question-main .katex-error').count(),0);
   for(const width of [1360,390,320]){
@@ -51,6 +50,7 @@ try {
     }
   }
   await page.setViewportSize({width:1360,height:1000});
+  await revealQuestionTools(page);
   await page.locator('[data-action="question-annotation"]').click();
   await page.locator('#annotation-difficulty').selectOption('5');
   await page.locator('[data-action="save-annotation"]').click();

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import {chromium,browserOptions,baseURL} from './browser-helpers.mjs';
 import {isScorable} from '../dist/core.mjs';
-const raw = JSON.parse(await readFile('dist/data/bank.json','utf8'));
+const raw = JSON.parse(await readFile('_site/data/bank.json','utf8'));
 const questions = raw.questions.filter(q => q.analysisMissing);
 const browser = await chromium.launch(browserOptions), errors = [];
 try {
@@ -27,12 +27,13 @@ try {
     assert.match(await page.locator('.analysis > b').innerText(),/本站整理/,q.id);
     assert.equal(await page.locator('.analysis .katex-error').count(),0,q.id);
     assert.doesNotMatch(await page.locator('.question-main').innerText(),/\$\{analysisNote\}/);
-    if ([0,23,49,56].includes(index)) {
+    if ([0,Math.floor(questions.length/2),questions.length-1].includes(index)) {
       await page.screenshot({path:`artifacts/supplemental-analysis-${index+1}.png`,fullPage:true,animations:'disabled'});
     }
   }
   const attempts = await page.evaluate(async () => (await (await import('./storage.mjs')).readSavedState()).attempts);
-  assert.equal(attempts.length,57);
+  assert.equal(questions.length,21);
+  assert.equal(attempts.length,questions.filter(isScorable).length);
   for (const q of questions.filter(q => !isScorable(q))) assert.ok(!attempts.some(a=>a.questionId===q.id));
   await page.goto(baseURL + '/#/quality?issue=analysis');
   await page.locator('#quality-issue').waitFor();
@@ -40,7 +41,7 @@ try {
   assert.deepEqual((await page.locator('.big-stat b').allTextContents()).slice(0,3),['45','0','0']);
   await page.locator('#quality-issue').selectOption('supplemented');
   await page.locator('.collection-item').first().waitFor();
-  assert.match(await page.locator('.quality-help').innerText(),/57 题已有完整/);
+  assert.match(await page.locator('.quality-help').innerText(),/21 题已有完整/);
   await page.screenshot({path:'artifacts/supplemental-quality-desktop.png',fullPage:true,animations:'disabled'});
   const printable = await page.evaluate(async id => {
     const {bank,state} = await (await import('./storage.mjs')).readSavedData();
@@ -56,6 +57,6 @@ try {
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   await page.screenshot({path:'artifacts/supplemental-analysis-mobile-dark.png',fullPage:true,animations:'disabled'});
   assert.deepEqual(errors,[]);
-  await writeFile('artifacts/supplemental-analysis-report.json',JSON.stringify({rendered:60,scored:57,reviewOnly:3,completeExplanations:57,partialExplanations:1,unrecoverable:2,printIncludesSupplement:true,pageErrors:errors},null,2));
-  console.log('All 60 supplemental explanations/review notes render; 57 eligible answers, quality filters and printable export passed.');
+  await writeFile('artifacts/supplemental-analysis-report.json',JSON.stringify({rendered:questions.length,scored:attempts.length,reviewOnly:questions.length-attempts.length,completeExplanations:21,printIncludesSupplement:true,pageErrors:errors},null,2));
+  console.log('All 21 published supplemental explanations render, quality filters and printable export passed.');
 } finally {await browser.close();}

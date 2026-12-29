@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="fade"><stop offset=".28" stop-color="white" stop-opacity="0"/><stop offset=".7" stop-color="white"/></linearGradient>
+    <mask id="veil"><rect width="720" height="280" fill="url(#fade)"/></mask>
+    <radialGradient id="haze" cx=".75" cy=".54" r=".6">
+      <stop stop-color="#7dd3ff" stop-opacity=".58"/><stop offset=".7" stop-color="#b5d6ff" stop-opacity=".31"/><stop offset="1" stop-color="#bddbff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ridge" x2=".23" y2="1">
+      <stop stop-color="#a8d6ff"/><stop offset=".35" stop-color="#cde9ff"/><stop offset="1" stop-color="#4e93ef"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".23" x2=".78" y2=".7">
+      <stop stop-color="#e7feff"/><stop offset=".56" stop-color="#93ceff"/><stop offset=".89" stop-color="#4898f5"/><stop offset="1" stop-color="#347dea"/>
+    </linearGradient>
+    <linearGradient id="surf" x1=".12" y1=".62" x2=".96" y2=".45">
+      <stop stop-color="#bed5fe"/><stop offset=".38" stop-color="#558eee"/><stop offset=".76" stop-color="#3266db"/><stop offset="1" stop-color="#2144bb"/>
+    </linearGradient>
+    <linearGradient id="mist" x1=".45" y1=".3" x2=".65" y2=".95">
+      <stop stop-color="#fbffff" stop-opacity=".84"/><stop offset=".4" stop-color="#d9f2ff" stop-opacity=".6"/><stop offset="1" stop-color="#bddfff" stop-opacity=".25"/>
+    </linearGradient>
+  </defs>
+  <g mask="url(#veil)">
+    <path d="M0 0H720V280H0Z" fill="url(#haze)"/>
+    <path d="M280 260C398 221 412 75 562 128S698 91 748 27V282H280Z" fill="url(#ridge)" opacity=".6"/>
+    <path d="M246 312C384 270 430 103 566 151S721 126 770 82V320Z" fill="url(#fold)"/>
+    <path d="M250 277C460 177 497 267 651 149Q694 116 740 117V315H250Z" fill="url(#mist)" stroke="#e0feff" stroke-opacity=".64"/>
+    <path d="M252 283C496 270 558 151 640 175S753 163 770 139V311H252Z" fill="url(#surf)" opacity=".75"/>
+    <path d="M270 298C428 144 536 185 590 205C642 224 660 230 749 223V309H270Z" fill="url(#mist)"/>
+    <path d="M318 295C532 214 627 301 739 142V302Z" fill="url(#fold)"/>
+    <path d="M412 330C522 219 704 268 741 175V330Z" fill="url(#surf)" opacity=".65"/>
+  </g>
+</svg>

@@ -119,11 +119,11 @@ export function revisionCalendarPage(bank, state, query) {
     ${summary ? overviewHTML(bank, summary) : ''}
     ${summary && !summary.expired ? calendarDays(summary, offset) : ''}
     <details class="card revision-editor" ${!plan || summary.expired ? 'open' : ''}><summary>${plan ? '调整考试日期与复习范围' : '创建复习计划'}</summary><form id="revision-plan-form"><div class="revision-fields">
-        <label class="field">计划名称<input class="input" name="title" maxlength="80" required value="${attr(plan?.title ?? '我的考试复习')}" autocomplete="off"></label>
+        <div class="field"><label for="revision-title">计划名称</label><input id="revision-title" class="input" name="title" maxlength="80" required value="${attr(plan?.title ?? '我的考试复习')}" autocomplete="off"></div>
         <div class="field"><label for="revision-exam-date">考试日期</label><input id="revision-exam-date" class="input" type="date" name="examDate" min="${tomorrow}" max="${dateFromNumber(dateNumber(today) + 730)}" required value="${attr(plan && !summary.expired ? plan.examDate : defaultDate)}">${button("设为 7 天后", "revision-week", "", "text-btn")}</div>
         <label class="field">工作日可用时间（分钟）<input class="input" type="number" name="minutesPerDay" min="10" max="240" step="1" required value="${plan?.minutesPerDay ?? 30}"></label>
         <label class="field">周末可用时间（分钟）<input class="input" type="number" name="weekendMinutes" min="0" max="240" step="1" placeholder="默认与工作日相同" value="${attr(plan?.weekendMinutes ?? '')}"></label>
-        <label class="field">跳过的日期<input class="input" name="skippedDates" placeholder="YYYY-MM-DD，用空格分隔" value="${attr(plan?.skippedDates?.join(' ') ?? '')}"></label>
+        <div class="field"><label for="revision-skip">跳过的日期</label><input id="revision-skip" class="input" name="skippedDates" placeholder="YYYY-MM-DD，用空格分隔" value="${attr(plan?.skippedDates?.join(' ') ?? '')}"></div>
         <label class="field">考试科目<select name="subjectId" id="revision-subject">${bank.subjects.map(s => `<option value="${attr(s.id)}" ${s.id === subjectId ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></label>
       </div>
       <fieldset class="revision-scope"><legend>复习范围（大章包含全部小节）</legend><div id="revision-scope">${revisionScopeHTML(bank, subjectId, selected)}</div><p id="revision-scope-summary" aria-live="polite"></p></fieldset><p id="revision-form-error" role="alert"></p>

@@ -13,29 +13,36 @@ for (const [engine, options] of engines) {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.addInitScript(() => {
-      window.hasGPU = !!document.createElement('canvas').getContext('webgl');
+      window.hasGPU = !!document.createElement('canvas').getContext('webgl2');
       if (!window.hasGPU) return;
       window.draws = 0;
-      const draw = WebGLRenderingContext.prototype.drawArrays;
-      WebGLRenderingContext.prototype.drawArrays = function(...args) {
+      window.engines = new Set();
+      const draw = WebGL2RenderingContext.prototype.drawArrays;
+      WebGL2RenderingContext.prototype.drawArrays = function(...args) {
         draw.apply(this,args);
-        if (!this.canvas.matches('.glass-optics')) return;
+        window.engines.add(this);
         window.draws++;
-        const pixel = new Uint8Array(4);
-        this.readPixels(15,4,1,1,this.RGBA,this.UNSIGNED_BYTE,pixel);
-        this.canvas.dataset.rimAlpha = pixel[3];
+        window.lastDraw = performance.now();
       };
     });
     await page.goto(baseURL + '/#/practice');
     await page.locator('.practice-start').waitFor();
-    if (await page.evaluate(() => window.hasGPU)) {
-      await page.waitForFunction(() => document.querySelectorAll('.glass-optics[data-rim-alpha]').length === 2);
+    if (await page.evaluate(() => window.hasGPU && !document.documentElement.hasAttribute('data-light-effects'))) {
+      await page.waitForFunction(() => document.querySelectorAll(':is(.local-header,.local-tabs)[data-glass-ready]').length === 2);
+      assert.equal(await page.evaluate(() => window.engines.size),1,'one WebGL2 context for every surface');
       for (const bar of ['.local-header','.local-tabs']) {
         const canvas = page.locator(bar + ' .glass-optics');
-        assert.ok(Number(await canvas.getAttribute('data-rim-alpha')) > 0);
+        const [corner, rim, face] = await canvas.evaluate(el => {
+          const ctx = el.getContext('2d');
+          const alpha = (x,y) => ctx.getImageData(x,y,1,1).data[3];
+          return [alpha(0,0),alpha(el.width/2,2),alpha(el.width/2,el.height/2)];
+        });
+        assert.ok(corner < 60 && rim > 200 && face > 200, 'The bar is a painted capsule');
         assert.equal(await canvas.evaluate(el => getComputedStyle(el).pointerEvents),'none');
       }
-      await page.waitForTimeout(500);
+      await page.locator('#subject-filter-button[data-glass-ready]').waitFor();
+      // The picker mirrors finish a 600ms crossfade after the page entrance.
+      await page.waitForFunction(() => performance.now() - window.lastDraw >= 350, null, {timeout:5000});
       const count = await page.evaluate(() => window.draws);
       // A delayed notification without any geometry change is still idle.
       await page.evaluate(() => window.dispatchEvent(new Event('resize')));
@@ -43,26 +50,65 @@ for (const [engine, options] of engines) {
       assert.equal(await page.evaluate(() => window.draws),count,'no continuous rendering while idle');
       await page.emulateMedia({colorScheme:'dark'});
       await page.waitForFunction(before => window.draws > before,count);
+      const tabs = page.locator('.local-tabs');
+      const first = await tabs.locator('a').first().boundingBox();
+      const last = await tabs.locator('a').last().boundingBox();
+      const y = first.y+first.height/2;
+      await page.mouse.move(first.x+first.width/2,y);
+      await page.mouse.down();
+      await tabs.locator('.glass-selection').waitFor();
+      await page.mouse.move(last.x+last.width+8,y,{steps:6});
+      await page.waitForFunction(() => parseFloat(document.querySelector('.local-tabs').style.scale) > 1.02);
+      assert.equal(await tabs.locator('.glass-selection').evaluate(el => getComputedStyle(el).pointerEvents),'none');
+      await page.mouse.up();
+      await page.waitForURL('**/#/account');
+      await tabs.locator('.glass-selection').waitFor({state:'detached'});
+      assert.equal(await tabs.evaluate(el => el.style.scale),'');
+      assert.equal(await page.evaluate(() => window.engines.size),1);
       await page.setViewportSize({width:1280,height:800});
       await page.locator('.local-tabs .glass-optics').waitFor({state:'detached'});
       await page.locator('.local-header .glass-optics').waitFor();
+      await page.emulateMedia({reducedMotion:'reduce'});
+      await page.waitForFunction(() => !document.querySelector('.glass-optics,[data-glass-ready]'));
+      await page.emulateMedia({reducedMotion:'no-preference'});
+      await page.locator('.local-header[data-glass-ready]').waitFor();
+      const simulated = await page.evaluate(() => {
+        const ext = [...window.engines][0].getExtension('WEBGL_lose_context');
+        ext?.loseContext();
+        return !!ext;
+      });
+      if (simulated) {
+        await page.waitForFunction(() => !document.querySelector('.glass-optics,[data-glass-ready]'));
+        await page.goto(baseURL + '/#/');
+        await page.locator('.daily-tasks .drop-glass').waitFor();
+        assert.equal(await page.locator('.glass-optics').count(),0,'a lost context stays on CSS across routes');
+      }
     } else {
       console.log(engine.name(), 'WebGL unavailable, testing CSS fallback only');
     }
     await page.addInitScript(() => {
       const get = HTMLCanvasElement.prototype.getContext;
       HTMLCanvasElement.prototype.getContext = function(kind,...args) {
-        return kind === 'webgl' ? null : get.call(this,kind,...args);
+        return kind.startsWith('webgl') ? null : get.call(this,kind,...args);
       };
     });
     await page.setViewportSize({width:390,height:844});
+    await page.goto(baseURL + '/#/practice');
     await page.reload();
     await page.locator('.practice-start').waitFor();
     const tabs = page.locator('.local-tabs');
     await tabs.locator('a').last().click();
     await page.waitForURL('**/#/account');
+    await page.locator('.account-groups').waitFor();
     assert.equal(await page.locator('.glass-optics').count(),0);
     assert.match(await tabs.evaluate(el => getComputedStyle(el).backdropFilter || getComputedStyle(el).webkitBackdropFilter),/blur/);
+    await tabs.locator('a').first().click();
+    await page.locator('.daily-tasks .drop-glass').waitFor();
+    await page.locator('.local-header [data-action="display-settings"]').click();
+    const input = page.locator('#display-glass');
+    await input.press('End');
+    assert.equal(await input.inputValue(),'100','the native slider still works without WebGL2');
+    assert.equal(await page.locator('.glass-optics').count(),0);
     assert.deepEqual(errors,[]);
     console.log(engine.name(), 'navigation renderer checks passed');
   } finally {

@@ -1,26 +1,58 @@
-import { installGlassRenderer } from './glass-renderer.mjs';
 import { installCapsule } from './navigation-capsule.mjs';
+import { installGlassControls } from './glass-controls.mjs';
 
-const capsule = { bevel:24, edge:.44, curve:1, capsule:true };
-const panel = { bevel:21, edge:.33, curve:.94, capsule:false };
+const barLens = { bevel:24, across:17, along:30 };
+function lensGeometry(width, height, radius, profile) {
+  const short = Math.min(width, height);
+  const reach = span => Math.min(span / 3,
+    profile.across + (profile.along - profile.across) * (1 - short / span));
+  return { x:reach(width), y:reach(height), bevel:Math.max(1, Math.min(profile.bevel, radius)) };
+}
+
+const panel = { bevel:21, across:10, along:28 };
+// One prominent surface per view shares a smaller bevel. Long lists don't
+// allocate a displacement map or observer for every item.
+const feature = { bevel:16, across:7, along:20 };
+// Shorter than the navigation bevel so small controls keep a clear centre.
+const preview = { bevel:12, across:6, along:12 };
 const surfaces = [
-  ['.local-header', 'header', capsule],
+  ['.local-header', 'header', barLens],
   ['.local-nav', 'sidebar', panel],
-  ['.local-tabs', 'tabs', capsule],
-  ['.question-actions', 'questions', capsule],
-  ['.welcome-footer', 'welcome', capsule],
+  ['.local-tabs', 'tabs', barLens],
+  ['.question-actions', 'questions', barLens],
+  ['.welcome-footer', 'welcome', barLens],
 ];
 const glassSelector = surfaces.map(([selector]) => selector).join(',');
 
 export function installNavigationFeedback(root) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
   const motion = () => !reduced.matches && document.documentElement.dataset.motion !== 'reduced';
-  const updateOptics = installGlassRenderer(root);
-  const updateCapsule = installCapsule(root, motion);
+  const simple = matchMedia('(prefers-reduced-transparency:reduce), (forced-colors:active), (prefers-contrast:more)');
+  const controls = installGlassControls(root, document.querySelector('#dialog'));
+  const capable = window.WebGL2RenderingContext && window.ResizeObserver && window.IntersectionObserver &&
+    window.CanvasRenderingContext2D?.prototype.roundRect && CSS.supports('selector(:has(*))');
+  // CSS and the real backdrop work from first paint, even if the optional
+  // renderer is unavailable (including older offline installations).
+  let optics, requested = false;
+  function updateOptics() {
+    const enabled = !!capable && motion() && !simple.matches && !document.documentElement.hasAttribute('data-light-effects');
+    controls(enabled);
+    if (optics) return optics.refresh(enabled);
+    if (!enabled || requested) return;
+    requested = true;
+    import('./glass-renderer.mjs').then(({ installGlassRenderer }) => {
+      optics = installGlassRenderer(root);
+      if (optics) updateOptics();
+    }).catch(error => console.warn('已切换到 CSS 玻璃效果',error));
+  }
+  simple.addEventListener('change', updateOptics);
+  new MutationObserver(updateOptics).observe(document.documentElement,
+    { attributeFilter:['data-motion','data-light-effects','data-theme'] });
+  const updateCapsule = installCapsule(root, motion, () => optics?.selection);
   let hovered, frame, pointer, touch;
   let header, tabs, scrollFrame;
-  // Change material only on crossing a content boundary. No image sampling
-  // or regeneration of the displacement map while the page scrolls.
+  // Change material only on crossing a content boundary. The SVG fallback
+  // reuses its displacement map throughout a scroll.
   function syncContrast() {
     scrollFrame = null;
     const overBottom = tabs && document.documentElement.scrollHeight - innerHeight - scrollY > 12;
@@ -90,43 +122,41 @@ export function installNavigationFeedback(root) {
     header = root.querySelector('.local-header');
     tabs = root.querySelector('.local-tabs');
     requestContrast();
-    updateCapsule();
     updateOptics();
+    updateCapsule();
   };
 }
 
-function lensMap(context, width, height, radius, profile) {
+function lensMap(context, width, height, radius, profile, scale) {
   const canvas = context.canvas;
   // Bound temporary allocations on large displays and at high page zoom.
   const step = Math.max(2, Math.sqrt(width * height / 180000));
   canvas.width = Math.ceil(width / step);
   canvas.height = Math.ceil(height / step);
   const map = context.createImageData(canvas.width, canvas.height);
-  const bevel = Math.min(profile.bevel, radius);
+  const lens = lensGeometry(width, height, radius, profile);
   const halfWidth = width / 2;
   const halfHeight = height / 2;
+  // Adapt the reference's radialBend to a wide toolbar. Normalising both
+  // axes independently keeps the spread symmetric even on very long edges.
+  const xScale = 255 * lens.x / (scale * halfWidth);
+  const yScale = 255 * lens.y / (scale * halfHeight);
   for (let y = 0; y < canvas.height; y++) {
     const py = (y + .5) * height / canvas.height - halfHeight;
     const dy = Math.abs(py) - halfHeight + radius;
     for (let x = 0; x < canvas.width; x++) {
       const px = (x + .5) * width / canvas.width - halfWidth;
       const dx = Math.abs(px) - halfWidth + radius;
-      const cornerX = Math.max(dx, 0);
-      const cornerY = Math.max(dy, 0);
-      const corner = Math.hypot(cornerX, cornerY);
+      const corner = Math.hypot(Math.max(dx, 0), Math.max(dy, 0));
       const depth = radius - corner - Math.min(Math.max(dx, dy), 0);
-      const normalX = corner ? cornerX / corner : Number(dx >= dy);
-      const normalY = corner ? cornerY / corner : Number(dy > dx);
-      // The shoulder bends inward at the silhouette and back outward on the
-      // inner slope. Both the displacement and its slope vanish on the face.
-      const thickness = Math.max(0, Math.min(1, depth / bevel));
-      const bend = (1 - thickness) ** 2 * (1 + 2 * thickness - 13 * thickness ** 2);
-      const curvature = profile.capsule ? normalX : 2 * normalX * normalY;
-      const strength = profile.edge + (profile.curve - profile.edge) * curvature;
-      const displacement = 127.5 * strength * bend;
+      const thickness = Math.max(0, Math.min(1, depth / lens.bevel));
+      // Button rim falloff from bilalgursen/liquid-glass engine.ts (MIT).
+      const bend = profile === preview
+        ? (1 - thickness ** 2 * (3 - 2 * thickness)) ** 1.6
+        : (1 - thickness) ** 2;
       const offset = (y * canvas.width + x) * 4;
-      map.data[offset] = 127.5 - displacement * normalX * Math.sign(px);
-      map.data[offset + 1] = 127.5 - displacement * normalY * Math.sign(py);
+      map.data[offset] = 127.5 - px * xScale * bend;
+      map.data[offset + 1] = 127.5 - py * yScale * bend;
       map.data[offset + 3] = 255;
     }
   }
@@ -134,17 +164,54 @@ function lensMap(context, width, height, radius, profile) {
   return canvas.toDataURL();
 }
 
+// Share a single lens between hovered controls, even on long question lists.
+function installPreview(setLens) {
+  const skip = matchMedia('(forced-colors:active), (prefers-contrast:more), (prefers-reduced-transparency:reduce)');
+  const controls = '.navigation-control,.course-tab,.practice-view-switch a,.guide-options a,.btn,.icon-btn,.text-btn,.index-btn,.option';
+  const excluded = ':disabled,[aria-disabled=true],[aria-current],[aria-pressed=true],[aria-expanded=true],.drop-action,.active,.selected,.current,.correct,.wrong,.answered,.danger,.coral,.collection-stem';
+  let current;
+  function clear() {
+    if (!current) return;
+    current.removeAttribute('data-glass-preview');
+    current = null;
+    setLens(null);
+  }
+  document.addEventListener('pointerover', event => {
+    if (event.pointerType !== 'mouse' || skip.matches) return;
+    const control = event.target.closest(controls);
+    if (control === current) return;
+    clear();
+    if (!control || control.matches(excluded) ||
+        control.closest('.question-actions,.listening-button-group,.glass-popup,.local-nav,.cet-level,.cet-views')) return;
+    current = control;
+    const kind = control.matches('.primary,[data-action="goal"]') ? 'tinted'
+      : control.matches('.text-btn') ? 'label' : 'clear';
+    control.dataset.glassPreview = kind;
+    if (kind === 'clear') setLens(control);
+  }, { passive:true });
+  document.addEventListener('pointerout', event => {
+    if (current && !current.contains(event.relatedTarget)) clear();
+  }, { passive:true });
+  skip.addEventListener('change', clear);
+  window.addEventListener('blur', clear);
+  return () => {
+    if (current && (!current.isConnected || current.matches(excluded))) clear();
+  };
+}
+
 export function createNavigationGlass() {
   const template = document.querySelector('#glass-lens-template');
   const reducedTransparency = matchMedia('(prefers-reduced-transparency: reduce), (forced-colors: active)');
+  let setPreview;
+  const refreshPreview = installPreview(target => setPreview?.(target));
   // Some engines parse SVG backdrop references but don't render them.
   if (!template || !window.ResizeObserver || !/Chrome\//.test(navigator.userAgent) ||
-      !CSS.supports('backdrop-filter', 'url("#glass-lens-template")')) return () => {};
+      !CSS.supports('backdrop-filter', 'url("#glass-lens-template")')) return refreshPreview;
   // SVG offsets span half the displacement scale in either direction.
   const scale = template.querySelector('feDisplacementMap').scale.baseVal;
   const samplingMargin = Math.ceil(Math.abs(scale) / 2) + 2;
   const context = document.createElement('canvas').getContext('2d');
-  if (!context) return () => {};
+  if (!context) return refreshPreview;
   const lenses = new Map();
   const observer = new ResizeObserver(entries => {
     for (const { target, borderBoxSize } of entries) {
@@ -159,36 +226,52 @@ export function createNavigationGlass() {
         lens.filter.setAttribute('height', height + samplingMargin * 2);
         lens.image.setAttribute('width', width);
         lens.image.setAttribute('height', height);
-        lens.image.setAttribute('href', lensMap(context, width, height, radius, lens.profile));
+        lens.image.setAttribute('href', lensMap(context, width, height, radius, lens.profile, scale));
         lens.size = size;
       }
-      if (!target.style.getPropertyValue('--glass-lens')) {
-        target.style.setProperty('--glass-lens', `url("#${lens.filter.id}")`);
+      if (!target.style.getPropertyValue(lens.property)) {
+        target.style.setProperty(lens.property, `url("#${lens.filter.id}")`);
       }
     }
   });
-  const slots = surfaces.map(([selector, name, profile]) => {
+  const panels = [...surfaces];
+  if (!document.documentElement.hasAttribute('data-light-effects')) {
+    panels.push(['.daily-tasks,.practice-start,.peer-card,.preparation-current', 'feature', feature]);
+    panels.push(['.daily-task-label [data-action="goal"]', 'goal', barLens]);
+  }
+  function createLens(selector, name, profile) {
     const filter = template.cloneNode(true);
     filter.id = `glass-lens-${name}`;
+    if (profile === preview) filter.querySelector('feGaussianBlur').setAttribute('stdDeviation', '.65');
     filter.setAttribute('x', -samplingMargin);
     filter.setAttribute('y', -samplingMargin);
     template.after(filter);
-    return { selector, profile, filter, image: filter.querySelector('feImage'), target: null, size: '' };
-  });
+    const property = profile === preview ? '--preview-lens' : '--glass-lens';
+    return { selector, profile, filter, property, image: filter.querySelector('feImage'), target: null, size: '' };
+  }
+  function attach(lens, target) {
+    if (target === lens.target) return;
+    if (lens.target) {
+      observer.unobserve(lens.target);
+      lenses.delete(lens.target);
+      lens.target.style.removeProperty(lens.property);
+    }
+    lens.target = target;
+    if (target) {
+      lenses.set(target, lens);
+      observer.observe(target, { box:'border-box' });
+    }
+  }
+  const slots = panels.map(args => createLens(...args));
+  if (!document.documentElement.hasAttribute('data-light-effects')) {
+    const hover = createLens(null, 'preview', preview);
+    setPreview = target => attach(hover, target);
+  }
   function update(root) {
+    refreshPreview();
     for (const lens of slots) {
       const target = reducedTransparency.matches ? null : root.querySelector(lens.selector);
-      if (lens.target === target) continue;
-      if (lens.target) {
-        observer.unobserve(lens.target);
-        lenses.delete(lens.target);
-        lens.target.style.removeProperty('--glass-lens');
-      }
-      lens.target = target;
-      if (target) {
-        lenses.set(target, lens);
-        observer.observe(target, { box:'border-box' });
-      }
+      attach(lens, target);
     }
   }
   reducedTransparency.addEventListener('change', () => update(document));

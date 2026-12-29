@@ -36,7 +36,7 @@ def pack_questions(bank, destination, target_bytes=128 * 1024):
         pending.append(q)
         size += entry_size
     flush()
-    fields = ['id', 'subjectId', 'chapterId', 'type', 'answer', 'tags', 'sourceLabel',
+    fields = ['id', 'subjectId', 'chapterId', 'alsoInChapters', 'type', 'answer', 'tags', 'sourceLabel',
               'searchText', 'answerVerified', 'answerOrigin', 'sourceIncomplete', 'analysisMissing', 'concepts', 'acceptedAnswers', 'difficulty']
     catalog = {**bank, 'contentCatalog': {'format': 'zhixing.question-catalog.v1', 'revision': bank['revision']}}
     catalog['questions'] = []

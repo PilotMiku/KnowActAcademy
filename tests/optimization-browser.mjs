@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile, stat, writeFile } from 'node:fs/promises';
 import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
 
-const rawBank = JSON.parse(await readFile('dist/data/bank.json', 'utf8'));
+const rawBank = JSON.parse(await readFile('_site/data/bank.json', 'utf8'));
 const browser = await chromium.launch(browserOptions);
 const report = {}, errors = [];
 try {

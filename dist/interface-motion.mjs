@@ -78,20 +78,28 @@ export function installVisualEffects(root) {
   document.documentElement.toggleAttribute('data-light-effects', !!light);
   if (light) return;
   let frame;
-  const currentSky = () => root.querySelector('.welcome-sky') ?? document.querySelector('.study-sky');
+  const currentSky = () => root.querySelector('.welcome-sky');
+  function placeGlint(event) {
+    const surface = event.target.closest(
+      '[data-glass-preview],.option:not(:disabled),.question-nav,.course-tab,.welcome-enter,.btn.primary,' +
+      '.guide-options a,.chapter-card,.learning-guide,.daily-tasks,.practice-start'
+    );
+    if (!surface?.isConnected) return;
+    const rect = surface.getBoundingClientRect();
+    surface.style.setProperty('--glint-x', event.clientX - rect.left + 'px');
+    surface.style.setProperty('--glint-y', event.clientY - rect.top + 'px');
+  }
+  document.addEventListener('pointerdown', event => {
+    if (event.isPrimary && event.pointerType !== 'mouse' && motionEnabled()) placeGlint(event);
+  }, {passive:true});
   document.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse' || !motionEnabled()) return;
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
-      const option = event.target.closest('.option:not(:disabled),.question-nav');
-      if (option) {
-        const rect = option.getBoundingClientRect();
-        option.style.setProperty('--glint-x', event.clientX - rect.left + 'px');
-        option.style.setProperty('--glint-y', event.clientY - rect.top + 'px');
-      }
+      placeGlint(event);
       const sky = currentSky();
       if (!sky) return;
-      const reach = sky.classList.contains('welcome-sky') ? 64 : 24;
+      const reach = 64;
       sky.style.setProperty('--sky-x', (event.clientX/innerWidth-.5)*reach+'px');
       sky.style.setProperty('--sky-y', (event.clientY/innerHeight-.5)*reach+'px');
     });

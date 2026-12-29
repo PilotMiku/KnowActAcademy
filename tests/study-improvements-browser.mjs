@@ -39,6 +39,7 @@ try {
   await revealQuestionTools(page);
   await page.locator('[data-action="toggle-focus"]').click();
   assert.equal(await page.locator('.page-head').isVisible(),false);
+  await revealQuestionTools(page);
   await page.locator('.practice-question-more [data-action="display-settings"]').click();
   await page.locator('#display-font').selectOption('larger');
   await page.locator('#display-spacing').selectOption('relaxed');

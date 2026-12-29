@@ -1,0 +1,246 @@
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { webkit } from 'playwright';
+import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+
+const browsers = [[chromium,browserOptions]];
+if (existsSync(webkit.executablePath())) browsers.push([webkit,{headless:true}]);
+
+for (const [engine,options] of browsers) {
+  const browser = await engine.launch(options);
+  try {
+    const page = await browser.newPage({viewport:{width:390,height:844},colorScheme:'light',hasTouch:true});
+    const errors = [];
+    page.on('pageerror',e=>errors.push(e.message));
+    page.setDefaultTimeout(8000);
+    const find = s=>page.locator(s);
+    const press = key=>page.keyboard.press(key);
+    const click = s=>find(s).click();
+    const noOverflow = async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    const settings = '.local-header [data-action=display-settings]';
+    const list = '.glass-popup[data-open]';
+    async function assertClearOutsideGlass() {
+      // These boxes have their final dimensions before the lens reaches them.
+      const blurred = await find(list+' :is([role=listbox],[role=menu],[data-glass-list])').evaluateAll(nodes =>
+        nodes.some(node => {
+          const css = getComputedStyle(node);
+          return (css.backdropFilter || css.webkitBackdropFilter || 'none') !== 'none';
+        }));
+      assert.equal(blurred,false,'the full list must not blur the page ahead of the moving glass');
+    }
+    await page.goto(baseURL+'/#/');
+    await find('.daily-tasks').waitFor();
+    const gpu = await page.evaluate(()=>!document.documentElement.hasAttribute('data-light-effects') &&
+      !!document.createElement('canvas').getContext('webgl2') && !!CanvasRenderingContext2D.prototype.roundRect);
+    const tabs = find('.local-tabs');
+    assert.equal((await tabs.boundingBox()).height,62);
+    assert.equal((await tabs.locator('a.active svg').boundingBox()).width,28);
+    for (const width of [1024,768,390,320,390]) {
+      await page.setViewportSize({width,height:844});
+      await noOverflow();
+    }
+    await click(settings);
+    await find('.glass-trigger').first().waitFor();
+    assert.equal(await find('.display-settings [role=combobox]').count(),5);
+    if (gpu) await find('#display-theme-button[data-glass-ready]').waitFor();
+    await click('#display-theme-button');
+    await find(list+' [role=option]').first().waitFor();
+    await assertClearOutsideGlass();
+    if (gpu) {
+      await page.waitForFunction(()=>{
+        const p=document.querySelector('.glass-popup[data-open]');
+        const c=p?.querySelector('canvas');
+        return c?.style.width && !p.hasAttribute('data-glass-off') && Number(p.style.getPropertyValue('--glass-items'))>0;
+      });
+    }
+    await press('End');
+    await press('Enter');
+    await find('html[data-theme=dark]').waitFor();
+    assert.equal(await find('#display-theme').inputValue(),'dark');
+    assert.equal(await find('#display-theme-button').textContent(),'深色');
+    await click('#display-theme-button');
+    await press('Escape');
+    assert.ok(await find('#dialog').isVisible());
+    assert.equal(await find('#display-theme-button').getAttribute('aria-expanded'),'false');
+    await click('#display-font-button');
+    await find(list+' [role=option]').last().click();
+    assert.equal(await find('#display-font').inputValue(),'larger');
+    await click('#display-actions');
+    await find(list+' [role=menuitem]').first().waitFor();
+    await page.getByRole('menuitem',{name:'快捷键说明'}).click();
+    await find('#dialog-title').filter({hasText:'切题与答题操作'}).waitFor();
+    await press('Escape');
+    await page.reload();
+    await find('html[data-theme=dark] body[data-font-size=larger]').waitFor();
+    await click(settings);
+    await click('#display-actions');
+    await page.getByRole('menuitem',{name:'恢复默认显示'}).click();
+    await find('#dialog-title').filter({hasText:'恢复默认显示'}).waitFor();
+    assert.equal(await find('html').getAttribute('data-theme'),'dark');
+    await click('[data-action=confirm-dialog]');
+    await find('html[data-theme=light] body[data-font-size=normal]').waitFor();
+    await find('#dialog').waitFor({state:'hidden'});
+
+    await page.setViewportSize({width:1360,height:880});
+    const sidebar = find('.local-nav');
+    const practice = sidebar.locator('a[href="#/practice"]');
+    if (gpu) {
+      await sidebar.locator('.glass-selection').waitFor({state:'attached'});
+      const from = await sidebar.locator('a.active').boundingBox();
+      const to = await practice.boundingBox();
+      await page.mouse.move(from.x+from.width/2,from.y+from.height/2);
+      await page.mouse.down();
+      await page.mouse.move(to.x+to.width/2,to.y+to.height/2,{steps:8});
+      await sidebar.locator('.glass-selection').waitFor();
+      assert.equal(await sidebar.locator('a.active').evaluate(a=>getComputedStyle(a).backgroundColor),'rgba(0, 0, 0, 0)');
+      assert.equal(await sidebar.locator('.navigation-capsule').count(),0);
+      await page.mouse.up();
+    } else await practice.click();
+    await find('.practice-start').waitFor();
+    await practice.press('ArrowUp');
+    await find('.daily-tasks').waitFor();
+    await page.waitForFunction(()=>document.activeElement.matches('.local-nav a.active'));
+    await press('ArrowDown');
+    await find('.practice-start').waitFor();
+    await page.setViewportSize({width:390,height:844});
+    if (gpu) await find('#chapter-filter-button[data-glass-ready]').waitFor();
+    await find('#chapter-filter').tap();
+    const filter = find(list+' input');
+    await filter.waitFor();
+    await assertClearOutsideGlass();
+    if (gpu) await page.waitForFunction(()=>document.querySelector('.glass-popup canvas')?.style.width);
+    assert.ok(await find(list+' .glass-picker-heading').count()>0);
+    await filter.fill('不存在的章节');
+    await find(list+' [role=status]').filter({hasText:'没有匹配'}).waitFor();
+    await filter.fill('函数');
+    assert.ok(await find(list+' [role=option] strong').count()>0);
+    await press('Escape');
+    assert.equal(await find('#chapter-filter').inputValue(),'');
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'chapter-filter');
+    await find('.glass-popup').waitFor({state:'detached'});
+    await find('#subject-filter').press('Enter');
+    await press('ArrowDown');
+    await press('Enter');
+    await page.waitForURL('**/practice?subject=calculus*');
+    assert.equal(await find('#subject-filter').inputValue(),'calculus');
+    await page.waitForFunction(()=>document.activeElement.id==='subject-filter');
+    await find('.glass-popup').waitFor({state:'detached'});
+    await click('[data-action=start-practice][data-mode=sequential]');
+    const group = find('.question-actions[role=toolbar]');
+    await group.waitFor();
+    if (gpu) {
+      await find('.question-actions[data-glass-ready]').waitFor();
+      assert.equal(await group.locator('canvas').count(),1);
+      assert.equal(await group.locator('button canvas').count(),0);
+    }
+    assert.equal(await group.locator('button[tabindex="0"]').count(),1);
+    await group.locator('[data-action=submit-answer]').press('Home');
+    assert.ok(await group.locator('button[aria-disabled=true]:focus').count());
+    await press('Enter');
+    await press('ArrowRight');
+    assert.equal(await page.evaluate(()=>document.activeElement.dataset.action),'submit-answer');
+    await find('.practice-question-more summary').tap();
+    await find(list+' [role=menuitem]').first().waitFor();
+    await assertClearOutsideGlass();
+    await press('End');
+    assert.equal(await page.evaluate(()=>document.activeElement.dataset.action),'display-settings');
+    await press('Escape');
+    await find('.glass-popup').waitFor({state:'detached'});
+    await click('.option[data-value=A]');
+    await click('[data-action=submit-answer]');
+    await find('.result-box').waitFor();
+    assert.equal(await group.locator('button[tabindex="0"]').count(),1);
+    await noOverflow();
+    await page.goto(baseURL+'/#/');
+    await find('.daily-tasks').waitFor();
+    await click('.local-header .toolbar-search');
+    const search = find('#global-search');
+    const field = find('#dialog .glass-field');
+    if (gpu) await find('#dialog .glass-field[data-glass-ready]').waitFor();
+    await search.fill('函数');
+    await find('.search-item').first().waitFor();
+    const clear = field.locator('[data-glass-drop]');
+    assert.equal(await clear.getAttribute('aria-hidden'),'false');
+    if (gpu) {
+      // The actual shader must leave a transparent gap between the field and its clear button.
+      await page.waitForFunction(()=>{
+        const c = document.querySelector('#dialog .glass-field canvas');
+        const line = c.getContext('2d').getImageData(0,Math.floor(c.height/2),c.width,1).data;
+        let islands=0;
+        for(let i=3;i<line.length;i+=4) if (line[i]>160 && !(line[i-4]>160)) islands++;
+        return islands===2;
+      });
+    }
+    await clear.click();
+    assert.equal(await search.inputValue(),'');
+    assert.equal(await search.evaluate(n=>document.activeElement===n),true);
+    await find('.search-item').first().waitFor({state:'detached'});
+    await press('Escape');
+    await page.goto(baseURL+'/#/calendar');
+    await find('.date-trigger').waitFor();
+    await noOverflow();
+    const title = find('#revision-title');
+    await title.fill('');
+    await click('#revision-plan-form button[type=submit]');
+    if (gpu) {
+      await find('.glass-input-error[role=alert]').waitFor();
+      assert.equal(await title.getAttribute('aria-invalid'),'true');
+      await noOverflow();
+    }
+    await title.fill('期末复习');
+    assert.equal(await title.getAttribute('aria-invalid'),null);
+    const date = find('#revision-exam-date');
+    const original = await date.inputValue();
+    const safeYear = Number((await date.getAttribute('min')).slice(0,4))+1;
+    const march = safeYear+'-03-31';
+    await date.fill(march);
+    await click('.date-trigger');
+    assert.equal(await find('.date-drums [role=spinbutton]').count(),3);
+    await find('[data-reel=month] input').press('ArrowDown');
+    const lastFeb = new Date(Date.UTC(safeYear,2,0)).toISOString().slice(0,10);
+    assert.equal(await find('[data-reel=day] input').getAttribute('aria-valuenow'),lastFeb.slice(-2));
+    await click('[data-date-confirm]');
+    assert.equal(await date.inputValue(),lastFeb);
+    await click('.date-trigger');
+    await click('[data-days="7"]');
+    await press('Escape');
+    assert.equal(await date.inputValue(),lastFeb,'cancel leaves the form unchanged');
+    await date.fill(safeYear+'-05-12');
+    await click('.date-trigger');
+    const day=find('[data-reel=day]');
+    await page.waitForFunction(()=>document.querySelector('[data-reel=day] [data-reel-window] [data-reel-item]').style.transform);
+    await page.waitForTimeout(2400);
+    await day.dispatchEvent('wheel',{deltaY:60});
+    await page.waitForFunction(()=>document.querySelector('[data-reel=day] input').value==='13');
+    const r=await day.boundingBox();
+    await page.mouse.move(r.x+r.width/2,r.y+r.height/2);
+    await page.mouse.down();
+    await page.mouse.move(r.x+r.width/2,r.y+r.height/2-84,{steps:8});
+    await page.waitForTimeout(110);
+    await page.mouse.up();
+    await page.waitForFunction(()=>document.querySelector('[data-reel=day] input').value==='15');
+    await click('[data-date-confirm]');
+    assert.equal(await date.inputValue(),safeYear+'-05-15');
+    await click('.date-trigger');
+    for (const key of ['year','month','day']) await find('[data-reel='+key+'] input').press('Home');
+    const min = await date.getAttribute('min');
+    assert.equal(await find('[data-date-confirm]').isDisabled(),!min.endsWith('-01-01'));
+    await press('Escape');
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await find('html[data-motion=reduced]').waitFor();
+    await click('.date-trigger');
+    await click('[data-days="30"]');
+    await click('[data-date-confirm]');
+    assert.equal(await date.inputValue(),original);
+    await page.setViewportSize({width:320,height:640});
+    await click(settings);
+    await click('#display-theme-button');
+    await find(list+'[data-glass-off] [role=option]').nth(1).click();
+    assert.equal(await find('#display-theme').inputValue(),'light');
+    await noOverflow();
+    assert.deepEqual(errors,[]);
+    console.log(engine.name(),'sidebar drag, selects, button group, menus, settings, search, date wheels and reduced motion passed');
+  } finally {
+    await browser.close();
+  }
+}

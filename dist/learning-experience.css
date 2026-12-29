@@ -69,9 +69,6 @@ dialog:has([data-practice-subject], [data-action="choose-practice-again"]) .dial
 }
 .card.daily-tasks {
   padding:24px 28px; min-width:0; display:grid; align-content:center; gap:19px;
-  background:
-    radial-gradient(ellipse 45% 85% at 87% -25%,transparent 96%,var(--sky-sheen) 97%,transparent 98%),
-    linear-gradient(115deg,var(--surface) 18%,color-mix(in srgb,var(--ambient-blue) 26%,var(--surface)) 72%,color-mix(in srgb,var(--ambient-violet) 37%,var(--surface)));
 }
 .daily-task-head { position:relative; padding-right:32%; }
 .daily-task-label { display:flex; align-items:center; gap:7px; color:var(--accent); font-size:14px; font-weight:600; }
@@ -183,13 +180,15 @@ dialog:has([data-practice-subject], [data-action="choose-practice-again"]) .dial
 }
 @media(max-width:365px) {
   .dashboard-heading:has(button) time { display:none; }
+  /* The title link covers the card. Leave more room for long chapter names. */
+  .dashboard-chapters + .chapter-grid .chapter-card { padding-inline:11px; column-gap:6px; }
+  .dashboard-chapters + .chapter-grid .chapter-link { width:24px; }
   .card.daily-tasks { padding:14px; }
   .daily-task-head p { padding-right:76px; }
   .course-tab { padding:10px 8px; gap:6px; }
   .course-symbol { width:29px; height:32px; }
   .dashboard-start .guide-options strong { font-size:12px; }
   .daily-task-items .start-today { gap:6px; }
-  .daily-task-items .start-today .btn svg { display:none; }
 }
 
 /* Show exactly what a checked chapter includes. */
@@ -345,7 +344,7 @@ html[data-study-fullscreen] .local-header .study-fullscreen-toggle {
   .welcome-main { animation-duration:250ms; }
   .result-box { animation-duration:180ms; }
 }
-html[data-background-hidden] :is(.welcome-sky,.study-sky,.welcome-flight) * {
+html[data-background-hidden] :is(.welcome-sky,.welcome-flight) * {
   animation-play-state:paused !important;
   transition:none !important;
 }

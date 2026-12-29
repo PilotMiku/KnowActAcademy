@@ -36,11 +36,24 @@
     <link rel="stylesheet" href="./revision-learning.css" />
     <link rel="stylesheet" href="./gpa.css" id="gpa-styles" />
     <link rel="stylesheet" href="./interface-motion.css" />
+    <link rel="stylesheet" href="./peer.css" />
+    <link rel="stylesheet" href="./liquid-glass.css" />
+    <link rel="stylesheet" href="./glass-controls.css" />
     <script type="module" src="./app.mjs"></script>
   </head>
   <body>
     <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none">
       <defs>
+        <filter id="glass-join" x="-20%" y="-50%" width="140%" height="200%" color-interpolation-filters="sRGB">
+          <feGaussianBlur stdDeviation="4.5"/>
+          <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 14 -6.5" result="bridge"/>
+          <feComposite in="SourceGraphic" in2="bridge" operator="over" result="body"/>
+          <!-- Light follows the joined silhouette, including the narrow neck. -->
+          <feOffset in="body" dy="1.2" result="inset"/>
+          <feComposite in="body" in2="inset" operator="out" result="rim"/>
+          <feColorMatrix in="rim" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .58 0"/>
+          <feComposite in2="body" operator="over"/>
+        </filter>
         <filter id="glass-lens-template" filterUnits="userSpaceOnUse"
           color-interpolation-filters="sRGB">
           <feImage x="0" y="0" preserveAspectRatio="none" result="lens-field" />

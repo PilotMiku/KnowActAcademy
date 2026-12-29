@@ -66,7 +66,9 @@ import {
   validateBackup,
   textOnly,
 } from "./core.mjs";
-import { openStorage, saveStorage, onStorageConflict, storageConflicted, storageVersion, StorageConflictError } from "./storage.mjs";
+import { takeInvite } from "./peer-invite.mjs";
+import { readCet, checkCet, applyCet } from "./peer-cet.mjs";
+import { openStorage, saveStorage, lastSync, onStorageConflict, storageConflicted, storageVersion, StorageConflictError } from "./storage.mjs";
 import { createRestoreGuard } from "./restore-guard.mjs";
 import {
   preparationQuestions, diagnosticProgress,
@@ -76,11 +78,12 @@ import {
 } from "./preparation.mjs";
 import { getConceptIndex } from "./concepts.mjs";
 import { practicePool } from "./study-planning.mjs";
-import { applyPreferences, applyGlassTint } from "./preferences.mjs";
+import { applyPreferences, applyGlassTint, defaultStudySettings } from "./preferences.mjs";
+import { supportsRevision } from './question-aliases.mjs';
 import { displaySettingsHTML } from "./preferences-view.mjs";
 import { questionNotesHTML, installQuestionNotes } from "./question-notes.mjs";
 import { mountFlight } from "./paper-flight.mjs";
-import { welcomePage, drawGalaxy, mountStudySky, enterStudy, cancelWelcomeExit } from "./welcome.mjs";
+import { welcomePage, drawGalaxy, enterStudy, cancelWelcomeExit } from "./welcome.mjs";
 import { createSaveScheduler } from "./save-scheduler.mjs";
 import { fetchJSON, loadMath, loadStylesheet } from "./resources.mjs";
 import { createBackup, MAX_BACKUP_BYTES, PROGRESS_BACKUP_FORMAT } from "./backup-codec.mjs";
@@ -102,10 +105,10 @@ installDisclosureMotion();
 // Some engines parse SVG backdrop references but don't render them.
 if (/Chrome\//.test(navigator.userAgent) && CSS.supports('backdrop-filter', 'url("#glass-lens-template")'))
   document.documentElement.setAttribute('data-glass-refraction', '');
-const updateNavigationGlass = createNavigationGlass();
 
 let knowledge = { ...emptyKnowledge(), loading: true };
 const sync = createSyncClient();
+let pendingInvite = takeInvite();
 const offline = createOfflineManager(kind => {
   if (kind === 'progress') {
     const progress = document.querySelector('#offline-progress');
@@ -174,6 +177,7 @@ const app = document.querySelector("#app"),
   dialog = document.querySelector("#dialog");
 const pagePositions = createPagePositions(app);
 installVisualEffects(app);
+const updateNavigationGlass = createNavigationGlass();
 const updateNavigationFeedback = installNavigationFeedback(app);
 const studyFullscreen = createStudyFullscreen(app, () => state.studySettings.fullscreen);
 installQuestionGestures(app, {
@@ -215,7 +219,7 @@ const routes = {
   library: "题库管理",
   knowledge: "学习资料",
   quality: '题目质量与纠错',
-  data: '数据与备份',
+  data: '同步与备份',
   reference: '数学章节速查',
   calendar: '考试复习日历',
   offline: '离线题库',
@@ -275,7 +279,7 @@ function setSaveState(message, failed = false) {
 function scheduleSave() {
   setSaveState("等待保存…"); deferredSaves.schedule();
 }
-function persist() {
+function persist(options) {
   localEditVersion++;
   const sequence = ++saveSequence;
   setSaveState("正在保存…");
@@ -289,9 +293,10 @@ function persist() {
   const examRunning = Number.isFinite(displayedExam?.questionStartedAt);
   pausePracticeQuestion(displayedPractice);
   pauseExamQuestion(displayedExam);
+  // Passive saves (e.g. leaving the page) must not win a sync conflict.
   if (state.preparation && state.practice?.preparationId === state.preparation.id)
     state.preparation.session = structuredClone(state.practice);
-  try { saving = saveStorage(bank, state); }
+  try { saving = saveStorage(bank, state, options); }
   catch (error) { saving = Promise.reject(error); }
   if (!document.hidden && !storageConflicted()) {
     if (practiceRunning) resumePracticeQuestion(displayedPractice);
@@ -821,10 +826,10 @@ function requireBundledBank() {
 }
 const { qualityPage, feedbackForm, annotationForm } = createQualityPages({ getBank: () => bank, getState: () => state, route });
 const { libraryPage, dataPage, showCloudConnect } = createLibraryPages({ getBank: () => bank, getState: () => state, sync,
-  getConfiguredAPI: () => configuredAPI, openDialog, shortDate });
+  getConfiguredAPI: () => configuredAPI, openDialog, shortDate, lastSync });
 const { examChapterOptions, examFilters, updateExamAvailability, examOptions, examSettings, loadExamTemplate } = createExamSetup({
   getBank: () => bank, getState: () => state, dialog, openDialog, toast, go, defaultCount: DEFAULT_QUESTION_COUNT });
-const { dashboard, chapterCards, statsPage } = createOverviewPages({
+const { dashboard, switchCourse, chapterCards, statsPage } = createOverviewPages({
   getGuideHTML: () => !entryPreferences().guideDismissed && !state.attempts.length && !state.practice && !state.preparation && !state.exams.length ? guideHTML({ dismissible: true }) : "",
   getBank: () => bank, getState: () => state, getKnowledge: () => knowledge, getFilters, subject, qById,
 });
@@ -1016,12 +1021,13 @@ function draw() {
   const toolbarTitle = practice ? "章节练习" : routes[page];
   const brand = `<a class="local-brand" href="#/welcome" aria-label="知行学习 欢迎页">${brandIcon(document.documentElement.dataset.theme)}<strong>知行学习</strong></a>`;
   const toolbar = practiceToolbar(practice, activeSession === exam ? exam : null, toolbarTitle);
-  const utilityActions = button(icon("settings", 19), "display-settings", 'aria-label="学习显示设置"', "icon-btn navigation-control") +
-    button(icon("search", 19), "search", 'aria-label="搜索题目与知识点"', "icon-btn navigation-control");
+  const searchHint = page === 'dashboard' ? '<span>搜索题目、学习资料</span><kbd>' +
+    (/Mac/.test(navigator.platform) ? '⌘ K' : 'Ctrl K') + '</kbd>' : '';
+  const utilityActions = button(icon("search", 19) + searchHint, "search", 'aria-label="搜索题目与知识点"', "icon-btn navigation-control toolbar-search") +
+    button(icon("settings", 19), "display-settings", 'aria-label="学习显示设置"', "icon-btn navigation-control");
   const theme = button(icon(document.body.classList.contains("dark") ? "sun" : "moon", 19), "toggle-theme", 'aria-label="切换明暗主题"', "icon-btn navigation-control");
   const menu = button(icon("menu", 20), "toggle-menu",
     `aria-label="${mobileOpen ? "收起导航" : "打开导航"}" aria-controls="primary-navigation" aria-expanded="${mobileOpen}"`, "icon-btn navigation-control local-menu");
-  mountStudySky(app);
   const markup = `<div class="local-shell"><header class="local-header"><div class="local-navbar">${brand}${toolbar}<div class="local-header-actions">${studyFullscreen.control()}<div class="local-utility-actions">${utilityActions}</div>${theme}${menu}</div></div></header>${studySidebar(page, countWrong, mobileOpen)}<main id="main" class="local-main" tabindex="-1">${contentNotice || pageContent({ ...r, page }, countWrong)}<div class="save-indicator" data-failed="${saveFailed}"><span data-save-message role="status" aria-live="polite">${esc(saveMessage)}</span>${button("重试保存", "retry-save", saveFailed ? "" : "hidden", "btn small")}</div><footer class="footer"><a href="#/welcome" aria-label="查看起始页">知行学习 · 练习与知识复习</a><a href="#/data">数据与备份</a><a href="#/offline">离线题库</a><a href="#/quality">题目质量与纠错</a>${button("学习指南", "open-guide", "", "text-btn")}</footer></main>${activeSession || page === "linear-practice" ? "" : studyTabs(page)}</div>`;
   const restoreQuestionPosition = renderStudyLayout(app, markup, activeSession ? {
     key: page + ':' + activeSession.id,
@@ -1036,7 +1042,7 @@ function draw() {
   studyFullscreen.update();
   document.title = `${routes[page]} · 知行学习`;
   const main = app.querySelector('#main');
-  main.toggleAttribute('data-enter', entering);
+  main.toggleAttribute('data-enter', entering && !pagePositions.sameList(r));
   if (entering && !activeSession && navFrom >= 0 && navTo >= 0 && navFrom !== navTo) {
     main.style.setProperty('--page-x', navTo > navFrom ? '10px' : '-10px');
     main.style.setProperty('--page-y','0px');
@@ -1045,7 +1051,10 @@ function draw() {
   if (page === 'cet') {
     const hash = location.hash;
     cetModule.mountCet(app.querySelector('.cet-section')).then(() => {
-      if (main.isConnected && location.hash === hash) pagePositions.restore(r);
+      if (main.isConnected && location.hash === hash) {
+        if (main.querySelector('input[type=search]')) updateNavigationFeedback();
+        pagePositions.restore(r);
+      }
     });
   }
   renderRich(app, page === "exam" && exam?.status === "submitted");
@@ -1063,7 +1072,13 @@ function draw() {
   studyAids?.syncLearningPanel(activeSession && !contentPending ? currentQuestion() : null, bank, state, learningPanelAvailable);
   restoreQuestionPosition?.();
   readingController.mount(app);
-  if (page === 'calendar') updateRevisionScope();
+  if (page === 'calendar') {
+    updateRevisionScope();
+    const date = main.querySelector('#revision-exam-date');
+    if (date) import('./glass-date.mjs').then(({ installExamDate }) => {
+      if (date.isConnected) installExamDate(date,dialog,openDialog);
+    }).catch(error=>console.warn('已保留浏览器日期选择器',error));
+  }
   if (page === 'offline' && !offline.state.attempted) offline.ensure();
   attachDropZone();
   if (page === "prepare" && document.querySelector('#prepare-subject')) {
@@ -1124,6 +1139,12 @@ async function downloadBackup(name, progressOnly = false, { signal, recordExport
   const full = progressOnly ? snapshotBank : await materializeBank(snapshotBank);
   if (signal?.aborted) throw new DOMException('恢复已取消', 'AbortError');
   const payload = createBackup(full, snapshotState, progressOnly);
+  try { payload.cet = readCet(); }
+  catch {
+    // A damaged or disabled auxiliary store must not prevent a rescue export.
+    if (!window.confirm('无法读取四六级记录。是否仅导出题库学习记录？此备份将不包含四六级进度和作文草稿。'))
+      throw new DOMException('已取消导出', 'AbortError');
+  }
   const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
   if (blob.size > MAX_BACKUP_BYTES)
     throw new Error(progressOnly ? '进度备份超过 50 MiB，请先连接服务器同步' : '完整备份超过 50 MiB，请导出轻量进度备份或连接服务器同步');
@@ -1179,6 +1200,7 @@ async function submitPractice(manual) {
   const r = p.responses[q.id] ?? { answer: q.type === "multiple" ? [] : "" };
   if (!isScorable(q)) {
     p.responses[q.id] = { ...r, graded: true, correct: null, referenceOnly: true };
+    p.updatedAt = Date.now();
     pausePracticeQuestion(p);
     await persist();
     refreshGradedPractice(p, q);
@@ -1190,6 +1212,7 @@ async function submitPractice(manual) {
     toast("先选择或填写你的答案");
     return;
   }
+  p.updatedAt = Date.now();
   if (q.type === "solution" && manual === undefined) {
     p.responses[q.id] = { ...r, graded: true, correct: null };
     await persist();
@@ -1283,6 +1306,47 @@ function attachDropZone() {
     }
   });
 }
+function openPendingInvite() {
+  if (pendingInvite === null || !storageReady || storageConflicted() || route().page !== 'data') return;
+  const invite = pendingInvite;
+  pendingInvite = null;
+  startPeer('scan', null, invite).catch(error => { if (error.name !== 'AbortError') toast(error.message); });
+}
+
+async function startPeer(mode, file, invite) {
+  const title = mode === 'history' ? '同步记录' : mode === 'file' ? '合并备份文件' : '扫码同步';
+  openDialog(title, '<section class="peer-panel"><p role="status">正在准备学习记录…</p></section>');
+  const generation = dialogGeneration;
+  let runPeer;
+  try {
+    await deferredSaves.flush();
+    await saving;
+    ({ runPeer } = await import('./peer-dialog.mjs'));
+  } catch {
+    if (generation === dialogGeneration && dialog.open)
+      dialog.querySelector('.peer-panel').textContent = '无法准备同步，请检查保存状态、网络或离线题库版本。';
+    return;
+  }
+  if (!dialog.open || generation !== dialogGeneration) return;
+  const token = restoreGuard.start();
+  const check = () => {
+    restoreGuard.assert(token);
+    if (!dialog.open || storageConflicted()) throw new DOMException('同步取消', 'AbortError');
+  };
+  try {
+    await runPeer({ mode, file, invite, dialog, bank, state, token, check, async commit(result, options) {
+      // Keep the live workspace unchanged until both the snapshot and new logs commit.
+      check();
+      saving = saveStorage(result.bank, result.state, options);
+      try { await saving; } catch (error) { saving = Promise.resolve(); throw error; }
+      bank = result.bank;
+      state = result.state;
+      localEditVersion++;
+      render();
+    } });
+  } finally { restoreGuard.finish(token); }
+}
+
 async function readFile(file) {
   if (file.size > MAX_BACKUP_BYTES) {
     toast("文件超过 50 MB，请拆分题库");
@@ -1290,11 +1354,14 @@ async function readFile(file) {
   }
   try {
     const parsed = JSON.parse((await file.text()).replace(/^\uFEFF/, ""));
+    if (fileMode === "merge") return await startPeer("file", parsed);
     if (fileMode === "backup") {
       const restored = validateBackup(parsed, bank);
+      const previousCet = parsed.cet ? readCet() : null;
+      const restoredCet = parsed.cet ? checkCet(parsed.cet) : null;
       confirmDialog(
         "恢复这份学习备份？",
-        `将恢复 ${restored.bank.questions.length} 道题、${restored.state.attempts.length} 条作答记录，并替换当前学习空间。`,
+        `将恢复 ${restored.bank.questions.length} 道题、${restored.state.attempts.length} 条作答记录，并替换当前学习空间${restoredCet ? "和四六级进度" : ""}。`,
         async () => {
           const prevBank = bank,
             prevState = state;
@@ -1302,7 +1369,7 @@ async function readFile(file) {
           state = restored.state;
           syncPreparationMistakes(bank, state);
           try {
-            await persist();
+            await persist({ forgetBases: true, beforeCommit: restoredCet ? () => applyCet(previousCet, restoredCet) : undefined });
             dialog.close();
             go("/");
             render();
@@ -1694,6 +1761,15 @@ async function handleAction(action, el) {
     case "display-settings":
       openDialog("学习显示设置", displaySettingsHTML(state, studyFullscreen), button("完成", "close-dialog", "", "btn primary"));
       break;
+    case "restore-display":
+      confirmDialog("恢复默认显示？", "外观、玻璃浓度、阅读排版、动效和全屏方式将恢复默认设置，专注布局将关闭。学习记录会保留。", async () => {
+        state.theme = "system";
+        state.studySettings = defaultStudySettings();
+        updateTheme();
+        await persist();
+        toast("已恢复默认显示");
+      }, "恢复默认");
+      break;
     case "toggle-focus":
       state.studySettings.focus = !state.studySettings.focus;
       applyPreferences(state);
@@ -1739,6 +1815,7 @@ async function handleAction(action, el) {
       } else {
         const response = state.practice.responses[q.id] ??= { answer: q.type === "multiple" ? [] : "", graded: false };
         response.uncertain = !response.uncertain;
+        state.practice.updatedAt = Date.now();
         uncertain = response.uncertain;
       }
       el.setAttribute("aria-pressed", String(uncertain));
@@ -1746,6 +1823,14 @@ async function handleAction(action, el) {
       await persist();
       break;
     }
+    case "peer-file":
+      selectFile("merge");
+      break;
+    case "peer-create":
+    case "peer-scan":
+    case "peer-history":
+      await startPeer(action.slice(5));
+      break;
     case "cloud-connect":
       showCloudConnect();
       break;
@@ -1785,7 +1870,7 @@ async function handleAction(action, el) {
         const remote = await sync.read({ signal: token.controller.signal });
         restoreGuard.assert(token);
         if (!remote.payload) throw new Error("服务器还没有学习进度，请先从有进度的设备上传");
-        if (remote.payload.bankRevision !== bank.revision) throw new Error("两端题库版本不一致，请先更新网站或使用完整备份迁移");
+        if (!supportsRevision(bank, remote.payload.bankRevision)) throw new Error("两端题库版本不一致，请先更新网站或使用完整备份迁移");
         const restored = validateBackup({ format: PROGRESS_BACKUP_FORMAT, bankRevision: remote.payload.bankRevision, state: remote.payload.state }, bank);
         // Finish any exam that expired while the remote snapshot was idle.
         for (const exam of restored.state.exams)
@@ -1800,7 +1885,7 @@ async function handleAction(action, el) {
         const previous = state;
         state = normalizeKnowledgeRecords(restored.state);
         syncPreparationMistakes(bank, state);
-        try { await persist(); } catch (error) { state = previous; throw error; }
+        try { await persist({ forgetBases: true }); } catch (error) { state = previous; throw error; }
         restoreGuard.finish(token);
         go("/library"); render(); toast("服务器进度已恢复");
         } finally { restoreGuard.finish(token); }
@@ -1920,7 +2005,7 @@ async function handleAction(action, el) {
       bank = pendingImport;
       state = { ...emptyState(), theme };
       try {
-        await persist();
+        await persist({ forgetBases: true });
         pendingImport = null;
         dialog.close();
         go("/");
@@ -1969,10 +2054,10 @@ async function handleAction(action, el) {
     case "reset-data":
       confirmDialog(
         "清空当前学习记录？",
-        "全部学习记录都会删除，包括答题、收藏、错题、考试、笔记、纠错、标注、组卷模板和阅读进度。当前题库保留。此操作无法撤销，建议先导出备份。",
+        "全部学习记录都会删除，包括答题、收藏、错题、考试、笔记、纠错、标注、组卷模板、阅读进度和同步快照。当前题库及四六级记录保留。此操作无法撤销，建议先导出备份。",
         async () => {
           state = emptyState();
-          await persist();
+          await persist({ journal: null });
           go("/");
           render();
           toast("学习记录已清空");
@@ -2308,6 +2393,7 @@ document.addEventListener("input", (event) => {
         ...(p.responses[q.id] ?? { graded: false }),
         answer: event.target.value,
       };
+      p.updatedAt = Date.now();
     }
     scheduleSave();
   }
@@ -2335,7 +2421,7 @@ dialog.addEventListener("click", (event) => {
   }
 });
 document.addEventListener("keydown", (event) => {
-  if (event.isComposing || event.keyCode === 229) return;
+  if (event.isComposing || event.keyCode === 229 || event.target.closest?.('.glass-popup')) return;
   if (event.key === 'Escape' && !dialog.open && mobileOpen) { event.preventDefault(); closeMenu(true); return; }
   if (event.key === 'ArrowDown' && event.target.matches('[data-action="toggle-menu"]')) {
     event.preventDefault(); mobileOpen = true; updateMenu();
@@ -2396,6 +2482,7 @@ matchMedia('(max-width:1100px)').addEventListener('change', event => {
 document.addEventListener('focusin', updateKeyboardInset);
 document.addEventListener('focusout', () => requestAnimationFrame(updateKeyboardInset));
 window.addEventListener("hashchange", () => {
+  pendingInvite = takeInvite();
   mobileOpen = false;
   if (route().page !== 'welcome') rememberEntry();
   restoreGuard.cancel();
@@ -2403,8 +2490,16 @@ window.addEventListener("hashchange", () => {
   readingController.detach();
   deferredSaves.flush().catch(() => {});
   if (dialog.open) dialog.close();
-  render();
   const { page, query } = route();
+  if (page === 'dashboard' && app.querySelector('.course-tabs') && switchCourse(app)) {
+    pagePositions.queryChanged();
+    updateMenu();
+    updateNavigationGlass(app);
+    updateNavigationFeedback();
+  } else {
+    render();
+  }
+  if (pendingInvite !== null) requestAnimationFrame(openPendingInvite);
   if (query.has('session') || query.has('summary') || ['welcome','exam','linear-practice','cet'].includes(page) ||
       (page === 'knowledge' && knowledge.loading)) {
     pagePositions.leave();
@@ -2467,6 +2562,7 @@ try {
   if (route().page !== "welcome") rememberEntry();
   render();
   if (data.notice && !bankError) toast(data.notice);
+  openPendingInvite();
 } catch (err) {
   if (err instanceof StorageConflictError) render();
   else

@@ -73,11 +73,68 @@ def validate_pack(pack, pack_dir):
             raise ValueError(f'课程包资源校验失败：{asset_path}')
 
 
+def question_signature(question):
+    """Pin the actual question (including formula/figure IDs) reviewed for each pair."""
+    fields = ('id', 'subjectId', 'chapterId', 'type', 'stem', 'options', 'answer')
+    payload = json.dumps([question[k] for k in fields], ensure_ascii=False, separators=(',', ':'))
+    return hashlib.sha256(payload.encode()).hexdigest()[:20]
+
+
+def remove_confirmed_duplicates(bank, reviewed):
+    """Only retire explicitly reviewed records. Preserve access from every original section."""
+    if not reviewed:
+        return bank
+    questions = {q['id']: q for q in bank['questions']}
+    aliases, chapters = {}, {}
+    for old, (target, order, old_hash, target_hash) in reviewed.items():
+        if old not in questions or target not in questions or target in reviewed:
+            raise ValueError(f'重复题指向无效或形成链条：{old} → {target}')
+        before, after = questions[old], questions[target]
+        if question_signature(before) != old_hash or question_signature(after) != target_hash:
+            raise ValueError(f'题目内容已变化，请重新核对重复题：{old} → {target}')
+        if (before['subjectId'] != after['subjectId'] or sorted(order) != list('ABCD') or
+                any(q['type'] != 'single' or not q['answerVerified'] or q.get('sourceIncomplete') or
+                    [o['id'] for o in q['options']] != list('ABCD') for q in (before, after)) or
+                order['ABCD'.index(before['answer'])] != after['answer']):
+            raise ValueError(f'重复题的科目、选项或答案不一致：{old} → {target}')
+        aliases[old] = {'id': target, 'options': order}
+        if before['chapterId'] != after['chapterId']:
+            chapters.setdefault(target, set()).add(before['chapterId'])
+    active = [{**q, 'alsoInChapters': sorted(chapters[q['id']])} if q['id'] in chapters else q
+              for q in bank['questions'] if q['id'] not in aliases]
+    # A shared exercise counts once in a parent chapter even when two children use it.
+    members = {}
+    for q in active:
+        for cid in [q['chapterId'], *q.get('alsoInChapters', [])]:
+            members.setdefault((q['subjectId'], cid), set()).add(q['id'])
+
+    def recount(row, subject):
+        updated = dict(row)
+        ids = members.setdefault((subject, row['id']), set())
+        if row.get('children'):
+            updated['children'] = [recount(c, subject) for c in row['children']]
+            for child in row['children']:
+                ids.update(members[subject, child['id']])
+        if 'questionCount' in row:
+            updated['questionCount'] = len(ids)
+        return updated
+
+    subjects = [{**s, 'chapters': [recount(c, s['id']) for c in s['chapters']]} for s in bank['subjects']]
+    sections = [recount(s, s['subjectId']) for s in bank.get('sections', [])]
+    digest = hashlib.sha256((bank['revision'] + json.dumps(reviewed, sort_keys=True)).encode())
+    return {**bank, 'revision': 'pdf-' + digest.hexdigest()[:16], 'questions': active,
+            'subjects': subjects, 'sections': sections,
+            'questionAliases': aliases, 'previousRevisions': list(dict.fromkeys(
+                [bank['revision'], bank.get('sourceRevision', bank['revision'])]))}
+
+
 def compose_bank(base_bank, root=ROOT):
     """Merge base math bank with any data/packs/*/pack.json without mutating base_bank."""
     packs = load_packs(root)
+    path = Path(root) / 'data/confirmed-duplicates.json'
+    reviewed = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
     if not packs:
-        return base_bank, []
+        return remove_confirmed_duplicates(base_bank, reviewed), []
     subjects = list(base_bank['subjects'])
     subject_ids = {s['id'] for s in subjects}
     questions = list(base_bank['questions'])
@@ -113,7 +170,7 @@ def compose_bank(base_bank, root=ROOT):
         'questions': questions,
         'coursePacks': summary,
     }
-    return merged, summary
+    return remove_confirmed_duplicates(merged, reviewed), summary
 
 
 def copy_pack_assets(root, staging):

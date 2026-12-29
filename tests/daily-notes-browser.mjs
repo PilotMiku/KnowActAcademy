@@ -2,7 +2,7 @@ import { chromium, browserOptions, baseURL } from "./browser-helpers.mjs";
 import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 
-const bank = JSON.parse(await readFile("dist/data/bank.json", "utf8"));
+const bank = JSON.parse(await readFile("_site/data/bank.json", "utf8"));
 const browser = await chromium.launch(browserOptions), errors = [];
 const text = '检查换元的条件。<img src=x onerror="window.noteExecuted=true">';
 try {

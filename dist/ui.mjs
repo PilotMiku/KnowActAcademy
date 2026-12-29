@@ -16,6 +16,7 @@ const paths = {
   close: "M6 6l12 12 M18 6 6 18",
   check: "m5 12 4 4L19 6",
   clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 7v5l3 2",
+  calendar: "M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z M7 3v4 M17 3v4 M3 10h18 M8 15h3",
   flame:
     "M13 3c2 5 6 6 6 11a7 7 0 0 1-14 0c0-3 2-5 4-7 0 3 1 4 2 4 2-2 2-5 2-8Z",
   upload: "M12 16V3 M7 8l5-5 5 5 M4 14v6h16v-6",
@@ -56,6 +57,9 @@ function esc(s) {
 const attr = esc;
 function button(label, action, extra = "", className = "btn") {
   return `<button type="button" class="${className}" data-action="${action}" ${extra}>${label}</button>`;
+}
+export function dropAction(label, href, className) {
+  return `<a class="${attr(className)} drop-action" href="${attr(href)}"><i class="drop-glass" aria-hidden="true"></i><span>${esc(label)}</span>${icon('arrow', 20)}</a>`;
 }
 function head(title, description, action = "") {
   return `<header class="page-head"><div><h1>${title}</h1>${description ? `<p class="subtitle">${description}</p>` : ""}</div>${action}</header>`;

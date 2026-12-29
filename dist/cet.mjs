@@ -1,3 +1,4 @@
+import { draftTimeKey } from './peer-cet.mjs';
 import { player, reader, bindPlayers } from './cet-reader.mjs';
 import {
   bindListeningAudio, clearListeningAnswers, listeningProgress,
@@ -156,9 +157,9 @@ export function mountPractice(panel, id) {
     };
   }
   const draft = panel.querySelector('textarea');
-  const key = 'zhixing-cet-draft:' + location.pathname + ':' + id;
-  try { draft.value = localStorage.getItem(key) ?? localStorage.getItem('zhixing-cet-draft:' + new URL('./cet.html', location.href).pathname + ':' + id) ?? ''; } catch {}
-  draft.oninput = () => { try { localStorage.setItem(key, draft.value); } catch {} };
+  const key = 'zhixing-cet-draft:' + new URL('./', location.href).pathname + ':' + id;
+  try { draft.value = localStorage.getItem(key) ?? localStorage.getItem('zhixing-cet-draft:' + new URL('./index.html', location.href).pathname + ':' + id) ?? localStorage.getItem('zhixing-cet-draft:' + new URL('./cet.html', location.href).pathname + ':' + id) ?? ''; } catch {}
+  draft.oninput = () => { try { localStorage.setItem(key, draft.value); localStorage.setItem(draftTimeKey(id), String(Date.now())); } catch {} };
   bindExamSheet(panel.querySelector('#exam-sheet'), id, examPapers[id].answers);
   const form = panel.querySelector('form:not(#exam-sheet)');
   const feedback = form.querySelectorAll('[data-feedback]');

@@ -50,19 +50,24 @@ async function assertNavigationGlass(surface, refracts, expectedBlur) {
   assert.notEqual(shadow, 'none');
   const open = await surface.evaluate(el => el.classList.contains('open'));
   const coversContent = await surface.evaluate(el => el.hasAttribute('data-over-content'));
-  const blur = expectedBlur ?? (open ? 10 : coversContent ? 7 : 2.25);
+  const blur = expectedBlur ?? (open ? 2.5 : coversContent ? 1.4 : 1);
   assert.ok(lens.startsWith('blur(' + blur + 'px) saturate('), lens);
   assert.equal(lens.includes('#glass-lens-'), refracts);
 }
 async function assertCurvedRefraction(page, toolbar) {
+  // Hovering course links can scroll the test pattern out from under the sticky header.
+  await page.evaluate(() => scrollTo({top:0, behavior:'instant'}));
+  await page.waitForFunction(() => !document.querySelector('.local-header[data-over-content]'));
   const { x, y, width, height } = await toolbar.boundingBox();
   const clip = { x, y, width, height };
   const pattern = await page.addStyleTag({ content:
     `/* Compare the sampled pixels before the rim and tint alter their brightness. */
-    .local-header::before,.local-header::after,.local-header .glass-optics { visibility:hidden; }
+    body::before,.local-header::before,.local-header::after,.local-header > * { visibility:hidden; }
     body { background:
-      linear-gradient(90deg,#222 calc(100% - ${x + 8}px),#eee 0) right top / 20% 100% no-repeat,
-      linear-gradient(#222 ${y + 7}px,#eee 0) !important; }`,
+      linear-gradient(90deg,#222 calc(100% - ${x + 8}px),#eee 0) right top / 12% 100% no-repeat,
+      linear-gradient(#222 ${y + 7}px,#eee 0 ${y + height - 7}px,#222 0) center top / 20% 100% no-repeat,
+      linear-gradient(90deg,#eee calc(50% - ${width / 4}px),#222 0 calc(50% + ${width / 4}px),#eee 0)
+      !important; }`,
   });
   async function sampleBackdrop() {
     const screenshot = await page.screenshot({ clip, animations:'disabled', scale:'css' });
@@ -75,12 +80,22 @@ async function assertCurvedRefraction(page, toolbar) {
       canvas.height = image.height;
       const context = canvas.getContext('2d');
       context.drawImage(image, 0, 0);
-      const middle = Math.round(image.width * .64);
-      const sample = (x,y) => context.getImageData(x,y,1,1).data[0];
+      const middle = Math.floor(image.width / 2);
+      const face = Math.floor(image.height / 2);
+      const pixels = context.getImageData(0,0,image.width,image.height).data;
+      const sample = (x,y) => pixels[(y * image.width + x) * 4];
+      // Trace the two vertical boundaries at the top, middle and bottom.
+      const boundary = (y, right) => {
+        for (let i = Math.floor(image.width / 4) - 32; i < middle; i++) {
+          if (sample(right ? image.width - 1 - i : i, y) < 128) return i;
+        }
+        throw new Error('Missing vertical test stripe');
+      };
       return {
-        straight:sample(middle,5),
-        center:sample(middle,Math.floor(image.height / 2)),
-        curve:sample(image.width - 5,Math.floor(image.height / 2)),
+        straight:sample(middle,5), bottom:sample(middle,image.height - 6),
+        center:sample(middle,face), curve:sample(image.width - 5,face),
+        sides:[false,true].map(right => boundary(face,right)),
+        corners:[5,image.height - 6].flatMap(y => [false,true].map(right => boundary(y,right))),
       };
     }, screenshot.toString('base64'));
   }
@@ -93,8 +108,14 @@ async function assertCurvedRefraction(page, toolbar) {
       const straightShift = refracted.straight - regular.straight;
       const curveShift = regular.curve - refracted.curve;
       assert.ok(straightShift > 2, 'The straight edge slightly shifts the backdrop: ' + values);
+      assert.ok(Math.abs(refracted.straight - refracted.bottom) <= 5, 'Top and bottom should mirror: ' + values);
       assert.ok(curveShift > straightShift + 3, 'The rounded end shifts the backdrop further: ' + values);
       assert.ok(Math.abs(refracted.center - regular.center) <= 1, 'The center keeps its clarity: ' + values);
+      const spreads = refracted.corners.map((edge, i) => regular.corners[i] - edge);
+      assert.ok(Math.min(...spreads) >= 5, 'The backdrop should fan outward in all four quadrants: ' + values);
+      assert.ok(Math.max(...spreads) - Math.min(...spreads) <= 1, 'Symmetric spread within one pixel: ' + values);
+      assert.ok(refracted.sides.every((side,i) => Math.abs(side - regular.sides[i]) <= 1),
+        'The middle of both stripes should stay in place: ' + values);
     } finally {
       await fallback.evaluate(el => el.remove());
     }
@@ -111,6 +132,51 @@ function finishTransitions(control) {
 async function assertControlFill(control) {
   await finishTransitions(control);
   assert.notEqual(await control.evaluate(el => getComputedStyle(el).backgroundColor), 'rgba(0, 0, 0, 0)');
+}
+async function assertDropAction(page, action) {
+  await finishTransitions(action);
+  if (await page.evaluate(() => !document.documentElement.hasAttribute('data-light-effects') &&
+      !!document.createElement('canvas').getContext('webgl2'))) {
+    const canvas = action.locator('canvas.glass-optics');
+    await canvas.waitFor();
+    const width = (await action.boundingBox()).width;
+    // Count separate glass silhouettes on a horizontal scanline. The GPU
+    // must really melt the arrow into the button while the link stays put.
+    const pieces = count => canvas.evaluate((el, expected) => new Promise((resolve,reject) => {
+      const start = performance.now();
+      function check() {
+        const row = el.getContext('2d').getImageData(0,el.height/2,el.width,1).data;
+        let n = 0;
+        for (let i=3; i<row.length; i+=4) if (row[i]>128 && !(row[i-4]>128)) n++;
+        if (n === expected) resolve();
+        else if (performance.now()-start > 4200) reject(Error('Expected ' + expected + ' shapes, found ' + n));
+        else requestAnimationFrame(check);
+      }
+      check();
+    }),count);
+    await pieces(2);
+    await action.hover();
+    await pieces(1);
+    assert.equal((await action.boundingBox()).width,width);
+    await page.mouse.move(1,1);
+    await pieces(2);
+    return;
+  }
+  const glass = action.locator('.drop-glass');
+  assert.match(await glass.evaluate(el => getComputedStyle(el).filter), /#glass-join/);
+  assert.equal(await action.evaluate(el => getComputedStyle(el).filter), 'none');
+  const offset = () => glass.evaluate(el =>
+    parseFloat(getComputedStyle(el, '::before').right) - parseFloat(getComputedStyle(el, '::after').right));
+  const width = (await action.boundingBox()).width;
+  const apart = await offset();
+  assert.ok(apart > (await glass.boundingBox()).height);
+  await action.hover();
+  await finishTransitions(action.locator('span'));
+  assert.ok(Math.abs(await offset()) < .1, 'Both shapes end at the same outer edge');
+  assert.equal((await action.boundingBox()).width, width);
+  await page.mouse.move(1, 1);
+  await finishTransitions(action.locator('span'));
+  assert.equal(await offset(), apart);
 }
 
 for (const [engine, options] of engines) {
@@ -130,9 +196,33 @@ for (const [engine, options] of engines) {
     const sidebar = page.getByRole('navigation', { name:'主要导航' });
     assert.ok(await sidebar.evaluate(el => el.getBoundingClientRect().right <= document.querySelector('#main').getBoundingClientRect().left));
     await assertNavigationGlass(sidebar, engine === chromium);
+    const daily = page.locator('.daily-tasks');
+    const courses = page.locator('.course-tabs .course-tab');
+    const courseColor = () => courses.last().evaluate(el => getComputedStyle(el).backgroundColor);
+    assert.equal(await courses.count(), 5);
+    assert.equal(await courses.evaluateAll(links => new Set(links.map(link => link.offsetTop)).size), 1);
+    assert.match(await page.evaluate(() => getComputedStyle(document.body,'::before').backgroundImage), /glass-sky/);
+    await assertDropAction(page, daily.locator('.drop-action'));
+    if (!await root.evaluate(el => el.hasAttribute('data-light-effects'))) {
+      const optics = await daily.evaluate(el => {
+        const css = getComputedStyle(el);
+        return css.backdropFilter || css.webkitBackdropFilter;
+      });
+      assert.match(optics, /blur\(9px\) saturate/);
+      assert.equal(optics.includes('#glass-lens-feature'), engine === chromium);
+      await courses.first().hover({position:{x:16,y:22}});
+      await page.waitForFunction(() => document.querySelector('.course-tab').style.getPropertyValue('--glint-x'));
+      await page.mouse.move(1,1);
+    }
     assert.deepEqual(await sidebar.getByRole('group').evaluateAll(groups => groups.map(group => group.getAttribute('aria-label'))),
       ['学习', '复习与记录', '管理']);
-    if (engine === chromium) await assertCurvedRefraction(page, toolbar);
+    if (engine === chromium) {
+      await assertCurvedRefraction(page, toolbar);
+      for (const name of ['header', 'sidebar', 'tabs', 'welcome']) {
+        assert.equal(await page.locator(`#glass-lens-${name} feGaussianBlur`).getAttribute('stdDeviation'), '1.5',
+          'Soften the edges of the refracted image');
+      }
+    }
 
     for (const theme of ['light', 'dark']) {
       await page.emulateMedia({ colorScheme:theme });
@@ -148,31 +238,61 @@ for (const [engine, options] of engines) {
       assert.ok(scrolled > bounds.height, `Dashboard scrolled only ${scrolled}px, less than one toolbar height`);
       await page.locator('.local-header[data-over-content]').waitFor();
       await assertNavigationGlass(toolbar, engine === chromium);
-      await assertTransparent(search);
+      await assertControlFill(search);
+      assert.match(await search.innerText(), /搜索题目、学习资料/);
+      await assertTransparent(toolbar.locator('[data-action="display-settings"]'));
       assert.deepEqual(await toolbar.boundingBox(), bounds);
       await page.evaluate(() => scrollTo({ top:0, behavior:'instant' }));
       await page.waitForFunction(() => !document.querySelector('.local-header[data-over-content]'));
     }
 
-    await page.evaluate(() => {
-      window.capsuleStates = [];
-      new MutationObserver(() => {
-        const pill = document.querySelector('.local-nav .navigation-capsule');
-        if (!pill) return;
-        window.capsuleStates.push({
-          animated: pill.getAnimations().length > 0,
-          active: getComputedStyle(document.querySelector('.local-nav a.active')).backgroundColor,
-          pointer: getComputedStyle(pill).pointerEvents,
-        });
-      }).observe(document.body, { childList:true, subtree:true });
+    const preview = courses.nth(1);
+    await preview.hover();
+    await preview.locator('xpath=self::*[@data-glass-preview]').waitFor();
+    const shouldRefract = engine === chromium && !await root.evaluate(el => el.hasAttribute('data-light-effects'));
+    if (shouldRefract) await page.waitForFunction(() =>
+      document.querySelector('.course-tab[data-glass-preview]')?.style.getPropertyValue('--preview-lens'));
+    const material = await preview.evaluate(el => {
+      const css = getComputedStyle(el);
+      return [css.backgroundImage, css.backdropFilter || css.webkitBackdropFilter];
     });
-    await sidebar.locator('a[href="#/calendar"]').click();
+    assert.match(material[0], /radial-gradient/);
+    assert.match(material[1], /saturate/);
+    assert.equal(material[1].includes('#glass-lens-preview'), shouldRefract);
+    assert.equal(await courses.first().getAttribute('aria-current'), 'true');
+    await page.mouse.move(1, 1);
+    assert.equal(await preview.getAttribute('data-glass-preview'), null);
+
+    // Watch both the kit's spring-driven canvas and the CSS fallback.
+    async function checkSlide(selector, target) {
+      await page.evaluate(selector => {
+        window.slide = null;
+        const observer = new MutationObserver(() => {
+          const track = document.querySelector(selector);
+          const lens = track?.querySelector('[data-glass-moving] > .glass-selection,.navigation-capsule');
+          if (!lens) return;
+          const active = track.querySelector('a.active');
+          window.slide = {
+            animated: lens.matches('canvas') ? lens.width > 1 : lens.getAnimations().length > 0,
+            background: getComputedStyle(active).backgroundColor,
+            pointer: getComputedStyle(lens).pointerEvents,
+            rows: new Set([...track.querySelectorAll('a')].map(link => link.offsetTop)).size,
+          };
+          observer.disconnect();
+        });
+        observer.observe(document.body, {childList:true, subtree:true, attributeFilter:['data-glass-moving']});
+      }, selector);
+      await target.click();
+      await page.waitForFunction(() => window.slide);
+      const {rows,...state} = await page.evaluate(() => window.slide);
+      if (selector === '.course-tabs') assert.equal(rows,1);
+      assert.deepEqual(state,{animated:true,background:'rgba(0, 0, 0, 0)',pointer:'none'});
+      await page.locator(selector+'[data-glass-moving],'+selector+' .navigation-capsule').waitFor({state:'detached'});
+      await assertControlFill(target);
+    }
+    await checkSlide('.course-tabs', courses.nth(1));
+    await checkSlide('.local-nav', sidebar.locator('a[href="#/calendar"]'));
     await page.locator('#revision-plan-form').waitFor();
-    await page.waitForFunction(() => window.capsuleStates.length > 0);
-    assert.deepEqual(await page.evaluate(() => window.capsuleStates[0]),
-      { animated:true, active:'rgba(0, 0, 0, 0)', pointer:'none' });
-    await sidebar.locator('.navigation-capsule').waitFor({state:'detached'});
-    await assertControlFill(sidebar.locator('a.active'));
     await page.goto(baseURL + '/#/');
     await page.locator('.dashboard-heading').waitFor();
     await toolbar.locator('[data-action="display-settings"]').click();
@@ -180,9 +300,35 @@ for (const [engine, options] of engines) {
     assert.equal(await tint.inputValue(), '20');
     const coat = () => toolbar.evaluate(el => getComputedStyle(el, '::after').backgroundColor);
     const light = await coat();
+    const translucent = await courseColor();
+    if (await toolbar.evaluate(el => el.hasAttribute('data-glass-ready'))) {
+      const thumb = page.locator('.glass-range[data-glass-ready] canvas');
+      await thumb.waitFor();
+      const thickness = () => thumb.evaluate(el => {
+        const pixels = el.getContext('2d').getImageData(0,0,el.width,el.height).data;
+        let top = el.height, bottom = 0;
+        for (let i=3; i<pixels.length; i+=4) {
+          if (pixels[i] < 200) continue;
+          const y = Math.floor(i/4/el.width);
+          top = Math.min(top,y);
+          bottom = Math.max(bottom,y);
+        }
+        return bottom-top;
+      });
+      const before = await thickness();
+      const rect = await tint.boundingBox();
+      await page.mouse.move(rect.x+rect.width*.22,rect.y+rect.height/2);
+      await page.mouse.down();
+      await page.mouse.move(rect.x+rect.width*.68,rect.y+rect.height/2,{steps:5});
+      await page.waitForTimeout(300);
+      assert.ok(before > 0 && await thickness() > before*1.4,'The slider lens rises while held');
+      await page.mouse.up();
+      assert.ok(Number(await tint.inputValue()) > 50,'The native slider still receives a drag');
+    }
     await tint.press('End');
     assert.equal(await page.locator('#glass-value').textContent(), '100%');
     assert.notEqual(await coat(), light);
+    assert.notEqual(await courseColor(), translucent);
     await page.keyboard.press('Escape');
     await page.waitForFunction(async () => (await (await import('./storage.mjs')).readSavedState()).studySettings.glassTint === 100);
     await page.reload();
@@ -207,6 +353,7 @@ for (const [engine, options] of engines) {
     await page.emulateMedia({ reducedMotion:'reduce' });
     await page.waitForFunction(() => document.documentElement.dataset.motion === 'reduced');
     assert.equal(await toolbar.evaluate(el => getComputedStyle(el).transitionDuration), '0s');
+    assert.equal(await courses.first().evaluate(el => getComputedStyle(el).transitionDuration), '0s');
     await search.press('Enter');
     const dialog = page.getByRole('dialog');
     await dialog.waitFor();
@@ -221,14 +368,19 @@ for (const [engine, options] of engines) {
     for (const width of [1401,1321,1101,1024,768,390,320]) {
       await page.setViewportSize({ width,height:width === 320 ? 568 : 900 });
       assert.equal(await root.evaluate(el => el.scrollWidth), width);
+      const rows = await courses.evaluateAll(links => new Set(links.map(link => link.offsetTop)).size);
+      assert.equal(rows, width >= 1200 ? 1 : width > 900 ? 2 : 3);
+      if (width <= 900) assert.ok((await courses.last().boundingBox()).width >= (await courses.first().boundingBox()).width * 2);
       const header = await toolbar.boundingBox();
       assert.ok(header.x >= 8 && header.y >= 8 && header.x + header.width <= width - 8);
+      if (engine === chromium && width === 390) await assertCurvedRefraction(page, toolbar);
       for (const control of await toolbar.locator('.local-header-actions button:visible').all()) {
         const box = await control.boundingBox();
         assert.ok(box.width >= 44 && box.height >= 44 && box.x + box.width < header.x + header.width);
       }
     }
     const tabs = page.getByRole('navigation', { name:'快捷导航' });
+    await assertTransparent(search);
     assert.deepEqual(await tabs.getByRole('link').allTextContents(), ['学习', '练习', '资料', '我的']);
     await assertNavigationGlass(tabs, engine === chromium);
     const selectedTab = tabs.getByRole('link', { name:'学习' });
@@ -293,6 +445,9 @@ for (const [engine, options] of engines) {
     const shortcuts = page.getByRole('navigation', { name:'学习方式' });
     await shortcuts.waitFor();
     await assertNavigationGlass(shortcuts, engine === chromium);
+    await page.emulateMedia({ reducedMotion:'no-preference' });
+    await page.waitForFunction(() => document.documentElement.dataset.motion === 'full');
+    await assertDropAction(page, page.locator('.welcome-enter'));
     assert.deepEqual(await shortcuts.getByRole('link').allTextContents(), ['题库练习', '加权备考', '知识复习']);
     assert.equal(await shortcuts.locator('a > svg').count(), 3);
     if (engine === chromium) {
@@ -323,6 +478,15 @@ for (const [engine, options] of engines) {
         await send('touchMove', end.x + end.width/2);
         await tabs.locator('.navigation-capsule').waitFor();
       };
+      if (!await touchPage.locator('html').evaluate(el => el.hasAttribute('data-light-effects'))) {
+        const action = touchPage.locator('.daily-tasks .drop-action');
+        const box = await action.boundingBox();
+        await send('touchStart', box.x+20, box.y+20);
+        await touchPage.waitForFunction(() =>
+          document.querySelector('.daily-tasks .drop-action').style.getPropertyValue('--glint-x'));
+        await send('touchCancel');
+        assert.ok(touchPage.url().endsWith('#/'));
+      }
       await drag();
       await send('touchCancel');
       await tabs.locator('.navigation-capsule').waitFor({state:'detached'});
@@ -355,6 +519,14 @@ for (const [engine, options] of engines) {
       await touchPage.locator('.glass-optics').first().waitFor({state:'detached'});
       await assertControlFill(tabs.locator('a.active'));
       assert.notEqual(await tabs.evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)');
+      await touchPage.goto(baseURL+'/#/');
+      await touchPage.locator('.daily-tasks').waitFor();
+      const flat = await touchPage.locator('.daily-tasks,.course-tab,.chapter-card').evaluateAll(panes =>
+        panes.every(pane => {
+          const style = getComputedStyle(pane);
+          return style.backdropFilter === 'none' && style.backgroundImage === 'none' && style.boxShadow === 'none';
+        }));
+      assert.ok(flat, 'Reduced transparency keeps study cards opaque and removes lens effects');
       await touchPage.close();
     }
     await shortcuts.getByRole('link', { name:'知识复习' }).click();

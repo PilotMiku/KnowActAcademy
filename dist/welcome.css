@@ -10,9 +10,8 @@
   position:relative;
   isolation:isolate;
   overflow:clip;
-  background:radial-gradient(ellipse at 50% 43%,#fff 4%,#ffffffba 28%,transparent 65%),
-    radial-gradient(ellipse at 95% 22%,#cecaff,transparent 54%),
-    linear-gradient(145deg,#bfe2ff,#edf8ff 48%,#d5dcff);
+  background:radial-gradient(ellipse at 50% 32%,#fff 8%,transparent 65%),
+    linear-gradient(168deg,#f8f9fb 21%,#f3f7fc 57%,#d7e8fc);
 }
 .welcome-header,.welcome-main,.welcome-footer { position:relative; z-index:1; }
 .welcome-header {
@@ -46,9 +45,9 @@
   font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
   font-size:clamp(40px,6.1vw,80px);
   font-weight:900;
-  line-height:1.5;
-  letter-spacing:.09em;
-  text-indent:.09em;
+  line-height:1.32;
+  letter-spacing:.025em;
+  text-indent:.025em;
 }
 .welcome-quote h1 span { display:block; }
 .welcome-quote h1 span:last-child { color:var(--blue); }
@@ -79,7 +78,7 @@
   margin:0 auto max(26px,env(safe-area-inset-bottom));
   border-radius:999px;
 }
-.welcome-sky { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+.welcome-sky { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; opacity:.32; }
 .welcome-nebula { position:absolute; width:60%; height:70%; border-radius:50%; opacity:.65; }
 .welcome-nebula--blue { left:-20%; bottom:-30%; background:radial-gradient(ellipse,rgba(92,176,255,.16),transparent 68%); }
 .welcome-nebula--violet { right:-20%; top:-25%; background:radial-gradient(ellipse,rgba(143,125,244,.15),transparent 68%); }
@@ -133,7 +132,7 @@ html[data-theme="dark"] .welcome-galaxy { opacity:.84; mix-blend-mode:screen; }
 .welcome-constellation--pi { --tilt:9deg; --float-y:15px; left:16%; bottom:17%; }
 .welcome-constellation--root { --tilt:-10deg; --float-x:-16px; --drift-direction:reverse; right:12%; bottom:18%; }
 .welcome-constellation--delta { --tilt:12deg; --float-x:10px; left:32%; top:9%; width:90px; opacity:calc(var(--constellation-opacity) * .6); }
-html[data-theme="dark"] .welcome-shell { background:radial-gradient(ellipse at 50% 42%,#09132f 10%,transparent 63%),radial-gradient(ellipse at 96% 25%,#402d7a,transparent 56%),linear-gradient(145deg,#16386b,#091731 52%,#202656); }
+html[data-theme="dark"] .welcome-shell { background:radial-gradient(ellipse at 50% 40%,#101113 12%,transparent 75%),linear-gradient(145deg,#14233b,#14161c 65%,#1c2e49); }
 html[data-theme="dark"] .welcome-shell { --sky-rgb:127,158,223; --star-rgb:171,204,255; --track-opacity:.24; --constellation-opacity:.68; }
 html[data-theme="dark"] .welcome-nebula--blue { background:radial-gradient(ellipse,rgba(40,98,184,.23),transparent 68%); }
 html[data-theme="dark"] .welcome-nebula--violet { background:radial-gradient(ellipse,rgba(113,77,202,.2),transparent 68%); }
@@ -196,8 +195,6 @@ html[data-theme="dark"] .welcome-nebula--violet { background:radial-gradient(ell
   .welcome-nebula--violet { animation-delay:-13s; animation-direction:alternate-reverse; }
   .welcome-main { animation:study-enter .6s ease-out both; }
   .welcome-enter { transition:transform 120ms,box-shadow .18s ease-out; }
-  .welcome-enter svg { transition:transform .18s; }
-  .welcome-enter:hover svg { transform:translateX(3px); }
 }
 @media(prefers-reduced-motion:no-preference) and (min-width:601px) and (hover:hover) and (pointer:fine) {
   /* Moving SVG groups along paths forces layout on every frame on phones. */
@@ -216,12 +213,12 @@ html[data-theme="dark"] .welcome-nebula--violet { background:radial-gradient(ell
 .welcome-sheet { position:absolute; inset:0; width:100%; height:100%; transform-origin:50% 100%; }
 html[data-theme="dark"] .welcome-sheets { color:#9ceaff9c; }
 .welcome-quote h1 span:last-child {
-  background:linear-gradient(110deg,var(--blue) 28%,#6246ec 70%,var(--blue)) 0 0 / 170% 100%;
+  background:linear-gradient(110deg,#0062d8,#305cad);
   background-clip:text;
   color:transparent;
 }
 html[data-theme="dark"] .welcome-quote h1 span:last-child {
-  background-image:linear-gradient(110deg,#63e7ff,#93acff,#c7a3ff);
+  background-image:linear-gradient(110deg,#a4d3ff,#8badf2);
 }
 @media(max-width:600px) {
   .welcome-sheets { height:34%; }
@@ -238,22 +235,6 @@ html[data-theme="dark"] .welcome-quote h1 span:last-child {
   .welcome-sky { display:none; }
 }
 
-/* The same sky remains visible through the edges of the study layout. */
-.study-sky {
-  position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:-1;
-  --star-rgb:56,114,225;
-  color:#3b74ef; opacity:.78;
-  background:radial-gradient(ellipse at 97% 35%,#9782ff36,transparent 39%),
-    radial-gradient(ellipse at 5% 80%,#448fff42,transparent 46%);
-}
-html[data-theme="dark"] .study-sky { --star-rgb:185,225,255; color:#98cdff; }
-body:not(:has(.local-shell)) .study-sky { display:none; }
-.study-sky svg { position:absolute; inset:0; width:100%; height:100%; fill:none; stroke:currentColor; stroke-opacity:.32; }
-.study-sky .study-trails { stroke-dasharray:55 810; stroke-opacity:.86; stroke-width:2; }
-@media(prefers-reduced-motion:no-preference) {
-  /* Keep glass navigation idle until pointer movement changes the sky. */
-  .study-sky .welcome-starfield .welcome-star { animation:none; }
-}
 @keyframes galaxy-drift { to { transform:scale(1.12) rotate(-2deg); } }
 
 /* Perspective streaks accelerate away from the quiet center. */

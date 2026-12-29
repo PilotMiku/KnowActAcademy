@@ -1,0 +1,179 @@
+import { icon } from './ui.mjs';
+import { mountPicker, pickerSelector } from './glass-settings.mjs';
+import { mountButtonGroup } from './glass-button-group.mjs';
+
+function mountField(input) {
+  const host = document.createElement('span');
+  host.className = 'glass-field';
+  host.dataset.glassHost = '';
+  const clear = document.createElement('button');
+  clear.type = 'button';
+  clear.dataset.glassDrop = '';
+  clear.innerHTML = '<span>'+icon('close',18)+'</span>';
+  clear.setAttribute('aria-label',input.type === 'search' ? '清空搜索' : '清空内容');
+  const search = input.type === 'search';
+  const wasFocused = document.activeElement === input;
+  input.replaceWith(host);
+  if (search && !host.closest('.knowledge-search')) host.innerHTML = icon('search',18);
+  host.append(input,clear);
+  if (wasFocused) input.focus({preventScroll:true});
+  host.addEventListener('click',e=>{
+    if (e.target !== input && !clear.contains(e.target)) input.focus();
+  });
+
+  let kit, layer, canvas, error, timer;
+  function resetError() {
+    if (!error) return;
+    error.remove();
+    error = null;
+    clearTimeout(timer);
+    input.removeAttribute('aria-invalid');
+  }
+  function sync() {
+    const filled = !!input.value && !input.readOnly && !input.disabled;
+    clear.tabIndex = filled ? 0 : -1;
+    clear.setAttribute('aria-hidden',String(!filled));
+    host.toggleAttribute('data-filled',filled);
+    layer?.setDroplet(filled ? 'apart' : 'merged');
+    if (input.validity.valid) resetError();
+  }
+  for (const event of ['input','change','focus']) input.addEventListener(event,sync);
+  clear.addEventListener('pointerdown',e=>e.preventDefault());
+  clear.addEventListener('click',e=>{
+    e.preventDefault();
+    if (!input.value || input.disabled || input.readOnly) return;
+    input.value = '';
+    input.focus({preventScroll:true});
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+    input.dispatchEvent(new Event('change',{bubbles:true}));
+  });
+  input.addEventListener('invalid',e=>{
+    if (!kit || !input.required) return;
+    e.preventDefault();
+    resetError();
+    const { INPUT_SHAKE:shake, INPUT_ERROR:note } = kit;
+    const curve = kit.springCurve(note.spring);
+    input.setAttribute('aria-invalid','true');
+    input.focus();
+    host.animate(shake.x.map(x=>({transform:'translateX('+x+'px)',easing:shake.ease})),{duration:shake.ms});
+    error = document.createElement('span');
+    error.className = 'glass-input-error';
+    error.setAttribute('role','alert');
+    error.textContent = input.validity.valueMissing ? '请输入计划名称' : input.validationMessage;
+    host.after(error);
+    const pose = f=>({transform:'translateY('+f.y+'px) scale('+f.scale+')',filter:'blur('+f.blur+'px)',opacity:0});
+    const rest = {transform:'none',filter:'none',opacity:1};
+    error.animate([pose(note.from),rest],{duration:curve.ms,easing:CSS.supports('animation-timing-function',curve.easing)?curve.easing:'ease-out'});
+    timer = setTimeout(()=>{
+      const el = error;
+      el.animate([rest,pose(note.leave)],{duration:note.leave.ms,easing:note.leave.ease,fill:'both'}).onfinish=()=>el.remove();
+    },note.hideAfter);
+  });
+  sync();
+  function setEffects(next) {
+    if (kit === next) return;
+    layer?.dispose?.();
+    canvas?.remove();
+    layer = null;
+    kit = next;
+    if (!kit) return;
+    canvas = document.createElement('canvas');
+    canvas.className = 'glass-control-canvas';
+    canvas.setAttribute('aria-hidden','true');
+    host.prepend(canvas);
+    layer = kit.mountLayer(canvas,{
+      droplet:input.value?'apart':'merged',optics:kit.inputOptics,tint:.74,blur:3.5,
+      backdrop:host.closest('dialog') ? 'dialog' : '.local-main',
+      except:'input,textarea,select,[contenteditable]',
+    });
+  }
+  return {setEffects,dispose(){setEffects(null);resetError()}};
+}
+
+function addStyles(name, css) {
+  if (document.getElementById(name)) return;
+  const style = document.createElement('style');
+  style.id = name;
+  style.textContent = css;
+  document.head.append(style);
+}
+
+// Keep the optional shaders out of the initial request. No WebGL is needed
+// to change a setting, clear a search or use the keyboard.
+export function installGlassControls(app,dialog) {
+  const fields = new Map(), pickers = new Map();
+  const groups = '.question-actions,.listening-button-group';
+  const inputs = 'input[type=search],#revision-title,#revision-skip';
+  const selector = [inputs,groups,pickerSelector].join(',');
+  let enabled,layer,popup,loadLayer,loadPopup,theme;
+
+  // Long CET sheets and collapsed sections need no GPU work off screen.
+  const visible = new Set();
+  const viewport = window.IntersectionObserver && new IntersectionObserver(entries=>{
+    for (const {target,isIntersecting} of entries) {
+      const picker = pickers.get(target);
+      if (!picker) continue;
+      if (isIntersecting) visible.add(target);
+      else visible.delete(target);
+      picker.setEffects(isIntersecting && enabled && (!dialog.open || dialog.contains(target)) ? popup : null);
+    }
+  },{rootMargin:'80px'});
+
+  function update(next=enabled) {
+    const current = document.documentElement.dataset.theme;
+    const changed = current !== theme;
+    theme = current;
+    enabled = next;
+    for (const controls of [fields,pickers]) for (const [node,field] of controls) {
+      if (node.isConnected && (app.contains(node) || dialog.open)) continue;
+      field.dispose();
+      viewport?.unobserve(node);
+      visible.delete(node);
+      controls.delete(node);
+    }
+    for (const root of dialog.open ? [app,dialog] : [app]) {
+      for (const node of root.querySelectorAll(selector)) {
+        if (fields.has(node) || pickers.has(node)) continue;
+        if (node.matches(groups)) fields.set(node,mountButtonGroup(node));
+        else if (node.matches(inputs)) fields.set(node,mountField(node));
+        else {
+          pickers.set(node,mountPicker(node));
+          if (viewport) viewport.observe(node);
+        }
+      }
+    }
+    if (enabled && (fields.size || pickers.size) && !loadLayer) {
+      loadLayer = import('./vendor/liquid-glass/layer.mjs').then(kit=>{
+        addStyles('glass-layer-styles',kit.GLASS_CSS);
+        layer = kit;
+        update();
+      }).catch(console.warn);
+    }
+    if (enabled && pickers.size && !loadPopup) {
+      loadPopup = Promise.all([loadLayer,import('./vendor/liquid-glass/popup.mjs')])
+        .then(([,kit])=>{
+          addStyles('glass-popup-styles',kit.popupCSS);
+          popup = kit;
+          update();
+        }).catch(console.warn);
+    }
+    for (const [input,field] of fields) {
+      if (changed) field.setEffects(null);
+      field.setEffects(enabled && (!dialog.open || dialog.contains(input)) ? layer : null);
+    }
+    for (const [node,picker] of pickers) {
+      picker.setEffects(enabled && visible.has(node) && (!dialog.open || dialog.contains(node)) ? popup : null);
+      if (changed) picker.refresh();
+    }
+  }
+  // GPA rows, CET audio players and the trend selector can be replaced
+  // independently of the page. Ignore canvas, progress and text updates.
+  const affected = node => node.nodeType === 1 && (node.matches(selector) || node.querySelector(selector));
+  const observer = new MutationObserver(records=>{
+    if (records.some(r=>r.type === 'attributes' ? r.target === dialog :
+      [...r.addedNodes,...r.removedNodes].some(affected))) update();
+  });
+  observer.observe(app,{childList:true,subtree:true});
+  observer.observe(dialog,{attributeFilter:['open'],childList:true,subtree:true});
+  return update;
+}

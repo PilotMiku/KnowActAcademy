@@ -48,7 +48,12 @@ try {
     await ready(page, 1);
     assert.equal(await page.locator('.question-main').getAttribute('data-question-id'), 's-6b82188494c1-q0002');
     await page.locator('.question-actions [data-action="navigate-question"]').evaluate(el => el.focus({preventScroll:true}));
-    await switchQuestion(page, 'ArrowRight', 2, '1');
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await page.evaluate(()=>document.activeElement.dataset.action),'submit-answer');
+    assert.equal(await page.locator('.index-btn.current').getAttribute('data-index'),'1');
+    await page.keyboard.press('End');
+    assert.equal(await page.evaluate(()=>document.activeElement.dataset.action),'next-question');
+    await switchQuestion(page, 'Enter', 2, null);
     await page.locator('.question-actions [data-action="next-question"]').evaluate(el => el.focus({preventScroll:true}));
     await switchQuestion(page, 'Enter', 3, null);
 

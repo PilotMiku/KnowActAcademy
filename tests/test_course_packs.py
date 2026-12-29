@@ -9,7 +9,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 
-from course_packs import compose_bank, copy_pack_assets, load_packs, verify_pack_assets
+from course_packs import compose_bank, copy_pack_assets, load_packs, remove_confirmed_duplicates, verify_pack_assets
 import import_course_pack
 
 
@@ -39,6 +39,10 @@ class CoursePackTests(unittest.TestCase):
         self.assertEqual(len(base_bank['subjects']), base_subjects)
 
         self.assertEqual(merged['sourceRevision'], base_rev)
+        self.assertEqual(len(merged['questionAliases']), 646)
+        self.assertEqual(len(merged['questions']), base_len + 302 - 646)
+        self.assertIn(base_rev, merged['previousRevisions'])
+        self.assertEqual(sum(bool(q.get('alsoInChapters')) for q in merged['questions']), 15)
         self.assertRegex(merged['revision'], r'^pdf-[a-f0-9]{16}$')
         self.assertNotEqual(merged['revision'], base_rev)
         self.assertEqual(merged['revision'], compose_bank(base_bank, ROOT)[0]['revision'])
@@ -50,6 +54,26 @@ class CoursePackTests(unittest.TestCase):
         self.assertTrue(all(q['type'] == 'solution' for q in chem_questions))
         self.assertTrue(all(q['answerOrigin'] == 'ai' for q in chem_questions))
         self.assertTrue(all(q['source']['format'] == 'pack' for q in chem_questions))
+
+    def test_duplicate_removal_rejects_changed_content_and_invalid_targets(self):
+        bank = json.loads((ROOT / 'dist/data/bank.json').read_text(encoding='utf-8'))
+        reviewed = json.loads((ROOT / 'data/confirmed-duplicates.json').read_text(encoding='utf-8'))
+        old = next(iter(reviewed))
+        target, order, before, after = reviewed[old]
+        pair = {old: reviewed[old]}
+        bank['questions'] = [q for q in bank['questions'] if q['id'] in (old, target)]
+        self.assertEqual([q['id'] for q in remove_confirmed_duplicates(bank, pair)['questions']], [target])
+        for question in bank['questions']:
+            with patch.dict(question, stem='changed'):
+                with self.assertRaisesRegex(ValueError, '重新核对'):
+                    remove_confirmed_duplicates(bank, pair)
+            with patch.dict(question, answerVerified=False):
+                with self.assertRaisesRegex(ValueError, '答案不一致'):
+                    remove_confirmed_duplicates(bank, pair)
+        with self.assertRaisesRegex(ValueError, '答案不一致'):
+            remove_confirmed_duplicates(bank, {old: [target, order[1:] + order[0], before, after]})
+        with self.assertRaisesRegex(ValueError, '指向无效'):
+            remove_confirmed_duplicates(bank, {**pair, target: reviewed[old]})
 
     def test_copy_and_verify_pack_assets(self):
         with tempfile.TemporaryDirectory() as tmp:

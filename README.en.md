@@ -20,7 +20,7 @@ KnowAct Academy is a browser-based study app inspired by neumath. Most questions
 
 | Activity | What you can do |
 | --- | --- |
-| [Question bank](https://pilotmiku.github.io/KnowActAcademy/#/practice) | Practice calculus and linear algebra across 17 chapters and 182 sections. Filter by topic or difficulty and resume unfinished sets. |
+| [Question bank](https://pilotmiku.github.io/KnowActAcademy/#/practice) | Practice calculus and linear algebra across 17 chapters and 182 sections, or explore 13 chapters of general chemistry. Filter by topic or difficulty and resume unfinished sets. |
 | [Linear algebra fill-in questions](https://pilotmiku.github.io/KnowActAcademy/#/linear-practice) | Generate questions from 70 templates across seven chapters, get per-blank feedback and view worked solutions. |
 | [Past finals](https://pilotmiku.github.io/KnowActAcademy/#/final-exams) | Browse 41 Northeastern University papers by subject and year. Compare typeset formulas with scans and reference answers. |
 | [Exam prep](https://pilotmiku.github.io/KnowActAcademy/#/prepare) | Choose chapters, diagnose weak areas and revisit earlier mistakes. |
@@ -29,7 +29,13 @@ KnowAct Academy is a browser-based study app inspired by neumath. Most questions
 | [Study materials](https://pilotmiku.github.io/KnowActAcademy/#/knowledge) | Find section summaries, formulas and examples, or resume reading course notes. |
 | [GPA calculator](https://pilotmiku.github.io/KnowActAcademy/#/gpa) | Enter grades and credits to calculate a weighted GPA. |
 
-The fixed bank contains **8,425 records**, of which **8,380 are gradable**. Generated exercises and past exam papers are counted separately. [Question counts by chapter](docs/QUESTION_COUNTS.md)
+The fixed bank contains **8,081 questions**, of which **8,036 are gradable**. The [duplicate review](docs/CONFIRMED_DUPLICATES.md) removed 646 extra copies and preserved access from each original section. Generated exercises and past exam papers are counted separately.
+
+Open **学习显示设置** with the gear icon to change the glass tint, color scheme and motion. The reading area uses a denser background to keep formulas legible.
+
+Settings save automatically. Open **更多操作** for shortcuts, the study guide or a confirmation to restore display defaults. In the revision calendar, drag, scroll or use the arrow keys to pick an exam date. Choose **完成** to apply the date to the form.
+
+Navigation, cards, practice buttons, setting menus and search fields share the [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs) WebGL2 engine. The engine, spring animations and date wheels ship with the site for offline use. With reduced motion enabled or WebGL2 unavailable, the site falls back to CSS and SVG. See the [MIT notices](dist/vendor/liquid-glass/LICENSE).
 
 ![KnowAct Academy website preview](docs/images/preview.png)
 
@@ -92,9 +98,13 @@ Test reports and screenshots are saved in the ignored `artifacts/` directory. Pu
 
 ## Data and backups
 
-**Data Backup** supports full backups, lightweight progress backups, and optional synchronization with a self-hosted server. It records when you last started an export. Lightweight backups require the matching built-in question-bank version. Export a backup before switching devices or clearing browser data.
+**Data Backup** supports full backups, lightweight progress backups, and optional synchronization with a self-hosted server. It records when you last started an export. Lightweight backups require a compatible built-in question bank. The two versions listed in the [duplicate review](docs/CONFIRMED_DUPLICATES.md) migrate automatically. Export a backup before switching devices or clearing browser data.
 
-Backups include personal corrections, notes, exam templates and reading history.
+Backups include corrections, notes, exam templates, reading history, CET listening progress, paper answers and writing drafts. Store these plaintext files privately. Use **合并备份文件** to merge, or **恢复学习数据** to replace the current workspace. The separate self-hosted service still uses manual upload and replacement and excludes CET data.
+
+For manual device-to-device sync, open **数据备份** on both devices over HTTPS on the same Wi-Fi. Choose **发起同步** on one device and **扫一扫** on the other. Scan the offer and return codes, or transfer the codes as images or text. They expire after five minutes. Compare the six digits before consenting to exchange personal records. Review changes and approve on both devices. Wait for both saves to finish. **同步记录** holds the three most recent local undo snapshots and copies of conflicting edits.
+
+This uses a direct WebRTC data channel. No external signaling or relay service is required. Matching built-in banks exchange progress only. A custom bank can initialize a fresh workspace. Devices with a common checkpoint exchange compressed changes, including removals. File merges and first encounters preserve records absent on the other side. Finish timed exams before syncing. If Wi-Fi client isolation prevents pairing, use file merge in each direction.
 
 <details>
 <summary>Bank quality, ratings and formula transcription</summary>

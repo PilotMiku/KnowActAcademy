@@ -52,14 +52,13 @@ html[data-light-effects] .welcome-sky * { animation:none!important }
   .welcome-quote h1 span+span { animation-delay:140ms }
   .welcome-quote footer { animation-delay:240ms }
   .welcome-enter { animation-delay:300ms }
-  .welcome-enter:active { transform:scale(.96) }
-  .welcome-starfield,.welcome-constellations,.welcome-orbits,.study-sky svg { transition:translate .48s ease-out }
+  .welcome-starfield,.welcome-constellations,.welcome-orbits { transition:translate .48s ease-out }
   .welcome-galaxy {
     inset:-4%; width:108%; height:108%;
     translate:calc(-.67 * var(--sky-x,0px)) calc(-.67 * var(--sky-y,0px));
     transition:translate .85s ease-out;
   }
-  .welcome-orbits,.study-sky svg { translate:calc(.32 * var(--sky-x,0px)) calc(.32 * var(--sky-y,0px)) }
+  .welcome-orbits { translate:calc(.32 * var(--sky-x,0px)) calc(.32 * var(--sky-y,0px)) }
   .welcome-starfield { translate:var(--sky-x,0px) var(--sky-y,0px) }
   .welcome-constellations { translate:calc(-.55 * var(--sky-x,0px)) calc(-.55 * var(--sky-y,0px)) }
   .option.selected:not(:disabled) { animation:fill-choice 165ms ease-out }
@@ -175,35 +174,28 @@ html[data-light-effects] .welcome-sky * { animation:none!important }
   .local-nav.open .local-nav-label {margin-block:0;line-height:16px}
 }
 
-/* Translucent controls sit on a slightly tinted reading surface. */
+/* Keep quiet controls between the question and its answer feedback. */
 body:has(.local-shell) { isolation:isolate; }
-.question-main.card {
-  background:linear-gradient(125deg,var(--surface) 12%,color-mix(in srgb,var(--surface) 86%,var(--ambient-blue)),color-mix(in srgb,var(--surface) 87%,var(--ambient-violet)));
-}
 .question-nav.card,.options .option,.practice-view-switch,.collection-actions .btn[data-action="practice-one"] {
-  --glass-edge:color-mix(in srgb,var(--accent) 19%,var(--surface));
-  --glass-light:color-mix(in srgb,white 58%,transparent);
   --glint:transparent;
-  border:1px solid var(--glass-edge);
-  background:
-    radial-gradient(ellipse 140px 76px at var(--glint-x,15%) var(--glint-y,0%),var(--glint),transparent),
-    linear-gradient(125deg,color-mix(in srgb,var(--surface) 88%,transparent),color-mix(in srgb,var(--ambient-blue) 16%,transparent) 62%,color-mix(in srgb,var(--ambient-violet) 23%,transparent)),
-    color-mix(in srgb,var(--surface) 54%,transparent);
-  box-shadow:inset 0 1px 1px var(--glass-light),inset 0 -2px 3px #4484dd14,0 4px 12px #173f8310;
-  border-radius:18px;
+  border:1px solid var(--line);
+  background:radial-gradient(ellipse 110px 60px at var(--glint-x,15%) var(--glint-y,0%),var(--glint),transparent),var(--frost);
+  box-shadow:0 2px 5px rgb(0 0 0 / .03);
+  border-radius:16px;
 }
 /* List actions already sit on an opaque card. Avoid a separate blur layer per row. */
 .question-nav.card,.options .option,.practice-view-switch {
-  -webkit-backdrop-filter:blur(12px) saturate(155%);
-  backdrop-filter:blur(12px) saturate(155%);
+  -webkit-backdrop-filter:blur(10px) saturate(120%);
+  backdrop-filter:blur(10px) saturate(120%);
 }
-html[data-theme="dark"] :is(.question-nav,.options .option,.practice-view-switch) { --glass-light:#bfe8ff30; }
-.options .option { border-radius:16px; }
+.question-nav.card,.practice-view-switch {
+  border-color:transparent; border-radius:24px;
+  box-shadow:var(--frost-shadow);
+}
 .practice-view-switch { padding-inline:6px; }
 .practice-view-switch a[aria-current] {
-  border-color:transparent; border-radius:13px;
-  background:color-mix(in srgb,var(--surface) 80%,transparent);
-  box-shadow:inset 0 1px var(--glass-light),0 2px 7px #1a457d24;
+  border-color:transparent; border-radius:17px;
+  background:var(--pill-tint); box-shadow:none;
 }
 .collection-actions .btn[data-action="practice-one"] { color:var(--accent); }
 .collection-item:has(.collection-stem):is(:hover,:focus-within) {
@@ -211,19 +203,19 @@ html[data-theme="dark"] :is(.question-nav,.options .option,.practice-view-switch
 }
 .options .option-key { position:relative; background:var(--surface); border-radius:50%; font-weight:700; }
 .question-nav .index-btn:not(.correct,.wrong,.current,.answered) {
-  border:1px solid var(--glass-edge); background:color-mix(in srgb,var(--surface) 65%,transparent);
-  box-shadow:inset 0 1px var(--glass-light),0 2px 4px #14317e0c;
+  border:1px solid var(--line); background:var(--frost);
+  box-shadow:none;
 }
 .question-nav .index-btn { border-radius:12px; }
 @media(hover:hover) {
-  .options .option:hover:not(:disabled),.question-nav.card:hover { --glint:var(--glass-light); }
-  .options .option.selected:hover:not(:disabled) { --glint:color-mix(in srgb,var(--glass-light) 48%,transparent); }
+  .options .option:hover:not(:disabled),.question-nav.card:hover { --glint:var(--key-light); }
+  .options .option.selected:hover:not(:disabled) { --glint:color-mix(in srgb,var(--key-light) 48%,transparent); }
   .options .option:hover:not(:disabled),.question-nav .index-btn:hover { border-color:var(--accent); }
 }
 .options .option.selected {
   border-color:var(--accent);
-  background-color:color-mix(in srgb,var(--accent) 32%,var(--surface));
-  box-shadow:inset 0 1px var(--glass-light),0 0 0 1px var(--accent),0 5px 16px #005aca22;
+  background-color:color-mix(in srgb,var(--accent) 11%,var(--surface));
+  box-shadow:inset 0 0 0 .5px var(--accent);
 }
 .options .option.selected .option-key { color:white; background:var(--primary-fill); }
 :root {

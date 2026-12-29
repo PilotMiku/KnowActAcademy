@@ -60,6 +60,10 @@ def publish(check=False, root=ROOT):
         'counts': {status: counts[status] for status in STATUSES},
     }, ensure_ascii=False, separators=(',', ':')) + ';\n'
     content += 'const codes = ' + json.dumps(''.join(str(STATUSES.index(row)) for row in rows), separators=(',', ':')) + ';\n'
+    # Published banks retire duplicates, so the archival ordinal is no longer the view index.
+    exceptions = {q['id']: STATUSES.index(status) for q, status in zip(bank['questions'], rows)
+                  if status != 'not-independently-recomputed'}
+    content += 'const byId = ' + json.dumps(exceptions, separators=(',', ':')) + ';\n'
     content += """export function questionEvidence(index) {
   const code = codes[index];
   return code === undefined ? null : evidenceStatuses[Number(code)];
@@ -67,11 +71,10 @@ def publish(check=False, root=ROOT):
 export function evidenceMapForBank(bank) {
   const map = new Map();
   if ((bank.sourceRevision ?? bank.revision) !== evidenceMeta.revision || bank.managedBundle === false) return map;
-  let mathIndex = 0;
   for (const question of bank.questions) {
     if (question.source?.format === 'pack') continue;
-    const status = questionEvidence(mathIndex++);
-    if (status) map.set(question.id, status);
+    const status = evidenceStatuses[byId[question.id]] ?? 'not-independently-recomputed';
+    map.set(question.id, status);
   }
   return map;
 }

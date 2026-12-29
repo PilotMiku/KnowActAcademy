@@ -16,7 +16,7 @@ try {
   await page.locator('.result-box.correct').waitFor();
   assert.equal(await choice.locator('.reward-star').count(),10);
   await page.locator('.reward-burst').waitFor({state:'detached'});
-  assert.equal(await page.locator('.study-sky').count(),1);
+  assert.equal(await page.locator('.study-sky,.welcome-galaxy,.welcome-starfield').count(),0);
   await page.goto(baseURL + '/#/cet?level=cet6&view=papers');
   const latest = page.locator('.cet-latest button');
   await latest.waitFor();

@@ -1,0 +1,522 @@
+/* A quiet, frosted sheet for content. Only controls respond to the pointer.
+   Surface and interaction reference: github.com/bilalgursen/liquid-glass. */
+:root {
+  --frost-base:71%;
+  --frost-rim:rgb(255 255 255 / .68);
+  --frost-edge:rgb(0 12 32 / .05);
+  --frost-shadow:0 8px 24px rgb(11 19 32 / .052);
+  --key-light:rgb(255 255 255 / .35);
+  --key-fill:#191a1d;
+  --key-ink:#fff;
+  --lift-shadow:0 3px 9px #141c2c17;
+  --soft-ink:#33363c;
+  --glass-spring:cubic-bezier(.18,1.34,.35,1);
+}
+html[data-theme=dark] {
+  --frost-base:69%;
+  --frost-rim:rgb(255 255 255 / .12);
+  --frost-edge:rgb(255 255 255 / .045);
+  --frost-shadow:0 8px 24px rgb(0 0 0 / .15);
+  --key-light:rgb(255 255 255 / .2);
+  --key-fill:#f3f4f6;
+  --key-ink:#15161a;
+  --lift-shadow:0 3px 9px #0003;
+  --soft-ink:#dbdee6;
+}
+body {
+  --frost:color-mix(in srgb,var(--surface) clamp(48%,calc(var(--frost-base) + var(--glass-adjust,0%)),99%),transparent);
+  --reading-pane:color-mix(in srgb,var(--surface) clamp(87%,calc(91% + var(--glass-adjust,0%)),100%),transparent);
+  --key-shadow:inset 0 1px var(--frost-rim),0 0 0 1px var(--frost-edge),0 3px 8px #171c260a;
+}
+@media not all and (forced-colors:active) {
+  .local-main .card:not(.question-nav),dialog[open] {
+    background:var(--reading-pane);
+    border-color:transparent;
+    box-shadow:var(--frost-shadow);
+  }
+  .local-main .card:is(.daily-tasks,.learning-guide,.practice-start,.peer-card,.preparation-current,.chapter-card,.library-card,.backup-overview),.course-tabs {
+    background:var(--frost);
+    border-radius:26px;
+    box-shadow:inset 0 1px var(--frost-rim),var(--frost-shadow);
+  }
+  dialog[open] {border-radius:28px;box-shadow:var(--overlay-shadow)}
+  dialog[open]::backdrop {
+    background:color-mix(in srgb,var(--overlay-scrim) 72%,transparent);
+    -webkit-backdrop-filter:blur(9px);
+    backdrop-filter:blur(9px);
+  }
+  .local-main .btn:where(:not(.primary,.coral,.danger,.active,[aria-pressed=true],:disabled)),
+  dialog .btn:where(:not(.primary,.coral,.danger,.active,[aria-pressed=true],:disabled)) {
+    background:var(--frost);
+    border-color:transparent;
+    color:var(--ink);
+    box-shadow:var(--key-shadow);
+  }
+  .local-main .btn:not(.small),dialog .btn:not(.small) {border-radius:999px}
+  .btn.primary:not(:disabled),.welcome-shell .welcome-enter {
+    position:relative;
+    isolation:isolate;
+    background:var(--key-fill);
+    color:var(--key-ink);
+    border-color:transparent;
+    box-shadow:inset 0 1px 1px #ffffff26,var(--lift-shadow);
+  }
+  .local-main .card :is(.input,select):not([aria-invalid=true],:disabled),dialog .input:not([aria-invalid=true]) {
+    border-radius:13px;
+    background-color:var(--frost);
+    border-color:color-mix(in srgb,var(--field-edge) 52%,transparent);
+  }
+  select option {background:var(--surface);color:var(--ink)}
+}
+.local-nav a {font-size:14px;gap:12px;color:var(--soft-ink)}
+.local-nav a.active {color:var(--nav-control-ink)}
+.local-nav .local-nav-label {font-size:12px;font-weight:500}
+.local-nav a,.local-nav .navigation-capsule {border-radius:15px}
+.local-header .toolbar-search > :not(svg,canvas) {display:none}
+.local-header .toolbar-search,.daily-task-label [data-action="goal"] {position:relative;isolation:isolate}
+@media(min-width:1101px) {
+  .local-nav {margin-top:18px;top:calc(var(--toolbar-offset) + var(--toolbar-height) + 18px);max-height:calc(100dvh - var(--toolbar-offset) - var(--toolbar-height) - 32px)}
+  .local-nav .local-nav-content {padding:17px 12px;gap:20px}
+  .local-nav .local-nav-group {gap:2px}
+  .local-nav .local-nav-label {margin-bottom:7px}
+  .local-navbar:has(.toolbar-search kbd)>.local-view-title {display:none}
+  .local-header .toolbar-search:has(kbd) {
+    display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);
+    width:clamp(258px,23vw,350px);border-radius:999px;margin-right:12px;
+    background:var(--nav-control-hover);padding:0 14px;
+  }
+  .local-header .toolbar-search > :not(svg,canvas) {display:inline}
+  .toolbar-search kbd {margin-left:auto;font:500 11px system-ui;letter-spacing:.04em}
+  .local-header .local-brand img {width:36px;height:36px}
+  .local-header .local-brand {gap:11px}
+  .local-header .local-brand strong {font-size:18px}
+}
+.local-hero.dashboard-heading {justify-content:space-between;align-items:center}
+.dashboard-heading time {margin-left:auto;font-variant-numeric:tabular-nums}
+.dashboard-heading .text-btn {margin-left:0}
+.dashboard-start .daily-tasks {position:relative;isolation:isolate}
+.daily-tasks::before {
+  content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
+  background:url("./assets/flight.svg") right center / 100% 100% no-repeat;
+  opacity:clamp(20%,calc(100% - var(--glass-adjust,0%)),100%);
+}
+body.dark .daily-tasks::before {filter:saturate(1.12) brightness(.82);opacity:.55}
+.daily-tasks:has(.daily-task-metrics)::before {mask-image:linear-gradient(#000 30%,transparent 75%)}
+.daily-task-head .daily-task-label {color:var(--soft-ink);font-size:13px}
+.daily-task-label svg {color:var(--accent)}
+.daily-tasks h2 {font-weight:600;letter-spacing:-.025em}
+.daily-tasks h2 em {color:var(--ink);letter-spacing:-.055em}
+.daily-task-head .text-btn {
+  position:relative;right:auto;bottom:auto;display:inline-flex;padding:0 9px;min-height:30px;border-radius:99px;
+  margin-left:3px;text-decoration:none;color:var(--accent);font-size:12px;font-weight:500;
+  background:var(--nav-control-hover);flex:none;
+}
+.daily-tasks .progress-bar {width:53%;height:5px;background:var(--line)}
+.daily-tasks .progress-bar>span {background:var(--accent)}
+.daily-tasks .goal-flight {right:9%;top:5%;width:19%;max-width:120px;transform:rotate(-6deg)}
+.daily-tasks .plane-wake {stroke-width:1;opacity:.62}
+.daily-task-items .start-today .text-btn {color:var(--soft-ink)}
+.dashboard-start .guide-options svg {color:var(--soft-ink);background:var(--nav-control-hover);border-radius:50%}
+.dashboard-start .guide-options a:hover {background:var(--nav-control-hover)}
+@media(min-width:901px) {
+  .local-main .dashboard-heading {padding:0 2px 20px}
+  .local-main .dashboard-heading h1 {font-size:29px;font-weight:700}
+  .dashboard-start .daily-tasks {padding:25px 32px;gap:16px}
+  .daily-tasks h2 {font-size:25px;margin:5px 0 6px}
+  .daily-tasks h2 em {font-size:54px;font-weight:630;line-height:1.08}
+  .dashboard-start .learning-guide {padding:18px 24px}
+  .dashboard-start .guide-options {gap:5px}
+  .dashboard-start .guide-options a {grid-template-columns:auto 1fr auto}
+  .dashboard-start .guide-options a::after {
+    content:"";width:7px;height:7px;grid-area:1/3/3;border-top:1.5px solid;border-right:1.5px solid;
+    transform:rotate(45deg);color:var(--muted);margin-right:4px;
+  }
+  .dashboard-start .guide-options p {grid-column:2}
+  .dashboard-start .guide-options svg {width:38px;height:38px;padding:9px}
+  .dashboard-start .guide-options strong {font-size:15px}
+}
+@media(min-width:681px) {
+  .daily-tasks:has(.start-today):not(:has(.daily-task-metrics)) .daily-task-head {position:static}
+  .daily-tasks:has(.start-today):not(:has(.daily-task-metrics)) .goal-flight {right:11%;top:15%}
+  .daily-tasks:has(.start-today):not(:has(.daily-task-metrics)) [data-action="goal"] {
+    position:absolute;right:6%;bottom:14%;min-height:42px;padding-inline:20px;
+    font-size:13px;color:var(--ink);z-index:1;
+    background:color-mix(in srgb,var(--frost) 72%,transparent);box-shadow:var(--key-shadow),var(--lift-shadow);
+    -webkit-backdrop-filter:blur(6px) saturate(120%);
+    backdrop-filter:blur(6px) saturate(120%) var(--glass-lens,);
+  }
+}
+@media(max-width:900px) {
+  .daily-tasks .goal-flight {width:18%;right:5%;top:8%}
+  .daily-tasks h2 em {font-size:39px}
+  .daily-tasks .daily-task-head {padding-right:0}
+  .daily-tasks .daily-task-head p {padding-right:0}
+  .daily-tasks .daily-task-head .text-btn {margin-left:2px}
+  .dashboard-start .daily-tasks {gap:11px}
+}
+@media(max-width:680px) {
+  .local-main .daily-tasks::before {
+    background-size:92% 86%;background-position:right top;
+    mask-image:linear-gradient(90deg,transparent 46%,#000 85%),linear-gradient(#000 50%,transparent 85%);
+    mask-composite:intersect;
+  }
+  .daily-tasks .progress-bar {width:56%}
+  .daily-task-label {flex-wrap:wrap}
+  .daily-tasks .daily-task-head p {padding-right:22%}
+}
+@media(max-width:480px) {
+  .daily-tasks .goal-flight {top:6px;width:21%;right:3%}
+  .dashboard-start .guide-hero-copy p {display:none}
+  .daily-tasks .plane-wake {stroke-width:1.6}
+  .daily-task-items .start-today {gap:5px 13px}
+}
+
+/* One segmented control. Both the travelling lens and its resting fill
+   share the same outline, including when the rows wrap. */
+.course-tabs {
+  position:relative;isolation:isolate;padding:6px;gap:4px;
+  --track-fill:color-mix(in srgb,var(--surface) clamp(0%,var(--glass-adjust,0%),85%),transparent);
+}
+.course-tabs .course-tab {
+  border:0;background:var(--track-fill);border-radius:20px;
+  padding:12px;gap:10px;box-shadow:none;color:var(--soft-ink);
+}
+.course-tabs .course-tab > svg {display:none}
+.course-tabs .course-tab .course-symbol {
+  color:inherit;background:none;width:32px;height:36px;
+  font-size:26px;font-weight:500;letter-spacing:-.04em;
+}
+.course-tabs .course-tab[href="#/cet"] .course-symbol {font-size:20px}
+.course-tabs .course-tab.active {background:var(--pill-tint);color:var(--nav-control-ink)}
+.course-tab.active small {color:inherit}
+.course-tabs .navigation-capsule {border-radius:20px;background:var(--pill-tint);z-index:-1}
+.course-tabs:has(.navigation-capsule) .course-tab.active {background:transparent}
+@media(min-width:1200px) {
+  .course-tabs:has(> a:nth-of-type(5):last-of-type) {grid-template-columns:repeat(5,minmax(0,1fr))}
+  .course-tabs .course-tab {padding:12px clamp(10px,1.15vw,23px);gap:10px}
+  .course-tabs .course-tab small {white-space:nowrap}
+}
+@media(min-width:901px) and (max-width:1199px) {
+  .course-tabs:has(> a:nth-of-type(5):last-of-type) {grid-template-columns:repeat(6,minmax(0,1fr))}
+  .course-tabs:has(> a:nth-of-type(5):last-of-type) > a {grid-column:span 2}
+  .course-tabs:has(> a:nth-of-type(5):last-of-type) > a:nth-last-of-type(-n+2) {grid-column:span 3}
+}
+@media(max-width:900px) {
+  .course-tabs {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .course-tabs .knowledge-entry:nth-of-type(odd) {grid-column:1/-1}
+  .course-tabs .knowledge-entry:nth-of-type(odd) > svg {display:block;color:var(--muted);margin-right:5px}
+  .course-tabs .knowledge-entry:nth-of-type(odd) > span:last-of-type {display:flex;align-items:center;gap:12px}
+  .course-tabs .course-tab {padding:10px;gap:7px}
+}
+@media(max-width:380px) {
+  .course-tabs .course-tab {padding:8px 5px;gap:6px}
+  .course-tabs .course-tab .course-symbol {width:25px}
+}
+.dashboard-chapters.section-head {margin:27px 2px 14px}
+.dashboard-chapters .text-btn,.chapter-card .chapter-link {color:var(--soft-ink)}
+.chapter-card .chapter-card-head .pill {background:none;color:var(--muted);border:none;padding:0}
+.chapter-card .chapter-glyph {background:var(--nav-control-hover);color:var(--soft-ink);border-radius:50%}
+.chapter-card .chapter-link {font-size:13px}
+.chapter-card .progress-bar {background:var(--line);height:4px}
+@media(min-width:761px) {
+  .dashboard-chapters + .chapter-grid .chapter-card {padding:19px 24px 10px}
+  .dashboard-chapters + .chapter-grid .chapter-card-head {margin:0 0 12px}
+  .dashboard-chapters + .chapter-grid .chapter-title h3 {font-size:19px;font-weight:650}
+  .dashboard-chapters + .chapter-grid .chapter-title>span {font-size:11px;letter-spacing:.075em}
+  .dashboard-chapters + .chapter-grid .chapter-description {font-size:13px;margin-bottom:14px}
+  .dashboard-chapters + .chapter-grid .chapter-link {margin-top:7px}
+}
+.local-main .dashboard-links {gap:2px;align-items:center}
+.local-main .dashboard-links .btn {background:none;box-shadow:none;color:var(--muted);font-weight:500;padding-inline:13px}
+.local-main .dashboard-links .btn:hover {background:var(--nav-control-hover);color:var(--ink)}
+@media(max-width:600px) {
+  .dashboard-chapters.section-head {margin:19px 0 12px}
+  .local-main .dashboard-links {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .local-main .dashboard-links .btn {padding-inline:0;font-size:12px}
+}
+
+/* Only the glass melts. The link keeps its hit area and the label and
+   arrow move independently above the filtered surface. */
+@media (forced-colors:none) {
+  .drop-action {--merge:0}
+  .daily-task-items .start-today .drop-action.btn,.welcome-shell a.welcome-enter.drop-action {
+    --size:44px;
+    --gap:7px;
+    --inset:calc(var(--size)*.12*var(--merge));
+    --reserve:calc((var(--size) + var(--gap))*(1 - var(--merge)) + var(--inset));
+    --drop-fill:var(--key-fill);
+    --drop-shadow:drop-shadow(0 3px 5px #14223720);
+    padding:0;gap:var(--gap);border:none;background:none;box-shadow:none;min-height:var(--size);transform:none;
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+  }
+  .welcome-shell a.welcome-enter.drop-action {--size:54px;font-size:16px}
+  .drop-action > * {pointer-events:none}
+  .drop-glass {
+    position:absolute;inset:0;z-index:-1;
+    filter:url(#glass-join) var(--drop-shadow);
+  }
+  .drop-glass::before,.drop-glass::after {
+    content:"";position:absolute;inset:0;border-radius:999px;
+    background:var(--drop-fill);
+  }
+  .drop-glass::before {left:var(--inset);right:var(--reserve)}
+  .drop-glass::after {left:auto;right:var(--inset);width:var(--size)}
+  .drop-action span {padding-inline:1.5em;white-space:nowrap}
+  .drop-action svg {
+    width:var(--size);height:var(--size);padding:calc(var(--size)*.28);flex:none;stroke-width:1.7;
+  }
+  @media(max-width:480px) {
+    .start-today .drop-action span {padding-inline:14px}
+  }
+}
+
+/* Limit backdrop filters to short, visible surfaces. The list and reading
+   panes use the denser background above, with no per-row raster work. */
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)) {
+  html:not([data-light-effects]) :is(.course-tabs,.dashboard-start .learning-guide,.dashboard-chapters + .chapter-grid .chapter-card) {
+    -webkit-backdrop-filter:blur(10px) saturate(120%);
+    backdrop-filter:blur(10px) saturate(120%);
+  }
+  html:not([data-light-effects]) :is(.daily-tasks,.practice-start,.peer-card,.preparation-current) {
+    -webkit-backdrop-filter:blur(9px) saturate(120%);
+    backdrop-filter:blur(9px) saturate(120%) var(--glass-lens,);
+  }
+}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  html[data-motion=full] :is(.btn.primary:not(:disabled,.drop-action),.daily-task-label .text-btn) {
+    transition:scale .42s var(--glass-spring),box-shadow .22s ease;
+    transform:none;
+  }
+  html[data-motion=full] .btn.primary:not(:disabled,.drop-action)::before {
+    content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:-1;
+    background:radial-gradient(ellipse 80px 48px at var(--glint-x,50%) var(--glint-y,0px),#ffffff35,transparent);
+    opacity:0;transition:opacity .18s;
+  }
+  @media(hover:hover) {
+    html[data-motion=full] :is(.btn.primary:not(:disabled,.drop-action),.daily-task-label .text-btn):hover {scale:1.035 1.04}
+    html[data-motion=full] .btn.primary:not(:disabled,.drop-action):hover::before {opacity:1}
+  }
+  html[data-motion=full] :is(.btn.primary:not(:disabled,.drop-action),.daily-task-label .text-btn):active {
+    scale:1.055 1.08;transition:scale .14s ease-out;
+  }
+  html[data-motion=full] .drop-action {
+    --flow:430ms cubic-bezier(.36,0,.22,1);
+    --settle:460ms cubic-bezier(.24,.75,.25,1.14);
+  }
+  html[data-motion=full] .drop-glass::before {transition:right var(--flow),left var(--settle)}
+  html[data-motion=full] .drop-glass::after {transition:right var(--settle)}
+  html[data-motion=full] .drop-action span,
+  html[data-motion=full] .drop-action svg {transition:translate var(--settle)}
+  html[data-motion=full] .drop-action span {translate:calc(var(--size)*.21*var(--merge))}
+  html[data-motion=full] .drop-action svg {translate:calc(var(--size)*-.33*var(--merge))}
+  html[data-motion=full] .drop-action:focus-visible {--merge:1}
+  @media(hover:hover) {
+    html[data-motion=full] .drop-action:hover {--merge:1}
+  }
+  html[data-motion=full] .drop-action:active,
+  html[data-motion=full] .welcome-shell[data-leaving] .drop-action {
+    --merge:1;
+    --flow:180ms var(--ease-settle);
+    --settle:220ms var(--ease-settle);
+  }
+}
+/* The sky scrolls with the page and fades below the first viewport.
+   Keep text-heavy reading panes on the denser material above. */
+@media screen and (forced-colors:none) and (prefers-contrast:no-preference) {
+  body:has(.local-shell) {
+    --ambient-blue:#9aceff;
+    --ambient-violet:#c3c7ff;
+    --nav-glass-coverage:50%;
+    --nav-glass-shadow:var(--bevel),0 8px 24px #16478b14;
+    --pill-tint:#ffffffa6;
+    --nav-control-ink:#064fb9;
+    --frost-base:56%;
+    --muted:#47576e;
+    --bevel:inset 1px 1px 1px #fffffff5,inset -1px -1px 1px #ffffff94,inset 0 -3px 7px #557ebe12;
+    --frost-shadow:0 10px 28px #22497914,0 2px 5px #234f8808;
+    --sky-opacity:.58;
+    --tile:#ffffff69;
+    --flash:#ffffffad;
+  }
+  body.dark:has(.local-shell) {
+    --ambient-blue:#1d4d83;
+    --ambient-violet:#363578;
+    --nav-glass-body:#111e35;
+    --nav-glass-coverage:63%;
+    --nav-glass-shadow:var(--bevel),0 8px 26px #0003;
+    --pill-tint:#11346dad;
+    --nav-control-ink:#b3ddff;
+    --frost-base:65%;
+    --muted:#c3cee0;
+    --bevel:inset 1px 1px 1px #e0f5ff55,inset -1px -1px 1px #9dbfff33,inset 0 2px 9px #86baff13;
+    --frost-shadow:0 10px 28px #01091b38;
+    --sky-opacity:.32;
+    --tile:#91bfff21;
+    --flash:#b5eeff52;
+  }
+  body:has(.local-shell)::before {
+    content:"";position:absolute;top:0;left:0;right:0;height:min(100vh,1180px);
+    z-index:-1;pointer-events:none;opacity:var(--sky-opacity);
+    background:url("./assets/glass-sky.svg") center bottom / 100% 122% no-repeat;
+    mask-image:linear-gradient(#000 5%,#000 46%,transparent 99%);
+  }
+  .local-main .card:is(.daily-tasks,.learning-guide,.practice-start,.peer-card,.preparation-current,.chapter-card,.library-card,.backup-overview),
+  .local-main .course-tabs,.local-main .practice-view-switch,dialog[open] {
+    box-shadow:var(--bevel),var(--frost-shadow);
+    background-image:linear-gradient(135deg,var(--tile),transparent 50%,var(--tile));
+  }
+  .local-main .card:is(.daily-tasks,.learning-guide,.practice-start,.chapter-card) {
+    position:relative;
+  }
+  .local-main .card:is(.daily-tasks,.learning-guide,.practice-start,.chapter-card)::after {
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(180px 125px at var(--glint-x,50%) var(--glint-y,0%),var(--flash),transparent);
+    padding:2px;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    mask-composite:exclude;opacity:0;
+  }
+  .course-tabs:not(:has(.navigation-capsule)) .course-tab.active,
+  :is(.local-tabs,.local-nav):not(:has(.navigation-capsule)) a.active,
+  .local-main .practice-view-switch a[aria-current],.navigation-capsule {
+    box-shadow:var(--bevel),0 2px 8px #14335d1c;
+  }
+  .dashboard-start .guide-options svg,.chapter-card .chapter-glyph {
+    color:var(--nav-control-ink);background:var(--tile);box-shadow:var(--bevel),0 3px 8px #1b55a314;
+  }
+  @media(min-width:1101px) {
+    .local-header .toolbar-search:has(kbd) {background-color:var(--tile);box-shadow:var(--bevel)}
+  }
+  .btn.primary:not(:disabled,.drop-action) {
+    color:white;
+    background:linear-gradient(175deg,#307cf4,#0959d3 55%,#0745b8 86%,#2774e6);
+    box-shadow:inset 0 1px 2px #ffffffab,inset 0 -2px 4px #80eaff61,0 4px 12px #194bb832;
+  }
+  .daily-task-items .start-today .drop-action.btn,.welcome-shell a.welcome-enter.drop-action {
+    --drop-fill:linear-gradient(#408dff,#1467e8 32%,#0752cf 72%,#105ed8 92%,#56b7ff);
+    --drop-shadow:drop-shadow(0 4px 6px #1449aa38);
+    color:white;
+  }
+  .drop-action::after {
+    content:"";position:absolute;inset:1px calc(var(--size)*.12 + 1px);
+    border-radius:inherit;pointer-events:none;z-index:-1;
+    background:radial-gradient(80px 46px at var(--glint-x,50%) var(--glint-y,0px),#bdeaff52,transparent);
+    opacity:0;
+  }
+  html[data-motion=full] .drop-action::after {transition:opacity .1s}
+  @media(hover:hover) {
+    html[data-motion=full] .drop-action:hover::after {opacity:1;transition:opacity .22s .17s}
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    html[data-motion=full]:not([data-light-effects]) .local-main .card:is(.daily-tasks,.learning-guide,.practice-start,.chapter-card)::after {
+      transition:opacity .28s;
+    }
+    html[data-motion=full]:not([data-light-effects]) .local-main .card:is(.daily-tasks,.learning-guide,.practice-start,.chapter-card):is(:hover,:active)::after {
+      opacity:1;
+    }
+    html[data-motion=full] .guide-options a {
+      transition:scale .38s var(--glass-spring),background-color .2s;
+    }
+    html[data-motion=full] .guide-options a:active {
+      background:radial-gradient(110px 56px at var(--glint-x,50%) var(--glint-y,50%),var(--flash),transparent),var(--tile);
+      scale:1.025;box-shadow:var(--bevel);
+    }
+  }
+}
+
+/* A clear lens previews the pointer target. The filled selection stays in place. */
+@media screen and (hover:hover) and (forced-colors:none) {
+  body {
+    --preview-sheen:#ffffffa8;
+    --preview-edge:#ffffffec;
+    --preview-tint:#86bfff47;
+    --preview-depth:#2f6bbe24;
+  }
+  body.dark {
+    --preview-sheen:#d2f1ff42;
+    --preview-edge:#d2eaff80;
+    --preview-tint:#7abaff29;
+    --preview-depth:#020f3552;
+  }
+  .practice-view-switch a {border-radius:17px}
+  [data-glass-preview] {
+    --preview-shadow:inset 0 1px 1px var(--preview-edge),inset 0 -1px 1px var(--preview-sheen),
+      inset 1px 0 3px var(--preview-sheen),inset -1px -2px 5px var(--preview-tint),
+      0 0 0 .6px var(--preview-depth),0 4px 10px var(--preview-depth);
+  }
+  :is(#app,dialog) [data-glass-preview=tinted]:hover {box-shadow:var(--preview-shadow)}
+  /* Text-only links have no padding. Extend the highlight, not the layout. */
+  [data-glass-preview=label] {position:relative;isolation:isolate}
+  [data-glass-preview=label]::before {
+    content:"";position:absolute;inset:6% -7px;pointer-events:none;z-index:-1;border-radius:14px;
+  }
+  :is(#app,dialog) [data-glass-preview=clear]:hover:not(.active,.selected,.current,.correct,.wrong,:disabled,[aria-current],[aria-pressed=true],[aria-expanded=true]),
+  [data-glass-preview=label]:hover::before {
+    box-shadow:var(--preview-shadow);
+    background:
+      radial-gradient(ellipse 72px 42px at var(--glint-x,50%) var(--glint-y,0px),var(--preview-sheen),transparent),
+      linear-gradient(150deg,var(--preview-sheen),transparent 38% 60%,var(--preview-tint)),
+      var(--preview-tint);
+    -webkit-backdrop-filter:blur(1px) saturate(145%);
+    backdrop-filter:blur(1px) saturate(145%) var(--preview-lens,);
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    html[data-motion=full] :is(.navigation-control,.course-tab,.practice-view-switch a,.guide-options a) {
+      transition:scale .32s var(--glass-spring),box-shadow .2s,color .16s,transform .16s;
+    }
+    html[data-motion=full] :is(.navigation-control,.course-tab,.practice-view-switch a,.guide-options a)[data-glass-preview]:hover:not(.active,:active,[aria-current],[aria-expanded=true]) {
+      scale:1.018 1.04;
+    }
+  }
+}
+
+/* The canvas draws the tinted shape and the droplet as one continuous
+   surface. The DOM still carries the label, arrow and focus outline. */
+@media screen and (forced-colors:none) {
+  .local-main :is(.daily-tasks,.learning-guide,.course-tabs)[data-glass-ready] {
+    isolation:isolate;
+    box-shadow:var(--frost-shadow);
+  }
+  .local-main :is(.daily-tasks,.learning-guide,.course-tabs)[data-glass-ready] > .glass-optics {
+    z-index:-2;
+    opacity:clamp(0%,calc(60% - var(--glass-adjust,0%)),90%);
+  }
+  #app [data-glass-ready=clear] {
+    box-shadow:none;
+    background-color:var(--nav-control-hover);
+  }
+  #app [data-glass-ready=clear] > .glass-optics {opacity:clamp(0%,calc(86% - var(--glass-adjust,0%)),100%)}
+  #app [data-glass-ready=primary],#app [data-glass-ready=drop] {
+    background:none;
+    box-shadow:none;
+    border-color:transparent;
+    transform:none;
+    scale:none;
+  }
+  #app :is([data-glass-ready=primary],[data-glass-ready=drop],[data-glass-ready=clear]) > .glass-optics {
+    filter:drop-shadow(0 4px 4px #14234c26);
+  }
+  #app [data-glass-ready=drop] .drop-glass,
+  #app [data-glass-ready=drop]::after,#app [data-glass-ready=primary]::before {display:none}
+  #app [data-glass-ready=drop] :is(span,svg) {transition:none}
+}
+@media(prefers-contrast:more),(prefers-reduced-transparency:reduce),(forced-colors:active) {
+  body {--frost:var(--surface);--reading-pane:var(--surface)}
+  #app :is(.local-main .card,.options .option,.course-tab,.course-tabs,.practice-view-switch,.welcome-enter,.daily-task-label .text-btn),
+  html body dialog[open],html body dialog[open]::backdrop {
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+  }
+  #app .local-main :is(.card,.course-tab,.course-tabs),html body dialog[open] {
+    background:var(--surface);border-color:var(--field-edge);box-shadow:none;
+  }
+  #app .local-main .course-tab.active {outline:1px solid var(--accent)}
+  body:has(.local-shell)::before,.daily-tasks::before,
+  .local-main .card:is(.daily-tasks,.learning-guide,.practice-start,.chapter-card)::after {display:none}
+  .drop-glass {filter:none}
+  #app .course-tabs .course-tab.active,#app .local-main .practice-view-switch a[aria-current] {box-shadow:none}
+}
+#app[inert] .local-main :is(.card,.course-tabs) {
+  background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;
+}
+@media print {
+  .local-main .card,.course-tabs {background:white!important;box-shadow:none!important;backdrop-filter:none!important}
+  .daily-tasks::before,.glass-optics,.glass-selection {display:none!important}
+}

@@ -5,7 +5,7 @@ import { createInterface } from 'node:readline';
 const processes = [];
 const suites = ['welcome-browser', 'brand-theme-browser', 'local-bank-browser', 'browser', 'exam-chapters-browser', 'preparation-browser', 'preparation-mastery-browser', 'study-browser', 'learning-progress-browser', 'interaction-browser', 'interaction-safety-browser', 'knowledge-browser', 'materials-browser', 'reading-browser', 'sync-browser', 'study-improvements-browser', 'reliability-browser', 'daily-notes-browser', 'optimization-browser', 'recovery-browser', 'catalog-history-browser', 'practice-layout-browser', 'learning-experience-browser', 'product-improvements-browser'];
 // Includes durable calendar, knowledge-aid and motion regressions.
-suites.push('calendar-motion-browser');
+suites.push('calendar-motion-browser', 'peer-browser');
 suites.push('second-round-browser', 'offline-browser');
 suites.push('keyboard-navigation-browser', 'cet-browser');
 // Surface cross-platform viewport failures at the start of the full run.
@@ -13,7 +13,7 @@ suites.unshift('mobile-navigation-browser');
 suites.push('usability-review-browser');
 suites.push('collection-navigation-browser');
 suites.push('visual-polish-browser');
-suites.push('liquid-glass-browser', 'glass-renderer-browser');
+suites.push('liquid-glass-browser', 'glass-renderer-browser', 'glass-controls-browser');
 suites.push('supplemental-analysis-browser');
 suites.push('section-knowledge-browser');
 suites.push('difficulty-favorite-browser');

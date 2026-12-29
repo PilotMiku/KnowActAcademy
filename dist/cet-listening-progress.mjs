@@ -39,6 +39,8 @@ export function updateListeningProgress(level, length, change, setId = '') {
   const key = storageKey(level, setId);
   const next = listeningProgress(level, length, setId);
   change(next);
+  next.updatedAt = Date.now();
+  next.level = level;
   try {
     localStorage.setItem(key, JSON.stringify(next));
     fallback.delete(key);

@@ -31,7 +31,7 @@ function readState(level, docId) {
 }
 
 function writeState(level, docId, state) {
-  try { localStorage.setItem(storageKey(level, docId), JSON.stringify(state)); } catch {}
+  try { localStorage.setItem(storageKey(level, docId), JSON.stringify({ ...state, updatedAt: Date.now() })); } catch {}
 }
 
 function answerKey(key, number) {
@@ -87,10 +87,11 @@ function listeningBody(level, index, state, graded, key) {
         <span class="cet-option-key">${letter}</span><span>${esc(option)}</span></label>`;
     }).join('')}</fieldset>
     <div class="cet-exam-listening-nav">
-      <button class="btn" type="button" data-cet-prev ${index === 0 ? 'disabled' : ''}>上一题</button>
       <label>跳题 <select aria-label="跳到听力题" data-cet-jump>${Array.from({length:25}, (_, i) =>
         `<option value="${i}" ${i === index ? 'selected' : ''}>${i + 1}</option>`).join('')}</select></label>
-      <button class="btn" type="button" data-cet-next ${index === 24 ? 'disabled' : ''}>下一题</button>
+      <div class="listening-button-group">
+      <button class="btn" type="button" data-cet-prev ${index === 0 ? 'disabled' : ''}>上一题</button>
+      <button class="btn" type="button" data-cet-next ${index === 24 ? 'disabled' : ''}>下一题</button></div>
     </div>`;
 }
 

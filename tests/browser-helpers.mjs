@@ -34,5 +34,7 @@ export async function revealPreparationOptions(page) {
 export async function revealQuestionTools(page) {
   const tools = page.locator('.practice-question-more');
   await tools.waitFor({ state: 'attached' });
-  if (!await tools.evaluate(el => el.open)) await tools.locator(':scope > summary').click();
+  const trigger = tools.locator(':scope > summary');
+  if (await trigger.getAttribute('aria-expanded') !== 'true') await trigger.click();
+  await tools.locator('.glass-popup[data-open] [role=menu]').waitFor();
 }

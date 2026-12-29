@@ -104,6 +104,40 @@ export function renderStudyLayout(root, html, scene = null) {
   }
   if (!sameSession) pendingFocus = null;
   const focused = document.activeElement;
+  // A filter change redraws its own page while the list is folding back.
+  // Keep the trigger and focus, but take the new choices from that redraw.
+  const newFilter = focused?.matches('.glass-select-field > select:is([data-filter],#prepare-subject)')
+    && template.content.getElementById(focused.id);
+  if (newFilter && newFilter.value === focused.value) {
+    // Moving selected options out one by one would auto-select the next one.
+    const selected = newFilter.selectedIndex;
+    focused.replaceChildren(...newFilter.childNodes);
+    focused.selectedIndex = selected;
+    newFilter.replaceWith(focused.parentElement);
+  }
+  // The links have a fixed order across pages. Keep the navigation glass,
+  // its scroll position and its moving selection through a route change.
+  const sidebar = root.querySelector('.local-nav');
+  const freshSidebar = template.content.querySelector('.local-nav');
+  if (sidebar && freshSidebar) {
+    const links = sidebar.querySelectorAll('a');
+    freshSidebar.querySelectorAll('a').forEach((fresh,i) => {
+      const link = links[i];
+      link.classList.toggle('active',fresh.classList.contains('active'));
+      if (fresh.hasAttribute('aria-current')) link.setAttribute('aria-current',fresh.getAttribute('aria-current'));
+      else link.removeAttribute('aria-current');
+      const badge = link.querySelector('small'), next = fresh.querySelector('small');
+      if (badge && !next) badge.remove();
+      if (next && next.textContent !== badge?.textContent) {
+        if (badge) badge.replaceWith(next);
+        else link.append(next);
+      }
+    });
+    if (!sameSession || !existingMain) {
+      sidebar.className = freshSidebar.className;
+      freshSidebar.replaceWith(sidebar);
+    }
+  }
   if (sameSession && root.contains(focused) &&
       (['next-question', 'navigate-question', 'next-pending-question'].includes(focused.dataset.action) || focused.closest('[data-question-jump]')))
     pendingFocus = { action: focused.dataset.action, index: focused.dataset.index,
@@ -132,15 +166,6 @@ export function renderStudyLayout(root, html, scene = null) {
     const previousDashboard = root.querySelector('.session-preparation');
     const nextDashboard = template.content.querySelector('.session-preparation');
     if (previousDashboard && nextDashboard) nextDashboard.open = previousDashboard.open;
-    if (scene.questionId && scene.questionId === previousScene.questionId) {
-      const previousTools = root.querySelector('.practice-question-more');
-      const nextTools = template.content.querySelector('.practice-question-more');
-      if (previousTools && nextTools) nextTools.open = previousTools.open;
-    }
-    // Keep the scrollable navigation content in the connected shell.
-    const sidebar = root.querySelector('.local-nav-content'), freshSidebar = template.content.querySelector('.local-nav-content');
-    if (sidebar && freshSidebar && sidebar.innerHTML !== freshSidebar.innerHTML)
-      sidebar.replaceChildren(...freshSidebar.childNodes);
     for (const selector of ['.question-nav', '.save-indicator', '.footer']) {
       const existing = root.querySelector(selector), fresh = template.content.querySelector(selector);
       if (!existing || !fresh) continue;
@@ -155,6 +180,7 @@ export function renderStudyLayout(root, html, scene = null) {
   }
   // Updating the connected main avoids detaching the focused/sticky page shell.
   if (!sameSession || !existingMain) root.replaceChildren(template.content);
+  if (newFilter && focused.isConnected) focused.focus({preventScroll:true});
   const main = root.querySelector('.local-main');
   if (main) main.toggleAttribute('data-study-session', !!scene);
   if (questionChanged && !reducedMotion()) {

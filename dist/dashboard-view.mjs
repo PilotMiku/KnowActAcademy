@@ -10,12 +10,16 @@ function subjectSymbol(subject) {
   return subject.symbol || SUBJECT_SYMBOLS[subject.id] || subject.name?.slice(0, 1) || '•';
 }
 
+function courseHref(subject) {
+  return '#/?subject=' + encodeURIComponent(subject.id);
+}
+
 function courseTabs(bank, knowledge, activeSubject) {
   const index = getBankIndex(bank);
   const math = bank.subjects.map(subject => {
     const active = subject.id === activeSubject?.id;
     const total = questionCounts(index.subjectQuestions.get(subject.id)).total;
-    return `<a href="#/?subject=${encodeURIComponent(subject.id)}" class="course-tab ${active ? 'active' : ''}" ${active ? 'aria-current="true"' : ''}>
+    return `<a href="${courseHref(subject)}" class="course-tab ${active ? 'active' : ''}" ${active ? 'aria-current="true"' : ''}>
       <span class="course-symbol" aria-hidden="true">${esc(subjectSymbol(subject))}</span>
       <span><b>${esc(subject.name)}</b><small>${total.toLocaleString()} 题 · ${subject.chapters.filter(c => !c.parentId).length} 章</small></span>
       ${icon(active ? 'check' : 'chevron',16)}</a>`;
@@ -25,6 +29,32 @@ function courseTabs(bank, knowledge, activeSubject) {
     <a href="#/cet" class="course-tab"><span class="course-symbol" aria-hidden="true">En</span><span><b>英语四六级</b><small>真题与听力</small></span>${icon('arrow',16)}</a>
     <a href="#/knowledge" class="course-tab knowledge-entry"><span class="course-symbol">${icon('book',22)}</span><span><b>学习资料</b><small>${knowledgeGroups(knowledge).length} 类 · ${knowledge.articles.length} 份资料</small></span>${icon('arrow',16)}</a>
   </nav>`;
+}
+
+function chapterHeading(subject) {
+  return `<h2>${esc(subject?.name || '章节')} <small>最近学习与推荐章节</small></h2><a href="#/practice?subject=${encodeURIComponent(subject?.id || '')}&view=chapters" class="text-btn">全部章节 ${icon('arrow',15)}</a>`;
+}
+
+// Keep the tab strip, focus, daily task and expanded details connected.
+export function switchDashboardCourse(root, subject, chapters) {
+  const tabs = root.querySelector('.course-tabs');
+  const heading = root.querySelector('.dashboard-chapters');
+  const grid = root.querySelector('.dashboard-chapters + .chapter-grid');
+  if (!tabs || !heading || !grid || !subject) return false;
+  const active = tabs.querySelector('.course-tab.active');
+  const next = [...tabs.querySelectorAll('a')].find(link => link.hash === courseHref(subject));
+  if (!active || !next) return false;
+  if (active === next) return true;
+  grid.closest('main').removeAttribute('data-enter');
+  active.classList.remove('active');
+  active.removeAttribute('aria-current');
+  next.classList.add('active');
+  next.setAttribute('aria-current', 'true');
+  active.querySelector('svg').outerHTML = icon('chevron', 16);
+  next.querySelector('svg').outerHTML = icon('check', 16);
+  heading.innerHTML = chapterHeading(subject);
+  grid.outerHTML = chapters;
+  return true;
 }
 
 export function compactDashboard({ bank, state, knowledge, activeSubject, now, stats, guide, chapters }) {
@@ -37,7 +67,7 @@ export function compactDashboard({ bank, state, knowledge, activeSubject, now, s
     ${expiredCalendarHTML(state.revisionPlan)}
     ${courseTabs(bank, knowledge, activeSubject)}
     ${reading ? `<section class="card reading-resume"><div><span class="pill blue">最近阅读</span><h2>${esc(reading.title)}</h2><p>接着上次保存的位置阅读。</p></div><a class="btn" href="#/knowledge/${encodeURIComponent(reading.id)}">继续阅读</a></section>` : ''}
-    <div class="section-head dashboard-chapters"><h2>${esc(activeSubject?.name || '章节')} <small>最近学习与推荐章节</small></h2><a href="#/practice?subject=${encodeURIComponent(activeSubject?.id || '')}&view=chapters" class="text-btn">全部章节 ${icon('arrow',15)}</a></div>
+    <div class="section-head dashboard-chapters" aria-live="polite">${chapterHeading(activeSubject)}</div>
     ${chapters}
     <div class="dashboard-links"><a class="btn" href="#/review">错题回顾</a><a class="btn" href="#/favorites">我的收藏</a><a class="btn" href="#/reference">数学章节速查</a><a class="btn" href="#/stats">学习统计</a><a class="btn" href="#/gpa">GPA 计算器</a><a class="btn" href="#/data">数据与备份</a></div>
     <details class="card overview-details"><summary>题库与累计学习数据</summary><section class="local-stat-strip">${[['book',questionCounts(bank.questions).total.toLocaleString(),'题目记录（含补充）'],['folder',bank.subjects.reduce((n,s)=>n+s.chapters.filter(c=>!c.parentId).length,0),'已接入章节'],['target',stats.today,'今日完成'],['chart',stats.total?stats.accuracy+'%':'—','累计正确率']].map(([i,v,l])=>`<div>${icon(i,22)}<span><b>${v}</b><small>${l}</small></span></div>`).join('')}</section><p class="format-note question-count-note">${esc(questionCountDescription(bank.questions))}</p></details>`;

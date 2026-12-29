@@ -8,6 +8,7 @@ import { normalizeQuestionFeedback, normalizeQuestionAnnotations, questionGuidan
 import { normalizeExamTemplates } from './exam-design.mjs';
 import { normalizeRevisionPlan } from './revision-planner.mjs';
 import { analysisReview } from './supplemental-analysis.mjs';
+import { migrateQuestionIds, supportsRevision } from './question-aliases.mjs';
 export const VERSION = 1;
 export const BANK_FORMAT = "local-neumathe.bank.v1";
 export const BACKUP_FORMAT = "local-neumathe.backup.v1";
@@ -272,6 +273,9 @@ export function normalizeBank(input, { allowEmpty = false, allowCatalog = false 
       id,
       subjectId,
       chapterId,
+      ...(Array.isArray(q.alsoInChapters) && q.alsoInChapters.length ? {
+        alsoInChapters: [...new Set(q.alsoInChapters.filter(c => chapterKeys.has(subjectId + ':' + c) && c !== chapterId))],
+      } : {}),
       type,
       stem,
       options,
@@ -297,10 +301,16 @@ export function normalizeBank(input, { allowEmpty = false, allowCatalog = false 
       ...(input.contentCatalog ? { contentChunk: requireText(q.contentChunk, '题目内容版本') } : { original: q.original ?? q }),
     };
   });
+  const aliases = input.managedBundle && input.questionAliases;
+  if (aliases && (Object.entries(aliases).some(([id, row]) => ids.has(id) || !ids.has(row?.id) ||
+      !/^[ABCD]{4}$/.test(row.options) || new Set(row.options).size !== 4) ||
+      !Array.isArray(input.previousRevisions) || input.previousRevisions.some(r => !/^pdf-[a-f0-9]+$/.test(r))))
+    throw new Error('题库重复题映射无效，请重新加载题库');
   return {
     format: BANK_FORMAT,
     subjects,
     questions,
+    ...(aliases ? { questionAliases: aliases, previousRevisions: input.previousRevisions } : {}),
     source: {
       name: string(input.source?.name ?? input.sourceName),
       note: string(input.source?.note),
@@ -314,7 +324,7 @@ export function normalizeBank(input, { allowEmpty = false, allowCatalog = false 
   };
 }
 // Upgrading an installed PDF bundle never replaces an explicitly imported custom bank,
-// and never drops old question IDs that may be referenced by learning records.
+// and only accepts removals with an explicit, reviewed replacement.
 export function upgradeBundledBank(previous, candidate) {
   if (
     previous.questions.length &&
@@ -325,7 +335,7 @@ export function upgradeBundledBank(previous, candidate) {
     return previous;
   const next = normalizeBank(candidate, { allowCatalog: !!candidate.contentCatalog });
   const ids = new Set(next.questions.map((q) => q.id));
-  if (previous.questions.some((q) => !ids.has(q.id)))
+  if (previous.questions.some((q) => !ids.has(q.id) && !Object.hasOwn(next.questionAliases ?? {}, q.id)))
     throw new Error(
       "新版题库移除了已有题目，已保留旧题库和学习记录，请先导出备份",
     );
@@ -402,9 +412,11 @@ export function getBankIndex(bank) {
     index.subjectQuestions.get(q.subjectId)?.push(q);
     const chapters = index.chapters.get(q.subjectId);
     const visited = new Set();
-    for (let id = q.chapterId; id && !visited.has(id); id = chapters?.get(id)?.parentId) {
-      visited.add(id);
-      index.chapterQuestions.get(q.subjectId)?.get(id)?.push(q);
+    for (const section of [q.chapterId, ...(q.alsoInChapters ?? [])]) {
+      for (let id = section; id && !visited.has(id); id = chapters?.get(id)?.parentId) {
+        visited.add(id);
+        index.chapterQuestions.get(q.subjectId)?.get(id)?.push(q);
+      }
     }
   }
   bankIndexes.set(bank, index);
@@ -474,8 +486,8 @@ export function filterQuestions(bank, filter = {}, state = emptyState()) {
   return bank.questions.filter(
     (q) =>
       (!filter.subjectId || q.subjectId === filter.subjectId) &&
-      (!selected.size || selected.has(q.chapterId)) &&
-      (!chapterIds.size || chapterIds.has(q.chapterId)) &&
+      (!selected.size || selected.has(q.chapterId) || q.alsoInChapters?.some(id => selected.has(id))) &&
+      (!chapterIds.size || chapterIds.has(q.chapterId) || q.alsoInChapters?.some(id => chapterIds.has(id))) &&
       (!scopedIds || scopedIds.has(q.id)) &&
       (!filter.type || q.type === filter.type) &&
       (!filter.difficulty || matchesDifficulty(questionGuidance(q, state.questionAnnotations), filter.difficulty)) &&
@@ -609,16 +621,22 @@ export function validateBackup(input, installedBank = null) {
   if (![BACKUP_FORMAT, "shijie.backup.v1", COMPACT_BACKUP_FORMAT, PROGRESS_BACKUP_FORMAT].includes(input?.format))
     throw new Error("这不是知行学习或 Local-NEUMathe 兼容备份文件");
   if (input.format === PROGRESS_BACKUP_FORMAT && (!installedBank || installedBank.managedBundle === false ||
-      !installedBank.revision || input.bankRevision !== installedBank.revision))
+      !installedBank.revision || !supportsRevision(installedBank, input.bankRevision)))
     throw new Error('进度备份与当前题库版本不一致，请使用对应版本题库或完整备份');
   let bank = normalizeBank(input.format === PROGRESS_BACKUP_FORMAT ? installedBank
     : input.format === COMPACT_BACKUP_FORMAT ? expandBank(input.bank) : input.bank, {
       allowEmpty: true, allowCatalog: input.format === PROGRESS_BACKUP_FORMAT && !!installedBank?.contentCatalog });
+  const previousRevision = input.format === PROGRESS_BACKUP_FORMAT ? input.bankRevision : bank.revision;
   if (installedBank?.questions.length && installedBank.managedBundle !== false &&
       installedBank.revision?.startsWith('pdf-') && bank.managedBundle !== false &&
       bank.revision?.startsWith('pdf-') && bank.revision !== installedBank.revision)
     bank = upgradeBundledBank(bank, installedBank);
-  const data = input.state;
+  const state = bank.revision !== previousRevision ? migrateQuestionIds(input.state, bank) : input.state;
+  return { bank, state: validateStudyState(state, bank) };
+}
+
+// Peer transfers keep the installed bank. Reuse backup checks without re-normalizing all questions.
+export function validateStudyState(data, bank) {
   const record = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
   if (
     !data ||
@@ -763,5 +781,5 @@ export function validateBackup(input, installedBank = null) {
     state.preparation = { ...state.preparation, session: { ...state.preparation.session, questionStartedAt: null } };
   if (typeof state.practice?.mode === "string" && state.practice.mode.startsWith("prepare-") && !validPreparationPractice(state.practice))
     state.practice = null;
-  return { bank, state };
+  return state;
 }

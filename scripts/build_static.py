@@ -108,7 +108,7 @@ def build(workers=4):
     build_cet_notes(staging)
     merged_bank, packs_summary = compose_bank(bank, ROOT)
     # Backups fetch the full bank separately from the lazy question catalog.
-    if packs_summary:
+    if merged_bank is not bank:
         (staging / 'data/bank.json').write_bytes(encode(merged_bank))
     subject_counts = Counter(q['subjectId'] for q in merged_bank['questions'])
     catalog = pack_questions(merged_bank, staging)
@@ -132,7 +132,7 @@ def build(workers=4):
         'catalog': catalog,
         'readingIndex': reading_index,
     }, ensure_ascii=False, separators=(',', ':')).encode())
-    packed = pack_figures(ROOT / 'dist/question-figures', staging, bank)
+    packed = pack_figures(ROOT / 'dist/question-figures', staging, merged_bank)
     for path in (staging / 'question-figures').glob('*.json'):
         path.unlink()
     jobs = []
@@ -188,6 +188,7 @@ def build(workers=4):
               'questionCatalog': catalog,
               'knowledgeRevision': knowledge['revision'], 'questions': len(merged_bank['questions']),
               'baseQuestions': len(bank['questions']),
+              'removedDuplicates': len(merged_bank.get('questionAliases', {})),
               'images': image_count, 'documents': len(index['documents']),
               'sourcePDFsIncluded': not native,
               **packed,
