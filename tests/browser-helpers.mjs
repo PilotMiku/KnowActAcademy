@@ -6,8 +6,8 @@ export { chromium };
 // CI's WebGL job compiles the same shaders on a CPU. Keep normal device
 // timeouts for local runs and allow for cold compilation in that job.
 export const softwareWebGL = process.env.ZHIXING_GRAPHICS === 'webgl';
-export function configureGlassPage(page, engine, timeout = 30000) {
-  page.setDefaultTimeout(softwareWebGL && engine === chromium ? 90000 : timeout);
+export function configureGlassPage(page, timeout = 30000) {
+  page.setDefaultTimeout(softwareWebGL ? 90000 : timeout);
 }
 export const baseURL =
   process.env.LOCAL_NEUMATHE_URL || "http://127.0.0.1:4178";

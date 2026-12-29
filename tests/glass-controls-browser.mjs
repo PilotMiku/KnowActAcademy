@@ -12,7 +12,7 @@ for (const [engine,options] of browsers) {
     const page = await browser.newPage({viewport:{width:390,height:844},colorScheme:'light',hasTouch:true});
     const errors = [];
     page.on('pageerror',e=>errors.push(e.message));
-    configureGlassPage(page,engine,8000);
+    configureGlassPage(page,8000);
     const find = s=>page.locator(s);
     const press = key=>page.keyboard.press(key);
     const click = s=>find(s).click();

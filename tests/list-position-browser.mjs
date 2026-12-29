@@ -45,6 +45,26 @@ for (const [engine, options] of [[chromium,browserOptions],[webkit,{headless:tru
       scrollTo(0,400);layoutAnimation.finish();await nextFrames();
     });
     assert.equal(await page.evaluate(()=>scrollY),400,'leaving the saved route cancels a pending restore');
+    const restored = await page.evaluate(async moduleURL => {
+      const {createPagePositions} = await import(moduleURL);
+      const nav = document.createElement('nav');
+      nav.className = 'local-nav open';
+      nav.innerHTML = '<div class="local-nav-content" style="height:100px;overflow:auto;padding-bottom:6px"><div style="height:200px"></div></div>';
+      document.body.append(nav);
+      const menu = nav.firstChild, positions = createPagePositions(nav);
+      const restore = y => {
+        menu.scrollTop = y;
+        positions.rememberSidebar();
+        menu.scrollTop = 0;
+        positions.restoreSidebar();
+        return menu.scrollTop;
+      };
+      const end = menu.scrollHeight - menu.clientHeight;
+      const result = [restore(0),restore(42),restore(end-6),restore(end)];
+      nav.remove();
+      return result;
+    },baseURL+'/list-position.mjs');
+    assert.deepEqual(restored,[0,42,100,100],'preserve interior positions and the padded mobile menu end');
     await page.setViewportSize({width:1280,height:540});
     await page.goto(baseURL+'/#/');
     await page.locator('.course-tabs').waitFor();
@@ -103,14 +123,18 @@ for (const [engine, options] of [[chromium,browserOptions],[webkit,{headless:tru
     await page.waitForFunction(() => document.querySelector('#subject-filter')?.value === 'calculus' && Math.abs(scrollY-120)<2);
     await page.setViewportSize({width:390,height:440});
     const menu = page.locator('[data-action="toggle-menu"]');
-    await menu.click();
+    const openMenu = async () => {
+      await menu.click();
+      await sidebar.waitFor();
+      await sidebar.evaluate(node => Promise.allSettled(node.parentElement.getAnimations().map(a => a.finished)));
+    };
+    await openMenu();
     await sidebar.evaluate(node => { node.scrollTop = node.scrollHeight; });
     const mobileTop = await sidebar.evaluate(node => node.scrollTop);
     assert.ok(mobileTop > 0);
     await sidebar.locator('a[href="#/quality"]').click();
     await page.waitForURL('**/#/quality');
-    await menu.click();
-    await sidebar.waitFor();
+    await openMenu();
     assert.equal(await sidebar.evaluate(node => node.scrollTop), mobileTop);
     assert.deepEqual(errors,[]);
     console.log(`List return position passed: ${engine.name()}, delayed layout, settled release, user input and route cancellation.`);

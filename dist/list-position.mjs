@@ -53,7 +53,15 @@ export function createPagePositions(app) {
 
   function rememberSidebar() {
     const menu = app.querySelector('.local-nav-content');
-    if (menu?.clientHeight) sidebarTop = menu.scrollTop;
+    if (!menu?.clientHeight) return;
+    sidebarTop = menu.scrollTop;
+    // When WebKit reveals the last mobile link it can align its bottom
+    // edge with the viewport, leaving just the menu padding out of view.
+    if (sidebarTop > 0 && menu.parentElement.classList.contains('open')) {
+      const end = menu.scrollHeight - menu.clientHeight;
+      const padding = parseFloat(getComputedStyle(menu).paddingBottom);
+      if (end - sidebarTop <= padding) sidebarTop = end;
+    }
   }
   function restoreSidebar() {
     const menu = app.querySelector('.local-nav-content');

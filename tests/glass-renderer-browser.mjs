@@ -10,7 +10,7 @@ for (const [engine, options] of engines) {
   const browser = await engine.launch(options);
   try {
     const page = await browser.newPage({viewport:{width:390,height:844}});
-    configureGlassPage(page,engine);
+    configureGlassPage(page);
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.addInitScript(() => {

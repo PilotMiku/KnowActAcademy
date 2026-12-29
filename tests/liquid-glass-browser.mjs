@@ -178,7 +178,7 @@ for (const [engine, options] of engines) {
   const browser = await engine.launch(options);
   try {
     const page = await browser.newPage({ viewport:{width:1440,height:900}, colorScheme:'light', reducedMotion:'no-preference' });
-    configureGlassPage(page,engine);
+    configureGlassPage(page);
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     page.on('response', response => {
@@ -298,9 +298,13 @@ for (const [engine, options] of engines) {
     const light = await coat();
     const translucent = await courseColor();
     if (await toolbar.evaluate(el => el.hasAttribute('data-glass-ready'))) {
-      const thumb = page.locator('.glass-range[data-glass-ready] canvas');
-      await thumb.waitFor();
-      const thickness = () => thumb.evaluate(el => {
+      await finishTransitions(page.locator('#dialog'));
+      await tint.scrollIntoViewIfNeeded();
+      const thumb = await page.locator('.glass-range[data-glass-ready] canvas').elementHandle();
+      // Wait for the painted lens, not a fixed delay. A slow compositor may
+      // need several frames after the input has already reached its value.
+      const thickness = async (minimum = 0) => (await page.waitForFunction(({el,minimum}) => {
+        if (!el.width || !el.height) return false;
         const pixels = el.getContext('2d').getImageData(0,0,el.width,el.height).data;
         let top = el.height, bottom = 0;
         for (let i=3; i<pixels.length; i+=4) {
@@ -309,15 +313,16 @@ for (const [engine, options] of engines) {
           top = Math.min(top,y);
           bottom = Math.max(bottom,y);
         }
-        return bottom-top;
-      });
+        const height = bottom-top;
+        return height > minimum && height;
+      }, {el:thumb,minimum})).jsonValue();
       const before = await thickness();
       const rect = await tint.boundingBox();
       await page.mouse.move(rect.x+rect.width*.22,rect.y+rect.height/2);
       await page.mouse.down();
       await page.mouse.move(rect.x+rect.width*.68,rect.y+rect.height/2,{steps:5});
-      await page.waitForTimeout(300);
-      assert.ok(before > 0 && await thickness() > before*1.4,'The slider lens rises while held');
+      const held = await thickness(before * 1.4);
+      assert.ok(before > 0 && held > before*1.4,'The slider lens rises while held');
       await page.mouse.up();
       assert.ok(Number(await tint.inputValue()) > 50,'The native slider still receives a drag');
     }
@@ -448,7 +453,7 @@ for (const [engine, options] of engines) {
     assert.equal(await shortcuts.locator('a > svg').count(), 3);
     if (engine === chromium) {
       const touchPage = await browser.newPage({ viewport:{width:390,height:844}, isMobile:true, hasTouch:true });
-      configureGlassPage(touchPage,engine);
+      configureGlassPage(touchPage);
       await touchPage.goto(baseURL + '/#/welcome');
       const shortcut = touchPage.locator('.welcome-footer a').first();
       const bounds = await shortcut.boundingBox();
