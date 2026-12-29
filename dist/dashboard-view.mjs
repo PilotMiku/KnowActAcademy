@@ -2,6 +2,7 @@ import { expiredCalendarHTML } from './revision-planner-view.mjs';
 import { getBankIndex } from './core.mjs';
 import { questionCounts, questionCountDescription } from './question-counts.mjs';
 import { dailyTasksHTML } from './dashboard-tasks.mjs';
+import { guidePracticeHref } from './learning-guide.mjs';
 import { knowledgeGroups } from './knowledge.mjs';
 import { icon, esc, button } from './ui.mjs';
 
@@ -44,6 +45,8 @@ export function switchDashboardCourse(root, subject, chapters) {
   const active = tabs.querySelector('.course-tab.active');
   const next = [...tabs.querySelectorAll('a')].find(link => link.hash === courseHref(subject));
   if (!active || !next) return false;
+  const practice = root.querySelector('[data-guide-practice]');
+  if (practice) practice.href = guidePracticeHref(subject.id);
   if (active === next) return true;
   grid.closest('main').removeAttribute('data-enter');
   active.classList.remove('active');

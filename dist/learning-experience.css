@@ -107,6 +107,49 @@ dialog:has([data-practice-subject], [data-action="choose-practice-again"]) .dial
 .guide-options svg { grid-row:1/3; width:36px; height:36px; padding:8px; border-radius:11px; background:var(--accent-light); color:var(--accent); }
 .guide-options strong { font-size:14px; }
 .learning-guide > .format-note { margin-top:18px; }
+.guide-hero .text-btn { margin-left:auto; }
+.tutorial { display:grid; grid-template: auto 1fr / minmax(0,1fr); gap:8px; }
+.tutorial-head,.tutorial-actions {
+  display:flex; align-items:center; gap:10px; justify-content:space-between;
+}
+.tutorial-head h2 { margin:0; color:var(--ink); font-size:17px; }
+.tutorial-head small { font-size:12px; color:var(--muted); font-weight:500; margin-left:3px; }
+.tutorial-head .text-btn { margin-left:auto; color:var(--muted); min-width:44px; justify-content:center; }
+.tutorial-progress { display:flex; gap:3px; }
+.tutorial-progress i { width:15px; height:4px; border-radius:4px; background:var(--line); }
+.tutorial-progress i:first-child,.tutorial[data-step="2"] i:nth-child(2),.tutorial[data-step="3"] .tutorial-progress i {
+  background:var(--accent);
+}
+.tutorial [data-lesson] { grid-area:2/1; display:flex; flex-direction:column; justify-content:center; gap:9px; }
+/* All three steps size the same row. Switching steps leaves the page and the glass canvas in place. */
+.tutorial [data-lesson][inert],.tutorial[data-step="3"] .tutorial-head .text-btn { visibility:hidden; }
+.tutorial [data-lesson] > :first-child { margin-top:auto; }
+.tutorial-actions { margin-top:auto; }
+.tutorial-actions .btn { padding-inline:16px; min-height:44px; border-radius:999px; }
+.tutorial [data-lesson] > p,.tutorial-actions > span { margin:0; font-size:13px; line-height:1.55; color:var(--muted); }
+.tutorial [data-lesson] > .tutorial-result { color:var(--ink); font-size:15px; }
+.tutorial p a { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+.tutorial fieldset { margin:0; padding:0; min-width:0; border:0; }
+.tutorial legend { padding:0; font-weight:600; font-size:15px; color:var(--ink); }
+.tutorial-answers { margin-top:10px; display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.tutorial-answers label {
+  position:relative; display:flex; align-items:center; justify-content:center; gap:8px; min-height:44px;
+  border:1px solid var(--line); border-radius:14px; cursor:pointer; color:var(--ink); background:var(--nav-control-hover);
+}
+.tutorial-answers input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+.tutorial-answers span { font-size:12px; font-weight:600; }
+.tutorial-answers label:has(:checked) { background:var(--accent-light); border-color:var(--accent); color:var(--accent); }
+.tutorial-answers label:has(:focus-visible),.tutorial h2:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+@media (forced-colors:active) {
+  .tutorial-answers label:has(:checked) { outline:3px solid Highlight; }
+}
+@media (max-width:900px) {
+  .dashboard-start .tutorial { order:-1; gap:2px; }
+  .dashboard-start .tutorial [data-lesson] { gap:6px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  html[data-motion=full] .tutorial [data-lesson]:not([inert]) { animation:study-fade 150ms ease-out; }
+}
 .course-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-top:18px; }
 .course-tab { display:flex; align-items:center; min-width:0; gap:12px; padding:17px; border:1px solid var(--line); border-radius:16px; background:var(--surface); transition:border-color .15s,background .15s; }
 .course-tab:hover,.course-tab.active { border-color:var(--accent); }

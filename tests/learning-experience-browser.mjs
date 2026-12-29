@@ -3,13 +3,71 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
 
 const browser = await chromium.launch(browserOptions), errors = [], report = {};
+
+async function checkFirstVisit() {
+  const fresh = await browser.newPage({viewport:{width:320,height:568}, reducedMotion:'reduce'});
+  fresh.on('pageerror', error => errors.push(error.message));
+  await fresh.goto(baseURL + '/#/');
+  const tutorial = fresh.locator('main .tutorial');
+  const tryOne = tutorial.getByRole('button', {name:'试答一题'});
+  await tryOne.waitFor();
+  const start = await tryOne.boundingBox();
+  assert.ok(start.y + start.height <= (await fresh.locator('.local-tabs').boundingBox()).y);
+  const linear = fresh.locator('.course-tab[href="#/?subject=linear"]');
+  await linear.click();
+  await fresh.waitForSelector('[data-guide-practice][href*="subject=linear"]', { state:'attached' });
+  await fresh.evaluate(() => scrollTo({top:0, behavior:'instant'}));
+  const dailyTop = async () => (await fresh.locator('.daily-tasks').boundingBox()).y;
+  const top = await dailyTop();
+  await tryOne.click();
+  const check = tutorial.getByRole('button', {name:'确认答案'});
+  assert.ok(await check.isDisabled());
+  await tutorial.getByRole('radio').first().check();
+  await check.click();
+  assert.match(await tutorial.locator('.tutorial-result').innerText(), /正确答案是 B/);
+  assert.equal(await dailyTop(), top);
+  await tutorial.getByRole('button', {name:'上一步'}).click();
+  await tutorial.getByRole('radio').first().press('ArrowRight');
+  await check.press('Enter');
+  assert.match(await tutorial.locator('.tutorial-result').innerText(), /答对了/);
+  await tutorial.getByRole('button', {name:'完成教程'}).click();
+  await fresh.locator('.dashboard-heading [data-action="open-guide"]').waitFor();
+  const progress = await fresh.evaluate(async () => {
+    const saved = await (await import('./storage.mjs')).readSavedState();
+    return [saved.attempts.length, Object.keys(saved.mistakes).length, !!saved.practice];
+  });
+  assert.deepEqual(progress, [0,0,false], 'sample answers must stay out of real practice');
+  await fresh.reload();
+  await fresh.locator('.daily-tasks').waitFor();
+  assert.equal(await tutorial.count(),0);
+  await fresh.locator('.dashboard-heading [data-action="open-guide"]').click();
+  await fresh.locator('#dialog [data-action="tutorial-try"]').click();
+  await fresh.keyboard.press('Escape');
+  await fresh.locator('#dialog').waitFor({state:'hidden'});
+  await fresh.close();
+
+  const skip = await browser.newPage({reducedMotion:'reduce'});
+  skip.on('pageerror', error => errors.push(error.message));
+  await skip.goto(baseURL + '/#/');
+  await skip.getByRole('button',{name:'跳过',exact:true}).click();
+  await skip.locator('.dashboard-heading [data-action="open-guide"]').waitFor();
+  await skip.reload();
+  await skip.locator('.daily-tasks').waitFor();
+  assert.equal(await skip.locator('.tutorial').count(),0);
+  await skip.close();
+}
+
 try {
+  await checkFirstVisit();
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(baseURL + '/');
   await page.locator('.welcome-enter').click();
   await page.locator('.learning-guide').waitFor();
   assert.equal(await page.locator('.guide-options a').count(), 3);
+  const intro = page.getByRole('region', { name:'新手教程' });
+  await intro.getByRole('button', { name:'跳过' }).waitFor();
+  // The tutorial is inline. Even first-time users can change tabs immediately.
   // Hold math and practice loading while switching through three destinations.
   // Reading data should start immediately, even with the math script blocked.
   const tabs = page.locator('.local-tabs');
@@ -43,6 +101,7 @@ try {
   await currentTabs.dispose();
   await tabs.locator('a[href="#/"]').click();
   await page.locator('.learning-guide').waitFor();
+  assert.equal(await intro.count(), 0, 'the tutorial does not follow readers around');
   const overviewSettings = page.locator('.local-header [data-action="display-settings"]');
   await overviewSettings.click();
   await page.locator('#display-fullscreen').selectOption('layout');

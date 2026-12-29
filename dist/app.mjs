@@ -16,7 +16,7 @@ import { createPagePositions } from './list-position.mjs';
 import { createOfflineManager } from './offline-client.mjs';
 import { offlinePage, formatBytes, offlineProgressDisplay } from './offline-view.mjs';
 import { installDisclosureMotion, toggleMenuMotion } from './disclosure-motion.mjs';
-import { entryPreferences, rememberEntry, resumeRoute, guideHTML } from "./learning-guide.mjs";
+import { entryPreferences, rememberEntry, resumeRoute, guideHTML, changeLesson } from "./learning-guide.mjs";
 import { questionPreviewHTML, highlightedText, questionPage } from "./question-discovery.mjs";
 import { questionGuidance, difficultyLabels, starLabels, difficultyBadge, difficultyDetails, difficultyCategory, normalizeQuestionFeedback, normalizeQuestionAnnotations } from './question-guidance.mjs';
 import { createQualityPages } from './quality-pages.mjs';
@@ -830,8 +830,14 @@ const { libraryPage, dataPage, showCloudConnect } = createLibraryPages({ getBank
   getConfiguredAPI: () => configuredAPI, openDialog, shortDate, lastSync });
 const { examChapterOptions, examFilters, updateExamAvailability, examOptions, examSettings, loadExamTemplate } = createExamSetup({
   getBank: () => bank, getState: () => state, dialog, openDialog, toast, go, defaultCount: DEFAULT_QUESTION_COUNT });
+// Capture this before go() records entry. A direct link should never
+// launch the tutorial when the reader eventually visits the dashboard.
+let firstDashboard = !entryPreferences().entered && ['welcome', 'dashboard'].includes(route().page);
 const { dashboard, switchCourse, chapterCards, statsPage } = createOverviewPages({
-  getGuideHTML: () => !entryPreferences().guideDismissed && !state.attempts.length && !state.practice && !state.preparation && !state.exams.length ? guideHTML({ dismissible: true }) : "",
+  getGuideHTML: () => {
+    if (entryPreferences().guideDismissed || state.attempts.length || state.practice || state.preparation || state.exams.length) return "";
+    return guideHTML({ tutorial:firstDashboard, subjectId:getFilters().subjectId });
+  },
   getBank: () => bank, getState: () => state, getKnowledge: () => knowledge, getFilters, subject, qById,
 });
 const { collectionRow, collectionPage, collectionPageQuestions, selectedCollection, selectCollection, selectCollectionPage, updateCollectionSelection } = createCollectionPages({
@@ -1803,10 +1809,19 @@ async function handleAction(action, el) {
     case "retry-save":
       await persist(); break;
     case "open-guide":
-      openDialog("学习指南", guideHTML(), button("关闭指南", "close-dialog", "", "btn primary"));
+      openDialog("学习指南", guideHTML({ tutorial:true, replay:true, subjectId:getFilters().subjectId }));
       break;
+    case "tutorial-try": case "tutorial-check": case "tutorial-back":
+      changeLesson(action, el);
+      break;
+    case "finish-tutorial":
     case "dismiss-guide":
-      rememberEntry({ guideDismissed: true }); render(); break;
+      if (el.closest("dialog")) { dialog.close(); break; }
+      firstDashboard = false;
+      rememberEntry({ guideDismissed: true });
+      render();
+      queueMicrotask(() => app.querySelector('.dashboard-heading [data-action="open-guide"]')?.focus({preventScroll:true}));
+      break;
     case 'retry-content':
       contentLoad?.controller.abort(); contentLoad = null; render(); break;
     case "question-notes":
@@ -2286,6 +2301,10 @@ document.addEventListener('submit', async event => {
   }
 });
 document.addEventListener("change", (event) => {
+  if (event.target.matches('.tutorial-answers input')) {
+    event.target.closest('.tutorial').querySelector('[data-action="tutorial-check"]').disabled = false;
+    return;
+  }
   if (event.target.matches('#round-size,#round-custom')) {
     const picker = document.querySelector('#round-size'), custom = document.querySelector('#round-custom');
     custom.hidden = picker.value !== 'custom';
@@ -2559,6 +2578,7 @@ window.addEventListener("hashchange", event => {
   if (dialog.open) dialog.close();
   const destination = route();
   const { page, query } = destination;
+  if (page !== 'dashboard') firstDashboard = false;
   if (page === 'dashboard' && app.querySelector('.course-tabs') && switchCourse(app)) {
     pagePositions.queryChanged();
     updateMenu();

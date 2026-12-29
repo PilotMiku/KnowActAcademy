@@ -22,6 +22,8 @@ Practice **8,081 questions**, explore **41 past finals**, generate new linear al
 
 ## Choose a study activity
 
+On your first visit to the dashboard, the **新手教程** shows you where to start, lets you try a sample question, and explains how to review mistakes and back up your progress. The sample stays out of your scores, mistake list and daily goal. You can skip the tutorial and replay it from **学习指南**.
+
 | Activity | What you can do |
 | --- | --- |
 | [Question bank](https://pilotmiku.github.io/KnowActAcademy/#/practice) | Practice calculus and linear algebra across 17 chapters and 182 sections, or explore 13 chapters of general chemistry. Filter by topic or difficulty and resume unfinished sets. |
