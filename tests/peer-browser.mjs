@@ -93,7 +93,9 @@ async function scanWithCamera() {
     await showFrame(wrong.createDataURL(6, 24));
     navigator.mediaDevices.getUserMedia = async () => {
       delete navigator.mediaDevices.getUserMedia;
-      window.testCamera = canvas.captureStream(10);
+      // Each QR is drawn only once. A frame-rate cap can discard the
+      // second drawing when the first scan finishes within one interval.
+      window.testCamera = canvas.captureStream();
       await showFrame(wrong.createDataURL(6, 24));
       return testCamera;
     };
