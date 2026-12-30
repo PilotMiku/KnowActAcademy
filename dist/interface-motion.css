@@ -1,10 +1,6 @@
 :root { --motion-panel:240ms; --ease-settle:cubic-bezier(.2,.8,.2,1); }
 ::view-transition-old(root), ::view-transition-new(root) { animation:none; mix-blend-mode:normal }
-.local-header[data-over-content] { --nav-glass-shadow:0 3px 15px #263d651b,0 1px 4px #263d6512 }
 .local-header[data-over-content] .local-brand img {scale:.88}
-.local-header[data-over-content] .local-brand {gap:5px}
-.local-header[data-over-content] .local-view-title {letter-spacing:-.015em}
-html[data-light-effects] :is(.local-header,.local-tabs,.local-nav,.welcome-footer) { --glass-min:75% }
 html[data-light-effects] .welcome-sky * { animation:none!important }
 .boot .ui-skeleton-list { width:min(320px,75vw); margin:1rem auto }
 .local-main[aria-busy=true] { min-height:calc(100dvh - var(--toolbar-height) - var(--toolbar-offset)); }
@@ -43,7 +39,6 @@ html[data-light-effects] .welcome-sky * { animation:none!important }
 @keyframes fill-choice { from { background-color:var(--surface) } }
 @media (prefers-reduced-motion:no-preference) {
   .local-brand img {transition:scale 220ms var(--ease-settle)}
-  .local-brand {transition:gap 220ms var(--ease-settle)}
   body[data-study-activity="overview"] .local-main[data-enter] > :not(.footer,.save-indicator) {
     animation:panel-in 265ms var(--ease-settle) backwards;
   }

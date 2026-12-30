@@ -28,10 +28,10 @@ const skyHeight = () => Math.min(innerHeight,1180);
 
 // Keep a short strip of the page on the GPU. Moving the sampling window
 // changes a uniform, without copying, uploading or mipmapping a new frame.
-function scrollContent() {
+function scrollContent(app, engine, dialog) {
   const bars = new Map();
   const skip = el => el.matches('input,textarea,select,[contenteditable],.question-actions,canvas,.navigation-capsule');
-  let main, timer, lastY = scrollY, direction;
+  let main, timer, lastY = scrollY, direction, fast = false;
   const invalidate = () => {
     for (const strip of bars.values()) if (!strip.skyOnly) strip.key = null;
   };
@@ -48,6 +48,12 @@ function scrollContent() {
     clearTimeout(timer);
     timer = null;
     unobserve();
+    if (fast) {
+      fast = false;
+      app.removeAttribute('data-glass-coasting');
+      // Restoring the scope schedules one fresh frame for all visible controls.
+      engine.setScope(dialog.open ? dialog : null);
+    }
   }
   function settle() {
     // Match the original clip and subpixel text at rest.
@@ -55,8 +61,17 @@ function scrollContent() {
     stop();
   }
   function scroll() {
-    direction = Math.sign(scrollY - lastY);
+    const delta = scrollY - lastY;
+    direction = Math.sign(delta);
     lastY = scrollY;
+    // At reading speed keep moving the cached texture. Once the page moves
+    // a whole blur radius per frame, leave the live backdrop to the browser.
+    // A single jump (e.g. focus or scroll restoration) still paints normally.
+    if (!fast && timer && Math.abs(delta) >= FROSTED.frost) {
+      fast = true;
+      app.setAttribute('data-glass-coasting','');
+      engine.setScope(dialog);
+    }
     clearTimeout(timer);
     // A single software-rendered frame can outlast the idle delay. Let
     // the next frame process pending scroll events before dropping its strip.
@@ -64,7 +79,12 @@ function scrollContent() {
       if (timer === pending) settle();
     }),160);
     timer = pending;
+    return fast;
   }
+  // A press can interrupt inertia. Give the lens its very first input frame.
+  const resume = () => { if (fast) settle(); };
+  app.addEventListener('pointerdown',resume,{capture:true,passive:true});
+  app.addEventListener('keydown',resume,true);
   function draw(ctx, root, host, region, stale, background, skyOnly) {
     const direct = () => {
       background(ctx,region);
@@ -123,7 +143,7 @@ function scrollContent() {
       strip.pinned = found.pinned;
     }
     // Uploads flip Y. The texture's bottom edge is the shader's origin.
-    return {canvas:strip.canvas,scale:h/(h+extra),origin:(extra-offset)/(h+extra),reuse};
+    return {canvas:strip.canvas,scale:h/(h+extra),origin:(extra-offset)/(h+extra),reuse,scrollY};
   }
   return { scroll, draw, stop };
 }
@@ -289,7 +309,8 @@ function createSurface(engine, host, kind, paint) {
       const bevel = lerp(DESIGN_HEIGHT*.42,62,p);
       const round = radius >= Math.min(width,height)/2 - .5;
       const over = host.hasAttribute('data-over-content');
-      const face = material ? faceOf(material,width,height,dark,kind === 'tabs') : undefined;
+      // Use the kit's denser frosted recipe over scrolling text and artwork.
+      const face = material ? faceOf(material,width,height,dark,kind === 'tabs',over ? .76 : .5) : undefined;
       if (face && !view.hovered) face.follow = 0;
       const box = new DOMRect(rect.left - pad,rect.top - pad,w,h);
       return {
@@ -357,7 +378,7 @@ export function installGlassRenderer(root) {
   const invalidate = () => {
     for (const view of views.values()) view.redraw();
   };
-  const content = scrollContent();
+  const content = scrollContent(root,engine,dialog);
   const paint = backdrop(invalidate,content);
   const show = (host,view) => {
     const visible = view.inViewport && (!dialog.open || dialog.contains(host));
@@ -454,15 +475,16 @@ export function installGlassRenderer(root) {
     // wake() coalesces all invalidations into one frame, including the
     // contrast update. A second animation frame would lag behind scrolling.
     if (!enabled || dialog.open) return;
-    content.scroll();
     selection.invalidate();
+    if (content.scroll()) return;
     const below = scrollY >= skyHeight();
     for (const [host,view] of views) {
       if (!view.visible) continue;
-      // The sidebar only samples the wallpaper. Keep its final solid
-      // texture until the wallpaper comes back into view.
-      if (host.matches('.local-header,.local-tabs') ||
-          (host.matches('.local-nav') && !(pastSky && below))) view.redraw();
+      if (host.matches('.local-header,.local-tabs')) view.redraw();
+      // Only broad wallpaper colours travel under the sidebar. The native
+      // backdrop moves continuously, and settle() resamples the exact position.
+      if (host.matches('.local-nav') && !(pastSky && below) &&
+          (!view.strip || Math.abs(scrollY - view.strip.scrollY) >= 32)) view.redraw();
     }
     pastSky = below;
   }, { passive:true });

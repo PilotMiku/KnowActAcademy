@@ -1,8 +1,7 @@
 /* The backdrop is sampled behind the tint, reflections and controls. */
 .local-header,.local-tabs,.question-actions { border-radius:999px; }
 .local-nav,.local-nav.open { border-radius:22px; }
-.local-nav a > svg { color:currentColor; stroke-width:1.7; }
-.local-nav a.active > svg { color:currentColor; }
+.local-nav a > svg { stroke-width:1.7; }
 :is(.local-header,.local-nav,.local-nav.open,.local-tabs,.question-actions) { border:0; }
 :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions,.cet-mini) {
   isolation:isolate;
@@ -21,13 +20,46 @@
     --glass-fill:clamp(var(--glass-min,5%),calc(var(--nav-glass-coat) + var(--glass-adjust,0%) - var(--nav-glass-fade,0%)),96%);
     --nav-glass-filter:blur(var(--nav-glass-blur)) var(--nav-glass-tone);
     background-color:transparent;
-    box-shadow:var(--nav-glass-shadow);
+    box-shadow:0 0 0 .75px var(--nav-glass-edge),var(--nav-glass-shadow);
     -webkit-backdrop-filter:var(--nav-glass-filter);
     backdrop-filter:var(--nav-glass-filter) var(--glass-lens,);
   }
   .cet-mini { --glass-min:68%; }
+  /* A uniform wash keeps titles legible as text and illustrations pass
+     under the toolbar. Keep the user's tint range on both sides of 20%. */
   :is(.local-header,.local-tabs)[data-over-content] {
-    --glass-min:22%;
+    --nav-glass-coat:calc(var(--nav-glass-coverage) + 15%);
+    --nav-glass-muted:color-mix(in srgb,var(--ink) 80%,var(--nav-glass-body));
+    --nav-glass-wash:48%;
+  }
+  /* The frosted face already diffuses the page. At rest, let it supply
+     most of the colour, preserving the fully tinted end of the slider. */
+  :is(.local-header,.local-tabs,.local-nav:not(.open))[data-glass-ready]::after {
+    opacity:clamp(0%,calc(var(--nav-glass-wash,20%) + var(--glass-adjust,0%)),100%);
+  }
+  html[data-light-effects] :is(.local-header,.local-tabs,.local-nav,.welcome-footer,.question-actions) {
+    --glass-min:78%;
+    --nav-glass-blur:5px;
+  }
+  /* During a fling keep the moving page visible through the native blur.
+     Only the sampled layers fade, so labels and hit targets stay in place. */
+  #app[data-glass-coasting] :is(.local-header,.local-tabs,.local-nav,.question-actions) {
+    --glass-min:60%;
+    backdrop-filter:var(--nav-glass-filter);
+  }
+  #app[data-glass-coasting] :is(.local-header,.local-tabs,.local-nav)::after {opacity:1}
+  #app[data-glass-coasting] :is(.local-header,.local-tabs,.local-nav,.question-actions) > :is(.glass-optics,.glass-control-canvas) {
+    opacity:0;
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    html[data-motion=full] :is(.local-header,.local-tabs,.local-nav)::after,
+    html[data-motion=full] :is(.local-header,.local-tabs,.local-nav,.question-actions) > :is(.glass-optics,.glass-control-canvas) {
+      transition:opacity 140ms ease-out;
+    }
+    #app[data-glass-coasting] :is(.local-header,.local-tabs,.local-nav)::after,
+    #app[data-glass-coasting] :is(.local-header,.local-tabs,.local-nav,.question-actions) > :is(.glass-optics,.glass-control-canvas) {
+      transition-duration:60ms;
+    }
   }
   @media (max-width:600px) {
     .question-actions {
@@ -35,17 +67,21 @@
       --glass-min:45%;
     }
   }
-  /* Keep thin labels legible when a bright control passes behind the lens. */
-  .local-tabs[data-over-content] a:not(.active) span,
-  .local-header[data-over-content] :is(.local-view-title,.local-brand strong) {
-    text-shadow:0 0 3px var(--surface),0 1px 2px var(--surface);
-  }
   .local-nav {
     --nav-glass-coat:calc(var(--nav-glass-coverage) + 11%);
   }
   .local-nav.open {
     --nav-glass-coat:var(--nav-glass-menu-coverage);
     --glass-min:46%;
+  }
+  /* WebKit can report a backdrop filter while still showing sharp text
+     through it. Put the stronger tint behind the live refracted image. */
+  @supports (-webkit-backdrop-filter:blur(1px)) {
+    :is(.local-header,.local-tabs)[data-over-content],.question-actions {
+      --nav-glass-coat:90%;
+      --nav-glass-wash:100%;
+    }
+    :is(.local-header,.local-tabs)[data-over-content]::after {z-index:-3}
   }
   :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions,.cet-mini)::before,
   :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions,.cet-mini)::after {
@@ -57,29 +93,24 @@
   }
   :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions,.cet-mini)::after {
     z-index:-2;
-    background:
-      var(--caption-shield,linear-gradient(transparent,transparent)),
-      color-mix(in srgb,var(--nav-glass-body) var(--glass-fill),transparent);
+    background:color-mix(in srgb,var(--nav-glass-body) var(--glass-fill),transparent);
   }
-  /* A single hairline for static glass. The renderer supplies the moving light. */
+  /* Keep the opposing highlights above the sampled surface. */
   @supports (mask-composite:exclude) {
     :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions,.cet-mini)::before {
       z-index:-1;
       padding:1px;
       background:
         radial-gradient(125px 50px at var(--glass-pointer-x,50%) var(--glass-pointer-y,0%),var(--glass-pointer-light,transparent),transparent),
-        linear-gradient(154deg,var(--nav-glass-rim),var(--nav-glass-shade) 55%,var(--nav-glass-rim));
+        linear-gradient(156deg,var(--nav-glass-rim) 6%,var(--nav-glass-shade) 38% 58%,var(--nav-glass-rim) 94%);
       mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
       mask-composite:exclude;
     }
   }
-  @media (prefers-contrast:more) {
-    :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions,.cet-mini) { --glass-fill:92%; }
-  }
-  @media (prefers-reduced-transparency:reduce), (forced-colors:active) {
+  @media (prefers-reduced-transparency:reduce), (forced-colors:active), (prefers-contrast:more) {
     :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions,.cet-mini) {
       background-color:var(--surface);
-      box-shadow:0 0 0 1px var(--line),var(--nav-glass-shadow);
+      box-shadow:0 0 0 1px var(--field-edge);
       -webkit-backdrop-filter:none;
       backdrop-filter:none;
     }
@@ -184,10 +215,11 @@
   border-radius:inherit;
 }
 :is(.local-header,.local-nav,.local-tabs,.question-actions,.welcome-footer)[data-glass-ready] > .glass-optics {
+  z-index:-2;
   opacity:clamp(0%,calc(85% - var(--glass-adjust,0%) - var(--nav-glass-fade,0%)),95%);
 }
 :is(.local-header,.local-nav,.local-tabs,.question-actions,.welcome-footer)[data-glass-ready]::before {
-  opacity:.58;
+  opacity:.86;
 }
 :is(.local-nav,.local-tabs,[data-glass-ready=track])[data-glass-ready] > .glass-optics {
   opacity:clamp(0%,calc(60% - var(--glass-adjust,0%) - var(--nav-glass-fade,0%)),85%);
@@ -244,23 +276,22 @@
     padding:4px 8px;
     gap:0;
     bottom:max(16px,env(safe-area-inset-bottom));
-    --tab-accent:#0055b3;
-    --tab-selection:rgb(0 0 0 / .075);
-    --tab-label:#171717;
+    --tab-accent:#004da7;
+    --tab-selection:rgb(0 99 225 / .115);
+    --tab-label:#192334;
   }
   [data-theme=dark] .local-tabs {
-    --tab-accent:#7ac0ff;
-    --tab-selection:rgb(0 0 0 / .34);
+    --tab-accent:#a7d7ff;
+    --tab-selection:rgb(0 12 32 / .42);
     --tab-label:white;
   }
   #app .local-tabs a {
     position:relative;z-index:1;
     height:54px;min-width:0;padding:1px 2px 0;gap:1px;
-    color:var(--tab-label);font-size:10px;line-height:12px;font-weight:600;letter-spacing:.01em;
+    color:var(--tab-label);font-size:11px;line-height:13px;font-weight:600;letter-spacing:.01em;
     transform:none;scale:none;
   }
   #app .local-tabs a svg {width:28px;height:28px;stroke-width:1.7}
-  #app .local-tabs a span {text-shadow:none}
   .local-tabs [data-glass-highlight] {
     position:absolute;pointer-events:none;border-radius:999px;
     color:var(--tab-accent);background:var(--tab-selection);
@@ -285,20 +316,35 @@
       box-shadow:var(--bevel),0 4px 12px #182f501a;
       -webkit-backdrop-filter:blur(3px) saturate(1.2);backdrop-filter:blur(3px) saturate(1.2);
     }
+    /* Fade the content at the viewport edges without adding a full-width
+       backdrop filter or another scroll listener. */
+    .local-shell:has(> .local-header[data-over-content])::before,
+    .local-shell:has(> .local-tabs[data-over-content])::after {
+      content:"";position:fixed;inset-inline:0;
+      z-index:34;pointer-events:none;
+    }
+    .local-shell:has(> .local-header[data-over-content])::before {
+      top:0;height:calc(48px + var(--toolbar-offset));
+      background:linear-gradient(color-mix(in srgb,var(--bg) 55%,transparent),transparent);
+    }
+    .local-shell:has(> .local-tabs[data-over-content])::after {
+      bottom:0;height:calc(100px + env(safe-area-inset-bottom));
+      background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 72%,transparent));
+    }
+  }
+  /* Some WebKit versions treat both a transparency query and its negation
+     as unknown. Apply the accessible overrides only on a positive match. */
+  @media (prefers-reduced-transparency:reduce), (prefers-contrast:more) {
+    .local-shell::before,.local-shell::after {display:none}
+    #app .local-tabs a.active {background:var(--nav-control-selected);color:var(--nav-control-ink)}
+    :is(.local-tabs,.local-nav.open) .navigation-capsule {
+      background:var(--nav-control-selected);-webkit-backdrop-filter:none;backdrop-filter:none;
+    }
   }
   .local-shell:has(> .local-tabs) > .local-main {
     padding-bottom:calc(96px + env(safe-area-inset-bottom));
   }
   html:has(.local-tabs) { scroll-padding-bottom:calc(90px + env(safe-area-inset-bottom)); }
-}
-/* Engines without SVG backdrop sampling need extra contrast behind tab
-   captions. Keep the upper and lower edges open to reflected light. */
-html:not([data-glass-refraction]) .local-tabs[data-over-content] {
-  --shield:color-mix(in srgb,var(--surface) 32%,transparent);
-  --caption-shield:linear-gradient(transparent 38%,var(--shield) 64% 78%,transparent);
-}
-html:not([data-glass-refraction]) .local-tabs[data-over-content] a:not(.active) span {
-  text-shadow:0 0 2px var(--surface),0 0 4px var(--surface),0 1px 2px var(--surface);
 }
 @media (prefers-reduced-transparency:reduce), (forced-colors:active), (prefers-contrast:more) {
   .glass-optics,.glass-selection { display:none!important; }
@@ -327,7 +373,13 @@ html:not([data-glass-refraction]) .local-tabs[data-over-content] a:not(.active) 
     border-radius:999px;padding-inline:15px;min-height:40px;gap:10px;font-weight:550;
     transition:color .2s;transform:none;scale:none;
   }
-  #app .local-nav a svg {width:16px;height:16px}
+  #app .local-nav a svg {width:18px;height:18px}
+  @media (forced-colors:none) and (prefers-contrast:no-preference) {
+    #app .local-nav a:not(.active) > svg {color:color-mix(in srgb,var(--accent) 76%,var(--ink))}
+    #app .local-nav {--segment-fill:rgb(0 83 195 / .12)}
+    [data-theme=dark] #app .local-nav {--segment-fill:rgb(0 14 37 / .44)}
+    #app .local-nav a.active {font-weight:650}
+  }
   #app .local-nav .navigation-capsule {border-radius:999px}
 }
 @media (min-width:1101px) and (max-height:895px) {

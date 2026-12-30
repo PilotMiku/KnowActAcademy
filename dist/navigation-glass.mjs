@@ -20,11 +20,13 @@ const surfaces = [
   ['.welcome-footer', 'welcome', barLens],
 ];
 const glassSelector = surfaces.map(([selector]) => selector).join(',');
+const simple = matchMedia('(prefers-reduced-transparency:reduce), (forced-colors:active), (prefers-contrast:more)');
+const lightEffects = () => document.documentElement.hasAttribute('data-light-effects');
 
 export function installNavigationFeedback(root) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
   const motion = () => !reduced.matches && document.documentElement.dataset.motion !== 'reduced';
-  const simple = matchMedia('(prefers-reduced-transparency:reduce), (forced-colors:active), (prefers-contrast:more)');
+  const interactive = () => motion() && !simple.matches && !lightEffects();
   const controls = installGlassControls(root, document.querySelector('#dialog'));
   const capable = window.WebGL2RenderingContext && window.ResizeObserver && window.IntersectionObserver &&
     window.CanvasRenderingContext2D?.prototype.roundRect && CSS.supports('selector(:has(*))');
@@ -32,7 +34,8 @@ export function installNavigationFeedback(root) {
   // renderer is unavailable (including older offline installations).
   let optics, requested = false;
   function updateOptics() {
-    const enabled = !!capable && motion() && !simple.matches && !document.documentElement.hasAttribute('data-light-effects');
+    if (!interactive()) clearHover();
+    const enabled = !!capable && interactive();
     controls(enabled);
     if (optics) return optics.refresh(enabled);
     if (!enabled || requested) return;
@@ -69,7 +72,7 @@ export function installNavigationFeedback(root) {
   }
 
   root.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || !motion()) return;
+    if (event.pointerType !== 'mouse' || !interactive()) return;
     const target = event.target.closest(glassSelector);
     if (target !== hovered) clearHover();
     if (!target) return;
@@ -78,7 +81,7 @@ export function installNavigationFeedback(root) {
     if (frame) return;
     frame = requestAnimationFrame(() => {
       frame = null;
-      if (!hovered?.isConnected || !pointer || !motion()) return;
+      if (!hovered?.isConnected || !pointer || !interactive()) return;
       const rect = hovered.getBoundingClientRect();
       hovered.style.setProperty('--glass-pointer-x', `${pointer.clientX - rect.left}px`);
       hovered.style.setProperty('--glass-pointer-y', `${pointer.clientY - rect.top}px`);
@@ -141,7 +144,6 @@ function lensMap(context, width, height, radius, profile, scale) {
 
 // Share a single lens between hovered controls, even on long question lists.
 function installPreview(setLens) {
-  const skip = matchMedia('(forced-colors:active), (prefers-contrast:more), (prefers-reduced-transparency:reduce)');
   const controls = '.navigation-control,.practice-view-switch a,.btn,.icon-btn';
   const excluded = ':disabled,[aria-disabled=true],[aria-current],[aria-pressed=true],[aria-expanded=true],.drop-action,.active,.selected,.current,.correct,.wrong,.answered,.danger,.coral,.collection-stem';
   let current;
@@ -152,7 +154,7 @@ function installPreview(setLens) {
     setLens(null);
   }
   document.addEventListener('pointerover', event => {
-    if (event.pointerType !== 'mouse' || skip.matches) return;
+    if (event.pointerType !== 'mouse' || simple.matches) return;
     const control = event.target.closest(controls);
     if (control === current) return;
     clear();
@@ -167,7 +169,7 @@ function installPreview(setLens) {
   document.addEventListener('pointerout', event => {
     if (current && !current.contains(event.relatedTarget)) clear();
   }, { passive:true });
-  skip.addEventListener('change', clear);
+  simple.addEventListener('change', clear);
   window.addEventListener('blur', clear);
   return () => {
     if (current && (!current.isConnected || current.matches(excluded))) clear();
@@ -175,8 +177,10 @@ function installPreview(setLens) {
 }
 
 export function createNavigationGlass() {
+  // Low-memory and data-saving devices use the native frosted surface alone.
+  // Skip displacement maps entirely, including their synchronous PNG encoding.
+  if (lightEffects()) return () => {};
   const template = document.querySelector('#glass-lens-template');
-  const reducedTransparency = matchMedia('(prefers-reduced-transparency: reduce), (forced-colors: active)');
   let setPreview;
   const refreshPreview = installPreview(target => setPreview?.(target));
   // Some engines parse SVG backdrop references but don't render them.
@@ -191,7 +195,7 @@ export function createNavigationGlass() {
   const observer = new ResizeObserver(entries => {
     for (const { target, borderBoxSize } of entries) {
       const lens = lenses.get(target);
-      if (!lens || reducedTransparency.matches) continue;
+      if (!lens || simple.matches) continue;
       const { inlineSize:width, blockSize:height } = borderBoxSize[0];
       if (!width || !height) continue;
       const radius = Math.min(parseFloat(getComputedStyle(target).borderTopLeftRadius), width / 2, height / 2);
@@ -233,17 +237,15 @@ export function createNavigationGlass() {
     }
   }
   const slots = surfaces.map(args => createLens(...args));
-  if (!document.documentElement.hasAttribute('data-light-effects')) {
-    const hover = createLens(null, 'preview', preview);
-    setPreview = target => attach(hover, target);
-  }
+  const hover = createLens(null, 'preview', preview);
+  setPreview = target => attach(hover, target);
   function update(root) {
     refreshPreview();
     for (const lens of slots) {
-      const target = reducedTransparency.matches ? null : root.querySelector(lens.selector);
+      const target = simple.matches ? null : root.querySelector(lens.selector);
       attach(lens, target);
     }
   }
-  reducedTransparency.addEventListener('change', () => update(document));
+  simple.addEventListener('change', () => update(document));
   return update;
 }

@@ -72,6 +72,10 @@ for (const [engine, options] of engines) {
       await page.locator('#subject-filter-button').waitFor();
       assert.equal(await page.locator('.practice-start .glass-select-field canvas').count(),0);
       const tabs = page.locator('.local-tabs');
+      assert.ok(await tabs.evaluate(el=>{
+        const current = el.querySelector('a.active'), other = el.querySelector('a:not(.active)');
+        return getComputedStyle(current).color !== getComputedStyle(other).color;
+      }),'the active tab keeps its accent even without a transparency media query');
       const rootStyle = () => page.locator('html').getAttribute('style');
       const beforeFocus = await rootStyle();
       await tabs.locator('a').first().focus();
@@ -80,7 +84,7 @@ for (const [engine, options] of engines) {
       // A route's panel-in animation refreshes the backdrop at its end.
       // Start a fresh observation after that and the selection have settled.
       const waitForIdle = () => page.waitForFunction(() => {
-        if (document.querySelector('[data-glass-moving],[data-glass-scrolling]') ||
+        if (document.querySelector('[data-glass-moving],[data-glass-scrolling],[data-glass-coasting]') ||
             document.getAnimations().some(a => a.animationName === 'panel-in')) {
           window.quietSince = 0;
           return false;
@@ -166,6 +170,26 @@ for (const [engine, options] of engines) {
       assert.ok(scroll.draws > 1 && scroll.uploads < scroll.draws,
         'scrolling should reuse uploaded glass backdrops '+JSON.stringify(scroll));
       await page.waitForFunction(()=>!document.querySelector('[data-glass-scrolling]'));
+      // A fling switches to native blur. Count copies to the actual visible
+      // canvases so the check is independent of the software GPU's frame rate.
+      const fling = await page.evaluate(async () => {
+        const app = document.querySelector('#app');
+        const header = app.querySelector('.local-header');
+        const frame = () => new Promise(requestAnimationFrame);
+        for (let top=20; top<=200; top+=20) {
+          scrollTo({top,behavior:'instant'});
+          await frame();
+          if (top === 80) window.pageDraws = 0;
+        }
+        const style = getComputedStyle(header);
+        return {active:app.hasAttribute('data-glass-coasting'),draws:window.pageDraws,
+          filter:style.backdropFilter || style.webkitBackdropFilter};
+      });
+      assert.ok(fling.active && fling.draws === 0,'no navigation canvas copies mid-fling '+JSON.stringify(fling));
+      assert.match(fling.filter,/blur\(/);
+      assert.doesNotMatch(fling.filter,/url\(/);
+      await page.waitForFunction(()=>!document.querySelector('[data-glass-coasting]') && pageDraws > 0);
+      await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
       await page.locator('.local-nav a[href="#/practice"]').click();
       const picker = await page.locator('#chapter-filter-button').elementHandle();
       await page.mouse.move(30,90);
@@ -287,6 +311,21 @@ for (const [engine, options] of engines) {
     await input.press('End');
     assert.equal(await input.inputValue(),'100','the native slider still works without WebGL2');
     assert.equal(await page.locator('.glass-optics').count(),0);
+    await page.keyboard.press('Escape');
+    await page.emulateMedia({contrast:'more'});
+    await page.waitForFunction(()=>{
+      const header = document.querySelector('.local-header');
+      const style = getComputedStyle(header);
+      return !header.style.getPropertyValue('--glass-lens') &&
+        (style.backdropFilter || style.webkitBackdropFilter) === 'none' &&
+        style.backgroundColor !== 'rgba(0, 0, 0, 0)';
+    });
+    await page.emulateMedia({contrast:'no-preference'});
+    await page.addInitScript(()=>Object.defineProperty(navigator,'hardwareConcurrency',{value:2}));
+    await page.reload();
+    await page.locator('html[data-light-effects] .local-header').waitFor();
+    assert.equal(await page.locator('.glass-optics,filter[id^="glass-lens-"]:not(#glass-lens-template)').count(),0);
+    assert.match(await tabs.evaluate(el => getComputedStyle(el).backdropFilter || getComputedStyle(el).webkitBackdropFilter),/blur\(5px\)/);
     assert.deepEqual(errors,[]);
     console.log(engine.name(), 'navigation renderer checks passed');
   } finally {
