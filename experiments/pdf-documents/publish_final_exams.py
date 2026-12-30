@@ -39,6 +39,7 @@ COVER_LABELS = {
     'linear-2023-2024-fall': {'version': 'B'},
     'linear-2023-2024-spring': {'version': 'A'},
     'linear-2024-2025-fall': {'version': 'B'},
+    'linear-2025-2026-spring': {'version': 'A'},
 }
 # Source page numbers at which the separately printed answer key starts.
 SEPARATE_KEYS = {
@@ -55,14 +56,14 @@ def write_json(path, value):
 
 def read_pdf(path):
     match = re.fullmatch(
-        r'东大(?P<subject>高数\(上\)|线代)(?P<year>\d{4}-\d{4})(?P<term>春|秋季?)?期末试卷'
+        r'东大(?P<subject>高数\(上\)|线代)(?P<year>\d{4}-\d{4})(?P<term>[春秋]季?)?期末试卷'
         r'(?:\((?P<leading>[AB])卷\))?(?P<role>参考答案|答案|\+答案|\(含答案\))?'
         r'(?:\((?P<trailing>[AB])卷\))?\.pdf', path.name)
     if not match:
         raise ValueError('未登记的期末试卷命名：' + path.name)
     group = match.groupdict()
     subject = 'calculus' if group['subject'] == '高数(上)' else 'linear'
-    term = {'春': 'spring', '秋': 'fall', '秋季': 'fall', None: ''}[group['term']]
+    term = {'春': 'spring', '秋': 'fall', '': ''}[(group['term'] or '').removesuffix('季')]
     version = group['leading'] or group['trailing'] or ''
     paper_id = '-'.join(part for part in (subject, group['year'], term, version.lower()) if part)
     paper = {'id': paper_id, 'subject': subject, 'year': group['year'], 'term': term, 'version': version, **COVER_LABELS.get(paper_id, {})}

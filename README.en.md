@@ -16,7 +16,7 @@ Calculus · Linear algebra · General chemistry · CET-4 and CET-6
 
 </div>
 
-Practice **8,081 questions**, explore **41 past finals**, generate new linear algebra problems or train your listening skills. Open the site in a browser without installing an app or creating an account. Progress stays in that browser, so [back up or sync your work](#data-and-backups) before switching devices.
+Practice **8,081 questions**, explore **42 past finals**, generate new linear algebra problems or train your listening skills. Open the site in a browser without installing an app or creating an account. Progress stays in that browser, so [back up or sync your work](#data-and-backups) before switching devices.
 
 [![Study dashboard with daily goals, courses and materials](docs/images/preview.png)](https://pilotmiku.github.io/KnowActAcademy/#/)
 
@@ -29,7 +29,7 @@ On your first visit to the dashboard, the **新手教程** shows you where to st
 | [Question bank](https://pilotmiku.github.io/KnowActAcademy/#/practice) | Practice calculus and linear algebra across 17 chapters and 182 sections, or explore 13 chapters of general chemistry. Filter by topic or difficulty and resume unfinished sets. |
 | [General chemistry](https://pilotmiku.github.io/KnowActAcademy/#/practice?subject=chemistry) | Work through a problem, compare your solution with the reference answer and grade your work. |
 | [Linear algebra fill-in questions](https://pilotmiku.github.io/KnowActAcademy/#/linear-practice) | Generate questions from 70 templates across seven chapters, get per-blank feedback and view worked solutions. |
-| [Past finals](https://pilotmiku.github.io/KnowActAcademy/#/final-exams) | Browse 41 Northeastern University papers by subject and year. Compare typeset formulas with scans and reference answers. |
+| [Past finals](https://pilotmiku.github.io/KnowActAcademy/#/final-exams) | Browse 42 Northeastern University papers by subject and year. Compare typeset formulas with scans and reference answers. |
 | [Exam prep](https://pilotmiku.github.io/KnowActAcademy/#/prepare) | Choose chapters, diagnose weak areas and revisit earlier mistakes. |
 | [Review calendar](https://pilotmiku.github.io/KnowActAcademy/#/calendar) | Set an exam date and daily study budget to schedule new questions and spaced review. |
 | [CET-4 and CET-6](https://pilotmiku.github.io/KnowActAcademy/#/cet) | Read past papers, practice listening and review notes. |

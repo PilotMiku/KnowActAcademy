@@ -10,7 +10,21 @@ try {
   await page.goto(`${baseURL}/#/practice`);
   await page.getByRole('link', { name: '历年期末真题' }).click();
   await page.getByRole('heading', { name: '历年期末真题' }).waitFor();
-  assert.equal(await page.locator('.final-exam-list li').count(), 41);
+  assert.equal(await page.locator('.final-exam-list li').count(), 42);
+  await page.getByRole('link', { name: '线性代数', exact: true }).click();
+  await page.waitForFunction(() => document.querySelectorAll('.final-exam-list li').length === 18);
+  await page.getByRole('link', { name: '线性代数 · 2025-2026 · 春季 · A 卷', exact: true }).click();
+  await page.getByRole('link', { name: '题答合订', exact: true }).waitFor();
+  for (const [index, text] of [/极大无关组/, /空间的维数为 3/].entries()) {
+    const transcript = page.locator('.final-exam-transcript');
+    await transcript.filter({ hasText: text }).waitFor();
+    assert.doesNotMatch(await transcript.innerText(), /速成课|速通线代|互助平台|翰林苑长|780307222/);
+    assert.equal(await transcript.locator('.katex-error').count(), 0);
+    assert.ok(await transcript.locator('.katex').count() > 40);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    if (index === 0) await page.getByRole('link', { name: '下一页', exact: true }).first().click();
+  }
+  await page.getByRole('link', { name: '返回真题目录' }).click();
   await page.getByRole('link', { name: '高等数学（上）', exact: true }).click();
   await page.getByRole('link', { name: '高等数学（上）', exact: true }).and(page.locator('[aria-current="page"]')).waitFor();
   assert.equal(await page.locator('.final-exam-list li').count(), 24);
