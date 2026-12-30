@@ -86,10 +86,38 @@ try {
   );
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await page.getByRole("button", { name: "标为已读", exact: false }).click();
-  await page.getByRole("button", { name: "收藏知识点", exact: true }).click();
-  await page
-    .getByRole("button", { name: "取消收藏知识点", exact: true })
-    .waitFor();
+  await page.getByRole("button", { name: "标为未读", exact: false }).waitFor();
+  const favorite = page.locator('.reading-toolbar [data-action="knowledge-favorite"]');
+  const check = favorite.locator('.favorite-check');
+  await favorite.hover();
+  assert.equal(await favorite.getAttribute('data-glass-preview'), 'clear');
+  assert.match(await favorite.evaluate(el => getComputedStyle(el).backdropFilter), /blur\(1px\).*saturate/);
+  assert.equal(await favorite.locator('canvas').count(), 0);
+  // A failed save must leave the star off, including for the next attempt.
+  await page.evaluate(() => {
+    const clone = structuredClone;
+    globalThis.structuredClone = (...args) => {
+      if (!args[0]?.knowledgeFavorites?.length) return clone(...args);
+      globalThis.structuredClone = clone;
+      throw new DOMException('临时保存失败','DataCloneError');
+    };
+  });
+  await favorite.click();
+  await page.locator('[data-save-message]').filter({hasText:'保存失败'}).waitFor();
+  assert.equal(await favorite.getAttribute('aria-pressed'), 'false');
+  assert.equal(await check.count(), 0);
+  await favorite.press('Enter');
+  await check.waitFor({state:'attached'});
+  assert.equal(await favorite.evaluate(el => document.activeElement === el), true);
+  assert.equal(await favorite.getAttribute('aria-label'), '取消收藏知识点');
+  await favorite.press('Space');
+  await page.locator('.reading-toolbar [aria-pressed="false"]').waitFor();
+  assert.equal(await check.count(), 0);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await favorite.click();
+  await page.getByRole("button", { name: "取消收藏知识点", exact: true }).waitFor();
+  assert.equal(await check.count(), 0);
+  await page.emulateMedia({reducedMotion:'no-preference'});
   await page.reload();
   await page.getByRole("button", { name: "标为未读", exact: false }).waitFor();
   assert.equal(
@@ -156,6 +184,8 @@ try {
   await page.goto(baseURL + "/#/knowledge?view=favorites");
   await page.locator(".knowledge-card").first().waitFor();
   assert.equal(await page.locator(".knowledge-card").count(), 1);
+  assert.equal(await page.locator('.knowledge-card [data-action="knowledge-favorite"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('.knowledge-card .favorite-check,.knowledge-card canvas').count(), 0);
   assert.equal(
     await page.locator(".knowledge-progress>b").innerText(),
     `1 / ${data.articles.length}`,

@@ -4,7 +4,7 @@
 .local-nav a > svg { color:currentColor; stroke-width:1.7; }
 .local-nav a.active > svg { color:currentColor; }
 :is(.local-header,.local-nav,.local-nav.open,.local-tabs,.question-actions) { border:0; }
-:where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions) {
+:where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions,.cet-mini) {
   isolation:isolate;
   background-color:var(--surface);
   box-shadow:0 0 0 1px var(--line),var(--nav-glass-shadow);
@@ -14,7 +14,7 @@
 :where(.local-header,.local-nav,.local-tabs,.welcome-footer) { --nav-glass-fade:5%; }
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) and
     (color:color-mix(in srgb,white,black)) {
-  :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions) {
+  :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions,.cet-mini) {
     /* Match GlassCard's FROSTED.frost for the real backdrop and CSS fallback. */
     --nav-glass-blur:10px;
     --nav-glass-coat:var(--nav-glass-coverage);
@@ -25,6 +25,7 @@
     -webkit-backdrop-filter:var(--nav-glass-filter);
     backdrop-filter:var(--nav-glass-filter) var(--glass-lens,);
   }
+  .cet-mini { --glass-min:68%; }
   :is(.local-header,.local-tabs)[data-over-content] {
     --glass-min:22%;
   }
@@ -40,21 +41,21 @@
     text-shadow:0 0 3px var(--surface),0 1px 2px var(--surface);
   }
   .local-nav {
-    --nav-glass-coat:calc(var(--nav-glass-coverage) + 7%);
+    --nav-glass-coat:calc(var(--nav-glass-coverage) + 11%);
   }
   .local-nav.open {
     --nav-glass-coat:var(--nav-glass-menu-coverage);
     --glass-min:46%;
   }
-  :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions)::before,
-  :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions)::after {
+  :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions,.cet-mini)::before,
+  :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions,.cet-mini)::after {
     content:"";
     position:absolute;
     inset:0;
     border-radius:inherit;
     pointer-events:none;
   }
-  :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions)::after {
+  :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions,.cet-mini)::after {
     z-index:-2;
     background:
       var(--caption-shield,linear-gradient(transparent,transparent)),
@@ -62,7 +63,7 @@
   }
   /* A single hairline for static glass. The renderer supplies the moving light. */
   @supports (mask-composite:exclude) {
-    :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions)::before {
+    :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions,.cet-mini)::before {
       z-index:-1;
       padding:1px;
       background:
@@ -73,21 +74,21 @@
     }
   }
   @media (prefers-contrast:more) {
-    :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions) { --glass-fill:92%; }
+    :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions,.cet-mini) { --glass-fill:92%; }
   }
   @media (prefers-reduced-transparency:reduce), (forced-colors:active) {
-    :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions) {
+    :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions,.cet-mini) {
       background-color:var(--surface);
       box-shadow:0 0 0 1px var(--line),var(--nav-glass-shadow);
       -webkit-backdrop-filter:none;
       backdrop-filter:none;
     }
-    :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions)::before,
-    :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions)::after { display:none; }
+    :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions,.cet-mini)::before,
+    :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions,.cet-mini)::after { display:none; }
   }
 }
 @media (forced-colors:active) {
-  :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions) { outline:1px solid CanvasText; }
+  :where(.local-header,.local-nav,.local-tabs,.welcome-footer,.question-actions,.cet-mini) { outline:1px solid CanvasText; }
   :is(.local-nav,.local-tabs) a.active { text-decoration:underline; }
   .local-header .local-menu[aria-expanded="true"]:not(:focus-visible),
   html[data-study-fullscreen] .local-header .study-fullscreen-toggle:not(:focus-visible) {
@@ -143,18 +144,20 @@
 #display-glass { width:100%; height:24px; margin:0; accent-color:var(--accent); cursor:pointer; }
 .glass-range {display:flex;align-items:center;position:relative;isolation:isolate;height:36px}
 .glass-range[data-glass-ready]::before {
-  content:"";position:absolute;inset:13px 0;pointer-events:none;border-radius:20px;
+  content:"";position:absolute;inset:0;height:10px;margin:auto;pointer-events:none;border-radius:20px;
   background:linear-gradient(to right,var(--accent) var(--fill),var(--line) var(--fill));
 }
 .glass-range[data-glass-ready] > .glass-optics {z-index:1;filter:drop-shadow(0 2px 3px #00123030)}
-.glass-range[data-glass-ready] #display-glass {
-  appearance:none;background:none;border:none;position:relative;height:100%;outline-offset:2px;
+.glass-range[data-glass-ready] > :is(#display-glass,#image-zoom) {
+  appearance:none;background:none;border:none;padding:0;position:relative;height:100%;outline-offset:2px;
 }
-.glass-range[data-glass-ready] #display-glass::-webkit-slider-thumb {
+.glass-range[data-glass-ready] > :is(#display-glass,#image-zoom)::-webkit-slider-thumb {
   appearance:none;background:transparent;border:0;width:41px;height:22px;
+  box-shadow:none;transform:none;transition:none;
 }
-.glass-range[data-glass-ready] #display-glass::-moz-range-thumb {
+.glass-range[data-glass-ready] > :is(#display-glass,#image-zoom)::-moz-range-thumb {
   background:transparent;border:0;width:41px;height:22px;
+  box-shadow:none;transform:none;transition:none;
 }
 #glass-scale { font-size:12px; color:var(--muted); }
 @media (prefers-reduced-transparency:reduce), (forced-colors:active), (prefers-contrast:more) {
@@ -175,9 +178,9 @@
   z-index:-1;
 }
 /* A resize can reach layout before the next frame updates the canvas size. */
-:is([data-glass-ready=bar],[data-glass-ready=panel],[data-glass-ready=track],[data-glass-ready=tabs]) > .glass-optics {max-width:calc(100% + 2px)}
-[data-glass-ready=slider] > .glass-optics {max-width:calc(100% + 36px)}
-:is([data-glass-ready=panel],[data-glass-ready=track],[data-glass-ready=tabs]) > .glass-optics {
+:is([data-glass-ready=bar],[data-glass-ready=track],[data-glass-ready=tabs]) > .glass-optics {max-width:calc(100% + 2px)}
+[data-glass-ready=slider] > .glass-optics {max-width:calc(100% + 44px)}
+:is([data-glass-ready=track],[data-glass-ready=tabs]) > .glass-optics {
   border-radius:inherit;
 }
 :is(.local-header,.local-nav,.local-tabs,.question-actions,.welcome-footer)[data-glass-ready] > .glass-optics {

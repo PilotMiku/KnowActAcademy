@@ -1,12 +1,12 @@
 // One toolbar, one moving glass layer. The native buttons still dispatch the
 // app's question actions, including the submit -> next change after grading.
 export function mountButtonGroup(host) {
-  host.dataset.glassHost = '';
+  const glass = mountGlassButton(host);
   host.setAttribute('role','toolbar');
   host.setAttribute('aria-label',host.matches('.question-actions') ? '答题操作' : '听力答题操作');
   const buttons = () => [...host.querySelectorAll('button:not([hidden])')];
   const first = host.querySelector('button');
-  let layer, canvas, enabled, hold;
+  let hold;
   if (host.matches('.question-actions')) {
     host.toggleAttribute('data-long-label',host.querySelector('[data-action=submit-answer]')?.textContent.trim().length > 6);
     // A disabled item can be reached and announced by the arrow keys.
@@ -47,13 +47,20 @@ export function mountButtonGroup(host) {
   });
   const observer = new MutationObserver(records=>{
     tabStop(document.activeElement);
-    if (layer && records.some(r=>r.target.matches?.('[data-next-label]'))) {
+    if (host.hasAttribute('data-glass-ready') && records.some(r=>r.target.matches?.('[data-next-label]'))) {
       const word = host.querySelector('[data-next-label]');
       word?.animate([{opacity:0,filter:'blur(3px)',transform:'translateY(4px)'},{opacity:1,filter:'none',transform:'none'}],
         {duration:380,easing:'cubic-bezier(.2,.8,.2,1)'});
     }
   });
   observer.observe(host,{childList:true,subtree:true,attributeFilter:['hidden','disabled']});
+  return {setEffects:glass.setEffects,dispose(){observer.disconnect();clearTimeout(hold);glass.dispose()}};
+}
+
+// GlassButton and GlassButtonGroup share the same press and pull physics.
+export function mountGlassButton(host) {
+  host.dataset.glassHost = '';
+  let layer, canvas, enabled;
   function setEffects(kit) {
     if (enabled === kit) return;
     enabled = kit;
@@ -69,5 +76,5 @@ export function mountButtonGroup(host) {
       swell:true,backdrop:'.local-main',except:'input,textarea,select,[contenteditable],.glass-popup',
     });
   }
-  return {setEffects,dispose(){observer.disconnect();clearTimeout(hold);setEffects(null)}};
+  return {setEffects,dispose(){setEffects(null)}};
 }

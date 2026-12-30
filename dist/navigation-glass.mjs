@@ -10,9 +10,6 @@ function lensGeometry(width, height, radius, profile) {
 }
 
 const panel = { bevel:21, across:10, along:28 };
-// One prominent surface per view shares a smaller bevel. Long lists don't
-// allocate a displacement map or observer for every item.
-const feature = { bevel:16, across:7, along:20 };
 // Shorter than the navigation bevel so small controls keep a clear centre.
 const preview = { bevel:12, across:6, along:12 };
 const surfaces = [
@@ -145,7 +142,7 @@ function lensMap(context, width, height, radius, profile, scale) {
 // Share a single lens between hovered controls, even on long question lists.
 function installPreview(setLens) {
   const skip = matchMedia('(forced-colors:active), (prefers-contrast:more), (prefers-reduced-transparency:reduce)');
-  const controls = '.navigation-control,.course-tab,.practice-view-switch a,.guide-options a,.btn,.icon-btn,.text-btn,.index-btn,.option';
+  const controls = '.navigation-control,.practice-view-switch a,.btn,.icon-btn';
   const excluded = ':disabled,[aria-disabled=true],[aria-current],[aria-pressed=true],[aria-expanded=true],.drop-action,.active,.selected,.current,.correct,.wrong,.answered,.danger,.coral,.collection-stem';
   let current;
   function clear() {
@@ -160,11 +157,10 @@ function installPreview(setLens) {
     if (control === current) return;
     clear();
     if (!control || control.matches(excluded) ||
-        control.closest('.question-actions,.listening-button-group,.glass-popup,.local-nav,.cet-level,.cet-views')) return;
+        control.closest('.question-actions,.question-nav,.question-top .favorite-button,.listening-button-group,.glass-popup,.local-nav,.cet-level,.cet-views,.reading-toolbar > :not(.reading-favorite),.dashboard-links,.cet-mini')) return;
     current = control;
     // Toolbar buttons share the header's refraction, including on hover.
-    const kind = control.matches('.primary,[data-action="goal"],.local-header .icon-btn') ? 'tinted'
-      : control.matches('.text-btn') ? 'label' : 'clear';
+    const kind = control.matches('.primary,.local-header .icon-btn') ? 'tinted' : 'clear';
     control.dataset.glassPreview = kind;
     if (kind === 'clear') setLens(control);
   }, { passive:true });
@@ -213,11 +209,6 @@ export function createNavigationGlass() {
       }
     }
   });
-  const panels = [...surfaces];
-  if (!document.documentElement.hasAttribute('data-light-effects')) {
-    panels.push(['.daily-tasks,.practice-start,.peer-card,.preparation-current', 'feature', feature]);
-    panels.push(['.daily-task-label [data-action="goal"]', 'goal', barLens]);
-  }
   function createLens(selector, name, profile) {
     const filter = template.cloneNode(true);
     filter.id = `glass-lens-${name}`;
@@ -241,7 +232,7 @@ export function createNavigationGlass() {
       observer.observe(target, { box:'border-box' });
     }
   }
-  const slots = panels.map(args => createLens(...args));
+  const slots = surfaces.map(args => createLens(...args));
   if (!document.documentElement.hasAttribute('data-light-effects')) {
     const hover = createLens(null, 'preview', preview);
     setPreview = target => attach(hover, target);

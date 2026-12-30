@@ -29,8 +29,12 @@ export function watchPlayback(box) {
   }, {rootMargin:'-70px 0px -75px 0px'});
   function update() {
     if (!mini?.isConnected) return;
-    mini.querySelector('[data-mini-play]').textContent = audio.paused ? '播放' : '暂停';
-    mini.querySelector('small').textContent = box.querySelector('.cet-time').textContent;
+    const control = mini.querySelector('[data-mini-play]');
+    const label = audio.paused ? '播放' : '暂停';
+    if (control.textContent !== label) control.textContent = label;
+    const time = mini.querySelector('small');
+    const value = box.querySelector('.cet-time').textContent;
+    if (time.textContent !== value) time.textContent = value;
   }
   function close() {
     observer.disconnect();
@@ -44,10 +48,10 @@ export function watchPlayback(box) {
     mini.hidden = true;
     mini.className = 'cet-mini';
     mini.setAttribute('aria-label','听力播放控制');
-    mini.innerHTML = `<button class="text-btn" data-source aria-label="回到播放器"><b></b><small></small></button>
-      <button class="btn" aria-label="回听十秒" data-mini-back>−10s</button>
-      <button class="btn primary" data-mini-play>暂停</button>
-      <button class="text-btn" aria-label="关闭迷你播放器并暂停" data-mini-close>×</button>`;
+    mini.innerHTML = `<button type="button" data-source aria-label="回到播放器"><b></b><small></small></button>
+      <button type="button" aria-label="回听十秒" data-mini-back>−10s</button>
+      <button type="button" data-mini-play>暂停</button>
+      <button type="button" aria-label="关闭迷你播放器并暂停" data-mini-close>×</button>`;
     mini.querySelector('b').textContent = audio.getAttribute('aria-label');
     mini.querySelector('[data-mini-play]').onclick = () => play.click();
     mini.querySelector('[data-mini-back]').onclick = () => { if (audio.readyState) audio.currentTime = Math.max(0,audio.currentTime-10); };

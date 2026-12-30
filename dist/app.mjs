@@ -10,7 +10,7 @@ import { createLinearPractice } from './linear-practice.mjs';
 import { createStudyFullscreen } from './study-fullscreen.mjs';
 import { accountPage, practiceToolbar, selectStudyPage, studySidebar, studyTabs } from './study-navigation.mjs';
 import { createNavigationGlass, installNavigationFeedback } from './navigation-glass.mjs';
-import { favoriteButton, animateFavorite } from './favorite-button.mjs';
+import { favoriteButton, updateFavoriteButton } from './favorite-button.mjs';
 import { createPagePositions } from './list-position.mjs';
 import { createOfflineManager } from './offline-client.mjs';
 import { offlinePage, formatBytes, offlineProgressDisplay } from './offline-view.mjs';
@@ -1916,15 +1916,29 @@ async function handleAction(action, el) {
     }
     case "knowledge-read":
     case "knowledge-favorite": {
+      if (el.hasAttribute("aria-busy")) break;
       const id = el.dataset.id;
       if (!knowledge.articles.some((article) => article.id === id)) return;
       const key =
         action === "knowledge-read" ? "knowledgeRead" : "knowledgeFavorites";
-      state[key] = state[key].includes(id)
-        ? state[key].filter((value) => value !== id)
-        : [...state[key], id];
-      await persist();
-      render();
+      const previous = state[key];
+      const next = previous.includes(id)
+        ? previous.filter((value) => value !== id)
+        : [...previous, id];
+      state[key] = next;
+      el.setAttribute("aria-busy", "true");
+      try {
+        await persist();
+      } catch (error) {
+        if (state[key] === next) state[key] = previous;
+        throw error;
+      } finally {
+        el.removeAttribute("aria-busy");
+      }
+      if (action === "knowledge-favorite" && el.closest(".reading-toolbar")) {
+        if (el.isConnected && state[key] === next)
+          updateFavoriteButton(el, next.includes(id), reducedMotion());
+      } else render();
       break;
     }
     case "knowledge-scroll":
@@ -2062,15 +2076,28 @@ async function handleAction(action, el) {
       );
       break;
     case "toggle-favorite": {
+      if (el.hasAttribute("aria-busy")) break;
       const id = el.dataset.id;
-      const has = state.favorites.includes(id);
-      state.favorites = has
-        ? state.favorites.filter((i) => i !== id)
-        : [...state.favorites, id];
-      await persist();
-      render();
-      if (!has) queueMicrotask(() => animateFavorite(document, id, reducedMotion()));
-      toast(has ? "已取消收藏" : "好题已收藏");
+      const previous = state.favorites;
+      const has = previous.includes(id);
+      const favorites = has ? previous.filter(i => i !== id) : [...previous, id];
+      state.favorites = favorites;
+      el.setAttribute("aria-busy", "true");
+      try {
+        await persist();
+      } catch (error) {
+        if (state.favorites === favorites) state.favorites = previous;
+        throw error;
+      } finally {
+        el.removeAttribute("aria-busy");
+      }
+      if (!el.isConnected) break;
+      if (el.closest(".collection-item")) {
+        render();
+        toast("已取消收藏");
+      } else {
+        updateFavoriteButton(el, !has, reducedMotion());
+      }
       break;
     }
     case "resolve-mistake": {

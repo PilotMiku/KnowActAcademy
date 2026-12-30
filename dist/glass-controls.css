@@ -57,7 +57,7 @@ html:has(#dialog[open] .display-settings) {overflow:hidden;scrollbar-gutter:stab
     background:color-mix(in srgb,var(--surface) clamp(76%,calc(84% + var(--glass-adjust,0%)),98%),transparent);
     -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   }
-  html body .glass-picker:is(.glass-trigger,.glass-popup[data-glass-off]) {
+  html body .glass-picker:is(.glass-trigger:not(.glass-select-field),.glass-popup[data-glass-off]) {
     background:color-mix(in srgb,var(--nav-glass-body) var(--picker-fill),transparent);
     /* The kit resets the host filter when its canvas becomes ready. */
     -webkit-backdrop-filter:var(--picker-filter)!important;backdrop-filter:var(--picker-filter)!important;
@@ -98,12 +98,15 @@ html[data-theme=dark] .glass-popup [data-highlighted] {background:rgb(255 255 25
 .revision-fields {align-items:start}
 .revision-fields .field {position:relative;min-width:0;gap:8px}
 .revision-fields .field > label {font-size:13px}
-#app .revision-fields :is(input[type=number],select) {border-radius:999px;padding-inline:18px}
+.glass-select-field,.revision-fields :is(.glass-field,.date-trigger),#app .revision-fields input[type=number] {
+  background:var(--surface);border:1px solid color-mix(in srgb,var(--field-edge) 52%,var(--surface));border-radius:13px;
+}
+#app .revision-fields input[type=number] {padding-inline:18px}
 .glass-field:has(input:focus-visible:not([aria-invalid=true]))::before {
   content:"";position:absolute;inset:-3px;pointer-events:none;border-radius:inherit;
   outline:2px solid #3291ff;
 }
-.glass-field[data-filled]:has(input:focus-visible)::before {right:calc(1.25 * var(--field-h) - 3px)}
+.glass-field[data-filled]:has(input[type=search]:focus-visible)::before {right:calc(1.25 * var(--field-h) - 3px)}
 .glass-field:has(#global-search) {--field-h:48px}
 .glass-field > svg {flex-shrink:0;opacity:.62}
 :is(#app,#dialog) .glass-field > input {
@@ -115,6 +118,7 @@ html[data-theme=dark] .glass-popup [data-highlighted] {background:rgb(255 255 25
 .glass-field input::-webkit-search-cancel-button {display:none}
 .glass-field::after {content:"";display:block;width:0;margin-left:-8px;flex:none}
 .glass-field[data-filled]::after {width:calc(1.25 * var(--field-h) - 8px)}
+.revision-fields .glass-field[data-filled]::after {width:calc(var(--field-h) - 8px)}
 .glass-field [data-glass-drop] {
   display:grid;place-items:center;position:absolute;right:-1px;top:50%;transform:translateY(-50%);
   width:var(--field-h);height:var(--field-h);border-radius:50%;padding:0;color:inherit;
@@ -212,8 +216,7 @@ html[data-motion=full] .glass-field[data-filled] [data-glass-drop] span {transit
 #dialog .date-picker[data-invalid] :is(p,[data-reel-window]) {color:var(--danger,#c73531)}
 @media(max-width:360px){#dialog .date-shortcuts button {padding-inline:9px}}
 
-/* The select value is native. Its shell and the list are the two halves of
-   GlassPopup. The same shell fits into compact playback and answer rows. */
+/* The native select remains visible. Only an open picker mounts a lens. */
 .glass-select-field {
   --picker-pad:18px;--picker-chevron:16px;display:inline-flex;
   padding:0;max-width:100%;height:44px;font-size:14px;
@@ -258,7 +261,7 @@ html[data-motion=full] .glass-field[data-filled] [data-glass-drop] span {transit
 .round-picker .glass-select-field {flex:1;min-width:110px}
 .review-budget .glass-select-field {max-width:220px}
 .final-exam-tools .glass-select-field {width:auto;margin-left:5px}
-.gpa-row .glass-select-field {height:42px;--picker-pad:12px}
+.gpa-row .glass-select-field {height:42px;--picker-pad:12px;border-radius:10px;border-color:var(--field-edge)}
 .cet-paper-filters .glass-select-field {--picker-pad:10px;font-size:13px}
 .cet-note-jump .glass-select-field {flex:1;max-width:min(100%,32rem)}
 .cet-player .glass-select-field,.cet-question-actions .glass-select-field,.cet-exam-listening-nav .glass-select-field {
@@ -268,8 +271,9 @@ html[data-motion=full] .glass-field[data-filled] [data-glass-drop] span {transit
 .cet-question-actions .glass-select-field {min-width:96px}
 .cet-player .glass-select-field {min-width:75px}
 :is(.cet-answer-cell,.cet-bank-answer-grid) .glass-select-field {
-  --picker-pad:7px;--picker-chevron:11px;height:34px;font-size:14px;color:var(--ink);
+  --picker-pad:7px;--picker-chevron:11px;height:34px;font-size:14px;color:var(--ink);border-radius:8px;
 }
+.cet-answer-cell .glass-select-field {border-color:transparent}
 .cet-bank-answer-grid label[data-state=correct] .glass-select-field {outline:2px solid var(--green)}
 .cet-bank-answer-grid label[data-state=wrong] .glass-select-field {outline:2px solid var(--danger)}
 @media (max-width:600px) {
@@ -304,6 +308,71 @@ html[data-motion=full] .glass-field[data-filled] [data-glass-drop] span {transit
 #app .glass-actions-popup [role=menuitem][data-highlighted] {background:color-mix(in srgb,currentColor 9%,transparent)}
 #app .glass-actions-popup .cet-listening-set small {margin-left:auto}
 #app .glass-actions-popup .cet-listening-set.current {color:var(--accent);font-weight:600}
+
+/* Leave the spring room while clipping the canvas's transparent padding
+   before a pull toward the screen edge can widen the page. */
+.practice-question .question-top {overflow-x:clip;margin-inline:-24px;padding-inline:24px}
+/* Reserve room for 已收藏 so the difficulty badge never reflows on a tap.
+   The CSS surface also serves exam review rows and devices without WebGL. */
+#app .question-top .favorite-button {
+  isolation:isolate;flex:none;gap:8px;min-width:104px;height:44px;padding:0 14px;
+  border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);
+  color:var(--ink);background:var(--frost);box-shadow:var(--key-shadow);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  font-size:14px;font-weight:600;line-height:1;transform:none;user-select:none;-webkit-user-select:none;
+}
+#app .question-top .favorite-button.is-favorite {
+  --glass-tint:#ffdfa0;color:#935400;background:#fff2d4;
+}
+[data-theme=dark] #app .question-top .favorite-button.is-favorite {
+  --glass-tint:#593907;color:#ffd36b;background:#48371d;
+}
+.question-top .favorite-label {font-size:inherit}
+.question-top .favorite-button svg {overflow:visible;stroke-width:1.8;pointer-events:none}
+.question-top .favorite-button > canvas {opacity:clamp(60%,calc(88% + var(--glass-adjust,0%)),100%)}
+[data-theme=dark] .question-top .favorite-button > canvas {opacity:clamp(50%,calc(70% + var(--glass-adjust,0%)),76%)}
+.question-top .favorite-button:focus-visible {outline:2px solid var(--focus-ring);outline-offset:3px}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active) {
+  #app .question-top .favorite-button {background:var(--surface);border-color:var(--field-edge);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  html[data-motion=full] .question-top .favorite-button:not([data-glass-ready]) {
+    transition:scale .34s var(--glass-spring),background-color .2s;
+  }
+  @media (hover:hover) {
+    html[data-motion=full] .question-top .favorite-button:not([data-glass-ready]):hover {scale:1.04}
+  }
+  html[data-motion=full] .question-top .favorite-button:not([data-glass-ready]):active {scale:1.08;transition-duration:.14s}
+  .favorite-added .favorite-label {animation:favorite-label-in .32s cubic-bezier(.2,.8,.2,1)}
+  .favorite-added svg > path,.favorite-check {
+    transform-origin:center;animation:favorite-star 1s ease-in-out both;
+  }
+  .favorite-check {animation-name:favorite-confirm}
+  .favorite-check circle {fill:#d97706;animation:favorite-light .42s ease-out}
+  .favorite-check path {
+    stroke-dasharray:1;animation:favorite-tick .32s cubic-bezier(.3,0,.2,1) .055s both;
+  }
+}
+@keyframes favorite-label-in {from {opacity:0;filter:blur(3px);transform:translateY(4px)}}
+@keyframes favorite-star {
+  0% {transform:translateX(7px);fill:none}
+  14%,77% {opacity:0;filter:blur(4px);transform:scale(.25)}
+  94% {opacity:1;filter:blur(0);transform:scale(1.1)}
+}
+@keyframes favorite-confirm {
+  0%,100% {opacity:0;filter:blur(4px);transform:translateX(-4px) scale(.25)}
+  12% {opacity:1;filter:blur(0);transform:translateX(-4px) scale(1.12,1.1)}
+  28% {transform:translateX(-4px) scale(.97,.96)}
+  43%,76% {opacity:1;filter:blur(0);transform:translateX(-4px)}
+}
+@keyframes favorite-light {
+  from {fill:white}
+  32% {fill:#ed920b;filter:drop-shadow(0 0 5px #ffb12c99)}
+}
+@keyframes favorite-tick {
+  from {stroke-dashoffset:1;d:path("M9.5 5.5 L16 12 L9.5 18.5")}
+  to {stroke-dashoffset:0;d:path("M4.5 12.75 L10.5 18.75 L19.5 5.25")}
+}
 
 /* GlassButtonGroup, large. Only the shared lens moves. */
 #app :is(.question-actions,.listening-button-group) {

@@ -10,8 +10,28 @@ try {
   await page.goto(baseURL + '/#/practice');
   await page.getByRole('button',{name:'顺序练习',exact:true}).click();
   const choice = page.locator('.option[data-value="B"]');
+  // Moving between answers and question numbers must not attach the shared
+  // hover lens or start repainting the full navigation card under the pointer.
+  for (const target of [page.locator('.index-btn:not(.current)').first(),choice]) {
+    await target.hover();
+    const glass = await page.locator('.question-main,.question-nav,.option,.index-btn').evaluateAll(async nodes => {
+      await new Promise(requestAnimationFrame);
+      // Resolve both rgb() and color-mix() results through the browser.
+      const ctx = document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+      return nodes.filter(el => {
+        const css = getComputedStyle(el);
+        ctx.clearRect(0,0,1,1);
+        ctx.fillStyle = css.backgroundColor;
+        ctx.fillRect(0,0,1,1);
+        return ctx.getImageData(0,0,1,1).data[3] !== 255 || css.backgroundImage !== 'none' ||
+          css.backdropFilter !== 'none' || el.matches('[data-glass-preview],[data-glass-ready]') ||
+          el.style.getPropertyValue('--glint-x');
+      }).map(el => el.className);
+    });
+    assert.deepEqual(glass,[]);
+  }
   await choice.click();
-  assert.ok(await choice.evaluate(el => getComputedStyle(el).backdropFilter.includes('blur')));
+  assert.equal(await choice.evaluate(el => getComputedStyle(el).backdropFilter),'none');
   await page.getByRole('button',{name:'确认答案',exact:true}).click();
   await page.locator('.result-box.correct').waitFor();
   assert.equal(await choice.locator('.reward-star').count(),10);
@@ -35,6 +55,10 @@ try {
   await lines.nth(4).evaluate(el => el.scrollIntoView({block:'center'}));
   const mini = page.locator('.cet-mini');
   await mini.waitFor();
+  const layers = await mini.evaluate(el => [el,...el.querySelectorAll('*')]
+    .filter(node => getComputedStyle(node).backdropFilter !== 'none').map(node => node.tagName));
+  assert.deepEqual(layers,await page.locator('html[data-light-effects]').count() ? [] : ['ASIDE']);
+  assert.equal(await mini.locator('canvas').count(),0);
   await mini.locator('[data-mini-play]').click();
   await page.waitForFunction(() => document.querySelector('.cet-listening audio').paused);
   await lines.nth(4).locator('button').click();

@@ -272,7 +272,9 @@ dialog:has([data-practice-subject], [data-action="choose-practice-again"]) .dial
 .pill,.chapter-card-head .pill { font-size:12px; }
 .muted[style*="font-size:10px"],.muted[style*="font-size:11px"] { font-size:12px !important; }
 .library-card [style*="font-size:9px"],.exam-card .subtitle { font-size:12px !important; }
-.question-index .index-btn { min-height:40px; max-height:none; }
+.reading-favorite .favorite-label { font-size:inherit; }
+.reading-favorite svg { overflow:visible; width:15px; height:15px; }
+.question-index .index-btn { width:100%; min-height:40px; max-height:44px; }
 .save-indicator { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:20px; font-size:12px; color:var(--muted); }
 .save-indicator[data-failed="true"] { color:var(--ink); font-weight:600; }
 

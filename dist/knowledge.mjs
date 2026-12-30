@@ -1,4 +1,5 @@
 import { finalExamsLink } from './final-exams.mjs';
+import { favoriteButton } from './favorite-button.mjs';
 import { normalizeReadingPositions, readingView } from "./knowledge-reading.mjs";
 
 export const emptyKnowledge = () => ({
@@ -76,13 +77,7 @@ export function knowledgePage(data, state, route, ui) {
     return `<a class="btn small" href="./knowledge-source/${encodeURIComponent(source.id)}.${source.type}${source.type === "pdf" ? `#page=${reference.page || 1}` : ""}" target="_blank" rel="noopener" ${["docx", "txt"].includes(source.type) ? `download="${attr(source.name)}"` : ""}>${icon("folder", 14)} ${label || ({pdf: `原 PDF · ${source.pages} 页`, md: "Markdown 原文", docx: "下载 Word 原文", txt: "下载 TXT 原文"}[source.type] || "下载原文")}</a>`;
   };
   const toggleFavorite = (article) =>
-    button(
-      `${icon("star", 15)} ${state.knowledgeFavorites.includes(article.id) ? "已收藏" : "收藏"}`,
-      "knowledge-favorite",
-      `data-id="${attr(article.id)}" aria-label="${state.knowledgeFavorites.includes(article.id) ? "取消收藏知识点" : "收藏知识点"}"`,
-      "btn small " +
-        (state.knowledgeFavorites.includes(article.id) ? "soft" : ""),
-    );
+    favoriteButton(article.id, state.knowledgeFavorites.includes(article.id), "btn small reading-favorite", "knowledge-favorite");
 
   if (route.parts[1]) {
     const article = data.articles.find((a) => a.id === route.parts[1]);

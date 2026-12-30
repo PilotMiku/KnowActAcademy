@@ -88,15 +88,16 @@ export function mountPicker(node) {
   host.dataset.glassSkip = host.dataset.glassHost = '';
   control.setAttribute('aria-expanded','false');
   control.setAttribute('aria-haspopup', select ? 'listbox' : 'menu');
+  // An inline select keeps its native value on an opaque field. Only its
+  // open menu needs a glass anchor, even on a sheet with dozens of answers.
+  const inline = control === select;
   let morph, unmount, anchor, open, enabled;
-  function setEffects(kit) {
-    if (enabled === kit) return;
-    enabled = kit;
-    if (morph || !kit) open?.destroy();
+  function releaseTrigger() {
     unmount?.();
     anchor?.remove();
     unmount = anchor = morph = null;
-    if (!kit) return;
+  }
+  function mountTrigger(kit) {
     anchor = document.createElement('canvas');
     anchor.className = 'glass-control-canvas';
     anchor.setAttribute('aria-hidden','true');
@@ -107,11 +108,17 @@ export function mountPicker(node) {
     morph.setSurface('hybrid');
     unmount = morph.setTrigger(anchor);
   }
+  function setEffects(kit) {
+    if (enabled === kit) return;
+    enabled = kit;
+    if (morph || !kit) open?.destroy();
+    releaseTrigger();
+    if (kit && !inline) mountTrigger(kit);
+  }
 
   function expand(last=false, focusSearch=true) {
     if (control.matches(':disabled') || (select && !select.options.length)) return;
-    activePopup?.close();
-    open?.destroy();
+    activePopup?.destroy();
     const panel = document.createElement('div');
     panel.dataset.glassPopup = panel.dataset.glassSkip = panel.dataset.open = '';
     panel.className = 'glass-popup';
@@ -246,7 +253,10 @@ export function mountPicker(node) {
       panel.style.top = (y-(offset?.top || 0))+'px';
     }
     place();
-    const ready = morph && host.hasAttribute('data-glass-ready');
+    // A newly mounted anchor registers synchronously, before the first
+    // canvas paint. If the engine is unavailable, use the CSS popup.
+    if (inline && enabled) mountTrigger(enabled);
+    const ready = morph && host.hasAttribute(inline ? 'data-glass-anchor' : 'data-glass-ready');
     if (!ready) panel.dataset.glassOff = '';
     const dispose = ready ? morph.setPanel(panel.firstElementChild,hold,hold.nextElementSibling) : null;
     const available = () => items.filter(item=>!item.hidden && !item.disabled);
@@ -268,6 +278,7 @@ export function mountPicker(node) {
       events.abort();
       clearTimeout(timeout);
       dispose?.();
+      if (inline) releaseTrigger();
       if (details) {
         details.open = false;
         details.append(...list.children);
@@ -409,5 +420,5 @@ export function mountPicker(node) {
     e.preventDefault();
     if (!e.repeat) expand(!select && e.key==='ArrowUp');
   });
-  return {setEffects,refresh(){morph?.refresh()},dispose(){open?.destroy();unmount?.();anchor?.remove()}};
+  return {setEffects,refresh(){morph?.refresh()},dispose(){open?.destroy();releaseTrigger()}};
 }

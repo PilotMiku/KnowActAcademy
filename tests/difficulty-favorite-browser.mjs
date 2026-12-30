@@ -15,9 +15,19 @@ try {
   const favorite=page.locator('.question-top [data-action="toggle-favorite"]');
   assert.equal(await favorite.getAttribute('aria-pressed'),'false');
   await page.locator('[data-action="answer-option"][data-value="A"]').click();
-  await favorite.click();
-  await page.waitForFunction(()=>document.querySelector('.favorite-button')?.classList.contains('favorite-added'));
+  const original=await favorite.elementHandle();
+  const size=await favorite.evaluate(el=>[el.offsetWidth,el.offsetHeight]);
+  const check=favorite.locator('.favorite-check');
+  await favorite.press('Enter');
+  await page.waitForFunction(()=>document.querySelector('.favorite-added .favorite-check path')
+    ?.getAnimations().some(a=>a.animationName==='favorite-tick'));
+  assert.ok(await original.evaluate(el=>el===document.activeElement),'saving keeps the focused button mounted');
   assert.equal(await favorite.getAttribute('aria-pressed'),'true');
+  assert.equal(await favorite.getAttribute('aria-label'),'取消收藏');
+  assert.equal(await favorite.locator('.favorite-label').textContent(),'已收藏');
+  assert.deepEqual(await favorite.evaluate(el=>[el.offsetWidth,el.offsetHeight]),size);
+  await check.waitFor({state:'detached'});
+  assert.equal(await page.locator('.favorite-added').count(),0);
   assert.equal(await favorite.locator('svg').evaluate(el=>getComputedStyle(el).fill),await favorite.evaluate(el=>getComputedStyle(el).color));
   assert.equal(await page.locator('.option.selected').getAttribute('data-value'),'A');
   await page.reload();await page.locator('.favorite-button.is-favorite').waitFor();
@@ -25,6 +35,25 @@ try {
   assert.equal(await page.locator('.favorite-added').count(),0,'reload does not replay the celebration');
   await favorite.click();await page.waitForFunction(()=>document.querySelector('.favorite-button')?.getAttribute('aria-pressed')==='false');
   assert.equal(await favorite.locator('svg').evaluate(el=>getComputedStyle(el).fill),'none');
+  // A failed write leaves the star empty and the next press should retry the add.
+  await page.evaluate(()=>{
+    const clone=structuredClone;
+    globalThis.structuredClone=(...args)=>{
+      if (!args[0]?.favorites?.length) return clone(...args);
+      globalThis.structuredClone=clone;
+      throw new DOMException('临时保存失败','DataCloneError');
+    };
+  });
+  await favorite.click();
+  await page.locator('[data-save-message]').filter({hasText:'保存失败'}).waitFor();
+  assert.equal(await favorite.getAttribute('aria-pressed'),'false');
+  assert.equal(await check.count(),0);
+  await favorite.press('Space');
+  await check.waitFor({state:'attached'});
+  await favorite.press('Space');
+  await page.locator('.favorite-button[aria-pressed="false"]').waitFor();
+  assert.equal(await check.count(),0,'undo during the check restores the empty star immediately');
+  assert.equal(await favorite.getAttribute('aria-label'),'收藏题目');
   await page.locator('.index-btn[data-index="1"]').click();
   await page.locator(`.question-main[data-question-id="${ids[1]}"] .readable-formula .katex`).first().waitFor();
   await page.waitForFunction(()=>[...document.querySelectorAll('.question-main img')].every(img=>!img.dataset.figureLoading && img.complete && img.naturalWidth>0));
@@ -80,6 +109,7 @@ try {
   await personallyRated.click();await page.locator('.question-main').waitFor();
   await favorite.click();await page.locator('.favorite-button.is-favorite').waitFor();
   assert.equal(await page.locator('.favorite-added').count(),0);
+  assert.equal(await check.count(),0);
   assert.deepEqual(errors,[]);
   console.log('Five-star annotations, source-checked formulas, favorite persistence and motion passed at desktop/mobile in both themes.');
 } finally {await browser.close();}

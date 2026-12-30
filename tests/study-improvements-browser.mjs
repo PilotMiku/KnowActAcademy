@@ -22,10 +22,25 @@ try {
   }
   const image=page.locator('.question-title img').first();await image.waitFor();
   await image.focus();await page.keyboard.press('Enter');
-  await page.locator('#image-zoom').fill('150');
+  const zoom=page.locator('#image-zoom');
+  await zoom.fill('150');
   assert.equal(await page.locator('#image-zoom-value').innerText(),'150%');
+  await zoom.press('ArrowRight');
+  assert.equal(await page.locator('#image-zoom-value').innerText(),'160%');
+  const thumb=()=>zoom.evaluate(el=>getComputedStyle(el).getPropertyValue('--zoom-thumb'));
+  const rest=await thumb();
+  const track=await zoom.boundingBox();
+  await page.mouse.move(track.x+track.width/2,track.y+track.height/2);
+  await page.mouse.down();
+  assert.match(await thumb(),/gradient/);
+  assert.equal(await zoom.evaluate(el=>getComputedStyle(el).getPropertyValue('--zoom-scale')),'','reduced motion keeps the thumb still');
+  await page.mouse.move(track.x+track.width*0.8,track.y+track.height/2);
+  await page.mouse.up();
+  assert.ok(Number(await zoom.inputValue())>200);
+  assert.equal(await thumb(),rest);
   await page.locator('[data-action="reset-image-zoom"]').click();
   assert.equal(await page.locator('#image-zoom-value').innerText(),'100%');
+  assert.equal(await zoom.evaluate(el=>getComputedStyle(el).getPropertyValue('--zoom-fill')),'20%');
   await page.locator('#dialog [data-action="close-dialog"]').first().click();
   await page.goto(`${baseURL}/#/library`);
   const raw=structuredClone(fixture);raw.questions=raw.questions.slice(0,5);

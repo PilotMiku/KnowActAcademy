@@ -13,13 +13,10 @@ const surfaces = [
   ['.local-tabs', 'tabs'],
   ['.local-nav', 'track'],
   ['.welcome-footer', 'bar'],
-  ['.course-tabs', 'track'],
   ['.practice-view-switch', 'track'],
   ['.reference-view-tabs', 'track'],
   ['.cet-level', 'track'],
   ['.cet-views', 'track'],
-  ['.daily-tasks', 'panel'],
-  ['.learning-guide', 'panel'],
   ['.drop-action', 'drop'],
   ['.practice-primary-actions .btn.primary:enabled, .collection-selection-controls .primary:enabled', 'primary'],
   ['.practice-resume', 'clear'],
@@ -211,7 +208,7 @@ function createSurface(engine, host, kind, paint) {
   const tint = dye ? engine.resolveColor(dye).slice(0,3) : [.025,.385,.96];
   // Use GlassCard's frosted face on navigation. The moving selection
   // keeps its own clear lens and pointer physics.
-  const frosted = kind === 'panel' || kind === 'bar' || kind === 'tabs' || host.matches('.local-nav');
+  const frosted = kind === 'bar' || kind === 'tabs' || host.matches('.local-nav');
   const material = frosted ? 'frosted' : kind === 'track' ? 'hybrid' : null;
   const canvas = document.createElement('canvas');
   canvas.className = 'glass-optics';
@@ -230,7 +227,7 @@ function createSurface(engine, host, kind, paint) {
   const events = new AbortController();
   const listen = (node, type, fn) => node.addEventListener(type, fn, { passive:true, signal:events.signal });
   if (button) {
-    // Compile the overview's panel and tab program during the entry action.
+    // Compile the navigation program during the entry action.
     if (host.matches('.welcome-enter')) listen(host,'click',() => engine.prepare(['face','pass','lit'],true));
     listen(host,'pointerdown',e => { if (e.isPrimary && e.button === 0) { pressed = true; engine.wake(); } });
     const release = () => { if (pressed) { pressed = false; engine.wake(); } };

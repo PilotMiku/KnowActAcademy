@@ -52,6 +52,7 @@ export function installCapsule(root, motion, selection) {
   const tracks = ['.local-nav', '.local-tabs', '.course-tabs', '.practice-view-switch',
     '.reference-view-tabs', '.cet-level', '.cet-views'];
   const phone = matchMedia('(max-width:600px)');
+  const plain = matchMedia('(prefers-reduced-transparency:reduce), (prefers-contrast:more)');
   root.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.target.closest('.glass-popup')) return;
@@ -198,15 +199,18 @@ export function installCapsule(root, motion, selection) {
       target?.focus({preventScroll:true});
       focusAfterNavigation = null;
     }
-    for (const selector of ['.local-nav-content', '.local-tabs', '.course-tabs']) {
+    for (const selector of ['.local-nav-content', '.local-tabs', '.course-tabs', '.knowledge-categories']) {
       const track = root.querySelector(selector);
       const selected = track?.querySelector('a.active');
       const href = selected?.getAttribute('href');
       const old = previous.get(selector);
-      if (old && href && old !== href && href !== landing && motion() && !track.closest('[data-glass-tabs]')) {
-        slide(track, [...track.querySelectorAll('a')].find(a => a.getAttribute('href') === old), selected);
-      }
       previous.set(selector, href);
+      if (!old || !href || old === href || href === landing || !motion() || track.closest('[data-glass-tabs]')) continue;
+      if (track.matches('.course-tabs,.knowledge-categories') &&
+          (plain.matches || document.documentElement.hasAttribute('data-light-effects'))) continue;
+      const links = [...track.querySelectorAll('a')];
+      if (track.matches('.knowledge-categories') && links[0].offsetTop !== links.at(-1).offsetTop) continue;
+      slide(track, links.find(a => a.getAttribute('href') === old), selected);
     }
     landing = null;
   };

@@ -158,16 +158,21 @@ html[data-light-effects] .welcome-sky * { animation:none!important }
 .has-wave input[type=range]::-webkit-slider-thumb {appearance:none;width:4px;height:30px;border-radius:3px;background:var(--accent)}
 .has-wave input[type=range]::-moz-range-thumb {width:4px;height:30px;border:0;border-radius:3px;background:var(--accent)}
 .cet-preview {position:absolute;bottom:100%;translate:-50%;background:var(--ink);color:var(--surface);border-radius:8px;padding:2px 8px;font-size:12px;pointer-events:none}
-.cet-mini:not([hidden]) {position:fixed;z-index:35;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;translate:-50%;display:flex;gap:8px;align-items:center;padding:9px 12px;width:min(480px,94vw);border-radius:22px;border:1px solid var(--line);box-shadow:var(--overlay-shadow);background:var(--surface)}
-.cet-mini button {flex:none;min-height:42px}
+.cet-mini:not([hidden]) {position:fixed;z-index:35;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;translate:-50%;display:flex;gap:8px;align-items:center;padding:9px 12px;width:min(480px,94vw);border-radius:22px}
+.cet-mini button {flex:none;min-height:44px;border:0;border-radius:22px;padding:0 12px;background:transparent;color:var(--ink);font-size:14px}
+.cet-mini button:is(:hover,:active) {background:var(--nav-control-hover)}
+.cet-mini button[data-mini-play] {background:var(--primary-fill);color:white;font-weight:600;padding:0 18px}
+.cet-mini button[data-mini-play]:active {opacity:.8}
+html[data-light-effects] .cet-mini {background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-light-effects] .cet-mini::before,html[data-light-effects] .cet-mini::after {display:none}
 .cet-mini [data-source] {text-align:left;flex:1;min-width:0;padding:0 4px}
 .cet-mini [data-source] b,.cet-mini small {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cet-mini small {font-variant-numeric:tabular-nums;color:var(--muted)}
-.cet-mini [data-mini-close] {font-size:1.4rem;width:32px;padding:0}
+.cet-mini [data-mini-close] {font-size:1.4rem;width:44px;padding:0}
 .cet-section:has(.cet-mini:not([hidden])) {padding-bottom:88px}
 @media(max-width:1100px) {
   .cet-mini:not([hidden]) {bottom:calc(86px + env(safe-area-inset-bottom));gap:5px}
-  .cet-mini .btn {padding:0 10px}
+  .cet-mini button:is([data-mini-back],[data-mini-play]) {padding:0 10px}
 }
 @media(prefers-reduced-motion:no-preference) {
   .cet-play-icon {transition:clip-path .16s ease-out}
@@ -189,25 +194,21 @@ html[data-light-effects] .welcome-sky * { animation:none!important }
   .local-nav.open .local-nav-label {margin-block:0;line-height:16px}
 }
 
-/* Keep quiet controls between the question and its answer feedback. */
 body:has(.local-shell) { isolation:isolate; }
-.question-nav.card,.options .option,.practice-view-switch,.collection-actions .btn[data-action="practice-one"] {
+.practice-view-switch,.collection-actions .btn[data-action="practice-one"] {
   --glint:transparent;
   border:1px solid var(--line);
   background:radial-gradient(ellipse 110px 60px at var(--glint-x,15%) var(--glint-y,0%),var(--glint),transparent),var(--frost);
   box-shadow:0 2px 5px rgb(0 0 0 / .03);
   border-radius:16px;
 }
-/* List actions already sit on an opaque card. Avoid a separate blur layer per row. */
-.question-nav.card,.options .option,.practice-view-switch {
+.practice-view-switch {
   -webkit-backdrop-filter:blur(10px) saturate(120%);
   backdrop-filter:blur(10px) saturate(120%);
-}
-.question-nav.card,.practice-view-switch {
   border-color:transparent; border-radius:24px;
   box-shadow:var(--frost-shadow);
+  padding-inline:6px;
 }
-.practice-view-switch { padding-inline:6px; }
 .practice-view-switch a[aria-current] {
   border-color:transparent; border-radius:17px;
   background:var(--pill-tint); box-shadow:none;
@@ -216,15 +217,30 @@ body:has(.local-shell) { isolation:isolate; }
 .collection-item:has(.collection-stem):is(:hover,:focus-within) {
   background:linear-gradient(110deg,var(--blue-light),transparent);
 }
-.options .option-key { position:relative; background:var(--surface); border-radius:50%; font-weight:700; }
-.question-nav .index-btn:not(.correct,.wrong,.current,.answered) {
-  border:1px solid var(--line); background:var(--frost);
-  box-shadow:none;
+/* Opaque tints echo the sky without sampling it on every scroll. */
+.local-main .card:is(.question-main,.question-nav,.question-placeholder) {
+  background:color-mix(in srgb,var(--surface) 78%,var(--blue-light));
+  border-color:color-mix(in srgb,var(--line),var(--blue-light));
+  border-radius:24px; box-shadow:none;
 }
-.question-nav .index-btn { border-radius:12px; }
+.local-main .card.question-nav {
+  --frost:var(--surface);
+  background:color-mix(in srgb,var(--surface) 24%,var(--blue-light));
+  padding-inline:16px;
+}
+.options .option {
+  background:var(--surface); border-radius:16px;
+  border-color:color-mix(in srgb,var(--line) 65%,var(--blue-light));
+}
+.options .option-key {
+  position:relative; background:var(--blue-light); color:var(--accent);
+  border-color:transparent; border-radius:50%; font-weight:700;
+}
+.question-nav .question-index { gap:6px; }
+.question-nav .index-btn { border-radius:12px; font-variant-numeric:tabular-nums; }
+.question-nav .index-btn:not(.correct,.wrong,.current,.answered) { background:var(--surface); }
+.question-nav .nav-state { right:4px; bottom:1px; }
 @media(hover:hover) {
-  .options .option:hover:not(:disabled),.question-nav.card:hover { --glint:var(--key-light); }
-  .options .option.selected:hover:not(:disabled) { --glint:color-mix(in srgb,var(--key-light) 48%,transparent); }
   .options .option:hover:not(:disabled),.question-nav .index-btn:hover { border-color:var(--accent); }
 }
 .options .option.selected {
@@ -301,5 +317,5 @@ html[data-theme="dark"] {
   .question-main:has(.result-box[data-graded="false"]) .option.wrong .option-key { animation:answer-nudge .3s ease-out; }
 }
 @media(prefers-reduced-transparency:reduce) {
-  .question-nav.card,.options .option:not(.correct,.wrong,.selected),.practice-view-switch { background:var(--surface); }
+  .practice-view-switch { background:var(--surface); }
 }

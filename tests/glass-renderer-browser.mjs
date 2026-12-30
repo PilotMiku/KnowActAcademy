@@ -69,7 +69,8 @@ for (const [engine, options] of engines) {
         assert.equal(await page.locator(bar).evaluate(el => getComputedStyle(el).opacity),'1');
         assert.equal(await canvas.evaluate(el => getComputedStyle(el).pointerEvents),'none');
       }
-      await page.locator('#subject-filter-button[data-glass-ready]').waitFor();
+      await page.locator('#subject-filter-button').waitFor();
+      assert.equal(await page.locator('.practice-start .glass-select-field canvas').count(),0);
       const tabs = page.locator('.local-tabs');
       const rootStyle = () => page.locator('html').getAttribute('style');
       const beforeFocus = await rootStyle();
@@ -125,7 +126,8 @@ for (const [engine, options] of engines) {
       await page.locator('.local-tabs .glass-optics').waitFor({state:'detached'});
       await page.locator('.local-header .glass-optics').waitFor();
       await page.locator('.local-nav a[href="#/"]').click();
-      await page.locator('.course-tabs[data-glass-ready]').waitFor();
+      await page.locator('.course-tabs').waitFor();
+      assert.equal(await page.locator(':is(.course-tabs,.daily-tasks,.learning-guide,.chapter-card) > canvas').count(),0);
       const card = await page.locator('.daily-tasks').boundingBox();
       await page.mouse.move(card.x+42,card.y+55);
       await waitForIdle();
@@ -165,7 +167,7 @@ for (const [engine, options] of engines) {
         'scrolling should reuse uploaded glass backdrops '+JSON.stringify(scroll));
       await page.waitForFunction(()=>!document.querySelector('[data-glass-scrolling]'));
       await page.locator('.local-nav a[href="#/practice"]').click();
-      const picker = await page.locator('#chapter-filter-button[data-glass-ready] canvas').elementHandle();
+      const picker = await page.locator('#chapter-filter-button').elementHandle();
       await page.mouse.move(30,90);
       await waitForIdle();
       await page.evaluate(() => {
@@ -182,7 +184,7 @@ for (const [engine, options] of engines) {
       await page.locator('.local-header [data-action="display-settings"]').click();
       await page.locator('#display-theme-button[data-glass-ready]').waitFor();
       assert.equal(await page.evaluate(()=>backgroundMotion.playState),'paused');
-      assert.equal(await picker.evaluate(c=>c.isConnected),true,'background retains the painted selector');
+      assert.equal(await picker.evaluate(c=>c.isConnected && !c.querySelector('canvas')),true,'background retains the plain selector');
       const before = await page.evaluate(()=>{
         window.pageDraws = 0;
         window.watch = '#app canvas';
@@ -195,10 +197,53 @@ for (const [engine, options] of engines) {
       assert.equal(await page.evaluate(()=>scrollY),before,'wheel outside settings leaves the page in place');
       assert.equal(await page.evaluate(()=>pageDraws),0,'settings do not repaint the retained page');
       await page.keyboard.press('Escape');
-      await page.waitForFunction(()=>backgroundMotion.playState==='running' && pageDraws>0);
-      assert.equal(await picker.evaluate(c=>c.isConnected),true);
+      await page.waitForFunction(()=>backgroundMotion.playState==='running' && !document.querySelector('#dialog').open);
+      // Plain selectors have no saved texture to redraw on dismissal. The
+      // next scroll must resume updating the visible navigation surfaces.
+      await page.evaluate(()=>{ window.pageDraws=0; scrollBy({top:80,behavior:'instant'}); });
+      await page.waitForFunction(()=>pageDraws>0);
+      assert.equal(await picker.evaluate(c=>c.isConnected && !c.querySelector('canvas')),true);
       await picker.dispose();
       await page.evaluate(()=>{window.watch=null; backgroundMotion.cancel()});
+      // The image viewer shares the settings lens, but its range is 50–300.
+      await page.goto(baseURL + '/#/practice?subject=calculus&chapter=s-6b82188494c1');
+      await page.locator('[data-mode=sequential]').first().click();
+      await page.locator('.index-btn[data-index="26"]').click();
+      await page.locator('[data-action=view-question-images]').first().click();
+      const zoom = page.locator('#image-zoom');
+      const track = page.locator('.image-zoom-controls .glass-range[data-glass-ready=slider]');
+      await track.waitFor();
+      assert.equal(await track.locator('canvas').count(),1);
+      assert.equal(await page.evaluate(()=>window.engines.size),1,'zoom reuses the existing graphics context');
+      const settled = async percent => {
+        await page.waitForFunction(value => {
+          const host = document.querySelector('.image-zoom-controls .glass-range');
+          const x = 20.5 + (host.clientWidth - 41) * (value - 50) / 250;
+          return document.querySelector('#image-zoom-value').textContent === value + '%' &&
+            Math.abs(parseFloat(host.style.getPropertyValue('--fill')) - x) < 1;
+        },percent);
+      };
+      await settled(100);
+      await zoom.press('Home');
+      await settled(50);
+      await zoom.press('End');
+      await settled(300);
+      await page.locator('[data-action=reset-image-zoom]').click();
+      await settled(100);
+      const rect = await zoom.boundingBox();
+      await page.mouse.move(rect.x + rect.width * .2,rect.y + rect.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(rect.x + rect.width * .8,rect.y + rect.height / 2,{steps:8});
+      await page.mouse.up();
+      const percent = Number(await zoom.inputValue());
+      assert.ok(percent > 220);
+      await settled(percent);
+      await waitForIdle();
+      await page.evaluate(()=>{window.watch='.image-zoom-controls canvas';window.pageDraws=0;});
+      await page.waitForTimeout(350);
+      assert.equal(await page.evaluate(()=>pageDraws),0,'the resting lens stops painting');
+      await page.keyboard.press('Escape');
+      await track.waitFor({state:'detached'});
       await page.emulateMedia({reducedMotion:'reduce'});
       await page.waitForFunction(() => !document.querySelector('.glass-optics,[data-glass-ready]'));
       await page.emulateMedia({reducedMotion:'no-preference'});
@@ -210,8 +255,10 @@ for (const [engine, options] of engines) {
       });
       if (simulated) {
         await page.waitForFunction(() => !document.querySelector('.glass-optics,[data-glass-ready]'));
-        await page.goto(baseURL + '/#/');
-        await page.locator('.daily-tasks .drop-glass').waitFor();
+        // Opening a question adds a resume button in place of the home
+        // droplet. The welcome page always has a drop action.
+        await page.goto(baseURL + '/#/welcome');
+        await page.locator('.welcome-enter .drop-glass').waitFor();
         assert.equal(await page.locator('.glass-optics').count(),0,'a lost context stays on CSS across routes');
       }
     } else {
@@ -234,7 +281,7 @@ for (const [engine, options] of engines) {
     assert.equal(await page.locator('.glass-optics').count(),0);
     assert.match(await tabs.evaluate(el => getComputedStyle(el).backdropFilter || getComputedStyle(el).webkitBackdropFilter),/blur/);
     await tabs.locator('a').first().click();
-    await page.locator('.daily-tasks .drop-glass').waitFor();
+    await page.locator(active ? '.daily-tasks [data-action=resume-practice]' : '.daily-tasks .drop-glass').waitFor();
     await page.locator('.local-header [data-action="display-settings"]').click();
     const input = page.locator('#display-glass');
     await input.press('End');

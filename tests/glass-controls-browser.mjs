@@ -25,7 +25,7 @@ for (const [engine,options] of browsers) {
       await page.getByRole('menuitem',{name,exact:true}).click();
     }
     async function assertPickerGlass(trigger) {
-      for (const selector of [trigger,list]) {
+      for (const selector of trigger ? [trigger,list] : [list]) {
         const {filter,opacity} = await find(selector).evaluate(el => {
           const canvas = el.querySelector(':scope > canvas');
           const ready = canvas && !el.hasAttribute('data-glass-off');
@@ -39,6 +39,14 @@ for (const [engine,options] of browsers) {
         assert.match(filter,/blur\([1-6]px\).*saturate/);
         if (opacity !== null) assert.ok(opacity>0 && opacity<1,'only the optical layer is translucent');
       }
+    }
+    async function assertSolidFields(selector) {
+      const solid = await find(selector).evaluateAll(nodes=>nodes.length>0 && nodes.every(node=>{
+        const css = getComputedStyle(node);
+        return !node.querySelector('canvas') && !node.matches('[data-glass-anchor],[data-glass-ready]') &&
+          (css.backdropFilter || css.webkitBackdropFilter || 'none') === 'none' && css.backgroundColor.startsWith('rgb(');
+      }));
+      assert.ok(solid,selector+' should have opaque backgrounds and no glass layers');
     }
     async function assertClearOutsideGlass() {
       // These boxes have their final dimensions before the lens reaches them.
@@ -124,14 +132,14 @@ for (const [engine,options] of browsers) {
     await press('ArrowDown');
     await find('.practice-start').waitFor();
     await page.setViewportSize({width:390,height:844});
-    if (gpu) await find('#chapter-filter-button[data-glass-ready]').waitFor();
+    await assertSolidFields('.glass-select-field');
     await find('#chapter-filter').tap();
     const filter = find(list+' input');
     await filter.waitFor();
     assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('role')),'option',
       'Tapping a long picker should browse the options without starting text input');
     await assertClearOutsideGlass();
-    await assertPickerGlass('#chapter-filter-button');
+    await assertPickerGlass();
     if (gpu) await page.waitForFunction(()=>document.querySelector('.glass-popup canvas')?.style.width);
     assert.ok(await find(list+' .glass-picker-heading').count()>0);
     await filter.tap();
@@ -144,6 +152,7 @@ for (const [engine,options] of browsers) {
     assert.equal(await find('#chapter-filter').inputValue(),'');
     assert.equal(await page.evaluate(()=>document.activeElement.id),'chapter-filter');
     await find('.glass-popup').waitFor({state:'detached'});
+    await assertSolidFields('.glass-select-field');
     await find('#chapter-filter').press('Enter');
     assert.equal(await filter.evaluate(el=>el===document.activeElement),true,'keyboard users can type immediately');
     await press('Escape');
@@ -158,7 +167,20 @@ for (const [engine,options] of browsers) {
     await click('[data-action=start-practice][data-mode=sequential]');
     const group = find('.question-actions[role=toolbar]');
     await group.waitFor();
+    const favorite = find('.practice-question .favorite-button');
+    assert.equal(await favorite.evaluate(el=>el.offsetHeight>=44 && parseFloat(getComputedStyle(el).borderRadius)>=el.offsetHeight/2),true);
     if (gpu) {
+      await find('.favorite-button[data-glass-ready]').waitFor();
+      assert.equal(await favorite.locator(':scope > canvas[aria-hidden=true]').count(),1);
+      const box = await favorite.boundingBox();
+      await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
+      await page.mouse.down();
+      await page.mouse.move(page.viewportSize().width-2,box.y+box.height/2,{steps:5});
+      await page.waitForFunction(()=>parseFloat(document.querySelector('.favorite-button').style.translate)>2);
+      await noOverflow();
+      await page.mouse.up();
+      await page.waitForFunction(()=>!document.querySelector('.favorite-button').style.translate);
+      assert.equal(await favorite.getAttribute('aria-pressed'),'false','releasing the pull outside the button cancels the tap');
       await find('.question-actions[data-glass-ready]').waitFor();
       assert.equal(await group.locator('canvas').count(),1);
       const alpha = await group.locator('canvas').evaluate(c=>Number(getComputedStyle(c).opacity));
@@ -208,11 +230,31 @@ for (const [engine,options] of browsers) {
     assert.equal(await search.evaluate(n=>document.activeElement===n),true);
     await find('.search-item').first().waitFor({state:'detached'});
     await press('Escape');
+    await page.goto(baseURL+'/#/cet?level=cet6&view=practice');
+    await page.getByText('听力答题卡（25 题）',{exact:true}).click();
+    const answers = find('#exam-sheet select');
+    assert.equal(await answers.count(),25);
+    await answers.first().scrollIntoViewIfNeeded();
+    await assertSolidFields('#exam-sheet .glass-select-field');
+    await answers.first().press('Enter');
+    await answers.nth(1).press('Enter');
+    assert.equal(await find('.glass-popup').count(),1);
+    assert.equal(await answers.first().getAttribute('aria-expanded'),'false');
+    assert.ok(await find('#exam-sheet canvas').count()<=1);
+    await press('End');
+    await press('Enter');
+    assert.equal(await answers.nth(1).inputValue(),'D');
+    await find('.glass-popup').waitFor({state:'detached'});
+    await assertSolidFields('#exam-sheet .glass-select-field');
+    await noOverflow();
     await page.goto(baseURL+'/#/calendar');
     await find('.date-trigger').waitFor();
     await noOverflow();
     const title = find('#revision-title');
-    await title.fill('');
+    await assertSolidFields('.revision-fields .glass-field');
+    await click('.glass-field:has(#revision-title) [data-glass-drop]');
+    assert.equal(await title.inputValue(),'');
+    assert.equal(await title.evaluate(el=>el===document.activeElement),true);
     await click('#revision-plan-form button[type=submit]');
     if (gpu) {
       await find('.glass-input-error[role=alert]').waitFor();

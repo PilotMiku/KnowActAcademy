@@ -27,7 +27,12 @@ export function imageViewerHTML(images) {
     const source = item.figure ? `data-figure="${attr(item.figure)}" data-version="${attr(item.version)}"` : `data-src="${attr(item.src)}" data-alt="${attr(item.alt)}" data-width="${item.width}"`;
     return button(`${label} · ${index + 1}`, 'select-question-image', `${source} aria-pressed="${index === 0}"`, 'btn small');
   }).join('')}</div>` : ''}
-    <div class="image-zoom-controls"><label for="image-zoom">缩放</label><input id="image-zoom" type="range" min="50" max="300" step="10" value="100"><output id="image-zoom-value" for="image-zoom">100%</output>${button('还原', 'reset-image-zoom', '', 'btn small')}</div>
+    <div class="image-zoom-controls">
+      <label for="image-zoom">缩放</label>
+      <div class="glass-range"><input id="image-zoom" type="range" min="50" max="300" step="10" value="100" aria-valuetext="100%"></div>
+      <output id="image-zoom-value" for="image-zoom">100%</output>
+      ${button('还原', 'reset-image-zoom', '', 'btn small')}
+    </div>
     <p class="image-viewer-note">清晰公式支持无损缩放，可对照原图。长公式与题图可左右或上下滚动。</p>
     <div class="image-zoom-viewport" tabindex="0" role="region" aria-label="题图与公式，可滚动查看">${selectionHTML(selection(images[0]))}</div>`;
 }
@@ -38,8 +43,9 @@ export function selectQuestionImage(dialog, control) {
   renderRich(viewport);
   for (const item of dialog.querySelectorAll('[data-action="select-question-image"]'))
     item.setAttribute('aria-pressed', String(item === control));
-  dialog.querySelector('#image-zoom').value = '100';
-  updateImageZoom(dialog, 100);
+  const slider = dialog.querySelector('#image-zoom');
+  slider.value = '100';
+  slider.dispatchEvent(new Event('input', { bubbles: true }));
   viewport.scrollTo(0, 0);
 }
 
@@ -75,9 +81,12 @@ export function updateImageZoom(dialog, percent) {
   const viewport = dialog.querySelector('.image-zoom-viewport');
   if (!viewport) return;
   const formula = viewport.querySelector('.zoomed-formula');
-  if (formula) formula.style.fontSize = `${22 * percent / 100}px`;
   // 100% fits the viewport but never stretches a small formula beyond its source.
-  const width = Math.min(image?.naturalWidth || 0, viewport.clientWidth - 32);
+  const width = image?.naturalWidth ? Math.min(image.naturalWidth, viewport.clientWidth - 32) : 0;
+  if (formula) formula.style.fontSize = `${22 * percent / 100}px`;
   if (width > 0) image.style.width = `${width * percent / 100}px`;
+  const slider = dialog.querySelector('#image-zoom');
+  slider.setAttribute('aria-valuetext', `${percent}%`);
+  slider.style.setProperty('--zoom-fill', `${100 * (percent - slider.min) / (slider.max - slider.min)}%`);
   dialog.querySelector('#image-zoom-value').textContent = `${percent}%`;
 }

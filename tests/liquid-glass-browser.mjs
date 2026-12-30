@@ -191,22 +191,20 @@ for (const [engine, options] of engines) {
     await assertNavigationGlass(sidebar, engine === chromium);
     const daily = page.locator('.daily-tasks');
     const courses = page.locator('.course-tabs .course-tab');
-    const courseColor = () => courses.last().evaluate(el => getComputedStyle(el).backgroundColor);
+    const courseColor = () => page.locator('.course-tabs').evaluate(el => getComputedStyle(el).backgroundColor);
     assert.equal(await courses.count(), 5);
     assert.equal(await courses.evaluateAll(links => new Set(links.map(link => link.offsetTop)).size), 1);
     assert.match(await page.evaluate(() => getComputedStyle(document.body,'::before').backgroundImage), /glass-sky/);
     await assertDropAction(page, daily.locator('.drop-action'));
-    if (!await root.evaluate(el => el.hasAttribute('data-light-effects'))) {
-      const optics = await daily.evaluate(el => {
-        const css = getComputedStyle(el);
-        return css.backdropFilter || css.webkitBackdropFilter;
-      });
-      assert.match(optics, /blur\(9px\) saturate/);
-      assert.equal(optics.includes('#glass-lens-feature'), engine === chromium);
-      await courses.first().hover({position:{x:16,y:22}});
-      await page.waitForFunction(() => document.querySelector('.course-tab').style.getPropertyValue('--glint-x'));
-      await page.mouse.move(1,1);
-    }
+    const cards = page.locator('.daily-tasks,.learning-guide,.course-tabs,.chapter-card');
+    await daily.hover({position:{x:16,y:22}});
+    assert.deepEqual(await cards.evaluateAll(nodes => nodes.filter(el => {
+      const css = getComputedStyle(el);
+      return (css.backdropFilter || css.webkitBackdropFilter) !== 'none' ||
+        el.matches('[data-glass-ready],[data-glass-tabs]') || el.querySelector(':scope > canvas') ||
+        el.style.getPropertyValue('--glint-x') || el.style.getPropertyValue('--glass-lens');
+    }).map(el => el.className)), []);
+    await page.mouse.move(1,1);
     assert.deepEqual(await sidebar.getByRole('group').evaluateAll(groups => groups.map(group => group.getAttribute('aria-label'))),
       ['学习', '复习与记录', '管理']);
     if (engine === chromium) {
@@ -244,17 +242,11 @@ for (const [engine, options] of engines) {
 
     const preview = courses.nth(1);
     await preview.hover();
-    await preview.locator('xpath=self::*[@data-glass-preview]').waitFor();
-    const shouldRefract = engine === chromium && !await root.evaluate(el => el.hasAttribute('data-light-effects'));
-    if (shouldRefract) await page.waitForFunction(() =>
-      document.querySelector('.course-tab[data-glass-preview]')?.style.getPropertyValue('--preview-lens'));
-    const material = await preview.evaluate(el => {
+    assert.deepEqual(await preview.evaluate(el => {
       const css = getComputedStyle(el);
-      return [css.backgroundImage, css.backdropFilter || css.webkitBackdropFilter];
-    });
-    assert.match(material[0], /radial-gradient/);
-    assert.match(material[1], /saturate/);
-    assert.equal(material[1].includes('#glass-lens-preview'), shouldRefract);
+      return [css.backgroundImage, css.backdropFilter || css.webkitBackdropFilter,
+        el.hasAttribute('data-glass-preview'), el.style.getPropertyValue('--glint-x')];
+    }), ['none','none',false,'']);
     assert.equal(await courses.first().getAttribute('aria-current'), 'true');
     await page.mouse.move(1, 1);
     assert.equal(await preview.getAttribute('data-glass-preview'), null);
@@ -289,6 +281,19 @@ for (const [engine, options] of engines) {
     await checkSlide('.course-tabs', courses.nth(1));
     await checkSlide('.local-nav', sidebar.locator('a[href="#/calendar"]'));
     await page.locator('#revision-plan-form').waitFor();
+    await page.goto(baseURL + '/#/knowledge?group=xigai');
+    const categories = page.locator('.knowledge-categories a');
+    await categories.first().waitFor();
+    await checkSlide('.knowledge-categories', categories.nth(1));
+    assert.equal(await page.locator('.knowledge-categories canvas').count(),0);
+    // A capsule must not cut across a second row of links.
+    const wrap = await page.addStyleTag({content:'.knowledge-categories {max-width:180px}'});
+    assert.ok(await categories.evaluateAll(links => links[0].offsetTop !== links.at(-1).offsetTop));
+    await page.evaluate(() => { window.slide = null; });
+    await categories.first().click();
+    await page.locator('.knowledge-categories a:first-child.active').waitFor();
+    assert.equal(await page.locator('.knowledge-categories .navigation-capsule').count(),0);
+    await wrap.evaluate(el => el.remove());
     await page.goto(baseURL + '/#/');
     await page.locator('.dashboard-heading').waitFor();
     if (softwareWebGL && engine === chromium) await page.locator('.local-header[data-glass-ready]').waitFor();
@@ -297,7 +302,7 @@ for (const [engine, options] of engines) {
     assert.equal(await tint.inputValue(), '20');
     const coat = () => toolbar.evaluate(el => getComputedStyle(el, '::after').backgroundColor);
     const light = await coat();
-    const translucent = await courseColor();
+    const staticFill = await courseColor();
     if (await toolbar.evaluate(el => el.hasAttribute('data-glass-ready'))) {
       await finishTransitions(page.locator('#dialog'));
       await tint.scrollIntoViewIfNeeded();
@@ -330,7 +335,7 @@ for (const [engine, options] of engines) {
     await tint.press('End');
     assert.equal(await page.locator('#glass-value').textContent(), '100%');
     assert.notEqual(await coat(), light);
-    assert.notEqual(await courseColor(), translucent);
+    assert.equal(await courseColor(), staticFill);
     await page.keyboard.press('Escape');
     await page.waitForFunction(async () => (await (await import('./storage.mjs')).readSavedState()).studySettings.glassTint === 100);
     await page.reload();

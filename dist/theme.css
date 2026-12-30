@@ -131,11 +131,18 @@ html[data-theme="dark"] .rich img.native-formula-image {
 .option.wrong { box-shadow:inset 3px 0 0 var(--wrong); }
 .result-box.wrong .result-label { color:var(--wrong); }
 .index-btn.wrong { background:var(--wrong-light); color:var(--wrong); }
-.index-btn.current { outline:2px solid var(--blue); outline-offset:2px; }
+.index-btn.current { font-weight:700; }
+.index-btn.current:is(.correct,.wrong,.answered) { outline:2px solid var(--blue); outline-offset:2px; }
+.index-btn.current:not(.correct,.wrong,.answered) { background:var(--accent); color:var(--surface); }
+@media(forced-colors:active) {
+  .index-btn.current { outline:2px solid Highlight; outline-offset:2px; }
+}
 .index-btn.current.correct { background:var(--green-light); color:var(--green); }
 .index-btn.current.wrong { background:var(--wrong-light); color:var(--wrong); }
-.question-nav .progress-bar { height:6px; }
+.question-nav .progress-bar { height:6px; margin-top:6px; background:color-mix(in srgb,var(--accent) 16%,var(--surface)); }
+.question-nav .card-head { margin-bottom:8px; }
 .question-nav .card-head .muted { font-variant-numeric:tabular-nums; }
+.question-nav .navigator-note { margin-top:8px; }
 .navigation-legend { display:flex; flex-wrap:wrap; gap:8px 12px; margin:16px 0 0; color:var(--muted); font-size:11px; }
 .navigation-legend > span { display:inline-flex; gap:5px; align-items:center; }
 .navigation-legend i { display:grid; place-items:center; width:15px; height:15px; border-radius:4px; font-size:11px; font-style:normal; line-height:1; }
@@ -144,13 +151,12 @@ html[data-theme="dark"] .rich img.native-formula-image {
 .legend-pending { background:var(--side); border:1px solid var(--line); }
 
 @media(hover:hover) and (pointer:fine) {
-  .chapter-card:hover,.guide-options > a:hover { border-color:var(--blue); box-shadow:0 10px 28px #006fee0d; }
   .question-editorial .text-btn:hover { background:var(--blue-light); }
 }
 @media(prefers-reduced-motion:no-preference) {
   .btn:active:not(:disabled),.icon-btn:active:not(:disabled) { transform:scale(.975); }
   .option-key { transition:background-color 140ms ease-out,color 140ms ease-out; }
-  .chapter-card,.guide-options > a { transition:border-color 180ms ease-out,box-shadow 180ms ease-out; }
+  .chapter-link,.guide-options > a { transition:color 160ms ease-out,background-color 160ms ease-out; }
   .image-gallery .btn { transition:background-color 140ms ease-out,border-color 140ms ease-out; }
 }
 html[data-motion="reduced"] .btn:active,html[data-motion="reduced"] .icon-btn:active { transform:none; }
@@ -187,6 +193,42 @@ html[data-theme="dark"] [data-source-format="html"] .rich img.native-formula-ima
 .zoomed-formula .katex { white-space:nowrap; }
 .formula-view > img { background:white; }
 .formula-view > [hidden] { display:none; }
+/* Reserve room for the expanded lens at both ends. Keep the track still
+   when the percentage changes between two and three digits. */
+.image-zoom-controls .glass-range { flex:1; min-width:90px; height:44px; margin-inline:12px; }
+.image-zoom-controls output { width:3em; }
+#image-zoom { width:100%; height:44px; margin:0; }
+/* Native fallback, including the first frame while the shader warms up. */
+@media not ((forced-colors:active) or (prefers-contrast:more) or (prefers-reduced-transparency:reduce)) {
+  #image-zoom {
+    appearance:none; padding:0 8px; border:0; cursor:grab;
+    --zoom-fill:20%; /* 100% on the 50–300% scale */
+    --zoom-thumb:var(--accent);
+    background:linear-gradient(to right,var(--accent) var(--zoom-fill),var(--line) var(--zoom-fill))
+      center / calc(100% - 34px) 5px no-repeat;
+  }
+  #image-zoom:active {
+    cursor:grabbing;
+    --zoom-thumb:linear-gradient(155deg,#ffffffed,transparent 46%,#ffffff66),
+      color-mix(in srgb,var(--accent) 35%,transparent);
+    --zoom-rim:inset 0 1px 1px white,inset 0 -1px 2px #ffffff99,
+      0 0 0 1px var(--accent),0 3px 6px #16356033;
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    html[data-motion=full] #image-zoom { --zoom-transition:transform 170ms cubic-bezier(.22,1.35,.36,1); }
+    html[data-motion=full]:not([data-light-effects]) #image-zoom:active { --zoom-scale:scale(1.85,1.4); }
+  }
+  #image-zoom::-webkit-slider-thumb {
+    appearance:none; width:18px; height:18px; border:0; border-radius:50%;
+    background:var(--zoom-thumb); box-shadow:var(--zoom-rim,none);
+    transform:var(--zoom-scale,none); transition:var(--zoom-transition,none);
+  }
+  #image-zoom::-moz-range-thumb {
+    width:18px; height:18px; border:0; border-radius:50%;
+    background:var(--zoom-thumb); box-shadow:var(--zoom-rim,none);
+    transform:var(--zoom-scale,none); transition:var(--zoom-transition,none);
+  }
+}
 dialog[open]:has(.image-zoom-viewport) { display:flex; flex-direction:column; }
 dialog:has(.image-zoom-viewport) .dialog-body { min-height:0; overflow-y:auto; }
 dialog:has(.image-zoom-viewport) .dialog-head,dialog:has(.image-zoom-viewport) .dialog-actions { flex-shrink:0; }
@@ -194,16 +236,8 @@ dialog:has(.image-zoom-viewport) .dialog-head,dialog:has(.image-zoom-viewport) .
   dialog .image-gallery { flex-wrap:nowrap; overflow-x:auto; padding-bottom:6px; }
   .image-gallery .btn { flex-shrink:0; }
 }
-@media (prefers-reduced-motion:no-preference) {
-  .favorite-button { transition:background-color 160ms,color 160ms,border-color 160ms; }
-  .favorite-added svg { animation:favorite-light 480ms cubic-bezier(.2,.8,.3,1); }
-  .favorite-added::after { content:""; position:absolute; inset:1px; border:2px solid #e0ab3c; border-radius:inherit; pointer-events:none; animation:favorite-ring 480ms ease-out both; }
-}
-@keyframes favorite-light { 0% { transform:scale(.65) rotate(-18deg); } 50% { transform:scale(1.3) rotate(9deg); } 75% { transform:scale(.95) rotate(-4deg); } 100% { transform:scale(1) rotate(0); } }
-@keyframes favorite-ring { from { transform:scale(.85); opacity:.8; } to { transform:scale(1.35); opacity:0; } }
 .collection-meta { flex-wrap:wrap; align-items:center; min-width:0; }
 .collection-meta > span { max-width:100%; overflow-wrap:anywhere; }
-html[data-motion="reduced"] .favorite-added svg,html[data-motion="reduced"] .favorite-added::after { animation:none; }
 .question-preview-content[data-source-format="html"] .rich { min-width:0; max-width:100%; overflow-x:auto; font-size:max(18px,var(--question-font-size)); }
 
 .difficulty-details { min-width:0; max-width:100%; }

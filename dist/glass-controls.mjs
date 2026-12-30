@@ -1,6 +1,6 @@
 import { icon } from './ui.mjs';
 import { mountPicker, pickerSelector } from './glass-settings.mjs';
-import { mountButtonGroup } from './glass-button-group.mjs';
+import { mountButtonGroup, mountGlassButton } from './glass-button-group.mjs';
 
 function mountField(input) {
   const host = document.createElement('span');
@@ -76,7 +76,8 @@ function mountField(input) {
     canvas?.remove();
     layer = null;
     kit = next;
-    if (!kit) return;
+    // The plan editor reuses clearing and validation but needs no lens.
+    if (!kit || !search) return;
     canvas = document.createElement('canvas');
     canvas.className = 'glass-control-canvas';
     canvas.setAttribute('aria-hidden','true');
@@ -103,8 +104,10 @@ function addStyles(name, css) {
 export function installGlassControls(app,dialog) {
   const fields = new Map(), pickers = new Map();
   const groups = '.question-actions,.listening-button-group';
+  // Only the current question gets a lens. Review lists can have hundreds of rows.
+  const favorite = '.practice-question .favorite-button';
   const inputs = 'input[type=search],#revision-title,#revision-skip';
-  const selector = [inputs,groups,pickerSelector].join(',');
+  const selector = [inputs,groups,favorite,pickerSelector].join(',');
   let enabled,layer,popup,loadLayer,loadPopup,theme;
   let paused, entry;
 
@@ -166,6 +169,7 @@ export function installGlassControls(app,dialog) {
     for (const node of root.querySelectorAll(selector)) {
       if (fields.has(node) || pickers.has(node)) continue;
       if (node.matches(groups)) fields.set(node,mountButtonGroup(node));
+      else if (node.matches(favorite)) fields.set(node,mountGlassButton(node));
       else if (node.matches(inputs)) fields.set(node,mountField(node));
       else {
         pickers.set(node,mountPicker(node));

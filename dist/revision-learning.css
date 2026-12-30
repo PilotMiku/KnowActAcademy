@@ -52,9 +52,13 @@
 #revision-scope-summary { line-height:1.8; color:var(--blue); font-size:13px; }
 .daily-complete { color:var(--green); line-height:1.8; }
 .daily-complete > span { display:inline-grid; place-items:center; width:24px; height:24px; border:1px solid currentColor; border-radius:50%; margin-right:6px; }
-.learning-panel { position:fixed; top:90px; right:20px; width:380px; max-height:calc(100dvh - 115px); overflow:auto; z-index:45; background:var(--surface); border:1px solid var(--overlay-edge); border-radius:var(--radius); padding:20px; box-shadow:var(--overlay-shadow); overscroll-behavior:contain; }
+.learning-panel { --panel-pad:20px; position:fixed; top:90px; right:20px; width:380px; max-height:calc(100dvh - 115px); overflow:auto; z-index:45; background:var(--surface); border:1px solid var(--overlay-edge); border-radius:var(--radius); padding:0 var(--panel-pad) var(--panel-pad); scroll-padding-top:72px; box-shadow:var(--overlay-shadow); overscroll-behavior:contain; }
 .learning-panel[hidden] { display:none; }
-.learning-panel > header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.learning-panel > header {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  position:sticky; top:0; z-index:1; background:var(--surface);
+  margin-inline:calc(-1 * var(--panel-pad)); padding:10px var(--panel-pad); border-bottom:1px solid var(--line);
+}
 .learning-panel h2 { font-size:18px; }
 .learning-panel > header button { font-size:25px; }
 @media(min-width:1100px) {
@@ -64,7 +68,7 @@
   body.learning-panel-open .question-index .index-btn { width:36px; height:36px; aspect-ratio:auto; }
 }
 @media(max-width:1099px) {
-  .learning-panel { top:auto; bottom:calc(82px + env(safe-area-inset-bottom)); left:12px; right:12px; width:auto; max-height:40dvh; border-radius:18px; padding:16px; }
+  .learning-panel { --panel-pad:16px; top:auto; bottom:calc(82px + env(safe-area-inset-bottom)); left:12px; right:12px; width:auto; max-height:40dvh; border-radius:18px; }
 }
 details { overflow-anchor:none; }
 .local-main[data-study-session] { overflow-anchor:none; }
