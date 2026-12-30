@@ -32,6 +32,9 @@ try {
     await page.goto(baseURL + '/#/' + mode);
     const first = page.locator('[data-collection-selected]').first();
     await first.waitFor();
+    assert.equal(await page.locator('.page-head [data-action="start-collection"]').count(),0);
+    assert.equal(await page.locator('.collection-tools .glass-action[data-action="start-collection"]').count(),1);
+    assert.equal(await page.locator('.collection-actions button:not(.glass-action)').count(),0);
     const chapterCards = page.locator('.review-chapter');
     if (mode === 'review') {
       await page.locator('#collection-sort').selectOption('wrong');
@@ -83,6 +86,13 @@ try {
   await page.goto(baseURL + '/#/review?sort=wrong&page=2');
   await page.locator('[data-action="clear-collection-selection"]').click();
   await page.setViewportSize({ width:390, height:844 });
+  const filters = page.locator('.collection-filters');
+  await page.locator('.collection-filters:not([open])').waitFor();
+  assert.ok(await page.locator('article.collection-item').first().evaluate(row => row.getBoundingClientRect().top < document.querySelector('.local-tabs').getBoundingClientRect().top));
+  await filters.locator('summary').click();
+  assert.equal(await page.locator('#collection-sort').inputValue(),'wrong');
+  await filters.locator('summary').click();
+  report.mobileCollectionFilters=true;
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   const expectedPage = seeded[1].questions.slice(12);
   const printed = page.waitForEvent('download');

@@ -6,7 +6,7 @@ const subjects = { calculus: '高等数学（上）', linear: '线性代数' };
 const terms = { fall: '秋季', spring: '春季' };
 const parts = { paper: '试卷', answers: '参考答案', solutions: '自编参考答案', combined: '题答合订' };
 
-export const finalExamsLink = () => `<a class="btn" href="${FINAL_EXAMS_URL}">${icon('book', 15)} 历年期末真题</a>`;
+export const finalExamsLink = () => `<a class="btn glass-action" href="${FINAL_EXAMS_URL}">${icon('exam', 15)} 历年期末真题</a>`;
 
 function paperTitle(paper) {
   return [subjects[paper.subject], paper.year, terms[paper.term], paper.version && paper.version + ' 卷'].filter(Boolean).join(' · ');

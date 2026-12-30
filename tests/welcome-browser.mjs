@@ -70,6 +70,23 @@ async function assertCompleteOrbits(page, label) {
 }
 
 try {
+  // Simulate a fast tap before the application and catalog have arrived.
+  const early = await browser.newPage({viewport:{width:390,height:844}, reducedMotion:'reduce'});
+  early.on('pageerror', error => errors.push(error.message));
+  let releaseApp;
+  const appGate = new Promise(resolve => { releaseApp = resolve; });
+  await early.route('**/app.mjs', async route => { await appGate; await route.continue(); });
+  try {
+    await early.goto(baseURL + '/', {waitUntil:'domcontentloaded'});
+    await early.locator('.welcome-enter').click();
+    await early.locator('.welcome-shell[data-leaving=pending]').waitFor();
+    assert.equal(await early.evaluate(() => location.hash), '');
+    assert.equal(await early.evaluate(() => performance.getEntriesByType('resource').some(entry => entry.name.endsWith('/core.mjs'))), false);
+  } finally { releaseApp(); }
+  await early.locator('.tutorial').waitFor();
+  assert.equal(await early.evaluate(() => location.hash), '#/');
+  await early.close();
+
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, colorScheme: 'light' });
   const bankGate = new Promise(resolve => { releaseBank = resolve; });
   await context.route('**/data/question-catalog-*.json*', async route => { await bankGate; await route.continue(); });

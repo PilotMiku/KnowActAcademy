@@ -135,7 +135,9 @@ try {
   await page.locator('#file-input').setInputFiles({name:'qa-collection.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({format:BACKUP_FORMAT,bank:collectionBank,state:collectionState}))});
   await page.locator('[data-action="confirm-dialog"]').click();await page.locator('.local-hero').waitFor();
   await page.goto(`${baseURL}/#/favorites`);
+  await page.locator('.collection-filters:not([open]) > summary').click();
   await page.locator('#collection-sort').selectOption('bank');
+  await page.locator('.collection-filters[open] #collection-sort option[value="bank"][selected]').waitFor({state:'attached'});
   await page.locator('.collection-pagination').getByRole('link',{name:'下一页'}).click();
   await page.waitForFunction(()=>document.querySelector('.collection-item .muted')?.textContent.includes('第 2 / 3 页'));
   await page.locator('.collection-pagination').getByRole('link',{name:'下一页'}).click();

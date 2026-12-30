@@ -7,6 +7,7 @@ try {
   page.on('pageerror',error=>errors.push(error.message));
   await page.goto(baseURL+'/#/offline');
   await page.locator('#offline-chapter').waitFor();
+  assert.equal(await page.locator('.page-head a[href="#/practice"]').count(), 0);
   const id='calculus:s-00ec8d743d0b';
   await page.locator('#offline-chapter').selectOption(id);
   let corrupted=false;

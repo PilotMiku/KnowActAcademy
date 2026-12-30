@@ -39,3 +39,11 @@ export function applyPreferences(state) {
   try { localStorage.setItem("zhixing-ui:" + new URL("./", location.href).pathname, JSON.stringify({ theme: state.theme, motion: settings.motion })); } catch { /* Optional first-paint cache. */ }
   return theme;
 }
+
+const entryKey = () => 'zhixing-entry:' + new URL('./', location.href).pathname;
+export function entryPreferences() {
+  try { return JSON.parse(localStorage.getItem(entryKey()) || '{}') || {}; } catch { return {}; }
+}
+export function rememberEntry(changes = {}) {
+  try { localStorage.setItem(entryKey(), JSON.stringify({ ...entryPreferences(), entered: true, ...changes })); } catch { /* Optional convenience. */ }
+}

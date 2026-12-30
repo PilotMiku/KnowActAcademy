@@ -24,12 +24,15 @@ export function cetPage(query) {
     return `<div class="cet-section cet-document" data-level="${level}" data-view="${view}" data-doc="${attr(query.get('doc'))}" data-topic="${attr(query.get('topic') || '')}"><div class="cet-body"></div></div>`;
   }
   const href = (l,v) => '#/cet?level=' + l + '&view=' + v;
-  const tabs = (items, current, link) => items.map(([id,name]) =>
-    `<a class="btn ${id===current?'primary':''}" href="${link(id)}" ${id===current?'aria-current="page"':''}>${name}</a>`).join('');
+  const tabs = (items, current, link, prefix = '') => items.map(([id, name]) =>
+    `<a class="btn ${id===current?'primary':''}" href="${link(id)}" ${id===current?'aria-current="page"':''}
+      ${prefix ? `aria-label="${prefix}${name}"` : ''}>${prefix ? `<span><span class="cet-language">${prefix}</span>${name}</span>` : name}</a>`).join('');
   return `<div class="cet-section" data-level="${level}" data-view="${view}">
-    <header class="cet-heading"><h1>英语四六级</h1>
-    <nav class="flex cet-level" aria-label="考试级别">${tabs([['cet4','英语四级'],['cet6','英语六级']],level,l=>href(l,view))}</nav></header>
-    <nav class="flex cet-views" aria-label="四六级学习内容">${tabs([['papers','历年真题'],['listening',level==='cet4'?'四级听力':'六级听力'],['practice','综合练习'],['notes','学习积累']],view,v=>href(level,v))}</nav>
+    <header class="cet-heading"><h1>英语四六级</h1></header>
+    <div class="cet-controls">
+      <nav class="flex cet-views" aria-label="四六级学习内容">${tabs([['papers','历年真题'],['listening',level==='cet4'?'四级听力':'六级听力'],['practice','综合练习'],['notes','学习积累']],view,v=>href(level,v))}</nav>
+      <nav class="flex cet-level" aria-label="考试级别">${tabs([['cet4','四级'],['cet6','六级']],level,l=>href(l,view),'英语')}</nav>
+    </div>
     <div class="cet-body"></div></div>`;
 }
 

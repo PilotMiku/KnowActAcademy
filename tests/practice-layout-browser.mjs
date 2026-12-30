@@ -118,7 +118,13 @@ try {
   assert.ok(saved.state.practice.questionIds.length > 25);
   assert.ok(saved.state.practice.questionIds.every(id => selected.some(q => q.id === id)));
   await page.locator('[data-action="exit-practice"]').click();
-  await page.locator('[data-action="resume-practice"]').click();
+  const resume = page.locator('.practice-primary-actions [data-mode="random"] + [data-action="resume-practice"]');
+  await resume.waitFor();
+  assert.equal(await page.locator('.page-head .btn').count(), 0);
+  assert.equal(await page.locator('[data-action="resume-suspended-practice"]').count(), 0);
+  assert.equal((await resume.innerText()).trim(), '继续上次练习');
+  assert.ok(await resume.evaluate(el => parseFloat(getComputedStyle(el).borderRadius) >= el.offsetHeight/2));
+  await resume.click();
   await page.locator('.question-main').waitFor();
   assert.equal((await page.evaluate(async () => (await import('./storage.mjs')).readSavedState())).practice.id, saved.state.practice.id);
 
@@ -145,6 +151,34 @@ try {
   await picker.getByRole('button', { name: '应用章节' }).click();
   await page.locator('.practice-scope-summary').getByText('已选 2 个章节').waitFor();
   const multiScopeURL = page.url();
+  const presets = page.locator('.practice-presets');
+  const showPresets = page.getByRole('button', { name:'常用练习' });
+  await showPresets.click();
+  await presets.locator('#preset-name').fill('多章练习');
+  await presets.locator('[type="submit"]').click();
+  await presets.locator('[data-rename]').click();
+  await presets.locator('#preset-name').fill('线代 <复习>');
+  await presets.locator('[type="submit"]').click();
+  assert.equal(await presets.locator('strong').innerText(), '线代 <复习>');
+  assert.ok(await presets.evaluate(el => el.scrollWidth <= el.clientWidth));
+  await page.keyboard.press('Escape');
+  await page.goto(baseURL + '/#/practice');
+  await page.reload();
+  await showPresets.click();
+  await presets.locator('[data-apply]').click();
+  await page.locator('.practice-scope-summary').getByText('已选 2 个章节').waitFor();
+  const presetURL = new URL(page.url());
+  const expectedQuery = new URLSearchParams(new URL(multiScopeURL).hash.split('?')[1]);
+  const appliedQuery = new URLSearchParams(presetURL.hash.split('?')[1]);
+  expectedQuery.delete('view');
+  assert.deepEqual([...appliedQuery].sort(), [...expectedQuery].sort());
+  assert.equal((await page.evaluate(async () => (await import('./storage.mjs')).readSavedState())).practice.id, saved.state.practice.id);
+  await showPresets.click();
+  await presets.locator('[data-delete]').click();
+  await presets.getByRole('button', {name:'确认删除'}).click();
+  assert.equal(await presets.locator('article').count(), 0);
+  await page.keyboard.press('Escape');
+  await page.goto(multiScopeURL);
   await page.reload();
   await chooseChapters.click();
   assert.equal(await chapterCheckbox(childIds[1]).isChecked(), true);
@@ -178,6 +212,7 @@ try {
   await picker.getByRole('button', { name: '清空选择' }).click();
   await picker.getByRole('button', { name: '应用章节' }).click();
   await page.waitForURL(url => !url.hash.includes('scopeChapter'));
+  await page.locator('.practice-scope-summary strong').filter({hasText:'线性代数'}).waitFor();
   assert.equal(await random.isDisabled(), true);
 
   await page.goto(baseURL + '/#/practice?q=' + encodeURIComponent('没有这样的题目-qzx987'));

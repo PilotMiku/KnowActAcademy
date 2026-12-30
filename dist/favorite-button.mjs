@@ -1,10 +1,10 @@
 import { icon, attr, button } from './ui.mjs';
 
-export function favoriteButton(id, selected = false) {
+export function favoriteButton(id, selected = false, control = 'icon-btn') {
   const label = selected ? '取消收藏' : '收藏题目';
   return button(`${icon('star', 19)}<span class="favorite-label">${selected ? '已收藏' : '收藏'}</span>`, 'toggle-favorite',
     `data-id="${attr(id)}" aria-label="${label}" aria-pressed="${selected}" title="${label}"`,
-    `icon-btn favorite-button${selected ? ' is-favorite' : ''}`);
+    `${control} favorite-button${selected ? ' is-favorite' : ''}`);
 }
 
 export function animateFavorite(root, id, reduced = false) {

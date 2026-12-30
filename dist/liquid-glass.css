@@ -84,7 +84,6 @@ body {
 }
 .local-hero.dashboard-heading {justify-content:space-between;align-items:center}
 .dashboard-heading time {margin-left:auto;font-variant-numeric:tabular-nums}
-.dashboard-heading .text-btn {margin-left:0}
 .dashboard-start .daily-tasks {position:relative;isolation:isolate}
 .daily-tasks::before {
   content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
@@ -467,14 +466,14 @@ body.dark .daily-tasks::before {filter:saturate(1.12) brightness(.82);opacity:.5
     z-index:-2;
     opacity:clamp(0%,calc(60% - var(--glass-adjust,0%)),90%);
   }
-  #app [data-glass-ready=primary],#app [data-glass-ready=drop] {
+  #app :is([data-glass-ready=primary],[data-glass-ready=drop],[data-glass-ready=clear]) {
     background:none;
     box-shadow:none;
     border-color:transparent;
     transform:none;
     scale:none;
   }
-  #app :is([data-glass-ready=primary],[data-glass-ready=drop]) > .glass-optics {
+  #app :is([data-glass-ready=primary],[data-glass-ready=drop],[data-glass-ready=clear]) > .glass-optics {
     filter:drop-shadow(0 4px 4px #14234c26);
   }
   #app [data-glass-ready=drop] .drop-glass,
@@ -502,4 +501,54 @@ body.dark .daily-tasks::before {filter:saturate(1.12) brightness(.82);opacity:.5
 @media print {
   .local-main .card,.course-tabs {background:white!important;box-shadow:none!important;backdrop-filter:none!important}
   .daily-tasks::before,.glass-optics,.glass-selection {display:none!important}
+}
+
+/* Clear action buttons. Only the primary action and the resume button
+   use the shared renderer. Repeated list items need no canvas or filter. */
+.btn.glass-action {
+  position:relative;isolation:isolate;border-radius:999px;white-space:nowrap;
+}
+.local-main .btn.glass-action,dialog .btn.glass-action {border-radius:999px}
+@media screen and (forced-colors:none) {
+  .btn.glass-action:not(.primary,[data-glass-ready]) {
+    border-color:transparent;
+    background:
+      radial-gradient(70px 42px at var(--glint-x,50%) var(--glint-y,0px),var(--key-light),transparent),
+      linear-gradient(160deg,var(--frost-rim),transparent 42% 72%,var(--key-light)),
+      color-mix(in srgb,var(--surface) clamp(12%,calc(35% + var(--glass-adjust,0%)),85%),transparent);
+    box-shadow:inset 0 1px 1px var(--frost-rim),inset 0 -1px 1px var(--frost-edge),
+      0 0 0 1px var(--frost-edge),0 2px 6px #14234c12;
+  }
+  .btn.glass-action:disabled {opacity:.48}
+  :is(.local-main,dialog) .btn.glass-action:is([aria-pressed=true],.active) {
+    color:var(--accent);background-color:var(--accent-light);
+  }
+}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  html[data-motion=full] .btn.glass-action:not(:disabled,.primary,[data-glass-ready]) {
+    transition:scale .34s var(--glass-spring),box-shadow .18s,background-color .18s;
+    transform:none;
+  }
+  @media(hover:hover) {
+    html[data-motion=full] .btn.glass-action:not(:disabled,.primary,[data-glass-ready]):hover {
+      scale:1.035 1.04;
+      background-color:var(--frost);
+    }
+  }
+  html[data-motion=full] .btn.glass-action:not(:disabled,.primary,[data-glass-ready]):active {
+    scale:1.055 1.08;transition-duration:.14s;
+  }
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+  .btn.glass-action:not(.primary,[data-glass-ready]) {background:var(--surface);border-color:var(--field-edge)}
+}
+.local-main .page-links .btn,.practice-return,.practice-knowledge-link,.preparation-setup .calendar-link {
+  display:inline-flex;align-items:center;gap:5px;min-height:36px;
+  padding:0;border:0;background:none;color:var(--accent);box-shadow:none;font-size:13px;
+}
+.local-main .page-links .btn:hover,.practice-return:hover,.practice-knowledge-link:hover {text-decoration:underline}
+.local-main .page-links .btn:not(:has(svg))::before {content:"←"}
+.page-links,.practice-return {margin-bottom:-8px}
+@media(pointer:coarse) {
+  .local-main .page-links .btn,.practice-return,.practice-knowledge-link,.preparation-setup .calendar-link {min-height:44px}
 }

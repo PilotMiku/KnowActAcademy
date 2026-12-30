@@ -2,10 +2,10 @@ import { PREPARATION_COUNT } from './preparation.mjs';
 import { preparationTreeHTML } from './preparation-scope.mjs';
 import { attr, button, esc } from './ui.mjs';
 
-export function preparationSetupHTML(bank, state, selection, available, progressHTML) {
+export function preparationSetupHTML(bank, state, selection, available, progressHTML, calendar = '') {
   return `<section class="card preparation-setup">
     <h2>${state.preparation ? "重新选择备考范围" : "选择备考范围"}</h2>
-    <p class="subtitle">测评范围独立于复习日历，作答记录共用。</p>
+    <p class="subtitle">测评范围独立于复习日历，作答记录共用。${calendar}</p>
     <div class="field"><label for="prepare-subject">备考科目</label>
       <select id="prepare-subject">${bank.subjects.map((s) => `<option value="${attr(s.id)}" ${s.id === selection.subjectId ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select></div>
     <div class="preparation-launch"><p id="prepare-availability" aria-live="polite">${preparationAvailability(available)}</p>${button(`开始 ${PREPARATION_COUNT} 题测评`, "begin-preparation", available ? "" : "disabled", "btn primary")}</div>

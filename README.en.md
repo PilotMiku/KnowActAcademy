@@ -48,7 +48,7 @@ If your schedule changes, expand **调整考试日期与复习范围**, edit the
 
 - **Search** — Select the magnifying glass in the top bar or press `Ctrl + K` (`⌘ + K` on Mac). Enter a keyword to find questions and study materials.
 - **Reading** — Open **学习显示设置** with the gear icon. Adjust font size, spacing, color scheme and glass tint. Higher tint makes the background more opaque. Settings save automatically. Open **更多操作** for shortcuts, the study guide or a confirmation to restore display defaults.
-- **Loading** — The site opens a compact catalog and fetches questions and figures as you practice. Devices with less available memory cache fewer previously viewed questions. You can [download sections](https://pilotmiku.github.io/KnowActAcademy/#/offline) before going offline.
+- **Loading** — The welcome screen is interactive while the app loads. Slow downloads show progress. The site loads a compact catalog, fetches questions and figures on demand, and typesets list previews as they approach the viewport. Devices with less available memory cache fewer previously viewed questions. You can [download sections](https://pilotmiku.github.io/KnowActAcademy/#/offline) before going offline.
 - **Getting started** — The welcome page uses the [Action Button](https://liquidglass.onemorethink.dev/docs/action-button) interaction. Select **进入学习** to prepare your dashboard. It opens once the data is ready and the success animation finishes.
 - **Phone navigation** — Drag across the bottom bar or down the study links in the top-right menu, then release. The selected tab changes first, and you can switch again while the content loads. Open **复习与记录** for mistakes, favorites and the review calendar, or **管理** for the question bank, backups and offline downloads. Tap a chapter picker to browse, then tap its search field to type.
 - **Glass effects** — The top bar, sidebar and mobile tab bar use [Card’s frosted glass](https://liquidglass.onemorethink.dev/docs/card) with a light tint that lets the page colors show through. The navigation and answer bars follow the glass tint setting. The renderer reuses backgrounds as you scroll and updates the area under the selection as you drag. Opening display settings pauses background scrolling and glass rendering until you close the dialog. Drag the tint slider to preview it in settings and release to apply it across the page.
@@ -66,8 +66,10 @@ For the maximal independent subset question in Chapter 3, the grader accepts bot
 
 ## Study and review
 
+- **Course selection** carries over from the dashboard when you choose **选择今天的练习**. Use **继续上次练习** to resume the latest set. During a detour, **返回原练习** opens your paused set.
+- **Saved practice settings** — Use **常用练习** to save a named combination of course, chapters, filters and set size. Choose **套用** to review it before starting. These settings stay in this browser and are excluded from backups and sync.
 - **Daily practice** starts with ten questions by default when no chapter is selected. Choose a fixed set size or continue through a chapter. Mix related techniques in sets of up to eight questions.
-- **Review** mistakes by chapter or cause, select questions to retry and build mock exams with custom chapter weights. The weekly report links weak sections to targeted practice.
+- **Review** mistakes by chapter or cause (expand **筛选与排序** on phones), select questions to retry and build mock exams with custom chapter weights. The weekly report links weak sections to targeted practice.
 - **Navigation** remembers list positions, filters and selected years within a tab. Use A–D to select, Enter to confirm and arrow keys to navigate. On mobile, swipe across the question or an option at your own pace. Swiping inside a wide formula scrolls the formula.
 - **Offline use** lets you download chapters and sections with their formula images. Export your study data separately before switching devices.
 

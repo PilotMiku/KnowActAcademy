@@ -1,7 +1,7 @@
 import { storageName } from "./assets.mjs";
 import { emptyBank, emptyState, upgradeBundledBank, validateStudyState } from "./core.mjs";
 import { migrateQuestionIds } from "./question-aliases.mjs";
-import { fetchJSON } from "./resources.mjs";
+import { fetchCatalog, fetchJSON } from "./resources.mjs";
 let db;
 let queue = Promise.resolve();
 let savedBank;
@@ -81,17 +81,7 @@ export async function readSavedData({ includeBank = true } = {}) {
 }
 export async function readSavedState() { return (await readSavedData({ includeBank: false })).state; }
 
-async function fetchCatalog(catalog) {
-  if (!catalog) return fetchJSON('./data/bank.json', { timeout:45000 });
-  const url = './' + catalog.path;
-  if (catalog.gzip && typeof DecompressionStream === 'function') {
-    try { return await fetchJSON(url + '.gz', { gzip:true, timeout:12000 }); }
-    catch { /* Older caches and hosts may only serve the JSON file. */ }
-  }
-  return fetchJSON(url, { timeout:45000 });
-}
-
-export async function openStorage() {
+export async function openStorage({ onCatalogProgress } = {}) {
   db = await new Promise((resolve, reject) => {
     // Isolate this site from Local-NEUMathe and other Pages repositories on the same origin.
     const request = indexedDB.open(storageName, 3);
@@ -127,7 +117,7 @@ export async function openStorage() {
           manifest.catalog && current.contentCatalog?.sha256 !== manifest.catalog.sha256) {
         if (manifest.catalog && (!/^data\/question-catalog-[a-f0-9]{16}\.json$/.test(manifest.catalog.path) ||
             !/^[a-f0-9]{64}$/.test(manifest.catalog.sha256))) throw new Error('题库目录版本无效');
-        const candidate = await fetchCatalog(manifest.catalog);
+        const candidate = await fetchCatalog(manifest.catalog, onCatalogProgress);
         if (manifest.catalog) candidate.contentCatalog = { ...candidate.contentCatalog, sha256: manifest.catalog.sha256 };
         if (candidate.revision !== manifest.revision)
           throw new Error("题库文件版本不一致，请重新构建并部署网站");

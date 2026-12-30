@@ -1,7 +1,12 @@
+function questionRow(root, id) {
+  return root.querySelector(`.collection-item [data-action="show-question-preview"][data-id="${CSS.escape(id)}"]`)?.closest('.collection-item');
+}
+
 // A single animation frame can run before fonts, entrance animations and scroll
 // anchoring have finished changing a restored list's layout.
-export function restoreListPosition(root, { hash, y, x = 0 }) {
+export function restoreListPosition(root, { hash, y, x = 0, anchor }) {
   let frame, stopped = false, ready = false, stableFrames = 0, lastHeight = -1;
+  const row = anchor && questionRow(root, anchor.id);
   const previousAnchor = root.style.overflowAnchor;
   root.style.overflowAnchor = 'none';
   const valid = () => !stopped && root.isConnected && location.hash === hash;
@@ -22,13 +27,17 @@ export function restoreListPosition(root, { hash, y, x = 0 }) {
   function restore() {
     if (!valid()) { stop(); return; }
     const height = document.documentElement.scrollHeight;
-    stableFrames = height === lastHeight ? stableFrames + 1 : 0;
+    const waitingForMath = row && (root.querySelector('[data-preview-math]') || document.fonts.status === 'loading');
+    stableFrames = !waitingForMath && height === lastHeight ? stableFrames + 1 : 0;
     lastHeight = height;
-    window.scrollTo({ left:x, top:y, behavior:'instant' });
+    // Offscreen TeX and its typeset version can wrap to different line counts.
+    const top = row?.isConnected ? scrollY + row.getBoundingClientRect().top - anchor.top : y;
+    window.scrollTo({ left:x, top, behavior:'instant' });
     if (ready && stableFrames >= 2) { stop(); return; }
     frame = requestAnimationFrame(restore);
   }
-  frame = requestAnimationFrame(restore);
+  if (row) restore();
+  else frame = requestAnimationFrame(restore);
   return stop;
 }
 
@@ -46,7 +55,7 @@ export function createPagePositions(app) {
       sidebarTop = saved.sidebarTop;
     }
   } catch { /* Storage may be disabled. */ }
-  const sections = '.practice-options,.practice-progress,.preparation-options,.preparation-progress,.preparation-scope-group details,details[data-date]';
+  const sections = '.practice-options,.practice-progress,.collection-filters,.preparation-options,.preparation-progress,.preparation-scope-group details,details[data-date]';
   function sectionId(section) {
     return section.dataset.date || section.closest('.preparation-scope-group')?.querySelector('input')?.value || section.className;
   }
@@ -67,6 +76,16 @@ export function createPagePositions(app) {
     const menu = app.querySelector('.local-nav-content');
     if (menu?.clientHeight) menu.scrollTop = sidebarTop;
   }
+  function visibleQuestion(questionId) {
+    if (!scrollY || !app.querySelector('.collection-item .question-excerpt')) return;
+    const row = questionId ? questionRow(app, questionId)
+      : document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest('.collection-item');
+    const id = row?.querySelector('[data-action="show-question-preview"]')?.dataset.id;
+    if (id) {
+      const { top, bottom } = row.getBoundingClientRect();
+      if (top < innerHeight && bottom > 0) return { id, top };
+    }
+  }
   function capture() {
     rememberSidebar();
     cancel?.();
@@ -81,7 +100,7 @@ export function createPagePositions(app) {
     positions.delete(hash);
     const expanded = [...app.querySelectorAll(sections)].filter(node => node.open).map(sectionId);
     const year = app.querySelector('.cet-section select[aria-label="真题年份"]')?.value;
-    positions.set(hash, { y:scrollY, offsets, expanded, year });
+    positions.set(hash, { y:scrollY, offsets, expanded, year, anchor:visibleQuestion() });
     if (positions.size > 50) positions.delete(positions.keys().next().value);
   }
   window.addEventListener('pagehide', () => {
@@ -126,7 +145,8 @@ export function createPagePositions(app) {
     }
     const y = explicit?.y ?? saved?.y ?? 0;
     window.scrollTo({ top:y, behavior:'instant' });
-    if (y) cancel = restoreListPosition(main, { hash:location.hash, y });
+    const anchor = explicit?.anchor ?? (source === hash ? saved?.anchor : null);
+    if (y) cancel = restoreListPosition(main, { hash:location.hash, y, anchor });
   }
 
   function destination(base) {
@@ -139,7 +159,7 @@ export function createPagePositions(app) {
     return base;
   }
 
-  return { capture, restore, sameList, destination, rememberSidebar, restoreSidebar,
+  return { capture, restore, sameList, destination, rememberSidebar, restoreSidebar, visibleQuestion,
     leave() { capture(); displayed = null; },
     queryChanged() { if (displayed) displayed = location.hash; } };
 }

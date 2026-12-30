@@ -23,7 +23,11 @@ export function dailyTasks(bank, state, now = Date.now(), today) {
     due: spacedReview(bank, state, now).due.length };
 }
 
-export function dailyTasksHTML(bank, state, stats, now) {
+export function practiceHref(subjectId) {
+  return subjectId ? '#/practice?subject=' + encodeURIComponent(subjectId) : '#/practice';
+}
+
+export function dailyTasksHTML(bank, state, stats, now, subjectId) {
   const tasks = dailyTasks(bank, state, now, stats.today);
   const percent = tasks.goal ? Math.min(100, Math.round(tasks.completed / tasks.goal * 100)) : 100;
   const metrics = `<div class="daily-task-metrics">
@@ -52,7 +56,7 @@ export function dailyTasksHTML(bank, state, stats, now) {
     const remaining = remainingRoundIds(p, bank, state).length;
     items.push(`<article><strong>${p.batch ? '第 '+(p.batch.number ?? 1)+' 组' : '上次练习'}已完成</strong>
       <p>答对 ${progress.correct} / ${progress.total} 题${remaining ? ' · 下一组 '+Math.min(p.batch.size,remaining)+' 题' : ''}</p>
-      <div class="flex">${remaining ? button("开始下一组","round-next","","btn primary") : '<a class="btn" href="#/practice">选择练习</a>'}
+      <div class="flex">${remaining ? button("开始下一组","round-next","","btn primary") : `<a class="btn" data-new-practice href="${practiceHref(subjectId)}">选择练习</a>`}
       ${button("查看总结","round-summary","","btn")}</div></article>`);
   }
   if (state.suspendedPractice) {
@@ -71,7 +75,7 @@ export function dailyTasksHTML(bank, state, stats, now) {
     items.push(`<article><strong>待复习 ${tasks.due} 题</strong><p>先巩固快忘记的题，再练新题</p>${button("复习到期题", "start-spaced", "", items.length ? "btn" : "btn primary")}</article>`);
   }
   if (!items.length)
-    items.push(`<article class="start-today">${dropAction("选择今天的练习", "#/practice", "btn primary")}<a class="text-btn" href="#/calendar">制定复习日历</a></article>`);
+    items.push(`<article class="start-today">${dropAction("选择今天的练习", practiceHref(subjectId), "btn primary")}<a class="text-btn" href="#/calendar">制定复习日历</a></article>`);
   const heading = tasks.calendar && !tasks.calendar.dailyCapacity
     ? tasks.calendar.days[0].budget ? '今天时间较短' : '今天是休息日'
     : tasks.remaining ? `还差 <em>${tasks.remaining}</em> 题` : '今日目标已完成';

@@ -10,7 +10,10 @@ export function createExamPages({ getBank, getState, subject, qById, shortDate, 
   function examsPage() {
     const state = getState(), bank = getBank();
     const active = state.exams.find((e) => e.status === "active");
-    return `${head("模拟考试", "按章节组卷，限时作答后查看成绩与错题。", button(`${icon("plus", 15)} 新建模拟考试`, "create-exam", "", "btn primary"))}${bankNotice()}<nav class="final-exam-links final-exam-entry" aria-label="真题练习">${finalExamsLink()}</nav>${active ? `<div class="notice">${icon("clock", 18)}<div><strong>有一场考试正在进行</strong><p>答案已保存，计时会继续。</p></div><a href="#/exam/${encodeURIComponent(active.id)}" class="btn small">继续考试 ${icon("arrow", 13)}</a></div>` : ""}<div class="section-head"><h2>考试记录</h2><span class="muted" style="font-size:11px">${state.exams.length} 场</span></div>${
+    const create = button(`${icon("plus", 15)} 新建模拟考试`, "create-exam", "", "btn glass-action");
+    return `${head("模拟考试", "按章节组卷，限时作答后查看成绩与错题。")}${bankNotice()}
+      <div class="final-exam-links final-exam-entry" role="group" aria-label="考试方式">${finalExamsLink()}${create}</div>
+      ${active ? `<div class="notice">${icon("clock", 18)}<div><strong>有一场考试正在进行</strong><p>答案已保存，计时会继续。</p></div><a href="#/exam/${encodeURIComponent(active.id)}" class="btn small">继续考试 ${icon("arrow", 13)}</a></div>` : ""}<div class="section-head"><h2>考试记录</h2><span class="muted" style="font-size:11px">${state.exams.length} 场</span></div>${
       state.exams.length
         ? `<div class="stack">${[...state.exams]
             .reverse()
@@ -19,7 +22,7 @@ export function createExamPages({ getBank, getState, subject, qById, shortDate, 
                 `<article class="card exam-card"><div class="exam-score ${e.status === "active" ? "active" : ""}">${e.status === "active" ? icon("clock", 28) : examResultSummary(bank, e).score ?? "—"}<small>${e.status === "active" ? "进行中" : "得分 / 100"}</small></div><div class="grow"><h3 style="font-size:13px">${examScope(e)}模拟考试</h3><p class="subtitle" style="font-size:10px">${shortDate(e.startedAt)} · ${e.questionIds.length} 题 · ${e.minutes} 分钟</p></div><a class="btn small" href="#/exam/${encodeURIComponent(e.id)}">${e.status === "active" ? "继续考试" : "查看报告"} ${icon("arrow", 12)}</a></article>`,
             )
             .join("")}</div>`
-        : `<section class="card">${empty("第一场模拟考试，从这里开始", "选择科目、大章节、题量和时长。系统会从所选范围中抽题，交卷后生成报告。", button(`${icon("plus", 14)} 创建考试`, "create-exam", "", "btn primary"))}</section>`
+        : `<section class="card">${empty("暂无考试记录", "新建模拟考试时可选择科目、章节、题量和时长。交卷后可在这里查看报告。", "")}</section>`
     }`;
   }
   function examScope(e) {

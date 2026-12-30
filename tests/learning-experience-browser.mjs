@@ -14,8 +14,11 @@ async function checkFirstVisit() {
   const start = await tryOne.boundingBox();
   assert.ok(start.y + start.height <= (await fresh.locator('.local-tabs').boundingBox()).y);
   const linear = fresh.locator('.course-tab[href="#/?subject=linear"]');
+  const dailyLink = fresh.locator('.start-today .drop-action');
+  assert.equal(await dailyLink.getAttribute('href'), '#/practice');
   await linear.click();
   await fresh.waitForSelector('[data-guide-practice][href*="subject=linear"]', { state:'attached' });
+  assert.equal(await dailyLink.getAttribute('href'), '#/practice?subject=linear');
   await fresh.evaluate(() => scrollTo({top:0, behavior:'instant'}));
   const dailyTop = async () => (await fresh.locator('.daily-tasks').boundingBox()).y;
   const top = await dailyTop();
@@ -31,7 +34,7 @@ async function checkFirstVisit() {
   await check.press('Enter');
   assert.match(await tutorial.locator('.tutorial-result').innerText(), /答对了/);
   await tutorial.getByRole('button', {name:'完成教程'}).click();
-  await fresh.locator('.dashboard-heading [data-action="open-guide"]').waitFor();
+  await tutorial.waitFor({state:'hidden'});
   const progress = await fresh.evaluate(async () => {
     const saved = await (await import('./storage.mjs')).readSavedState();
     return [saved.attempts.length, Object.keys(saved.mistakes).length, !!saved.practice];
@@ -40,17 +43,20 @@ async function checkFirstVisit() {
   await fresh.reload();
   await fresh.locator('.daily-tasks').waitFor();
   assert.equal(await tutorial.count(),0);
-  await fresh.locator('.dashboard-heading [data-action="open-guide"]').click();
+  await fresh.locator('.dashboard-links [data-action="open-guide"]').click();
   await fresh.locator('#dialog [data-action="tutorial-try"]').click();
   await fresh.keyboard.press('Escape');
   await fresh.locator('#dialog').waitFor({state:'hidden'});
+  await dailyLink.click();
+  await fresh.waitForSelector('#subject-filter', {state:'attached'});
+  assert.equal(await fresh.locator('#subject-filter').inputValue(), 'linear');
   await fresh.close();
 
   const skip = await browser.newPage({reducedMotion:'reduce'});
   skip.on('pageerror', error => errors.push(error.message));
   await skip.goto(baseURL + '/#/');
   await skip.getByRole('button',{name:'跳过',exact:true}).click();
-  await skip.locator('.dashboard-heading [data-action="open-guide"]').waitFor();
+  await skip.locator('.tutorial').waitFor({state:'hidden'});
   await skip.reload();
   await skip.locator('.daily-tasks').waitFor();
   assert.equal(await skip.locator('.tutorial').count(),0);
@@ -124,7 +130,7 @@ try {
   await page.goto(baseURL + '/');
   await page.locator('.local-hero').waitFor();
   assert.equal(await page.locator('.welcome-shell').count(), 0);
-  await page.locator('.dashboard-heading [data-action="open-guide"]').click();
+  await page.locator('.dashboard-links [data-action="open-guide"]').click();
   await page.locator('#dialog .guide-options a[href="#/prepare"]').click();
   await page.locator('.preparation-setup').waitFor();
   const launch = await page.locator('[data-action="begin-preparation"]').boundingBox();
@@ -295,7 +301,8 @@ try {
   await page.evaluate(() => {
     window.addEventListener('click', event => {
       const button = event.target.closest('[data-action="practice-one"]');
-      window.practiceListDeparture = button ? { hash:location.hash, y:scrollY, questionId:button.dataset.id } : null;
+      window.practiceListDeparture = button ? { hash:location.hash, y:scrollY, questionId:button.dataset.id,
+        top:button.closest('.collection-item').getBoundingClientRect().top } : null;
     }, { capture:true, once:true });
   });
   await practiceButton.click();
@@ -305,13 +312,21 @@ try {
   await page.locator('[data-action="exit-practice"]').click();
   await page.locator('.practice-start').waitFor();
   try {
-    await page.waitForFunction(y => Math.abs(scrollY - y) < 4, departure.y);
+    // Deferred formulas above the target can change the document height.
+    // Match the question's position on screen, including after typesetting.
+    await page.waitForFunction(({questionId, top}) => {
+      const row = document.querySelector(`[data-action="practice-one"][data-id="${CSS.escape(questionId)}"]`)?.closest('.collection-item');
+      return row && Math.abs(row.getBoundingClientRect().top - top) < 4 &&
+        !document.querySelector('.local-main').style.overflowAnchor;
+    }, departure);
     await page.evaluate(async () => {
       await Promise.allSettled([document.fonts.ready, ...document.querySelector('.local-main').getAnimations({subtree:true})
         .filter(animation => animation.effect?.getComputedTiming().iterations !== Infinity).map(animation => animation.finished)]);
       await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     });
-    assert.ok(await page.evaluate(y => Math.abs(scrollY - y) < 4, departure.y), 'the returned list stays at the departure point after layout settles');
+    assert.equal(await practiceButton.getAttribute('data-id'), departure.questionId);
+    const restoredTop = await practiceButton.evaluate(el => el.closest('.collection-item').getBoundingClientRect().top);
+    assert.ok(Math.abs(restoredTop - departure.top) < 4, 'the question stays at the departure point after layout settles');
   }
   catch(error) {
     console.log('Return scroll diagnostics:',JSON.stringify(await page.evaluate(departure=>({departure,current:scrollY,max:document.documentElement.scrollHeight-innerHeight,hash:location.hash,fonts:document.fonts.status,animations:document.querySelector('.local-main').getAnimations({subtree:true}).map(a=>({state:a.playState,timing:a.effect.getComputedTiming()}))}),departure)));

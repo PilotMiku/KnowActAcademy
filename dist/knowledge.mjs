@@ -63,7 +63,10 @@ export function knowledgePage(data, state, route, ui) {
   if (data.loading) return '<section class="card" role="status"><h1>学习资料</h1><p>正在加载资料，可先到题库练习。</p></section>';
   const { esc, attr, icon, button, head } = ui;
   const groups = knowledgeGroups(data);
-  const breadcrumbs = group => `<nav class="knowledge-breadcrumbs" aria-label="资料路径"><a href="#/knowledge">学习资料</a>${group ? `<span aria-hidden="true">/</span><a href="${knowledgeGroupURL(group.id)}">${esc(group.name)}</a>` : ""}</nav>`;
+  const breadcrumbs = group => `<nav class="knowledge-breadcrumbs" aria-label="资料路径">
+    <a href="#/knowledge">${icon("back", 14)} 返回学习资料</a>
+    ${group ? `<span aria-hidden="true">/</span><a href="${knowledgeGroupURL(group.id)}">返回资料目录</a>` : ""}
+  </nav>`;
   if (data.error)
     return `${head("学习资料", "阅读笔记与学习指南，整理学习进度。")}
     <section class="card empty"><h2>暂时无法加载知识点</h2><p>${esc(data.error)}</p>${button("重新加载", "reload-knowledge", "", "btn primary")}</section>`;
@@ -96,7 +99,7 @@ export function knowledgePage(data, state, route, ui) {
     const index = group.articles.indexOf(article);
     const previous = group.articles[index - 1],
       next = group.articles[index + 1];
-    return `${breadcrumbs(group)}${head(group.name, categoryLabel(article.category, group), `<a class="btn" href="${knowledgeGroupURL(group.id)}">返回资料目录</a>`)}
+    return `${breadcrumbs(group)}${head(group.name, categoryLabel(article.category, group))}
       <div class="reading-toolbar"><span class="pill ${read ? "green" : "blue"}">${read ? "已读" : "未读"}</span><span class="grow"></span>${article.kind === "note" ? button("主动回忆", "knowledge-recall", `data-id="${attr(article.id)}"`, "btn small") : ""}${state.knowledgeRecalled.includes(article.id) ? '<span class="pill green">已回忆核对</span>' : ""}${toggleFavorite(article)}${button(`${icon("check", 15)} ${read ? "标为未读" : "标为已读"}`, "knowledge-read", `data-id="${attr(article.id)}"`, "btn small " + (read ? "" : "primary"))}</div>
       <div class="reading-layout ${headings.length ? "" : "no-toc"}">
         ${headings.length ? `<aside class="card reading-toc"><details ${globalThis.matchMedia?.('(max-width:700px)').matches ? '' : 'open'}><summary>本篇目录 <small>${headings.length} 节</small></summary><div>${headings.map((h) => `<button data-action="knowledge-scroll" data-target="${attr(h.id)}" style="--level:${Math.min(3, Math.max(0, h.level - 2))}">${esc(h.title)}</button>`).join("")}</div></details></aside>` : ""}
@@ -123,18 +126,40 @@ export function knowledgePage(data, state, route, ui) {
   const sourceIds = new Set(scope.flatMap(a => a.sources.map(ref => ref.id)));
   const formats = [["pdf", "原始 PDF"], ["docx", "Word"], ["txt", "TXT"]]
     .map(([type, label]) => [label, [...sourceIds].filter(id => data.sources[id]?.type === type).length])
-    .filter(([, count]) => count).map(([label, count]) => `${count} 份${label}`).join(" · ");
+    .filter(([, count]) => count).map(([label, count]) => `<span>${count} 份${label}</span>`).join("");
   const descriptions = { "习概资料": "章节笔记、专题提纲与汇编资料，按需选择。", "编程入门": "从基础开始，边学边实践。", "开发工具": "Git、AI 编程工具与插件开发指南。", "部署指南": "网站发布与服务器部署资料。", "升学准备": "专业选择与面试准备资料。" };
-  const filters = `<div class="card knowledge-filters"><label class="knowledge-search"><span class="sr-only">搜索学习资料全文</span>${icon("search", 18)}<input class="input" data-knowledge-query type="search" value="${attr(route.query.get("q") || "")}" placeholder="${group ? "搜索当前分类的资料全文" : "搜索全部学习资料"}，回车确认"></label><a class="btn small ${route.query.get("view") === "favorites" ? "soft" : ""}" href="${link("view", route.query.get("view") === "favorites" ? "" : "favorites")}">${icon("star", 14)} ${route.query.get("view") === "favorites" ? "查看全部" : "只看收藏"}</a></div>`;
-  const overview = `<section class="card knowledge-overview"><div><span class="pill blue">${group ? esc(group.name) : "笔记与学习指南"}</span><h2>${group ? "选择资料，开始阅读。" : "选择学习方向，打开对应资料。"}</h2><p>${scope.filter(a => a.kind === "note").length} 篇知识笔记${formats ? " · " + formats : ""}</p></div><div class="knowledge-progress"><b>${done}<small> / ${scope.length}</small></b><span>已读资料 · 已回忆核对 ${scope.filter(a => state.knowledgeRecalled.includes(a.id)).length} 篇</span><div class="progress-bar"><span style="width:${scope.length ? done / scope.length * 100 : 0}%"></span></div></div></section>`;
-  if (landing) return `${head("学习资料", "先选择资料分类，再阅读对应的笔记与指南。", '<a class="btn" href="#/reference">数学章节速查</a>')}${overview}<nav class="final-exam-links final-exam-entry" aria-label="真题练习">${finalExamsLink()}</nav>${filters}
+  const favorites = route.query.get("view") === "favorites";
+  const filters = `<div class="card knowledge-filters">
+    <label class="knowledge-search">
+      <span class="sr-only">搜索学习资料全文</span>${icon("search", 18)}
+      <input class="input" data-knowledge-query type="search" value="${attr(route.query.get("q") || "")}" placeholder="${group ? "搜索当前分类" : "搜索全部资料"}">
+    </label>
+    <a class="btn small glass-action ${favorites ? "active" : ""}" href="${link("view", favorites ? "" : "favorites")}">${icon("star", 14)} ${favorites ? "查看全部" : "只看收藏"}</a>
+  </div>`;
+  const shortcuts = landing ? `<nav class="final-exam-links knowledge-shortcuts" aria-label="数学资料">
+    <a class="btn glass-action" href="#/reference">${icon("calculator", 15)} 数学章节速查</a>
+    ${finalExamsLink()}
+  </nav>` : "";
+  const overview = `<section class="card knowledge-overview${landing ? " knowledge-landing" : ""}">
+    <div>
+      <h2>${group ? "阅读进度" : "笔记与学习指南"}</h2>
+      <p class="knowledge-counts"><span>${scope.filter(a => a.kind === "note").length} 篇知识笔记</span>${formats}</p>
+    </div>
+    <div class="knowledge-progress">
+      <b>${done}<small> / ${scope.length}</small></b>
+      <span>已读资料 · 已回忆核对 ${scope.filter(a => state.knowledgeRecalled.includes(a.id)).length} 篇</span>
+      <div class="progress-bar"><span style="width:${scope.length ? done / scope.length * 100 : 0}%"></span></div>
+    </div>
+    ${shortcuts}
+  </section>`;
+  if (landing) return `${head("学习资料", "查阅笔记、学习指南与数学真题。")}${overview}${filters}
     <div class="section-head"><h2>资料分类 <small>选择一个学习方向</small></h2><span class="muted">${groups.length} 个分类</span></div>
     <div class="chapter-grid knowledge-group-grid">${groups.map((g, i) => {
       const read = g.articles.filter(a => state.knowledgeRead.includes(a.id)).length;
       const href = knowledgeGroupURL(g.id);
       return `<section class="card chapter-card chapter-color-${i % 4} knowledge-group-card" data-knowledge-group="${attr(g.id)}"><div class="chapter-card-head"><span class="chapter-glyph">${icon("book", 24)}</span><span class="pill">${g.articles.length} 份资料</span></div><a href="${href}" class="chapter-title knowledge-group-title"><span>STUDY MATERIALS</span><h3>${esc(g.name)}</h3></a><p class="chapter-description">${esc(descriptions[g.name] || "打开目录，按需阅读。")}<br>已读 ${read} / ${g.articles.length} 份</p><div class="progress-bar"><span style="width:${g.articles.length ? read / g.articles.length * 100 : 0}%"></span></div><a class="chapter-link" href="${href}">查看资料 ${icon("arrow", 15)}</a></section>`;
     }).join("")}</div>${!groups.length ? '<section class="card empty"><h2>暂无学习资料</h2></section>' : ""}`;
-  return `${breadcrumbs(group)}${head(group?.name || "学习资料", group ? descriptions[group.name] || "阅读当前分类的学习资料。" : "搜索与收藏结果。", '<a class="btn" href="#/knowledge">返回学习资料</a>')}${overview}${filters}
+  return `${breadcrumbs()}${head(group?.name || "学习资料", group ? descriptions[group.name] || "阅读当前分类的学习资料。" : "搜索与收藏结果。")}${overview}${filters}
     <nav class="knowledge-categories" aria-label="资料分类"><a class="${!route.query.get("category") ? "active" : ""}" href="${link("category", "")}">全部资料</a>${categories.map(category => `<a href="${link("category", category)}" class="${route.query.get("category") === category ? "active" : ""}">${esc(categoryLabel(category, group))}</a>`).join("")}<span class="grow"></span><small>共 ${articles.length} 份</small></nav>
     <div class="knowledge-grid">${articles.map(article => `<article class="card knowledge-card"><div class="knowledge-card-top"><span class="pill ${article.kind === "pdf" ? "" : "blue"}">${esc(categoryLabel(article.category, group))}</span>${state.knowledgeRead.includes(article.id) ? '<span class="knowledge-read-badge">已读</span>' : ""}</div><a href="#/knowledge/${article.id}" class="knowledge-title"><h2>${esc(article.title)}</h2></a><p>${esc(article.excerpt)}</p><div class="knowledge-card-bottom"><a class="text-btn" href="#/knowledge/${article.id}">${article.kind === "pdf" ? "打开资料" : "阅读笔记"} ${icon("arrow", 13)}</a><span class="grow"></span>${toggleFavorite(article)}</div></article>`).join("")}</div>
     ${!articles.length ? `<section class="card empty"><h2>没有找到相关资料</h2><p>试试其他关键词，或切换资料分类。</p><a class="btn primary" href="${group ? knowledgeGroupURL(group.id) : "#/knowledge"}">查看全部资料</a></section>` : ""}

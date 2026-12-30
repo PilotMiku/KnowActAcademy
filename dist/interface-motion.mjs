@@ -79,7 +79,39 @@ export function changeTheme(control, update) {
   }).catch(() => {}); // A second click or tab change can skip the snapshot.
 }
 
+// Touch feedback must work on the welcome shortcuts before the optional
+// renderer and the rest of the application have loaded.
+function installNavigationTouch(root) {
+  let touch;
+  function clearTouch() {
+    touch?.control.removeAttribute('data-glass-press');
+    touch = null;
+  }
+
+  root.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch' && touch?.id === event.pointerId &&
+        (Math.hypot(event.clientX - touch.x, event.clientY - touch.y) > 10 ||
+          !touch.control.contains(document.elementFromPoint(event.clientX, event.clientY)))) clearTouch();
+  }, { passive:true });
+  root.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'touch' || !event.isPrimary) return;
+    clearTouch();
+    const control = event.target.closest('.navigation-control:not(:disabled)');
+    if (!control) return;
+    touch = { control, id:event.pointerId, x:event.clientX, y:event.clientY };
+    control.setAttribute('data-glass-press', '');
+  }, { passive:true });
+  function release(event) {
+    if (event.pointerId === touch?.id) clearTouch();
+  }
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+  window.addEventListener('scroll', clearTouch, { capture:true, passive:true });
+  window.addEventListener('blur', clearTouch);
+}
+
 export function installVisualEffects(root) {
+  installNavigationTouch(root);
   const light = navigator.hardwareConcurrency <= 2 || navigator.deviceMemory <= 2 || navigator.connection?.saveData;
   document.documentElement.toggleAttribute('data-light-effects', !!light);
   if (light) return;
@@ -87,7 +119,7 @@ export function installVisualEffects(root) {
   const currentSky = () => root.querySelector('.welcome-sky');
   function placeGlint(event) {
     const surface = event.target.closest(
-      '[data-glass-preview=clear],[data-glass-preview=label],.option:not(:disabled),.question-nav,.course-tab,.welcome-enter,.btn.primary,' +
+      '[data-glass-preview=clear],[data-glass-preview=label],.option:not(:disabled),.question-nav,.course-tab,.welcome-enter,.btn.primary,.btn.glass-action,' +
       '.guide-options a,.chapter-card,.learning-guide,.daily-tasks,.practice-start'
     );
     if (!surface?.isConnected) return;

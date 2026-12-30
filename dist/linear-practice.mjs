@@ -1,7 +1,7 @@
 import { attr, esc, head, icon } from './ui.mjs';
 
 export const linearPracticeLink = () =>
-  '<a class="btn" href="#/linear-practice">' + icon('refresh', 15) + ' 线代随机练习</a>';
+  '<a class="btn glass-action" href="#/linear-practice">' + icon('refresh', 15) + ' 线代随机练习</a>';
 
 export function createLinearEngine() {
   let worker;

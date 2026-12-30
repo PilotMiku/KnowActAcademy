@@ -10,6 +10,20 @@ import {readableFormulas, readableFormula} from '../dist/readable-formulas.mjs';
 import {favoriteButton} from '../dist/favorite-button.mjs';
 const raw=JSON.parse(readFileSync('dist/data/bank.json','utf8'));
 
+test('compact difficulty indexes reject aliases for numbered and fixed-width question IDs',()=>{
+  const numbered = raw.questions.find(q => q.id.endsWith('-q0001'));
+  const hashed = raw.questions.find(q => /-[0-9a-f]{16}$/.test(q.id));
+  for (const [q, suffixes] of [
+    [numbered, ['0', 'q1', 'q0000', 'q00001', 'q0001 ', 'length', 'toString']],
+    [hashed, [hashed.id.slice(-15), hashed.id.slice(-16) + '0', '__proto__', 'constructor']],
+  ]) {
+    const section = q.id.slice(0, q.id.lastIndexOf('-'));
+    assert.ok(estimatedDifficulty(q));
+    for (const suffix of suffixes)
+      assert.equal(estimatedDifficulty({ ...q, id: section + '-' + suffix }), null, suffix);
+  }
+});
+
 test('every bundled question has a source-bound star estimate before and after hydration',()=>{
   const before=JSON.stringify(raw);
   assert.equal(estimatedDifficulty({id:'toString'}),null);

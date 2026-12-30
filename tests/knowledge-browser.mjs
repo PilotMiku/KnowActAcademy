@@ -23,6 +23,8 @@ try {
   const summary = await entry.locator("small").innerText();
   await entry.click();
   await page.locator(".knowledge-group-grid").waitFor();
+  assert.equal(await page.locator('.knowledge-overview a[href="#/reference"]').count(), 1);
+  assert.equal(await page.locator('.knowledge-overview a[href="#/final-exams"]').count(), 1);
   const groupCount = await page.locator(".knowledge-group-card").count();
   assert.equal(summary, `${groupCount} 类 · ${data.articles.length} 份资料`);
   assert.equal(await page.locator(".knowledge-card").count(), 0);
@@ -169,6 +171,7 @@ try {
   const adjacent = await page.locator('.reading-adjacent a').evaluateAll(nodes => nodes.map(a => a.getAttribute('href').split('/').at(-1)));
   assert.ok(adjacent.every(id => data.articles.find(a => a.id === id).sources.some(ref => data.sources[ref.id].path.startsWith('question-bank/习概/'))));
   await page.locator('.local-nav a[href="#/library"]').click();
+  await page.locator('.library-hero [data-action="export-bank"]').waitFor();
   const downloadPromise = page.waitForEvent("download");
   await page
     .getByRole("button", { name: "导出完整备份", exact: false })

@@ -6,6 +6,12 @@ try {
   const page = await browser.newPage({ viewport: {width:390, height:844} });
   await page.goto(baseURL + '/cet.html#cet6');
   await page.waitForURL('**/#/cet?level=cet6&view=practice');
+  await page.locator('.cet-views').waitFor();
+  assert.ok(await page.locator('.cet-level').evaluate(level => {
+    const views = document.querySelector('.cet-views').getBoundingClientRect();
+    const box = level.getBoundingClientRect();
+    return Math.abs(views.top - box.top) < 1 && views.right <= box.left;
+  }), 'The level picker should align with the activity tabs at 390px');
   for (const [label,expected] of [['阅读真题试卷','Writing'],['阅读作文范文、听力原文与解析','OCR 转写']]) {
     const opened = page.waitForEvent('popup');
     await page.getByRole('link',{name:label,exact:true}).click();

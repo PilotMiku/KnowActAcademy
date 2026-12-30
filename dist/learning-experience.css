@@ -62,7 +62,6 @@ dialog:has([data-practice-subject], [data-action="choose-practice-again"]) .dial
 .local-hero.dashboard-heading { display:flex; min-height:0; align-items:center; gap:16px; padding:0 0 16px; }
 .dashboard-heading h1 { margin:0; font-size:25px; }
 .dashboard-heading time { font-size:13px; color:var(--muted); }
-.dashboard-heading button { margin-left:auto; }
 .dashboard-start { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
 @media(min-width:901px) {
   .dashboard-start:has(.learning-guide) { grid-template-columns:minmax(0,1.75fr) minmax(310px,1fr); }
@@ -222,7 +221,6 @@ dialog:has([data-practice-subject], [data-action="choose-practice-again"]) .dial
   .dashboard-chapters.section-head { margin:16px 0 10px; }
 }
 @media(max-width:365px) {
-  .dashboard-heading:has(button) time { display:none; }
   /* The title link covers the card. Leave more room for long chapter names. */
   .dashboard-chapters + .chapter-grid .chapter-card { padding-inline:11px; column-gap:6px; }
   .dashboard-chapters + .chapter-grid .chapter-link { width:24px; }
@@ -299,7 +297,7 @@ dialog:has([data-practice-subject], [data-action="choose-practice-again"]) .dial
 /* Put the statement and options ahead of the supporting tools. */
 .practice-session-heading { align-items:center; margin-bottom:16px; }
 .practice-session-heading .subtitle { overflow-wrap:anywhere; }
-.practice-session-links,.practice-question-meta,.practice-question-tools { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; }
+.practice-question-meta,.practice-question-tools { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; }
 .practice-question-meta { min-width:0; }
 .practice-question .question-top { gap:8px; margin-bottom:8px; }
 .practice-question-position { font-size:13px; font-variant-numeric:tabular-nums; font-weight:600; }
@@ -339,7 +337,6 @@ html[data-study-fullscreen] .local-header .study-fullscreen-toggle {
 @media(max-width:600px) {
   body[data-study-activity="question"] .practice-session-heading { align-items:center; }
   .practice-session-heading > div:first-child { flex:1 1 130px; }
-  .practice-session-links .btn { padding:8px 10px; font-size:13px; }
   .practice-question .question-title { padding-block:2px 4px; }
   .practice-question .options { gap:8px; }
   .practice-question .option { min-height:44px; padding-block:8px; }
@@ -415,4 +412,28 @@ html[data-background-hidden] :is(.welcome-sky,.welcome-flight) * {
 
 html[data-motion="reduced"] *,html[data-motion="reduced"] *::before,html[data-motion="reduced"] *::after {
   animation:none !important; transition:none !important; scroll-behavior:auto !important;
+}
+
+.practice-wizard .practice-primary-actions {gap:8px}
+.practice-wizard .practice-primary-actions .btn {flex:1 0 auto;gap:5px;padding:8px 11px;font-size:13px}
+.practice-wizard-step:has(.practice-resume) {container-type:inline-size}
+@container (width < 340px) {
+  .practice-wizard .practice-primary-actions .practice-resume {flex-basis:100%}
+}
+.practice-presets {font-size:14px;overflow-wrap:anywhere}
+.practice-presets label {font-weight:600}
+.practice-presets p {color:var(--muted);line-height:1.6;font-size:13px;margin:7px 0 12px}
+.practice-presets [role=alert] {color:var(--danger)}
+.practice-presets [role=alert]:empty {display:none}
+.preset-actions {display:flex;align-items:center;gap:12px}
+.preset-actions .input {min-width:0;flex:1}
+.preset-actions button {flex-shrink:0}
+.preset-list article {padding:14px 0;border-top:1px solid var(--line)}
+.preset-list .text-btn {font-size:13px;min-height:44px}
+.preset-list [data-rename] {margin-left:auto}
+.preset-list [data-delete] {color:var(--danger)}
+@media(max-width:400px) {
+  .practice-presets form .preset-actions {gap:6px}
+  .practice-presets form .input {padding-inline:10px}
+  .practice-presets form button {padding-inline:10px}
 }

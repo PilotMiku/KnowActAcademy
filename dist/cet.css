@@ -1,5 +1,4 @@
 .cet-section{max-width:68rem;margin-inline:auto}
-.cet-section .cet-level,.cet-views{gap:.5rem;margin-block:1rem;flex-wrap:wrap}
 .cet-section .card{margin-block:1rem;padding:clamp(1rem,3vw,2rem)}
 .cet-section summary{cursor:pointer;overflow-wrap:anywhere;font-weight:600;padding:.65rem 0}
 .cet-section details+details{border-top:1px solid var(--line, #80808040)}
@@ -21,13 +20,14 @@
 .cet-media-error:empty{display:none}.cet-track strong{overflow-wrap:anywhere}.cet-section select{max-width:100%}
 
 /* The level switch selects a course; the tabs select an activity inside it. */
-.cet-heading,.cet-feature{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.cet-controls,.cet-feature{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.cet-controls{flex-wrap:wrap;margin:.9rem 0 1.25rem}
 .cet-heading h1{margin:0;font-size:clamp(1.6rem,3vw,2.35rem);letter-spacing:-.035em}
-.cet-heading .cet-level{display:inline-flex;flex-wrap:nowrap;background:var(--side);border:1px solid var(--line);border-radius:1rem;padding:.22rem;gap:.15rem;margin:0}
+.cet-controls .cet-level{display:inline-flex;flex-wrap:nowrap;background:var(--side);border:1px solid var(--line);border-radius:1rem;padding:.22rem;gap:.15rem}
 .cet-level .btn,.cet-views .btn{background:transparent;border:0;color:var(--muted);box-shadow:none}
 .cet-level .btn{border-radius:.75rem;padding:.45rem .9rem;white-space:nowrap}
 .cet-level .btn[aria-current]{background:var(--surface);color:var(--accent);box-shadow:0 1px 4px #17243b19}
-.cet-section .cet-views{display:flex;gap:clamp(.4rem,2.5vw,2rem);margin:.8rem 0 1.25rem;border-bottom:1px solid var(--line)}
+.cet-section .cet-views{display:flex;gap:clamp(.4rem,2.5vw,2rem);border-bottom:1px solid var(--line)}
 .cet-views .btn{min-height:44px;border-radius:0;padding:.55rem .15rem;border-bottom:3px solid transparent}
 .cet-views .btn[aria-current]{border-bottom-color:var(--accent);color:var(--accent)}
 .cet-section .cet-feature{background:linear-gradient(110deg,var(--accent-light),var(--surface) 85%);border:1px solid var(--line)}
@@ -78,10 +78,14 @@
 .cet-question fieldset:disabled label,.cet-question fieldset:disabled input{cursor:default}
 .cet-reader[open]>.cet-pages{background:var(--surface);border-block:1px solid var(--line);padding:1rem .5rem;margin-block:.4rem}
 .cet-prose{font-size:var(--reading-font-size,1rem);line-height:var(--study-line-height,1.9)}
+@media(min-width:375px) and (max-width:650px){
+  .cet-controls{display:grid;grid-template-columns:minmax(0,1fr) max(100px,27%)}
+  .cet-language{display:none}
+}
 @media(max-width:650px){
-  .cet-heading{flex-wrap:wrap;gap:.6rem}
-  .cet-level .btn{padding:.4rem .7rem}
-  .cet-section .cet-views{justify-content:space-between;gap:.2rem;margin:.35rem 0 .65rem}
+  .cet-controls{gap:.5rem;margin:.75rem 0 1rem}
+  #app .cet-controls nav{width:100%}
+  #app .cet-controls nav>a{flex:1;min-height:44px;padding-inline:2px;font-size:clamp(12px,3.2vw,14px)}
   .cet-feature{flex-wrap:wrap}.cet-feature .btn{min-height:44px}
   .cet-sessions{grid-template-columns:minmax(0,1fr)}
   .cet-section .cet-listening {padding-top:.6rem;margin-top:.65rem}
@@ -558,8 +562,6 @@
 .cet-listening-sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(128px,100%),1fr));gap:.45rem;padding:.6rem 0}
 .cet-listening-set small{font-weight:400;font-size:.72rem}
 @media(max-width:370px){
-  .cet-heading h1{font-size:1.22rem}
-  .cet-heading .cet-level .btn{padding-inline:.5rem}
   .cet-set-switch summary h2{font-size:.92rem;text-wrap:balance}
   .cet-listening-tools {gap:.45rem}
   .cet-listening-tools .text-btn,.cet-answered{font-size:.75rem}

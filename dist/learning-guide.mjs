@@ -1,13 +1,7 @@
 import { practiceProgress } from './preparation.mjs';
 import { button, icon } from './ui.mjs';
 
-const key = () => 'zhixing-entry:' + new URL('./', location.href).pathname;
-export function entryPreferences() {
-  try { return JSON.parse(localStorage.getItem(key()) || '{}') || {}; } catch { return {}; }
-}
-export function rememberEntry(changes = {}) {
-  try { localStorage.setItem(key(), JSON.stringify({ ...entryPreferences(), entered: true, ...changes })); } catch { /* Optional convenience. */ }
-}
+export { entryPreferences, rememberEntry } from './preferences.mjs';
 export function resumeRoute(state, now = Date.now(), bank = null) {
   const exam = state.exams.find(e => e.status === 'active' && e.endsAt > now);
   if (exam) return '/exam/' + encodeURIComponent(exam.id);

@@ -18,6 +18,8 @@ try {
   const page = await context.newPage();
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(`${baseURL}/#/exams`);
+  await page.locator('a[href="#/final-exams"] + [data-action="create-exam"]').waitFor();
+  assert.equal(await page.locator('[data-action="create-exam"]').count(), 1);
   await page.getByRole("button", { name: "新建模拟考试" }).click();
   assert.equal(await page.locator("[data-exam-chapter]").count(), rootChapterCount);
   assert.ok(await page.locator("#exam-all-chapters").isChecked());

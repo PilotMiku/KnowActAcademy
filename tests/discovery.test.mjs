@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { filterQuestions, normalizeBank } from '../dist/core.mjs';
-import { questionExcerpt, highlightedText, paginationHTML, questionPage } from '../dist/question-discovery.mjs';
+import { questionExcerpt, highlightedText, paginationHTML, questionPage, questionPreviewHTML } from '../dist/question-discovery.mjs';
 
 test('preview preserves a complete formula and removes repeated source metadata', () => {
   const formula = '\\(\\frac{x^2+1}{x-1}\\)';
@@ -11,6 +11,13 @@ test('preview preserves a complete formula and removes repeated source metadata'
 test('search highlight treats query and question text as untrusted prose, preserving TeX', () => {
   assert.equal(highlightedText('<img> a.b aXb', 'a.b'), '&lt;img&gt; <mark>a.b</mark> aXb');
   assert.equal(highlightedText('求 x，公式 \\(x+1\\)', 'x'), '求 <mark>x</mark>，公式 \\(x+1\\)');
+});
+test('preview text is present and escaped before math rendering, including repeated matches', () => {
+  const html = questionPreviewHTML({ previewText: '</p><img src=x onerror=alert(1)> Aa aA $Aa$' }, 'aa');
+  assert.ok(html.includes('&lt;/p&gt;&lt;img src=x onerror=alert(1)&gt; <mark>Aa</mark> <mark>aA</mark> $Aa$'));
+  assert.doesNotMatch(html, /<img/);
+  assert.match(html, /data-preview-math/);
+  assert.doesNotMatch(questionPreviewHTML({ previewText:'普通文字' }), /data-preview-math/);
 });
 test('pagination preserves search and chapter and reaches the last page', () => {
   const html = paginationHTML(2, 51, new URLSearchParams({ q: '极限', chapter: 'c' }));

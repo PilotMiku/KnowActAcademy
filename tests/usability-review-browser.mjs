@@ -95,6 +95,7 @@ try {
   const custom = await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
   custom.on('pageerror', error => errors.push(error.message));
   await custom.goto(baseURL + '/#/library');
+  await custom.getByRole('button', { name:'选择题库文件' }).waitFor();
   await custom.locator('#file-input').setInputFiles({name:'review-fixture.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({
     ...fixture, questions:[fixture.questions[0],fixture.questions[1],fixture.questions[4],
       {...fixture.questions[0],id:'qa-reference',answerVerified:false}],

@@ -9,6 +9,28 @@ try {
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
   await page.goto(baseURL+'/#/practice?subject=calculus&chapter=s-6b82188494c1');
   await page.locator('.question-excerpt .katex').first().waitFor();
+  const previews = page.locator('.collection-item .question-excerpt');
+  assert.equal(await previews.evaluateAll(items => items.every(item => !!item.textContent)),true);
+  assert.equal(await previews.last().locator('.katex').count(),0);
+  await previews.last().scrollIntoViewIfNeeded();
+  await previews.last().locator('.katex').first().waitFor();
+  await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+  assert.equal(await previews.filter({ has:page.locator('.katex') }).count(),12);
+  await page.setViewportSize({width:390,height:844});
+  const ninth = page.locator('article.collection-item').nth(8);
+  const previousTop = await ninth.evaluate(async row => {
+    await document.fonts.ready;
+    row.scrollIntoView({block:'center',behavior:'instant'});
+    return row.getBoundingClientRect().top;
+  });
+  await page.goto(baseURL+'/#/review');
+  await page.locator('.collection-filters').waitFor();
+  await page.goBack();
+  await ninth.locator('.katex').first().waitFor();
+  await page.waitForFunction(() => document.querySelector('.local-main').style.overflowAnchor === '');
+  assert.ok(Math.abs(await ninth.evaluate(row => row.getBoundingClientRect().top) - previousTop) < 2);
+  await page.setViewportSize({width:1440,height:1000});
+  report.lazyPreviewMath=true;
   const questionIds = () => page.locator('[data-action="practice-one"]').evaluateAll(links => links.map(link => link.dataset.id));
   const firstPage = await questionIds();
   assert.equal(firstPage.length, 12);

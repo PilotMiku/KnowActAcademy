@@ -45,7 +45,7 @@ function recommendationHTML(summary, bank) {
 
 export function preparationCalendarHTML(bank, state) {
   const summary = revisionSchedule(bank, state);
-  if (!summary || summary.expired) return `<a class="btn" href="#/calendar">${summary ? '调整考试日期' : '按考试日期排计划'}</a>`;
+  if (!summary || summary.expired) return `<a class="text-btn calendar-link" href="#/calendar">${summary ? '调整考试日期' : '按考试日期排计划'}</a>`;
   const focus = dailyFocus(summary, bank)[0];
   return `<section class="card revision-summary"><div><span class="pill blue">距考试 ${summary.daysLeft} 天</span>
     <h2>${esc(summary.plan.title)}</h2><p>${focus ? `先练 ${esc(focus.name)} · ${focusReason(focus)} · 今天还需约 ${summary.days[0].minutes} 分钟` : summary.days[0].budget ? '今天暂无待练题' : '今天是休息日'}</p></div>

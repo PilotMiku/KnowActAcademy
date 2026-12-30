@@ -6,6 +6,19 @@ import { weeklyReport, sprintIds } from '../dist/study-insights.mjs';
 import { practicePool } from '../dist/study-planning.mjs';
 import { revisionSchedule } from '../dist/revision-planner.mjs';
 import { fixture } from './fixture.mjs';
+import { dailyTasksHTML } from '../dist/dashboard-tasks.mjs';
+
+test('a chosen course follows new practice but never replaces an unfinished set', () => {
+  const bank = normalizeBank(fixture), state = emptyState();
+  const daily = () => dailyTasksHTML(bank, state, { today:0 }, Date.now(), 'linear');
+  assert.match(daily(), /href="#\/practice\?subject=linear"/);
+  const id = bank.questions[0].id;
+  state.practice = createPractice([id]);
+  assert.match(daily(), /data-action="resume-practice"/);
+  assert.doesNotMatch(daily(), /data-new-practice/);
+  state.practice.responses[id] = { graded:true, correct:true };
+  assert.match(daily(), /data-new-practice href="#\/practice\?subject=linear"/);
+});
 
 test('batches preserve order, exclude reference entries and shorten the last group', () => {
   const bank = normalizeBank(fixture);

@@ -62,7 +62,7 @@ export function dropAction(label, href, className) {
   return `<a class="${attr(className)} drop-action" href="${attr(href)}"><i class="drop-glass" aria-hidden="true"></i><span>${esc(label)}</span>${icon('arrow', 20)}</a>`;
 }
 function head(title, description, action = "") {
-  return `<header class="page-head"><div><h1>${title}</h1>${description ? `<p class="subtitle">${description}</p>` : ""}</div>${action}</header>`;
+  return `<header class="page-head"><div><h1>${title}</h1>${description ? `<p class="subtitle">${description}</p>` : ""}${action ? `<nav class="page-links" aria-label="相关页面">${action}</nav>` : ""}</div></header>`;
 }
 
 function empty(

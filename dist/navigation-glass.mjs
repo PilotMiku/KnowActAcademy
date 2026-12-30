@@ -49,7 +49,7 @@ export function installNavigationFeedback(root) {
   new MutationObserver(updateOptics).observe(document.documentElement,
     { attributeFilter:['data-motion','data-light-effects','data-theme'] });
   const updateCapsule = installCapsule(root, motion, () => optics?.selection);
-  let hovered, frame, pointer, touch;
+  let hovered, frame, pointer;
   let header, tabs, scrollFrame;
   // Change material only on crossing a content boundary. The SVG fallback
   // reuses its displacement map throughout a scroll.
@@ -71,15 +71,7 @@ export function installNavigationFeedback(root) {
     hovered = pointer = null;
   }
 
-  function clearTouch() {
-    touch?.control.removeAttribute('data-glass-press');
-    touch = null;
-  }
-
   root.addEventListener('pointermove', event => {
-    if (event.pointerType === 'touch' && touch?.id === event.pointerId &&
-        (Math.hypot(event.clientX - touch.x, event.clientY - touch.y) > 10 ||
-          !touch.control.contains(document.elementFromPoint(event.clientX, event.clientY)))) clearTouch();
     if (event.pointerType !== 'mouse' || !motion()) return;
     const target = event.target.closest(glassSelector);
     if (target !== hovered) clearHover();
@@ -99,26 +91,11 @@ export function installNavigationFeedback(root) {
   root.addEventListener('pointerout', event => {
     if (hovered && !hovered.contains(event.relatedTarget)) clearHover();
   });
-  root.addEventListener('pointerdown', event => {
-    if (event.pointerType !== 'touch' || !event.isPrimary) return;
-    clearTouch();
-    const control = event.target.closest('.navigation-control:not(:disabled)');
-    if (!control?.closest(glassSelector)) return;
-    touch = { control, id:event.pointerId, x:event.clientX, y:event.clientY };
-    control.setAttribute('data-glass-press', '');
-  }, { passive:true });
-  function release(event) {
-    if (event.pointerId === touch?.id) clearTouch();
-  }
-  window.addEventListener('pointerup', release);
-  window.addEventListener('pointercancel', release);
-  window.addEventListener('scroll', clearTouch, { capture:true, passive:true });
-  window.addEventListener('blur', () => { clearHover(); clearTouch(); });
+  window.addEventListener('blur', clearHover);
   reduced.addEventListener('change', clearHover);
 
   return (switching = false) => {
     if (!hovered?.isConnected) clearHover();
-    if (!touch?.control.isConnected) clearTouch();
     header = root.querySelector('.local-header');
     tabs = root.querySelector('.local-tabs');
     requestContrast();

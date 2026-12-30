@@ -1,4 +1,5 @@
 import { brandIcon, dropAction } from "./ui.mjs";
+import { mountFlight } from "./paper-flight.mjs";
 import { welcomeNavigation } from "./study-navigation.mjs";
 import { afterPaint, motionEnabled } from "./interface-motion.mjs";
 
@@ -193,7 +194,27 @@ export function welcomePage() {
   </div>`;
 }
 
+export function mountWelcome(app) {
+  if (!app.querySelector(".welcome-shell")) {
+    app.innerHTML = welcomePage();
+    drawGalaxy(app.querySelector(".welcome-galaxy"));
+    mountFlight(app.querySelector(".welcome-flight"));
+  }
+  document.title = "知行学习 · 行是知之始 知是行之成";
+}
+
 let activeExit = null;
+let latestProgress;
+export function catalogProgress(progress) {
+  latestProgress = progress;
+  const status = activeExit?.status;
+  if (!status?.classList.contains('welcome-progress')) return;
+  const { loaded, total } = progress;
+  const amount = total ? Math.min(100, Math.floor(100 * loaded / total)) + '%'
+    : Math.ceil(loaded / 1024) + ' KB';
+  const label = '正在加载题库 · ' + amount;
+  if (status.textContent !== label) status.textContent = label;
+}
 
 export function cancelWelcomeExit() {
   const exit = activeExit;
@@ -203,6 +224,8 @@ export function cancelWelcomeExit() {
   exit.entry.removeAttribute('aria-disabled');
   exit.label.textContent = exit.rest;
   exit.icon.innerHTML = exit.arrow;
+  clearTimeout(exit.timer);
+  exit.status.classList.remove('welcome-progress');
   exit.status.textContent = '';
   delete exit.shell.dataset.leaving;
 }
@@ -250,8 +273,14 @@ export async function enterStudy(shell, prepare, navigate) {
   const exit = { shell, entry, label, icon, rest:label.textContent, arrow:icon.innerHTML, status:shell.querySelector('[role=status]') };
   activeExit = exit;
   entry.setAttribute('aria-disabled','true');
+  exit.timer = setTimeout(() => {
+    exit.status.classList.add('welcome-progress');
+    if (latestProgress) catalogProgress(latestProgress);
+  }, 1400);
   const [home] = await Promise.all([prepare(shell), showAction(exit, 'pending')]);
+  clearTimeout(exit.timer);
   if (activeExit !== exit) return;
+  exit.status.classList.remove('welcome-progress');
   // A failed catalog load has its own recovery screen. Never announce success for it.
   if (home && motionEnabled()) {
     await showAction(exit, 'success');
@@ -259,7 +288,7 @@ export async function enterStudy(shell, prepare, navigate) {
     await afterPaint();
   }
   if (activeExit === exit) {
-    if (shell.isConnected) navigate(home);
+    if (shell.isConnected) await navigate(home);
     else cancelWelcomeExit();
   }
 }

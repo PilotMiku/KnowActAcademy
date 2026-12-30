@@ -1,7 +1,7 @@
 import { expiredCalendarHTML } from './revision-planner-view.mjs';
 import { getBankIndex } from './core.mjs';
 import { questionCounts, questionCountDescription } from './question-counts.mjs';
-import { dailyTasksHTML } from './dashboard-tasks.mjs';
+import { dailyTasksHTML, practiceHref } from './dashboard-tasks.mjs';
 import { guidePracticeHref } from './learning-guide.mjs';
 import { knowledgeGroups } from './knowledge.mjs';
 import { icon, esc, button } from './ui.mjs';
@@ -37,7 +37,7 @@ function chapterHeading(subject) {
 }
 
 // Keep the tab strip, focus, daily task and expanded details connected.
-export function switchDashboardCourse(root, subject, chapters) {
+export function switchDashboardCourse(root, subject, chapters, selectedId) {
   const tabs = root.querySelector('.course-tabs');
   const heading = root.querySelector('.dashboard-chapters');
   const grid = root.querySelector('.dashboard-chapters + .chapter-grid');
@@ -46,7 +46,9 @@ export function switchDashboardCourse(root, subject, chapters) {
   const next = [...tabs.querySelectorAll('a')].find(link => link.hash === courseHref(subject));
   if (!active || !next) return false;
   const practice = root.querySelector('[data-guide-practice]');
-  if (practice) practice.href = guidePracticeHref(subject.id);
+  if (practice) practice.href = guidePracticeHref(selectedId);
+  const start = root.querySelector('.start-today .drop-action, [data-new-practice]');
+  if (start) start.href = practiceHref(selectedId);
   if (active === next) return true;
   grid.closest('main').removeAttribute('data-enter');
   active.classList.remove('active');
@@ -60,19 +62,19 @@ export function switchDashboardCourse(root, subject, chapters) {
   return true;
 }
 
-export function compactDashboard({ bank, state, knowledge, activeSubject, now, stats, guide, chapters }) {
+export function compactDashboard({ bank, state, knowledge, activeSubject, selectedId, now, stats, guide, chapters }) {
   const recentId = state.readingHistory?.[0]?.id || Object.keys(state.knowledgePositions || {}).at(-1);
   const reading = knowledge.articles.find(a => a.id === recentId);
   const date = new Date(now).toLocaleDateString('zh-CN', {month:'long',day:'numeric',weekday:'long'});
   return `<header class="local-hero dashboard-heading"><h1>学习概览</h1>
-    <time>${date}</time>${guide ? '' : button('学习指南', 'open-guide', '', 'text-btn')}</header>
-    <div class="dashboard-start">${dailyTasksHTML(bank, state, stats, now)}${guide}</div>
+    <time>${date}</time></header>
+    <div class="dashboard-start">${dailyTasksHTML(bank, state, stats, now, selectedId)}${guide}</div>
     ${expiredCalendarHTML(state.revisionPlan)}
     ${courseTabs(bank, knowledge, activeSubject)}
     ${reading ? `<section class="card reading-resume"><div><span class="pill blue">最近阅读</span><h2>${esc(reading.title)}</h2><p>接着上次保存的位置阅读。</p></div><a class="btn" href="#/knowledge/${encodeURIComponent(reading.id)}">继续阅读</a></section>` : ''}
     <div class="section-head dashboard-chapters" aria-live="polite">${chapterHeading(activeSubject)}</div>
     ${chapters}
-    <div class="dashboard-links"><a class="btn" href="#/review">错题回顾</a><a class="btn" href="#/favorites">我的收藏</a><a class="btn" href="#/reference">数学章节速查</a><a class="btn" href="#/stats">学习统计</a><a class="btn" href="#/gpa">GPA 计算器</a><a class="btn" href="#/data">数据与备份</a></div>
+    <div class="dashboard-links"><a class="btn" href="#/review">错题回顾</a><a class="btn" href="#/favorites">我的收藏</a><a class="btn" href="#/reference">数学章节速查</a><a class="btn" href="#/stats">学习统计</a><a class="btn" href="#/gpa">GPA 计算器</a><a class="btn" href="#/data">数据与备份</a>${button('学习指南', 'open-guide', '', 'btn')}</div>
     <details class="card overview-details"><summary>题库与累计学习数据</summary><section class="local-stat-strip">${[['book',questionCounts(bank.questions).total.toLocaleString(),'题目记录（含补充）'],['folder',bank.subjects.reduce((n,s)=>n+s.chapters.filter(c=>!c.parentId).length,0),'已接入章节'],['target',stats.today,'今日完成'],['chart',stats.total?stats.accuracy+'%':'—','累计正确率']].map(([i,v,l])=>`<div>${icon(i,22)}<span><b>${v}</b><small>${l}</small></span></div>`).join('')}</section><p class="format-note question-count-note">${esc(questionCountDescription(bank.questions))}</p></details>`;
 }
 

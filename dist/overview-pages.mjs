@@ -27,12 +27,12 @@ export function createOverviewPages({ getBank, getState, getKnowledge, getFilter
   }
   function dashboardCourse(subjectId = getFilters().subjectId) {
     const activeSubject = subject(subjectId) ?? getBank().subjects[0];
-    return { activeSubject, chapters:chapterCards(false, activeSubject?.id, 3) };
+    return { activeSubject, selectedId: activeSubject?.id === subjectId ? subjectId : "", chapters:chapterCards(false, activeSubject?.id, 3) };
   }
 
   function switchCourse(root) {
-    const { activeSubject, chapters } = dashboardCourse();
-    return switchDashboardCourse(root, activeSubject, chapters);
+    const { activeSubject, selectedId, chapters } = dashboardCourse();
+    return switchDashboardCourse(root, activeSubject, chapters, selectedId);
   }
 
   function dashboard(subjectId) {

@@ -13,6 +13,9 @@ try {
   assert.ok(!resources.some(([url]) => url.endsWith('knowledge.json')));
   assert.ok(!resources.some(([url]) => url.endsWith('/cet.css')), 'Home loaded CET styles');
   assert.ok(!resources.some(([url]) => url.endsWith('/section-knowledge.mjs')), 'Math cards loaded on dashboard');
+  for (const module of ['global-search', 'practice-setup', 'practice-presets', 'quality-pages', 'library-pages', 'exam-setup', 'gpa']) {
+    assert.ok(!resources.some(([url]) => url.endsWith('/' + module + '.mjs')), module + ' loaded on dashboard');
+  }
   const lastCourse = await p.locator('.course-tab').last().boundingBox();
   assert.ok(lastCourse.y + lastCourse.height <= (await p.locator('.local-tabs').boundingBox()).y);
   const bytes = resources.reduce((sum,r)=>sum+r[1],0);

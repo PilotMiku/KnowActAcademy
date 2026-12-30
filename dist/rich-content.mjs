@@ -2,9 +2,45 @@ import { readableFormula } from './readable-formulas.mjs';
 import { questionImageURL, nativeFigureID, nativeFigureChunk, loadNativeFigure } from "./assets.mjs";
 import { loadImageWhenVisible, pruneLazyImages } from "./lazy-images.mjs";
 
+// Keep the searchable plain text in the document. Typeset just ahead of scrolling.
+const pendingPreviews = new Set();
+let previewObserver;
+
+function finishPreview(element) {
+  if (!pendingPreviews.delete(element)) return;
+  previewObserver.unobserve(element);
+  element.removeAttribute('data-preview-math');
+  if (element.isConnected) renderMath(element);
+}
+
+function renderPreviewMath(element) {
+  if (!element.isConnected || !element.closest('.collection-item') || typeof IntersectionObserver !== 'function') {
+    element.removeAttribute('data-preview-math');
+    renderMath(element);
+    return;
+  }
+  if (!previewObserver) {
+    previewObserver = new IntersectionObserver(entries => {
+      // List restoration waits for the first visibility report, even for offscreen rows.
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting || !target.isConnected) finishPreview(target);
+        else target.removeAttribute('data-preview-math');
+      }
+    }, { rootMargin: '240px 0px' });
+    window.addEventListener('beforeprint', () => pendingPreviews.forEach(finishPreview));
+  }
+  pendingPreviews.add(element);
+  previewObserver.observe(element);
+}
+
 export function renderRich(root = document.querySelector("#app"), lazyImages = false) {
   pruneLazyImages();
-  for (const el of root.querySelectorAll("[data-rich]")) {
+  for (const el of pendingPreviews) if (!el.isConnected) finishPreview(el);
+  for (const el of root.querySelectorAll("[data-rich], [data-preview-math]")) {
+    if (el.hasAttribute('data-preview-math')) {
+      renderPreviewMath(el);
+      continue;
+    }
     const content = el.dataset.rich;
     el.removeAttribute("data-rich");
     el.replaceChildren(safeContent(content, lazyImages));

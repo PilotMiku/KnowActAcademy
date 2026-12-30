@@ -141,7 +141,6 @@ details { overflow-anchor:none; }
   .section-card-detail { padding:18px; }
   .section-card-detail h2 { font-size:20px; }
   .section-card-actions > a { flex:1; text-align:center; }
-  .practice-primary-actions .practice-knowledge-link { flex-basis:100%; }
   .reference-view-tabs a { padding:12px 10px; font-size:13px; }
 }
 .related-learning { border-top:1px solid var(--line); margin-top:18px; padding-top:14px; }

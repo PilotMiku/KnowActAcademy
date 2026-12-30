@@ -21,7 +21,8 @@ const surfaces = [
   ['.daily-tasks', 'panel'],
   ['.learning-guide', 'panel'],
   ['.drop-action', 'drop'],
-  ['.practice-primary-actions .btn.primary:enabled', 'primary'],
+  ['.practice-primary-actions .btn.primary:enabled, .collection-selection-controls .primary:enabled', 'primary'],
+  ['.practice-resume', 'clear'],
 ];
 
 const spring = x => ({ x, v:0 });
@@ -203,7 +204,7 @@ function backdrop(refresh,content) {
 }
 
 function createSurface(engine, host, kind, paint) {
-  const button = ['drop','primary','shortcut'].includes(kind);
+  const button = ['drop','primary','shortcut','clear'].includes(kind);
   const drop = kind === 'drop';
   const dye = kind === 'shortcut' && getComputedStyle(host).getPropertyValue('--quick-color').trim();
   const tinted = drop || kind === 'primary' || !!dye;
@@ -309,8 +310,8 @@ function createSurface(engine, host, kind, paint) {
         tune:!tinted && !face ? { reflection:.54, saturation:1.12 } : undefined,
         cursorLight:view.hovered, pointerLight:kind !== 'tabs',
         screenX:rect.left+rect.width/2, screenY:rect.top+rect.height/2,
-        // The clear date shortcut picks up the tinted buttons on either side.
-        reflection:kind === 'shortcut' && !tinted ? {
+        // Clear buttons pick up the tinted controls beside them.
+        reflection:(kind === 'shortcut' || kind === 'clear') && !tinted ? {
           height, live:false,
           paint(around,reach) {
             drawAround(around,host.parentElement,box,reach,{skip:el=>el===host,onStale:redraw});

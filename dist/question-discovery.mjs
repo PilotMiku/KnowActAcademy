@@ -1,33 +1,38 @@
 import { textOnly } from './core.mjs';
-import { esc, attr } from './ui.mjs';
+import { esc } from './ui.mjs';
+
+const mathSpans = /(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$|\$[^$\n]+\$)/g;
 
 // Keep complete math spans so truncation never leaves an unclosed formula.
 export function questionExcerpt(question, limit = 240) {
   let text = question.previewText || textOnly(question.searchText || question.stem);
   if (!question.previewText) text = text.replace(/&(?:amp|lt|gt|quot|apos|nbsp);/g, value => ({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&apos;':"'",'&nbsp;':' '})[value]);
   if (question.sourceLabel && text.startsWith(question.sourceLabel)) text = text.slice(question.sourceLabel.length).trim();
-  const tokens = text.match(/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$|\$[^$\n]+\$|[\s\S]/g) || [];
-  let result = '';
-  for (const token of tokens) {
-    if (result.length >= limit) return result.trim() + '…';
-    result += token;
+  if (text.length <= limit) return text.trim();
+  for (const match of text.matchAll(mathSpans)) {
+    if (match.index >= limit) break;
+    limit = Math.max(limit, match.index + match[0].length);
   }
-  return result.trim();
+  return text.slice(0, limit).trim() + (limit < text.length ? '…' : '');
 }
 
 export function highlightedText(text, query = '') {
   const needle = query.trim();
   if (!needle) return esc(text);
-  const expression = new RegExp(needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+  const expression = new RegExp('(' + needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
   // Highlight prose only; injecting markup into TeX would invalidate formulas.
-  return String(text).split(/(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$|\$[^$\n]+\$)/g)
-    .map((part, i) => i % 2 ? esc(part) : part.split(expression).map((plain, j, pieces) =>
-      esc(plain) + (j < pieces.length - 1 ? `<mark>${esc(part.match(expression)[j])}</mark>` : '')).join('')).join('');
+  return String(text).split(mathSpans)
+    .map((part, i) => i % 2 ? esc(part) : part.split(expression).map((plain, j) =>
+      j % 2 ? '<mark>' + esc(plain) + '</mark>' : esc(plain)).join('')).join('');
 }
 
 export function questionPreviewHTML(question, query = '') {
   const excerpt = questionExcerpt(question);
-  return `<div class="question-excerpt rich" data-rich="${attr('<p>' + highlightedText(excerpt || '本题包含题图，可打开预览查看。', query) + '</p>')}"></div>${question.previewHasImages || /<img\b/i.test(question.stem) ? '<small class="preview-image-note">含题图或原式图片，打开预览查看完整题干</small>' : ''}`;
+  // highlightedText escapes all source text. Only the generated <mark> tags are HTML.
+  const content = highlightedText(excerpt || '本题包含题图，可打开预览查看。', query);
+  const math = /\$|\\\(|\\\[/.test(excerpt) ? ' data-preview-math' : '';
+  const images = question.previewHasImages || /<img\b/i.test(question.stem);
+  return `<div class="question-excerpt rich"${math}><p>${content}</p></div>${images ? '<small class="preview-image-note">含题图或原式图片，打开预览查看完整题干</small>' : ''}`;
 }
 
 export function questionPage(questions, query, route = 'practice', size = 12) {
