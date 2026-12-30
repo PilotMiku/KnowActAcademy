@@ -41,7 +41,7 @@
 .revision-editor form { margin-top:22px; }
 .revision-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
 .revision-fields .input,.revision-fields select { width:100%; min-width:0; }
-.revision-scope { border:1px solid var(--line); border-radius:12px; padding:16px; margin:22px 0; }
+.revision-scope { min-width:0; border:1px solid var(--line); border-radius:12px; padding:16px; margin:22px 0; }
 .revision-scope legend { padding:0 8px; font-size:13px; }
 #revision-scope { display:block; max-height:420px; overflow:auto; }
 #revision-scope .preparation-scope-group { padding:10px 0; }

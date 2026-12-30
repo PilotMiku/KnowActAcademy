@@ -192,10 +192,10 @@ body.dark .daily-tasks::before {opacity:.55}
 /* The moving selection is the only glass in the course and category rows. */
 .course-tabs {
   position:relative;isolation:isolate;padding:6px;gap:4px;border-radius:24px;
-  background:var(--surface);
+  background:var(--surface);--segment-fill:var(--blue-light);
 }
 .course-tabs .course-tab {
-  border:0;background:transparent;border-radius:20px;
+  position:relative;border:0;background:transparent;border-radius:20px;
   padding:12px;gap:10px;box-shadow:none;color:var(--soft-ink);
 }
 .course-tabs .course-tab > svg {display:none}
@@ -204,7 +204,7 @@ body.dark .daily-tasks::before {opacity:.55}
   font-size:26px;font-weight:500;letter-spacing:-.04em;
 }
 .course-tabs .course-tab[href="#/cet"] .course-symbol {font-size:20px}
-.course-tabs .course-tab.active {background:var(--blue-light);color:var(--nav-control-ink)}
+.course-tabs .course-tab.active {background:var(--segment-fill);color:var(--nav-control-ink)}
 .course-tab.active small {color:inherit}
 .knowledge-categories {position:relative;isolation:isolate}
 .knowledge-categories > a {border-radius:999px}

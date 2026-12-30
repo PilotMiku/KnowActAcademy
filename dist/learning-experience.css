@@ -240,6 +240,8 @@ dialog:has([data-practice-subject], [data-action="choose-practice-again"]) .dial
 .preparation-chapters .scope-help { margin:12px 0; color:var(--muted); font-size:13px; }
 .preparation-chapter-options { display:block; max-height:320px; overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable; }
 .preparation-scope-group { padding:5px 0; border-bottom:1px solid var(--line); }
+.preparation-scope-group:not(:has(details[open])) { content-visibility:auto; contain-intrinsic-block-size:auto 110px; }
+.preparation-scope-children label,.exam-chapter-group label { content-visibility:auto; contain-intrinsic-block-size:auto 44px; }
 .preparation-scope-group:last-child { border:0; }
 .preparation-scope-group label { display:flex; flex-wrap:wrap; gap:8px; align-items:center; min-height:44px; padding:10px; }
 .preparation-scope-group label > span:first-of-type { flex:1; min-width:0; }

@@ -1053,15 +1053,7 @@ function draw() {
     main.style.setProperty('--page-y','0px');
   }
   if (entering) showCompletion(main);
-  if (page === 'cet') {
-    const hash = location.hash;
-    pages.cet.mountCet(app.querySelector('.cet-section')).then(() => {
-      if (main.isConnected && location.hash === hash) {
-        if (main.querySelector('input[type=search]')) updateNavigationFeedback();
-        pagePositions.restore(r);
-      }
-    });
-  }
+  if (page === 'cet') mountCetPage(main.querySelector('.cet-section'), r);
   if (page === 'practice' && !activeSession)
     unmountPracticeList = pages.practice.mountPracticeList(main, bank, collectionRow);
   renderRich(app, page === "exam" && exam?.status === "submitted");
@@ -1100,6 +1092,15 @@ function draw() {
   if (page === 'gpa') pages.gpa.mountGpa(app.querySelector('.gpa'));
   if (page === 'linear-practice') linearPractice.mount();
 }
+async function mountCetPage(section, route, keepScroll = false) {
+  const hash = location.hash;
+  const body = section.querySelector('.cet-body');
+  await pages.cet.mountCet(section);
+  if (!body.isConnected || location.hash !== hash) return;
+  if (body.querySelector('input[type=search]')) updateNavigationFeedback();
+  pagePositions.restore(route, { keepScroll });
+}
+
 function watchActiveExams() {
   if (storageReady && !storageConflicted() && state.exams.some((e) => e.status === "active")) {
     tickExam();
@@ -2535,6 +2536,17 @@ window.addEventListener("hashchange", event => {
   if (dialog.open) dialog.close();
   const destination = route();
   const { page, query } = destination;
+  const cet = page === 'cet' && !query.has('doc') && !query.has('set') &&
+    app.querySelector('.cet-section:not([data-doc])');
+  if (cet) {
+    pagePositions.leave();
+    cet.closest('main').removeAttribute('data-enter');
+    pages.cet.switchCetTabs(cet, query);
+    updateMenu();
+    updateNavigationFeedback();
+    mountCetPage(cet, destination, true);
+    return;
+  }
   if (page !== 'dashboard') firstDashboard = false;
   if (page === 'dashboard' && app.querySelector('.course-tabs') && switchCourse(app)) {
     pagePositions.queryChanged();

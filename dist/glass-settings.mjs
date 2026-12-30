@@ -1,6 +1,7 @@
 // GlassPopup owns the two canvases and the spring between them. Native fields
 // retain their values, labels, validation, form submission and change events.
 import { esc, icon } from './ui.mjs';
+import { pickerOptions } from './picker-options.mjs';
 
 const actions = [
   ['shortcut-help','grid','快捷键说明'],
@@ -153,7 +154,7 @@ export function mountPicker(node) {
     content.append(list);
     if (empty) content.append(empty);
     const items = [];
-    const groups = new Map();
+    const picker = select && pickerOptions(select,list);
     if (branch) {
       // Keep a single set of real links, including the current page and badges.
       panel.classList.add('glass-nav-popup');
@@ -187,38 +188,11 @@ export function mountPicker(node) {
       }
     } else {
       panel.classList.add('glass-picker');
-      for (const option of select.options) {
-        const item = document.createElement('button');
-        item.type = 'button';
-        item.setAttribute('role','option');
-        item.setAttribute('aria-selected',String(option.selected));
-        const group = option.closest('optgroup');
-        if (group && !groups.has(group)) {
-          const heading = document.createElement('div');
-          heading.textContent = group.label;
-          heading.className = 'glass-picker-heading';
-          heading.dataset.glassItem = '';
-          heading.style.setProperty('--glass-i',items.length + Number(!!search));
-          groups.set(group,heading);
-          list.append(heading);
-        }
-        if (option.disabled || group?.disabled) {
-          item.disabled = true;
-          item.dataset.disabled = '';
-        }
-        item.hidden = option.hidden || !!group?.hidden;
-        const text = document.createElement('span');
-        text.textContent = option.label;
-        item.append(text);
-        if (option.selected) item.insertAdjacentHTML('beforeend',icon('check',16));
-        list.append(item);
-        items.push(item);
-      }
     }
     items.forEach((item,i)=>{
       item.tabIndex = -1;
       item.id ||= list.id+'-'+i;
-      item.style.setProperty('--glass-i',i+Number(!!search));
+      item.style.setProperty('--glass-i',i);
     });
     control.setAttribute('aria-controls',list.id);
     control.setAttribute('aria-expanded','true');
@@ -229,7 +203,12 @@ export function mountPicker(node) {
     let current, closing = false, timeout, detached = false;
     const events = new AbortController();
     const listen = (el,type,fn,capture=false) => el?.addEventListener(type,fn,{capture,signal:events.signal});
-    function place() {
+    const available = () => picker ? picker.choices : items.filter(item=>!item.hidden && !item.disabled);
+    const choices = available();
+    const selectedIndex = select?.selectedIndex;
+    const chosen = picker && choices.find(row=>row.index === selectedIndex);
+    const initial = last ? choices.at(-1) : chosen || choices[0];
+    function place({reveal} = {}) {
       const a = host.getBoundingClientRect();
       const viewport = window.visualViewport;
       const minX = (viewport?.offsetLeft || 0)+8, minY = (viewport?.offsetTop || 0)+8;
@@ -244,6 +223,8 @@ export function mountPicker(node) {
       const up = anchored ? below < Math.min(288,list.scrollHeight)+extra && above > below : !!dialog;
       const room = !anchored ? maxY-minY : up ? above : below;
       list.style.maxHeight = Math.min(288,Math.max(40,room-extra))+'px';
+      if (reveal) picker.reveal(reveal);
+      else picker?.render();
       const h = panel.offsetHeight;
       const x = Math.max(minX,Math.min(maxX-w,a.left+(a.width-w)/2));
       const y = Math.max(minY,Math.min(maxY-h,!anchored ? a.top+(a.height-h)/2 : up ? a.top-h-gap : a.bottom+gap));
@@ -252,14 +233,13 @@ export function mountPicker(node) {
       panel.style.left = (x-(offset?.left || 0))+'px';
       panel.style.top = (y-(offset?.top || 0))+'px';
     }
-    place();
+    place({reveal:picker && initial});
     // A newly mounted anchor registers synchronously, before the first
     // canvas paint. If the engine is unavailable, use the CSS popup.
     if (inline && enabled) mountTrigger(enabled);
     const ready = morph && host.hasAttribute(inline ? 'data-glass-anchor' : 'data-glass-ready');
     if (!ready) panel.dataset.glassOff = '';
     const dispose = ready ? morph.setPanel(panel.firstElementChild,hold,hold.nextElementSibling) : null;
-    const available = () => items.filter(item=>!item.hidden && !item.disabled);
     function highlight(item,focus=true) {
       current?.removeAttribute('data-highlighted');
       current = item;
@@ -268,6 +248,7 @@ export function mountPicker(node) {
       search?.setAttribute('aria-activedescendant',current.id);
       if (!focus) return;
       if (!search || document.activeElement !== search) current.focus({preventScroll:true});
+      if (picker) return;
       const top = current.getBoundingClientRect().top-list.getBoundingClientRect().top;
       if (top < 0) list.scrollTop += top;
       else if (top+current.offsetHeight > list.clientHeight) list.scrollTop += top+current.offsetHeight-list.clientHeight;
@@ -311,6 +292,10 @@ export function mountPicker(node) {
       hold.addEventListener('animationend',destroy,{once:true});
       timeout = setTimeout(destroy,1100);
     }
+    if (picker) {
+      listen(list,'scroll',picker.render);
+      listen(document.fonts,'loadingdone',place);
+    }
     listen(list,'pointermove',e=>{
       const row = e.target.closest('[role=menuitem],[role=option]');
       if (row && row !== current && !row.disabled && e.pointerType === 'mouse') highlight(row,false);
@@ -320,36 +305,18 @@ export function mountPicker(node) {
       if (!row || row.disabled) return;
       close(true);
       if (!select || select.matches(':disabled')) return;
-      const index = items.indexOf(row);
+      const index = Number(row.dataset.optionIndex);
       if (select.selectedIndex === index) return;
       select.selectedIndex = index;
       select.dispatchEvent(new Event('input',{bubbles:true}));
       select.dispatchEvent(new Event('change',{bubbles:true}));
     });
     listen(search,'input',()=>{
-      const query = search.value.trim().toLocaleLowerCase();
-      const visible = new Set();
-      items.forEach((item,i)=>{
-        const option = select.options[i], group = option.closest('optgroup');
-        const text = option.label.toLocaleLowerCase();
-        const match = text.indexOf(query);
-        item.hidden = option.hidden || !!group?.hidden || (match < 0 && !group?.label.toLocaleLowerCase().includes(query));
-        if (item.hidden) return;
-        visible.add(group);
-        const label = item.firstElementChild;
-        label.textContent = option.label;
-        if (query && match >= 0) {
-          const end = match+query.length;
-          const strong = document.createElement('strong');
-          strong.textContent = option.label.slice(match,end);
-          label.replaceChildren(option.label.slice(0,match),strong,option.label.slice(end));
-        }
-      });
-      for (const [group,heading] of groups) heading.hidden = !visible.has(group);
-      empty.textContent = !visible.size ? '没有匹配的选项' : '';
-      list.scrollTop = 0;
-      place();
-      highlight(available()[0]);
+      highlight(null);
+      empty.textContent = picker.filter(search.value) ? '' : '没有匹配的选项';
+      const first = picker.choices[0];
+      place({reveal:first});
+      highlight(first?.node);
       morph?.refresh();
     });
     listen(document,'pointerdown',e=>{
@@ -383,25 +350,24 @@ export function mountPicker(node) {
       }
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const choices = available();
-      const n = choices.indexOf(current);
+      const n = picker ? choices.findIndex(row=>row.node === current) : choices.indexOf(current);
       const next = {ArrowUp:n-1,ArrowDown:n+1,Home:0,End:choices.length-1}[e.key];
       if (next !== undefined && choices.length) {
         e.preventDefault();
-        highlight(choices[(next+choices.length)%choices.length]);
+        const choice = choices[(next+choices.length)%choices.length];
+        highlight(picker ? picker.reveal(choice) : choice);
       } else if (!search && e.key.length === 1) {
         const now = performance.now();
         typed = (now-at > 650 ? '' : typed) + e.key.toLocaleLowerCase();
         at = now;
-        const found = choices.find(item=>item.textContent.trim().toLocaleLowerCase().startsWith(typed));
-        if (found) highlight(found);
+        const found = choices.find(item=>(picker ? item.option.label : item.textContent).trim().toLocaleLowerCase().startsWith(typed));
+        if (found) highlight(picker ? picker.reveal(found) : found);
       }
     });
     activePopup = open = {close,destroy};
-    const choices = available();
-    const chosen = select && items[select.selectedIndex];
     if (search && focusSearch) search.focus({preventScroll:true});
     else if (!choices.length) { list.tabIndex = -1; list.focus({preventScroll:true}); }
-    highlight(last ? choices.at(-1) : choices.includes(chosen) ? chosen : choices[0]);
+    highlight(picker ? initial?.node : initial);
   }
   const trigger = details ? control : host;
   trigger.addEventListener('click',e=>{

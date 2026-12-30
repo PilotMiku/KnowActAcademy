@@ -202,7 +202,8 @@ for (const [engine, options] of engines) {
     assert.deepEqual(await cards.evaluateAll(nodes => nodes.filter(el => {
       const css = getComputedStyle(el);
       return (css.backdropFilter || css.webkitBackdropFilter) !== 'none' ||
-        el.matches('[data-glass-ready],[data-glass-tabs]') || el.querySelector(':scope > canvas') ||
+        el.matches('[data-glass-ready],[data-glass-tabs]:not(.course-tabs)') ||
+        el.querySelector(':scope > canvas:not(.course-tabs > .glass-selection)') ||
         el.style.getPropertyValue('--glint-x') || el.style.getPropertyValue('--glass-lens');
     }).map(el => el.className)), []);
     await page.mouse.move(1,1);
@@ -258,7 +259,7 @@ for (const [engine, options] of engines) {
         window.slide = null;
         const observer = new MutationObserver(() => {
           const track = document.querySelector(selector);
-          const lens = track?.querySelector('[data-glass-moving] > .glass-selection,.navigation-capsule');
+          const lens = track?.querySelector('[data-glass-moving]:is(:not(.course-tabs),[data-glass-traveling]) > .glass-selection,.navigation-capsule');
           if (!lens) return;
           const active = track.querySelector('a.active');
           window.slide = {
@@ -269,7 +270,7 @@ for (const [engine, options] of engines) {
           };
           observer.disconnect();
         });
-        observer.observe(document.body, {childList:true, subtree:true, attributeFilter:['data-glass-moving']});
+        observer.observe(document.body, {childList:true, subtree:true, attributeFilter:['data-glass-moving','data-glass-traveling']});
       }, selector);
       await target.click();
       await page.waitForFunction(() => window.slide);

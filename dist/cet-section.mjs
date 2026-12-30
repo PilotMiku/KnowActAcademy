@@ -36,6 +36,27 @@ export function cetPage(query) {
     <div class="cet-body"></div></div>`;
 }
 
+// Keep both sets of links and their live glass lenses in place. Only the
+// listening label, destinations and selected options depend on the route.
+export function switchCetTabs(root, query) {
+  const template = document.createElement('template');
+  template.innerHTML = cetPage(query);
+  const fresh = template.content.firstElementChild;
+  const links = root.querySelectorAll('.cet-controls a');
+  fresh.querySelectorAll('.cet-controls a').forEach((next, i) => {
+    const link = links[i];
+    link.href = next.hash;
+    link.classList.toggle('primary', next.hasAttribute('aria-current'));
+    if (next.hasAttribute('aria-current')) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+    if (link.textContent !== next.textContent) link.firstChild.replaceWith(next.firstChild);
+  });
+  Object.assign(root.dataset, fresh.dataset);
+  // A short loading placeholder must not clamp a scrolled viewport.
+  root.style.minHeight = scrollY ? Math.max(0, innerHeight - root.getBoundingClientRect().top) + 'px' : '';
+  root.querySelector('.cet-body').replaceWith(fresh.querySelector('.cet-body'));
+}
+
 export async function mountCet(root) {
   if (!root) return;
   const {level,view,doc,topic} = root.dataset;
@@ -47,7 +68,7 @@ export async function mountCet(root) {
     const [entries, listeningSets] = await Promise.all([
       catalog(), !root.hasAttribute('data-doc') && loadListeningSets()
     ]);
-    if (!root.isConnected) return;
+    if (!body.isConnected) return;
     if (root.hasAttribute('data-doc')) {
       const back = '#/cet?level=' + level + '&view=' + view;
       const item = entries.find(entry => entry.text === './cet-content/' + root.dataset.doc + '.json' && (!entry.level || entry.level === level));
@@ -113,6 +134,7 @@ export async function mountCet(root) {
       renderers.set(group, mountPaperSet(group, level, sessions.get(group.dataset.date), {listeningSets}));
     }
   } catch {
+    if (!body.isConnected) return;
     body.innerHTML = '<p role="alert">资料目录加载失败。</p><button class="btn">重试</button>';
       toast('四六级资料目录加载失败。', 'danger');
     body.querySelector('button').onclick = () => mountCet(root);

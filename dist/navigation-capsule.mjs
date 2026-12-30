@@ -99,13 +99,14 @@ export function installCapsule(root, motion, selection) {
     handledPointer = null;
     // The shader owns vertical drags when available. On lighter phones use
     // the same moving CSS capsule as the bottom bar, along the other axis.
-    const link = event.target.closest('.local-tabs a,.local-nav.open:not([data-glass-tabs]) .local-nav-group:first-child > a');
+    const link = event.target.closest('.local-tabs a,.local-nav.open:not([data-glass-tabs]) .local-nav-group:first-child > a,' +
+      ':is(.course-tabs,.cet-level,.cet-views):not([data-glass-tabs]) > a');
     if (!link || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     const track = link.parentElement;
     const vertical = track.classList.contains('local-nav-group');
     if (vertical && (!phone.matches || !motion())) return;
     const rect = track.getBoundingClientRect();
-    const lens = !vertical && motion() && selection()?.press(track, rect, event);
+    const lens = track.matches('.local-tabs') && motion() && selection()?.press(track, rect, event);
     drag = { link, time:event.timeStamp, id:event.pointerId, x:event.clientX, y:event.clientY, track, rect, vertical, lens:lens || null };
   }, { passive:true });
   root.addEventListener('dragstart', event => {
@@ -119,8 +120,15 @@ export function installCapsule(root, motion, selection) {
     if (!drag.links) {
       if (Math.max(dx,dy) < 5) return;
       if (vertical ? dx >= dy : dy >= dx) { cancel(); return; }
-      track.setPointerCapture(id);
       drag.links = [...track.querySelectorAll('a')];
+      // The phone layout wraps subjects. Stay on the row under the finger.
+      if (track.matches('.course-tabs')) {
+        drag.links = drag.links.filter(a => a.offsetTop === drag.link.offsetTop);
+        if (drag.links.length < 2) { cancel(); return; }
+        const row = drag.link.getBoundingClientRect();
+        drag.rect = {left:drag.rect.left,top:row.top,bottom:row.bottom};
+      }
+      track.setPointerCapture(id);
       const first = drag.links[0];
       drag.centres = drag.links.map(a => vertical ? a.offsetTop + a.offsetHeight/2 : a.offsetLeft + a.offsetWidth/2);
       if (motion()) drag.pill = createPill(track, first);
@@ -164,7 +172,7 @@ export function installCapsule(root, motion, selection) {
     const pos = vertical ? event.clientY - rect.top : event.clientX - rect.left;
     const distances = centres.map(centre=>Math.abs(centre-pos));
     const target = links[distances.indexOf(Math.min(...distances))];
-    if (target.classList.contains('active') || !track.isConnected) return;
+    if (target.classList.contains('active') || target.hasAttribute('aria-current') || !track.isConnected) return;
     if (motion()) target.querySelector('svg')?.animate([
       { transform:'scale(1.16)' }, { transform:'scale(.96)' }, { transform:'scale(1)' }
     ], { duration:320 });
@@ -172,7 +180,7 @@ export function installCapsule(root, motion, selection) {
     target.click();
   });
   root.addEventListener('click', event => {
-    if (handledPointer == null || !event.detail || !event.target.closest('.local-tabs,.local-nav')) return;
+    if (handledPointer == null || !event.detail || !event.target.closest('.local-tabs,.local-nav,.course-tabs,.cet-level,.cet-views')) return;
     if (event.pointerId > 0 && event.pointerId !== handledPointer) return;
     handledPointer = null;
     event.preventDefault();

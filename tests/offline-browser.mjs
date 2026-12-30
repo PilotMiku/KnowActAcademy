@@ -7,6 +7,24 @@ try {
   page.on('pageerror',error=>errors.push(error.message));
   await page.goto(baseURL+'/#/offline');
   await page.locator('#offline-chapter').waitFor();
+  await page.locator('#offline-chapter').press('Enter');
+  const list = page.locator('#offline-chapter-list');
+  await list.waitFor();
+  const count = await page.locator('#offline-chapter').evaluate(el=>el.options.length);
+  assert.ok(count>20 && await list.locator('[role=option]').count()<18);
+  await list.evaluate(el=>{el.scrollTop=el.scrollHeight});
+  const last = list.locator('[aria-posinset="'+count+'"]');
+  await last.waitFor();
+  assert.ok(await list.locator('[role=option]').count()<18);
+  await last.click();
+  assert.equal(await page.locator('#offline-chapter').evaluate(el=>el.selectedIndex),count-1);
+  await list.waitFor({state:'detached'});
+  await page.locator('#offline-chapter').press('Enter');
+  await list.locator('[aria-selected=true][data-highlighted]').waitFor();
+  assert.ok(await last.evaluate(el=>el.offsetTop>=el.parentElement.scrollTop &&
+    el.offsetTop+el.offsetHeight<=el.parentElement.scrollTop+el.parentElement.clientHeight+1));
+  await page.keyboard.press('Escape');
+  await list.waitFor({state:'detached'});
   assert.equal(await page.locator('.page-head a[href="#/practice"]').count(), 0);
   const id='calculus:s-00ec8d743d0b';
   await page.locator('#offline-chapter').selectOption(id);

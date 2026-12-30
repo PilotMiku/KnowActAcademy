@@ -240,6 +240,10 @@ html[data-motion=full] .glass-field[data-filled] [data-glass-drop] span {transit
 .glass-trigger[data-glass-tone=dark],.glass-popup[data-glass-tone=dark] {color:#fff}
 .glass-trigger[data-glass-tone=light],.glass-popup[data-glass-tone=light] {color:#171717}
 .glass-popup [hidden] {display:none!important}
+.glass-picker-options {overflow-anchor:none}
+.glass-picker-options > :is([role=option],.glass-picker-heading) {
+  position:absolute;inset-inline-start:0;width:100%;
+}
 .glass-popup [role=option] {height:auto;min-height:40px;line-height:1.4;padding-block:7px}
 .glass-popup [role=option] span {min-width:0;overflow-wrap:anywhere}
 .glass-popup [role=option] svg {flex:none}

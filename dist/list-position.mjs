@@ -144,6 +144,9 @@ export function createPagePositions(app) {
         if (panel && saved.offsets[selector]) panel.scrollTop = saved.offsets[selector];
       }
     }
+    // A tab switch can restore filters and details without moving the
+    // tab strip or undoing a scroll made while its content was loading.
+    if (explicit?.keepScroll) return;
     const y = explicit?.y ?? saved?.y ?? 0;
     window.scrollTo({ top:y, behavior:'instant' });
     const anchor = explicit?.anchor ?? (source === hash ? saved?.anchor : null);

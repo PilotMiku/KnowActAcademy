@@ -131,7 +131,24 @@ for (const [engine, options] of engines) {
       await page.locator('.local-header .glass-optics').waitFor();
       await page.locator('.local-nav a[href="#/"]').click();
       await page.locator('.course-tabs').waitFor();
-      assert.equal(await page.locator(':is(.course-tabs,.daily-tasks,.learning-guide,.chapter-card) > canvas').count(),0);
+      assert.equal(await page.locator(':is(.daily-tasks,.learning-guide,.chapter-card) > canvas,.course-tabs > canvas:not(.glass-selection)').count(),0);
+      const courses = page.locator('.course-tabs[data-glass-tabs]');
+      const courseLens = courses.locator('> canvas.glass-selection');
+      await courseLens.waitFor({state:'attached'});
+      assert.equal(await courseLens.isVisible(),false);
+      await courses.scrollIntoViewIfNeeded();
+      const [calculus, linear] = await courses.locator('a').evaluateAll(links => links.map(link => {
+        const box = link.getBoundingClientRect();
+        return [box.x+box.width/2,box.y+box.height/2];
+      }));
+      await page.mouse.move(...calculus);
+      await page.mouse.down();
+      await page.mouse.move(...linear,{steps:10});
+      await courseLens.waitFor();
+      await page.mouse.up();
+      await courses.locator('a[aria-current][href*="subject=linear"]').waitFor();
+      await courseLens.waitFor({state:'hidden'});
+      await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
       const card = await page.locator('.daily-tasks').boundingBox();
       await page.mouse.move(card.x+42,card.y+55);
       await waitForIdle();

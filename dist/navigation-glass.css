@@ -361,7 +361,7 @@
 #app [data-glass-tabs] a {
   -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
 }
-[data-glass-tabs=horizontal] {touch-action:pan-y pinch-zoom}
+:is([data-glass-tabs=horizontal],.course-tabs,.cet-level,.cet-views) {touch-action:pan-y pinch-zoom}
 @media (min-width:1101px) {
   /* Leave the spaces around the links available for touch scrolling. */
   [data-glass-tabs=vertical] .local-nav-content a {touch-action:pan-x pinch-zoom}
@@ -399,6 +399,11 @@
   font-size:14px;font-weight:600;white-space:nowrap;transform:none;scale:none;
 }
 #app :is(.cet-level,.cet-views) > a::before {display:none}
+#app :is(.cet-level,.cet-views,.course-tabs) > a {
+  transition:none;-webkit-user-select:none;user-select:none;
+}
+#app .cet-controls nav > .navigation-capsule {z-index:-1;border-radius:999px;background:var(--segment-fill)}
+#app .cet-controls nav:has(> .navigation-capsule) a[aria-current] {background:transparent}
 @media (max-width:600px) {
   #app :is(.cet-level,.cet-views,.reference-view-tabs,.practice-view-switch) > a {
     min-height:44px;font-size:clamp(12px,3.4vw,14px);padding-inline:clamp(6px,2vw,12px);gap:4px;
@@ -424,6 +429,14 @@
 #app [data-glass-tabs][data-glass-traveling] a[aria-current] {color:var(--ink)}
 #app [data-glass-tabs][data-glass-moving] > .glass-selection {
   display:block;z-index:5;max-width:none;
+}
+/* The lens keeps drawing its reflection after it lands. Return the label
+   and fill to the live link at landing, while fading the lens away. */
+#app :is(.cet-level,.cet-views,.course-tabs)[data-glass-moving]:not([data-glass-traveling]) > a[aria-current] {
+  background:var(--segment-fill)!important;
+}
+#app :is(.cet-level,.cet-views,.course-tabs)[data-glass-moving]:not([data-glass-traveling]) > .glass-selection {
+  opacity:0;transition:opacity 120ms ease-out;
 }
 @media (forced-colors:active) {
   #app :is(.cet-level,.cet-views,.reference-view-tabs,.practice-view-switch) a[aria-current] {
