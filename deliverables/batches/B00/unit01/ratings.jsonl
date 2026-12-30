@@ -1,0 +1,10 @@
+{"id": "s-18e7b6afee96-q0009", "sourceStar": 1, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "需先约分并识别绝对值不等式，属于短计算而非直接辨认定义。", "confidence": "high"}
+{"id": "s-0cda94732a27-q0008", "sourceStar": 1, "newStar": 1, "ratingStatus": "AGREE", "reason": "直接辨认无限循环小数的极限含义。", "confidence": "high"}
+{"id": "s-ec2fb00b2cfd-q0013", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "写出数量积并利用 \\(|\\vec a|^2\\) 约去，属于基本公式的短计算。", "confidence": "high"}
+{"id": "s-0f286abb4d17-q0006", "sourceStar": 2, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "直接考查连续、可导、可微三者关系的基本结论。", "confidence": "high"}
+{"id": "s-f3cd1df4fea4-q0025", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "需把偏导数定义与齐次条件结合，并处理 \\(x\\to0\\) 的极限。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0004", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "直接使用“无穷小乘有界量”或夹逼准则，属基础应用。", "confidence": "high"}
+{"id": "s-5ab605e621bb-q0009", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需先判断分子分母的极限，再由倒数关系判断无穷大。", "confidence": "high"}
+{"id": "s-09902fc40239-q0037", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "需按 \\(|x|<1,|x|=1,|x|>1\\) 分类讨论极限并判断间断点。", "confidence": "high"}
+{"id": "s-04739e185898-q0008", "sourceStar": 5, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "参数方程二阶导数需要连续两次求导并化简三角式，步骤较多但路径标准。", "confidence": "high"}
+{"id": "s-0d086626c4b8-q0020", "sourceStar": 5, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "两次套用根值判别法并计算极限，属多步常规应用。", "confidence": "high"}

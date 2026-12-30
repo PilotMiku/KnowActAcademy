@@ -124,6 +124,8 @@
 
 [原始数学题量](docs/QUESTION_COUNTS.md) · [难度评级](docs/QUESTION_DIFFICULTY.md) · [逐题扫描报告](docs/QUESTION_AUDIT.md) · [独立复算报告](docs/INDEPENDENT_RECOMPUTE.md) · [公式与重复题复核](docs/TRANSCRIPTION_DUPLICATES.md)
 
+[全库逐题待办与分章统计](deliverables/review/README.md) · [图片转写、复算与评级执行手册](deliverables/review/GOAL.md)
+
 ## 本地运行
 
 只想练题可以直接[打开网站](https://pilotmiku.github.io/KnowActAcademy/#/)。本地预览只需 Git、Python 和下列 Python 依赖。推荐使用与 CI 一致的 Python 3.12。以下命令适用于 macOS 和 Linux。

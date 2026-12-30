@@ -1,0 +1,10 @@
+{"id": "s-3f9ab53c7f4d-q0010", "sourceStar": 1, "newStar": 1, "ratingStatus": "AGREE", "reason": "直接判断线性变换矩阵的基本性质（零变换矩阵不可逆），属概念辨认。", "confidence": "high"}
+{"id": "s-c24640ce8c58-q0044", "sourceStar": 1, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "需逐项验证：由 |AB|=|A||B|≠0 判定可逆，识别 (AB)^{-1}=B^{-1}A^{-1} 的逆序，并对 k=0、A+B 取反例，属套用性质的短判断而非直接辨认定义。", "confidence": "high"}
+{"id": "u-calculus-fe9f0f7dd7cdf811", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "读出方向向量 (0,1,2) 并与 x 轴单位向量作数量积得 0，判断过原点且垂直，属常规公式短算。", "confidence": "high"}
+{"id": "u-linear-ec93d629abaf60d8", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "按坐标定义解 3 阶线性方程组（或初等行变换），路径固定，属基础计算。", "confidence": "medium"}
+{"id": "u-calculus-b56548b2ac62a5c2", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "需依次写出弧微分、化简被积函数、换元并套用华里士公式，属多步衔接的常规计算。", "confidence": "high"}
+{"id": "u-calculus-bb48fc72e54917a6", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "直接套用 (log_a x)'=1/(x ln a) 一个求导公式，无多步衔接。", "confidence": "high"}
+{"id": "s-f3cd1df4fea4-q0001", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "需用定义求原点处偏导数，再求非原点处偏导表达式并沿 y=x 判定极限不存在，涉及定义与路径分析。", "confidence": "high"}
+{"id": "s-87ec18daf39a-q0021", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "需由三组和向量求特解，并利用秩 1 确定齐次解空间维数为 2、构造两个线性无关的齐次解后写出通解。", "confidence": "high"}
+{"id": "s-3f9ab53c7f4d-q0037", "sourceStar": 5, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "只需检验线性变换定义（f(0)=b≠0 即否），其余为显然的零变换、恒等变换、数乘，属直接辨认基本概念。", "confidence": "high"}
+{"id": "s-8df004948022-q0049", "sourceStar": 5, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "计算 AB、BA 并比较对应元素，解两个一次方程得 x−y=−1，属套用矩阵乘法公式的短计算。", "confidence": "high"}

@@ -1,0 +1,10 @@
+{"id": "s-565d562db0f9-q0019", "sourceStar": 1, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "对复合函数用链式法则求导，属套用求导公式的短计算，而非直接辨认定义。", "confidence": "high"}
+{"id": "s-f3cd1df4fea4-q0021", "sourceStar": 1, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "需对隐函数方程两边求导并解出偏导数，是套用隐函数求导公式的短计算。", "confidence": "high"}
+{"id": "u-linear-a908c6fd0885ca9f", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需先由 \\(B\\) 的元素识别出 \\(B=PAQ\\) 的初等变换结构，再用 \\((PAQ)^{-1}=Q^{-1}A^{-1}P^{-1}\\) 计算，属多步方法衔接。", "confidence": "high"}
+{"id": "u-linear-5a0fe78186bc2f71", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "依次完成矩阵乘法、矩阵减法、数乘求 \\(A\\)，再算 3 阶行列式，需衔接多个步骤。", "confidence": "high"}
+{"id": "u-linear-d7393698de23d83e", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "需由 \\(A^{2}+A-6E=0\\) 因式分解出 \\(A(A+E)=6E\\) 并识别逆矩阵，属选择方法的短推导。", "confidence": "high"}
+{"id": "u-linear-61015153b49c3494", "sourceStar": 3, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "需在非交换情形下因式分解 \\(A^{2}-AB-2B^{2}\\) 并凑出 \\((A+2B-E)(A-B)=O\\)，再用 \\(|A-B|\\neq0\\) 论证可逆，最后代入计算。", "confidence": "high"}
+{"id": "s-0364a819e85d-q0006", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "写出二次型矩阵并求其特征值（或直接用 \\(2x_{1}x_{2}\\le x_{1}^{2}+x_{2}^{2}\\)）即可得最大值，属方法选择型短题。", "confidence": "high"}
+{"id": "s-87ec18daf39a-q0039", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "需按 \\(r=m,\\ r=n,\\ r<n,\\ m=n\\) 分情形比较 \\(R(A)\\) 与 \\(R(A,b)\\)，判断解的存在性与唯一性。", "confidence": "high"}
+{"id": "s-75664c9f6b8d-q0019", "sourceStar": 5, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "需含参数计算 3 阶特征多项式、判断二重特征值的几何重数并化为秩条件求 \\(k\\)，步骤较多但路径标准。", "confidence": "high"}
+{"id": "s-ca771d9279f3-q0012", "sourceStar": 5, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "\\(0\\) 是特征值 \\(\\Leftrightarrow|A|=0\\) \\(\\Leftrightarrow A\\) 奇异，是基本定义与性质的直接等价，无需推理链。", "confidence": "high"}

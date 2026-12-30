@@ -1,0 +1,3564 @@
+{
+  "batch": "B00",
+  "snapshot": "dist/data/bank.json",
+  "count": 120,
+  "rows": [
+    {
+      "id": "s-0cda94732a27-q0008",
+      "subjectId": "calculus",
+      "chapterId": "s-0cda94732a27",
+      "sourceLabel": "1.2.1 数列极限的定义 · 第 8 题",
+      "star": 1,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第一章/1.2.1 数列极限的定义.pdf",
+      "sourcePage": 3
+    },
+    {
+      "id": "s-18e7b6afee96-q0006",
+      "subjectId": "calculus",
+      "chapterId": "s-18e7b6afee96",
+      "sourceLabel": "1.3.1 函数极限的定义 · 第 6 题",
+      "star": 1,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第一章/1.3.1 函数极限的定义.pdf",
+      "sourcePage": 3
+    },
+    {
+      "id": "s-18e7b6afee96-q0009",
+      "subjectId": "calculus",
+      "chapterId": "s-18e7b6afee96",
+      "sourceLabel": "1.3.1 函数极限的定义 · 第 9 题",
+      "star": 1,
+      "hasImage": true,
+      "figureCount": 1,
+      "figures": [
+        {
+          "version": "2976997bcc2045db",
+          "fid": "15913f8fe38979c7e17fa819"
+        }
+      ],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第一章/1.3.1 函数极限的定义.pdf",
+      "sourcePage": 4
+    },
+    {
+      "id": "s-18e7b6afee96-q0011",
+      "subjectId": "calculus",
+      "chapterId": "s-18e7b6afee96",
+      "sourceLabel": "1.3.1 函数极限的定义 · 第 11 题",
+      "star": 1,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "C",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第一章/1.3.1 函数极限的定义.pdf",
+      "sourcePage": 4
+    },
+    {
+      "id": "s-565d562db0f9-q0019",
+      "subjectId": "calculus",
+      "chapterId": "s-565d562db0f9",
+      "sourceLabel": "2.2.3 初等函数的导数 · 第 19 题",
+      "star": 1,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第二章/2.2.3 初等函数的导数.pdf",
+      "sourcePage": 7
+    },
+    {
+      "id": "s-565d562db0f9-q0022",
+      "subjectId": "calculus",
+      "chapterId": "s-565d562db0f9",
+      "sourceLabel": "2.2.3 初等函数的导数 · 第 22 题",
+      "star": 1,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第二章/2.2.3 初等函数的导数.pdf",
+      "sourcePage": 8
+    },
+    {
+      "id": "s-5ab605e621bb-q0013",
+      "subjectId": "calculus",
+      "chapterId": "s-5ab605e621bb",
+      "sourceLabel": "1.3.3 无穷小与无穷大的概念、关系 · 第 13 题",
+      "star": 1,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "C",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第一章/1.3.3 无穷小与无穷大的概念、关系.pdf",
+      "sourcePage": 5
+    },
+    {
+      "id": "s-5cc65edb6428-q0024",
+      "subjectId": "calculus",
+      "chapterId": "s-5cc65edb6428",
+      "sourceLabel": "4.3.1 积分上限的函数及其导数 · 第 24 题",
+      "star": 1,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "C",
+      "analysisMissing": true,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第四章/4.3.1 积分上限的函数及其导数.pdf",
+      "sourcePage": 9
+    },
+    {
+      "id": "s-be861bef4a15-q0007",
+      "subjectId": "calculus",
+      "chapterId": "s-be861bef4a15",
+      "sourceLabel": "3.4.2 函数的极值的定义与存在的必要条件 · 第 7 题",
+      "star": 1,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第三章/3.4.2 函数的极值的定义与存在的必要条件.pdf",
+      "sourcePage": 3
+    },
+    {
+      "id": "s-f3cd1df4fea4-q0021",
+      "subjectId": "calculus",
+      "chapterId": "s-f3cd1df4fea4",
+      "sourceLabel": "7.2.1 偏导数的定义及其计算 · 第 21 题",
+      "star": 1,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "C",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第七章/7.2.1 偏导数的定义及其计算.pdf",
+      "sourcePage": 8
+    },
+    {
+      "id": "s-f3cd1df4fea4-q0028",
+      "subjectId": "calculus",
+      "chapterId": "s-f3cd1df4fea4",
+      "sourceLabel": "7.2.1 偏导数的定义及其计算 · 第 28 题",
+      "star": 1,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第七章/7.2.1 偏导数的定义及其计算.pdf",
+      "sourcePage": 11
+    },
+    {
+      "id": "u-calculus-8947f8c1d16f70d3",
+      "subjectId": "calculus",
+      "chapterId": "s-f3cd1df4fea4",
+      "sourceLabel": "7.2.1 偏导数的定义及其计算 · 补充第 5 题",
+      "star": 1,
+      "hasImage": true,
+      "figureCount": 10,
+      "figures": [
+        {
+          "version": "80720d18fbf47d89",
+          "fid": "cc761671215cedbd7f82b954"
+        },
+        {
+          "version": "6346038ea7aff608",
+          "fid": "a24996f62fd5935cc4a47c3c"
+        },
+        {
+          "version": "6e53e34be3618eb6",
+          "fid": "fc46e2a781225cce38a68425"
+        },
+        {
+          "version": "6346038ea7aff608",
+          "fid": "a2efa346e9603dee4972b88a"
+        },
+        {
+          "version": "5df6b5257011e98e",
+          "fid": "9034739e1170002e1dddd484"
+        },
+        {
+          "version": "fd4d92a4b7305d38",
+          "fid": "6d826d5160bf35ae8c827ccd"
+        },
+        {
+          "version": "c8ef629a3c29719f",
+          "fid": "7b8d16ed4329c22aff424404"
+        },
+        {
+          "version": "ad6ce9f7acdef12d",
+          "fid": "64f9484cc4d4c29870a3e568"
+        },
+        {
+          "version": "2ea921e43d4b1d7f",
+          "fid": "5ee4c283d84b87d028fdcb7b"
+        },
+        {
+          "version": "478f4cc97560c252",
+          "fid": "381d5cad1c41ca7008e63b05"
+        }
+      ],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高数补充（neu小站版/7.2.1 偏导数的定义及其计算(57题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-calculus-9dba69339fed2daf",
+      "subjectId": "calculus",
+      "chapterId": "s-c5dfb069c99d",
+      "sourceLabel": "1.3.2 函数极限和性质 · 补充第 8 题",
+      "star": 1,
+      "hasImage": true,
+      "figureCount": 6,
+      "figures": [
+        {
+          "version": "bae679c2770ff7f4",
+          "fid": "d8874b4dd2f0725767d24f81"
+        },
+        {
+          "version": "037f7fcd94206572",
+          "fid": "1ba836e9cbcf8b7ce3b00748"
+        },
+        {
+          "version": "33de7a588771b889",
+          "fid": "551bf939c1f07632fc739b06"
+        },
+        {
+          "version": "6ed1e9d9b175ded0",
+          "fid": "6631d39c9f9b70eceadac6f2"
+        },
+        {
+          "version": "c23d9fd27f62213a",
+          "fid": "366f72a2f90aa0e5f3a5bce1"
+        },
+        {
+          "version": "53701df2f7e5ca25",
+          "fid": "8ad4d78cf62b4b91c854e880"
+        }
+      ],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高数补充（neu小站版/1.3.2 函数极限和性质(34题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-calculus-b4b38b3e06230354",
+      "subjectId": "calculus",
+      "chapterId": "s-5c90c116e2c1",
+      "sourceLabel": "5.1.2 收敛级数的基本性质 · 补充第 24 题",
+      "star": 1,
+      "hasImage": true,
+      "figureCount": 9,
+      "figures": [
+        {
+          "version": "67a0c41c9754e35a",
+          "fid": "2c444639b4e4b78e7fa79e5c"
+        },
+        {
+          "version": "4ed0faa15e9b39e0",
+          "fid": "172727a11c601c7f2d3a4417"
+        },
+        {
+          "version": "3284fc95f10e7976",
+          "fid": "56a465d495c3fdb48b1343ce"
+        },
+        {
+          "version": "9ae8cb49c3a67d4b",
+          "fid": "93e872b224d115db000dda30"
+        },
+        {
+          "version": "3188e2c7ed6cacbd",
+          "fid": "50dac6318f3f7b758a422270"
+        },
+        {
+          "version": "c9d3de45d74a69d3",
+          "fid": "4cf85ec9a63a3110411fd906"
+        },
+        {
+          "version": "e7554a1c25e9b217",
+          "fid": "342fb2b8dafd8c71d6902433"
+        },
+        {
+          "version": "465066f6d9419d13",
+          "fid": "2261669c8ea2abaf75f4cfa9"
+        },
+        {
+          "version": "ea669b9147b61ca8",
+          "fid": "6e0fd2d4c70d269bfe7e0a51"
+        }
+      ],
+      "answer": "C",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高数补充（neu小站版/5.1.2 收敛级数的基本性质(30题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0010",
+      "subjectId": "linear",
+      "chapterId": "s-3f9ab53c7f4d",
+      "sourceLabel": "线性变换、欧几里得空间 · 第 10 题",
+      "star": 1,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/线性变换、欧几里得空间.pdf",
+      "sourcePage": 5
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0058",
+      "subjectId": "linear",
+      "chapterId": "s-3f9ab53c7f4d",
+      "sourceLabel": "线性变换、欧几里得空间 · 第 58 题",
+      "star": 1,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "C",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/线性变换、欧几里得空间.pdf",
+      "sourcePage": 26
+    },
+    {
+      "id": "s-b95f0205c67d-q0038",
+      "subjectId": "linear",
+      "chapterId": "s-b95f0205c67d",
+      "sourceLabel": "线性空间 · 第 38 题",
+      "star": 1,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/线性空间.pdf",
+      "sourcePage": 17
+    },
+    {
+      "id": "s-c24640ce8c58-q0019",
+      "subjectId": "linear",
+      "chapterId": "s-c24640ce8c58",
+      "sourceLabel": "逆矩阵、矩阵方程 · 第 19 题",
+      "star": 1,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/逆矩阵、矩阵方程.pdf",
+      "sourcePage": 9
+    },
+    {
+      "id": "s-c24640ce8c58-q0044",
+      "subjectId": "linear",
+      "chapterId": "s-c24640ce8c58",
+      "sourceLabel": "逆矩阵、矩阵方程 · 第 44 题",
+      "star": 1,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "C",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/逆矩阵、矩阵方程.pdf",
+      "sourcePage": 20
+    },
+    {
+      "id": "s-c24640ce8c58-q0045",
+      "subjectId": "linear",
+      "chapterId": "s-c24640ce8c58",
+      "sourceLabel": "逆矩阵、矩阵方程 · 第 45 题",
+      "star": 1,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/逆矩阵、矩阵方程.pdf",
+      "sourcePage": 20
+    },
+    {
+      "id": "s-fbe6ec6fb0eb-q0013",
+      "subjectId": "linear",
+      "chapterId": "s-fbe6ec6fb0eb",
+      "sourceLabel": "极大无关组、向量和矩阵的秩 · 第 13 题",
+      "star": 1,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "C",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/极大无关组、向量和矩阵的秩.pdf",
+      "sourcePage": 5
+    },
+    {
+      "id": "s-fbe6ec6fb0eb-q0022",
+      "subjectId": "linear",
+      "chapterId": "s-fbe6ec6fb0eb",
+      "sourceLabel": "极大无关组、向量和矩阵的秩 · 第 22 题",
+      "star": 1,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "C",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/极大无关组、向量和矩阵的秩.pdf",
+      "sourcePage": 9
+    },
+    {
+      "id": "u-linear-17c62efe1383eef2",
+      "subjectId": "linear",
+      "chapterId": "s-84552c1954bb",
+      "sourceLabel": "二次型概念、惯性定理、正定二次型 · 补充第 2 题",
+      "star": 1,
+      "hasImage": true,
+      "figureCount": 10,
+      "figures": [
+        {
+          "version": "de53bb4d85223124",
+          "fid": "0e4881d5b62f46733aeb21d8"
+        },
+        {
+          "version": "a70673634b3d0b4e",
+          "fid": "617b03c0795d5db14763968e"
+        },
+        {
+          "version": "2fee11a81f40b525",
+          "fid": "2d6d742e1ae2c6f528df304c"
+        },
+        {
+          "version": "ab1dec0836a403bd",
+          "fid": "2a1bb12021617e0a432643ab"
+        },
+        {
+          "version": "c2a4745b103a8c0c",
+          "fid": "fac751fbba039be10ef812b4"
+        },
+        {
+          "version": "10ba2fee3602801a",
+          "fid": "edf56141152ae29d77e9a159"
+        },
+        {
+          "version": "c31a2e9b7cab3388",
+          "fid": "825a32bac9e46306ebbd2c68"
+        },
+        {
+          "version": "2e17dd8783cdf4f8",
+          "fid": "d2404e8682b646b7f2031e29"
+        },
+        {
+          "version": "9f0176b4c4c53a1b",
+          "fid": "53c08a491cab7370377d686f"
+        },
+        {
+          "version": "3319faaca41a1c93",
+          "fid": "7d2a7058d131c65a49ed24fb"
+        }
+      ],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线代（补充，neu小站版/二次型概念、惯性定理、正定二次型(59题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-linear-9035135ea40c9ad6",
+      "subjectId": "linear",
+      "chapterId": "s-84552c1954bb",
+      "sourceLabel": "二次型概念、惯性定理、正定二次型 · 补充第 46 题",
+      "star": 1,
+      "hasImage": true,
+      "figureCount": 6,
+      "figures": [
+        {
+          "version": "900ba795b23dcba0",
+          "fid": "a9cc51addc4019f31109bbf7"
+        },
+        {
+          "version": "7a06a00c53f76efc",
+          "fid": "0542da3a2699ddd009972140"
+        },
+        {
+          "version": "deff838f6be62016",
+          "fid": "11c5334c7d19192030168711"
+        },
+        {
+          "version": "2eaf8f6cdea79161",
+          "fid": "758f27910ee03dc91baba0cb"
+        },
+        {
+          "version": "f4d57ca4b9ad9660",
+          "fid": "f7634b632e3c589e5fd45c77"
+        },
+        {
+          "version": "bf771494b10d7028",
+          "fid": "458215fce2ccedd0e5b9a290"
+        }
+      ],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线代（补充，neu小站版/二次型概念、惯性定理、正定二次型(59题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "s-0f286abb4d17-q0006",
+      "subjectId": "calculus",
+      "chapterId": "s-0f286abb4d17",
+      "sourceLabel": "2.1.4 函数的可导性与连续性的关系 · 第 6 题",
+      "star": 2,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第二章/2.1.4 函数的可导性与连续性的关系.pdf",
+      "sourcePage": 3
+    },
+    {
+      "id": "s-5213d062494c-q0002",
+      "subjectId": "calculus",
+      "chapterId": "s-5213d062494c",
+      "sourceLabel": "3.5 函数的最值 · 第 2 题",
+      "star": 2,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第三章/3.5 函数的最值.pdf",
+      "sourcePage": 1
+    },
+    {
+      "id": "s-a8e49a9421ff-q0008",
+      "subjectId": "calculus",
+      "chapterId": "s-a8e49a9421ff",
+      "sourceLabel": "4.6.2 极坐标系下平面图形的面积 · 第 8 题",
+      "star": 2,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第四章/4.6.2 极坐标系下平面图形的面积.pdf",
+      "sourcePage": 4
+    },
+    {
+      "id": "s-d85d9256d2a1-q0002",
+      "subjectId": "calculus",
+      "chapterId": "s-d85d9256d2a1",
+      "sourceLabel": "3.4.1 函数的单调性 · 第 2 题",
+      "star": 2,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第三章/3.4.1 函数的单调性.pdf",
+      "sourcePage": 1
+    },
+    {
+      "id": "s-ec2fb00b2cfd-q0013",
+      "subjectId": "calculus",
+      "chapterId": "s-ec2fb00b2cfd",
+      "sourceLabel": "6.2.1 数量积 · 第 13 题",
+      "star": 2,
+      "hasImage": true,
+      "figureCount": 2,
+      "figures": [
+        {
+          "version": "8979b7701ec63fbf",
+          "fid": "a341f49a81b8e53b87cbd94e"
+        },
+        {
+          "version": "77b6bce3349e04f7",
+          "fid": "f00b211f8e16dcd1abbba1d5"
+        }
+      ],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第六章/6.2.1 数量积.pdf",
+      "sourcePage": 5
+    },
+    {
+      "id": "u-calculus-4602729be04ce6b0",
+      "subjectId": "calculus",
+      "chapterId": "u-section-4d9aebed5e65",
+      "sourceLabel": "10.2.2 齐次方程 · 补充第 19 题",
+      "star": 2,
+      "hasImage": true,
+      "figureCount": 9,
+      "figures": [
+        {
+          "version": "77b6bce3349e04f7",
+          "fid": "f0e15fbe5f761c7e4472a192"
+        },
+        {
+          "version": "50aa756e17e6d91c",
+          "fid": "16b0bc75c4468de235ab572b"
+        },
+        {
+          "version": "a8bf124829300d66",
+          "fid": "8dfdadac6f8170318dbe1386"
+        },
+        {
+          "version": "c0d30ac6def87095",
+          "fid": "d74383512ed02da32fceac58"
+        },
+        {
+          "version": "77b6bce3349e04f7",
+          "fid": "f027215f09df2ba0a95db306"
+        },
+        {
+          "version": "d5affb9f3cae360f",
+          "fid": "1a55a9ff30a4329c036bc354"
+        },
+        {
+          "version": "e33b08d7e555abf0",
+          "fid": "b072adcc04fe01118789bcf8"
+        },
+        {
+          "version": "9cbe91d28ff057d9",
+          "fid": "dbeae608f882d8ab7c24bc08"
+        },
+        {
+          "version": "95d3dfeb620e2ddc",
+          "fid": "804684ac14e9fa9900f736aa"
+        }
+      ],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高数补充（neu小站版/10.2.2 齐次方程(22题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-calculus-4baa78d463463b03",
+      "subjectId": "calculus",
+      "chapterId": "u-section-b10a4f85d2f8",
+      "sourceLabel": "9.6.1 格林公式 · 补充第 35 题",
+      "star": 2,
+      "hasImage": true,
+      "figureCount": 13,
+      "figures": [
+        {
+          "version": "151ada5ac1f3485a",
+          "fid": "58f6d8c4ee87b4e0afaff9d1"
+        },
+        {
+          "version": "b06439d24160963d",
+          "fid": "9eeed5b72e8358fd02c25f0b"
+        },
+        {
+          "version": "9cc20875620b196b",
+          "fid": "b3ffa336cea70d9025424425"
+        },
+        {
+          "version": "3188e2c7ed6cacbd",
+          "fid": "505aab1c50633401ac3df44c"
+        },
+        {
+          "version": "b49f970c5cfc2d5d",
+          "fid": "47f8a9fa2b4866caa964d9c0"
+        },
+        {
+          "version": "7d2db3e72165b5d6",
+          "fid": "d4d1f32c418aacbe05393284"
+        },
+        {
+          "version": "037f7fcd94206572",
+          "fid": "1be6a9f29b2693e6ad6214c3"
+        },
+        {
+          "version": "f937f4da86462c8c",
+          "fid": "12692e7da54938ba2cc59ab0"
+        },
+        {
+          "version": "88d0869f3766803e",
+          "fid": "3dd9189bbee487f0f8fe51c9"
+        },
+        {
+          "version": "7d2db3e72165b5d6",
+          "fid": "d4579adea45de87a35d2a668"
+        },
+        {
+          "version": "a4b17fb4eb5f6fa7",
+          "fid": "cacdce7df41bff5393d8b3bf"
+        },
+        {
+          "version": "53701df2f7e5ca25",
+          "fid": "8aa71f7c69a16f97bbc8195a"
+        },
+        {
+          "version": "1b9223c7f4e351d1",
+          "fid": "1cb2cbbf36b85d1e1403091b"
+        }
+      ],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高数补充（neu小站版/9.6.1 格林公式(41题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-calculus-65ac5a71baad4285",
+      "subjectId": "calculus",
+      "chapterId": "s-dfa8d307f290",
+      "sourceLabel": "3.1.1 Roll定理 · 补充第 6 题",
+      "star": 2,
+      "hasImage": true,
+      "figureCount": 9,
+      "figures": [
+        {
+          "version": "5282cac58cd9a704",
+          "fid": "03a1e887717c09f489864c2b"
+        },
+        {
+          "version": "21bfbca658ae0ea1",
+          "fid": "251fb02521f66b5de125f01f"
+        },
+        {
+          "version": "77f6571994edd788",
+          "fid": "0223dcf9bb0fbe90a3c3c576"
+        },
+        {
+          "version": "843b718ff29a7b27",
+          "fid": "06e2315a25306ca0fa387901"
+        },
+        {
+          "version": "b3b1bbe7a07111fd",
+          "fid": "86ab033f5f849b6c221ca6e3"
+        },
+        {
+          "version": "1bd667358e0026e3",
+          "fid": "0ab6f9b4b8d708df08b49517"
+        },
+        {
+          "version": "6346038ea7aff608",
+          "fid": "a2e1978e700a957c06b40514"
+        },
+        {
+          "version": "a18ad627f4c30e13",
+          "fid": "dd7665494f4a3e9df3cfecbf"
+        },
+        {
+          "version": "3f981261854c79aa",
+          "fid": "14fc475682c732e77cba5147"
+        }
+      ],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高数补充（neu小站版/3.1.1 Roll定理(23题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-calculus-aa817a8184209400",
+      "subjectId": "calculus",
+      "chapterId": "s-6b82188494c1",
+      "sourceLabel": "1.1 函数 · 补充第 13 题",
+      "star": 2,
+      "hasImage": true,
+      "figureCount": 6,
+      "figures": [
+        {
+          "version": "4ed0faa15e9b39e0",
+          "fid": "17506cc6a5c0a18eadfaffd6"
+        },
+        {
+          "version": "185c8f560eb2646e",
+          "fid": "593c1c558642f049ada08e8c"
+        },
+        {
+          "version": "9730da3e3a5a65c1",
+          "fid": "a7f123bda3e45de2edb9993a"
+        },
+        {
+          "version": "b681e0094409f471",
+          "fid": "442042f826cd178ed8848015"
+        },
+        {
+          "version": "01ed09b0ba170af7",
+          "fid": "e559c233b5c90ac71d8f0116"
+        },
+        {
+          "version": "3c56156d3b8727ae",
+          "fid": "5cf163bd101b99d1f10ec9c4"
+        }
+      ],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高数补充（neu小站版/1.1 函数(54题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-calculus-baf061223dae4f4e",
+      "subjectId": "calculus",
+      "chapterId": "s-cb71d4d9fbf8",
+      "sourceLabel": "1.7 无穷小的比较 · 补充第 44 题",
+      "star": 2,
+      "hasImage": true,
+      "figureCount": 8,
+      "figures": [
+        {
+          "version": "4e99ce0e6f27edf7",
+          "fid": "dc09397596df56a1a68a27dc"
+        },
+        {
+          "version": "0af476193f7356d6",
+          "fid": "249bd341d8b71a59d35b2848"
+        },
+        {
+          "version": "f518f0b965376f53",
+          "fid": "b7ffaf6c50309241b2f6b671"
+        },
+        {
+          "version": "371e4af5d5ab129c",
+          "fid": "992b5e7811ac384f210d285c"
+        },
+        {
+          "version": "72733fef0d2a8a7e",
+          "fid": "ac93711afd53be7924b5096a"
+        },
+        {
+          "version": "037f7fcd94206572",
+          "fid": "1b02098d2976c038b6897f8a"
+        },
+        {
+          "version": "0842c86abb478529",
+          "fid": "7803e48e2b0208975c8a6b2f"
+        },
+        {
+          "version": "bae679c2770ff7f4",
+          "fid": "d843e7055dfb0f90d04cf3da"
+        }
+      ],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高数补充（neu小站版/1.7 无穷小的比较(48题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-calculus-db88b78602575e8b",
+      "subjectId": "calculus",
+      "chapterId": "s-8a7621913861",
+      "sourceLabel": "6.4.2 直线与直线，直线与平面的位置关系 · 补充第 14 题",
+      "star": 2,
+      "hasImage": true,
+      "figureCount": 10,
+      "figures": [
+        {
+          "version": "19705142680d35a2",
+          "fid": "9dd8f1e939e0939c622cb006"
+        },
+        {
+          "version": "9f6b004c0ae9c3c4",
+          "fid": "1e896a2d16d0d8a92b87c160"
+        },
+        {
+          "version": "d619dc2ed48821f3",
+          "fid": "d3018d0eb4674b46a9018271"
+        },
+        {
+          "version": "1773c970aeed046a",
+          "fid": "df7608760444fb9ea889e005"
+        },
+        {
+          "version": "2f2281bc417989c5",
+          "fid": "ef865461c0bb22774a9e7251"
+        },
+        {
+          "version": "9ae8cb49c3a67d4b",
+          "fid": "931d93956db78a88441ca7af"
+        },
+        {
+          "version": "79c332a94c4e37fb",
+          "fid": "42f8f79e01d78fba44ff863b"
+        },
+        {
+          "version": "2f2281bc417989c5",
+          "fid": "efe2d32ea13861b4d30cfa28"
+        },
+        {
+          "version": "12bbd600a57d76b9",
+          "fid": "30f0edf1a1ba8dec469136a8"
+        },
+        {
+          "version": "a9bd10a499446302",
+          "fid": "b8852dcaef9018a76d7f5707"
+        }
+      ],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高数补充（neu小站版/6.4.2 直线与直线，直线与平面的位置关系(33题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-calculus-fe9f0f7dd7cdf811",
+      "subjectId": "calculus",
+      "chapterId": "s-8a7621913861",
+      "sourceLabel": "6.4.2 直线与直线，直线与平面的位置关系 · 补充第 16 题",
+      "star": 2,
+      "hasImage": true,
+      "figureCount": 11,
+      "figures": [
+        {
+          "version": "31655e8549d31360",
+          "fid": "37485126558da0b6773f15e6"
+        },
+        {
+          "version": "c25e44caa7815ce8",
+          "fid": "f45bad1fa2b00b0c54b2153b"
+        },
+        {
+          "version": "2ea921e43d4b1d7f",
+          "fid": "5eaaa69dfc0c821b9c3ec594"
+        },
+        {
+          "version": "fd4d92a4b7305d38",
+          "fid": "6d0d577a04319df2cb2f5d4a"
+        },
+        {
+          "version": "7517b88bed7451a9",
+          "fid": "794233022a30c1612596eb3e"
+        },
+        {
+          "version": "af2dd878cf0e2009",
+          "fid": "3ec42b1c121d5d9e518848a7"
+        },
+        {
+          "version": "bf5ad85f1a683094",
+          "fid": "4d0e538388b4e13a19a17558"
+        },
+        {
+          "version": "e7554a1c25e9b217",
+          "fid": "340b4b39d719d0ae2d0b5641"
+        },
+        {
+          "version": "8153ab35f6d07003",
+          "fid": "3befff0adc8bf5be5b8ace62"
+        },
+        {
+          "version": "31655e8549d31360",
+          "fid": "378519ba52db0f8f6cb18eaa"
+        },
+        {
+          "version": "1773c970aeed046a",
+          "fid": "df12e409be161668d88e7459"
+        }
+      ],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高数补充（neu小站版/6.4.2 直线与直线，直线与平面的位置关系(33题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "s-4fd26f36060c-q0011",
+      "subjectId": "linear",
+      "chapterId": "s-4fd26f36060c",
+      "sourceLabel": "向量概念及其性质、内积、正交 · 第 11 题",
+      "star": 2,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/向量概念及其性质、内积、正交.pdf",
+      "sourcePage": 4
+    },
+    {
+      "id": "s-f008257aa94a-q0006",
+      "subjectId": "linear",
+      "chapterId": "s-f008257aa94a",
+      "sourceLabel": "Cramer法则 · 第 6 题",
+      "star": 2,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "C",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/Cramer法则.pdf",
+      "sourcePage": 3
+    },
+    {
+      "id": "u-linear-2051fee4ad7029c9",
+      "subjectId": "linear",
+      "chapterId": "s-b95f0205c67d",
+      "sourceLabel": "线性空间 · 补充第 2 题",
+      "star": 2,
+      "hasImage": true,
+      "figureCount": 9,
+      "figures": [
+        {
+          "version": "67a0c41c9754e35a",
+          "fid": "2c2395cf31bf4961698747fd"
+        },
+        {
+          "version": "b681e0094409f471",
+          "fid": "441f1b6f94d8201d40bf1782"
+        },
+        {
+          "version": "478f4cc97560c252",
+          "fid": "3853ca50eea2b29ca47de19f"
+        },
+        {
+          "version": "3e5218b4c1ff6ef5",
+          "fid": "c83cbcb2a8bfe47dfc4d4241"
+        },
+        {
+          "version": "b550c04f6198eef3",
+          "fid": "8814e446051bf9a3bc74dcde"
+        },
+        {
+          "version": "ea669b9147b61ca8",
+          "fid": "6e31219e9a90b41690eb6977"
+        },
+        {
+          "version": "85ceecb0ef7ea194",
+          "fid": "f547b976487d473568c61c3f"
+        },
+        {
+          "version": "9f6b004c0ae9c3c4",
+          "fid": "1e7f9cdaedfec4d02b292b67"
+        },
+        {
+          "version": "c25e44caa7815ce8",
+          "fid": "f4dace3cb06ee593eb129c77"
+        }
+      ],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线代（补充，neu小站版/线性空间(41题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-linear-49648841affb4643",
+      "subjectId": "linear",
+      "chapterId": "s-fbe6ec6fb0eb",
+      "sourceLabel": "极大无关组、向量和矩阵的秩 · 补充第 5 题",
+      "star": 2,
+      "hasImage": true,
+      "figureCount": 14,
+      "figures": [
+        {
+          "version": "f518f0b965376f53",
+          "fid": "b775739b86d61453f1939d62"
+        },
+        {
+          "version": "d00a3e765058b237",
+          "fid": "c594255887cf00ec366c5ac5"
+        },
+        {
+          "version": "13a5c306f7461fad",
+          "fid": "3f990d17e5651563949bb46e"
+        },
+        {
+          "version": "3284fc95f10e7976",
+          "fid": "5613ba97fb040d93345ebf76"
+        },
+        {
+          "version": "2e79311150dc5c43",
+          "fid": "0d4657216fae823b6a8790e0"
+        },
+        {
+          "version": "da60bf5f982b9824",
+          "fid": "26c50ddda7b060a9a9df5ef3"
+        },
+        {
+          "version": "9f6b004c0ae9c3c4",
+          "fid": "1e126a0d7103c42b7e47447a"
+        },
+        {
+          "version": "fbd2bb2961e4e5b7",
+          "fid": "98842807503d996b58ce5f50"
+        },
+        {
+          "version": "e778fd82ccb6f3a8",
+          "fid": "9cdfb13a467aeac7c7c958a2"
+        },
+        {
+          "version": "e293f25c4acc75ac",
+          "fid": "5b04e0847ee31b5da9807475"
+        },
+        {
+          "version": "d08e132aa8b1e30c",
+          "fid": "d66fb182d58be3ecccdb141f"
+        },
+        {
+          "version": "e7a0428ff8085914",
+          "fid": "6ac293e33fbc986d3f2a6bab"
+        },
+        {
+          "version": "42433417ab4d770e",
+          "fid": "84c73a61f546221a26b957b4"
+        },
+        {
+          "version": "3188e2c7ed6cacbd",
+          "fid": "50f927fe0703cecc27a9ed0a"
+        }
+      ],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线代（补充，neu小站版/极大无关组、向量和矩阵的秩(33题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-linear-5a0fe78186bc2f71",
+      "subjectId": "linear",
+      "chapterId": "s-8df004948022",
+      "sourceLabel": "矩阵及其运算、分块矩阵 · 补充第 93 题",
+      "star": 2,
+      "hasImage": true,
+      "figureCount": 6,
+      "figures": [
+        {
+          "version": "7a67122cfe3890fb",
+          "fid": "7f28c54c40dfc2855de6262c"
+        },
+        {
+          "version": "302cb7e126a4531d",
+          "fid": "68d4bf456ba996d60d68c489"
+        },
+        {
+          "version": "ad6ce9f7acdef12d",
+          "fid": "64550d2d8ec07c084f430526"
+        },
+        {
+          "version": "4666c6417f547326",
+          "fid": "7ad3615134af1abd2b369f20"
+        },
+        {
+          "version": "63a2edb6bc620764",
+          "fid": "aedb5420f2d88afa7d706bcc"
+        },
+        {
+          "version": "a4d855a6c9e83d2d",
+          "fid": "a4c92a600d302b21203dc230"
+        }
+      ],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线代（补充，neu小站版/矩阵及其运算、分块矩阵(95题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-linear-5fe1d3778c395863",
+      "subjectId": "linear",
+      "chapterId": "s-7b6cbc76dc54",
+      "sourceLabel": "线性方程组解判定及其求解 · 补充第 22 题",
+      "star": 2,
+      "hasImage": true,
+      "figureCount": 3,
+      "figures": [
+        {
+          "version": "c0d30ac6def87095",
+          "fid": "d778872534b784d83625efad"
+        },
+        {
+          "version": "44807843d229d4e4",
+          "fid": "1381be2a6e4ac89668a6167c"
+        },
+        {
+          "version": "a57e6dd269b13069",
+          "fid": "f2dcb800d3f8bc6c5a0aa83c"
+        }
+      ],
+      "answer": "C",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线代（补充，neu小站版/线性方程组解判定及其求解(35题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-linear-8a3836370043c6ba",
+      "subjectId": "linear",
+      "chapterId": "s-8df004948022",
+      "sourceLabel": "矩阵及其运算、分块矩阵 · 补充第 13 题",
+      "star": 2,
+      "hasImage": true,
+      "figureCount": 9,
+      "figures": [
+        {
+          "version": "6981d5fdee2aec9e",
+          "fid": "fe81394ab3f6c885ab01b936"
+        },
+        {
+          "version": "36055f5d68289684",
+          "fid": "bc48bff161b4562205c6a476"
+        },
+        {
+          "version": "fb962d1015b6aa6f",
+          "fid": "4813521bf61af33d5545d9da"
+        },
+        {
+          "version": "11c5faf01ac437b8",
+          "fid": "f8091e0c661dcdc43538ad6a"
+        },
+        {
+          "version": "88d0869f3766803e",
+          "fid": "3dae5030bcdcdc590d8f9228"
+        },
+        {
+          "version": "74100a06565bc05f",
+          "fid": "e3cc995b22153e608dd8a74c"
+        },
+        {
+          "version": "53701df2f7e5ca25",
+          "fid": "8a31059f3c16bec23b08e6c1"
+        },
+        {
+          "version": "36055f5d68289684",
+          "fid": "bcf2f1f08c084e5a0036eeb0"
+        },
+        {
+          "version": "3319faaca41a1c93",
+          "fid": "7d574c6af3052d34938ee63f"
+        }
+      ],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线代（补充，neu小站版/矩阵及其运算、分块矩阵(95题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-linear-a908c6fd0885ca9f",
+      "subjectId": "linear",
+      "chapterId": "s-290e78b42279",
+      "sourceLabel": "初等变换和初等矩阵 · 补充第 53 题",
+      "star": 2,
+      "hasImage": true,
+      "figureCount": 10,
+      "figures": [
+        {
+          "version": "fe86b15543239409",
+          "fid": "76157f2b29e717e725dc0679"
+        },
+        {
+          "version": "21bfbca658ae0ea1",
+          "fid": "2591bdbf573852fc2313bd12"
+        },
+        {
+          "version": "d1b5063cf0de8824",
+          "fid": "3cd53a224f86e30507703526"
+        },
+        {
+          "version": "c23d9fd27f62213a",
+          "fid": "3670792102c61ed8917ea5df"
+        },
+        {
+          "version": "de53bb4d85223124",
+          "fid": "0e624b3b12c7feb73b29ea8d"
+        },
+        {
+          "version": "78713f9313835e24",
+          "fid": "19fe20dddcf15b99d3087011"
+        },
+        {
+          "version": "d5b28b03edf6987f",
+          "fid": "6066631a5d5eeddcf3076259"
+        },
+        {
+          "version": "80720d18fbf47d89",
+          "fid": "cce797ab3c2f8654a1a890c0"
+        },
+        {
+          "version": "a4b17fb4eb5f6fa7",
+          "fid": "ca991326cff2a1719bab5ce7"
+        },
+        {
+          "version": "6ed1e9d9b175ded0",
+          "fid": "6648b52f16dcc6d60684dd12"
+        }
+      ],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线代（补充，neu小站版/初等变换和初等矩阵(60题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-linear-cb22152fa385243e",
+      "subjectId": "linear",
+      "chapterId": "s-4fd26f36060c",
+      "sourceLabel": "向量概念及其性质、内积、正交 · 补充第 3 题",
+      "star": 2,
+      "hasImage": true,
+      "figureCount": 4,
+      "figures": [
+        {
+          "version": "3c56156d3b8727ae",
+          "fid": "5cefd7e9956d8deece904deb"
+        },
+        {
+          "version": "465066f6d9419d13",
+          "fid": "2267226c3f56176b8809c264"
+        },
+        {
+          "version": "9726f60f4142e212",
+          "fid": "46113320dfe27f79f89b76e6"
+        },
+        {
+          "version": "e33b08d7e555abf0",
+          "fid": "b01bbba363b21c2d4ca24874"
+        }
+      ],
+      "answer": "C",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线代（补充，neu小站版/向量概念及其性质、内积、正交(34题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-linear-d504aa3226e85ba3",
+      "subjectId": "linear",
+      "chapterId": "s-b95f0205c67d",
+      "sourceLabel": "线性空间 · 补充第 11 题",
+      "star": 2,
+      "hasImage": true,
+      "figureCount": 17,
+      "figures": [
+        {
+          "version": "fd802011cbb3bba9",
+          "fid": "54ac021e5e2aaa5fa5f2e660"
+        },
+        {
+          "version": "7570aa074ac70eb0",
+          "fid": "96398eafdd20050bf2421356"
+        },
+        {
+          "version": "a51df5fcd2736455",
+          "fid": "b670a2ef95dbeb93dc6af5a5"
+        },
+        {
+          "version": "e28343d45b1c13a2",
+          "fid": "5da8025389473cd3b8108d1a"
+        },
+        {
+          "version": "a46daf76788547ca",
+          "fid": "00465a27f13aacfedd994eca"
+        },
+        {
+          "version": "2f2281bc417989c5",
+          "fid": "eff53dfcf876f5687e518c35"
+        },
+        {
+          "version": "604a7cd436fb7eed",
+          "fid": "0f7f62826061cf3649f28a2b"
+        },
+        {
+          "version": "e778fd82ccb6f3a8",
+          "fid": "9c4fec444f3a27773e5a6e63"
+        },
+        {
+          "version": "f518f0b965376f53",
+          "fid": "b74a612954a63f85a92b5af1"
+        },
+        {
+          "version": "6e53e34be3618eb6",
+          "fid": "fc3fb60480f0acf7116046c1"
+        },
+        {
+          "version": "6e53e34be3618eb6",
+          "fid": "fcdeee0f4388a88016a6f1a2"
+        },
+        {
+          "version": "b9f4b84684aaa6a0",
+          "fid": "b280bf9bf515e96870244e62"
+        },
+        {
+          "version": "7ba15489d053527a",
+          "fid": "d181fc2748a8be14bb800e10"
+        },
+        {
+          "version": "e89ba7983dac7091",
+          "fid": "28efb7a766f824c21e6bc963"
+        },
+        {
+          "version": "d4965f5776aa0ea3",
+          "fid": "2bbd82d436bc71bfcb99d0ee"
+        },
+        {
+          "version": "10ba2fee3602801a",
+          "fid": "ede50b90c05a58e3ecc46002"
+        },
+        {
+          "version": "cc97f19171e4e993",
+          "fid": "0c228c0b0c1cf670067de19e"
+        }
+      ],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线代（补充，neu小站版/线性空间(41题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-linear-ec93d629abaf60d8",
+      "subjectId": "linear",
+      "chapterId": "u-section-723bdb60cd23",
+      "sourceLabel": "向量空间 · 补充第 66 题",
+      "star": 2,
+      "hasImage": true,
+      "figureCount": 7,
+      "figures": [
+        {
+          "version": "ddca9dd595e9d41c",
+          "fid": "419a4937862592f3c5aa7fab"
+        },
+        {
+          "version": "7502963d3971dc59",
+          "fid": "924f557852b2d68bbdad19bf"
+        },
+        {
+          "version": "ce4f9ba9279e91d7",
+          "fid": "c14a9b211ef7b4178bb9f4de"
+        },
+        {
+          "version": "e28343d45b1c13a2",
+          "fid": "5d948e2a406fb7050e863787"
+        },
+        {
+          "version": "3188e2c7ed6cacbd",
+          "fid": "506a2038438bdd5685d018a6"
+        },
+        {
+          "version": "a9b4b60bddbaef8b",
+          "fid": "048ab6a61c6eda30461e4895"
+        },
+        {
+          "version": "0af476193f7356d6",
+          "fid": "242465573c3fbe9df850cddf"
+        }
+      ],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线代（补充，neu小站版/向量空间(68题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-linear-f4153e19d45dc07c",
+      "subjectId": "linear",
+      "chapterId": "s-290e78b42279",
+      "sourceLabel": "初等变换和初等矩阵 · 补充第 38 题",
+      "star": 2,
+      "hasImage": true,
+      "figureCount": 9,
+      "figures": [
+        {
+          "version": "971e3e080e244467",
+          "fid": "5fe267c43253a21fdf3b1813"
+        },
+        {
+          "version": "1bd667358e0026e3",
+          "fid": "0a6fce17aab7ac9393a420c1"
+        },
+        {
+          "version": "34ddcb2ab48eb39d",
+          "fid": "2f37b2ebfe77d768ddceabac"
+        },
+        {
+          "version": "9cbe91d28ff057d9",
+          "fid": "db4c3279ff92791b21eeeebe"
+        },
+        {
+          "version": "a57e6dd269b13069",
+          "fid": "f20e63183f3ec3edee35feb7"
+        },
+        {
+          "version": "e7554a1c25e9b217",
+          "fid": "345974765a08aa3da285a873"
+        },
+        {
+          "version": "1142712481d00eac",
+          "fid": "1f853e2c12331d106365f9ea"
+        },
+        {
+          "version": "e89ba7983dac7091",
+          "fid": "28d31c05bc94b7bfa07e0e25"
+        },
+        {
+          "version": "ad6ce9f7acdef12d",
+          "fid": "641975672555f9196ba815e3"
+        }
+      ],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线代（补充，neu小站版/初等变换和初等矩阵(60题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "s-c7705bea6524-q0004",
+      "subjectId": "calculus",
+      "chapterId": "s-c7705bea6524",
+      "sourceLabel": "1.5.2 单调有界准则 · 第 4 题",
+      "star": 3,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第一章/1.5.2 单调有界准则.pdf",
+      "sourcePage": 2
+    },
+    {
+      "id": "s-f3cd1df4fea4-q0025",
+      "subjectId": "calculus",
+      "chapterId": "s-f3cd1df4fea4",
+      "sourceLabel": "7.2.1 偏导数的定义及其计算 · 第 25 题",
+      "star": 3,
+      "hasImage": true,
+      "figureCount": 1,
+      "figures": [
+        {
+          "version": "a4b17fb4eb5f6fa7",
+          "fid": "ca8e105a6e7ec4b731490ec5"
+        }
+      ],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第七章/7.2.1 偏导数的定义及其计算.pdf",
+      "sourcePage": 10
+    },
+    {
+      "id": "u-calculus-23e2e687d232460c",
+      "subjectId": "calculus",
+      "chapterId": "u-section-b67f4c343177",
+      "sourceLabel": "8.2.4 用球面坐标计算三重积分 · 补充第 44 题",
+      "star": 3,
+      "hasImage": true,
+      "figureCount": 9,
+      "figures": [
+        {
+          "version": "cc97f19171e4e993",
+          "fid": "0cc22ae35e5a64136efe746b"
+        },
+        {
+          "version": "bae679c2770ff7f4",
+          "fid": "d89e6ad3889cb62e0891d932"
+        },
+        {
+          "version": "1aca6eff367d52dd",
+          "fid": "33d1e987cf4fc741f257c1d9"
+        },
+        {
+          "version": "5e79c5afd381c6f3",
+          "fid": "c41d4b9e5ff741b469fd3c8c"
+        },
+        {
+          "version": "063086b411850715",
+          "fid": "d09805395e0124f4fb659374"
+        },
+        {
+          "version": "d31243f3b79b9106",
+          "fid": "bbb30bfee7a0ef20b0f0056c"
+        },
+        {
+          "version": "403f353414a58801",
+          "fid": "3af99c83596850cbb606c97d"
+        },
+        {
+          "version": "b681e0094409f471",
+          "fid": "44e42a51db483e38c5f464ef"
+        },
+        {
+          "version": "ddca9dd595e9d41c",
+          "fid": "419fecb1255a1f44156052a1"
+        }
+      ],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高数补充（neu小站版/8.2.4 用球面坐标计算三重积分(47题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-calculus-32c3ae65a6b695a3",
+      "subjectId": "calculus",
+      "chapterId": "u-section-c7ea770be0e7",
+      "sourceLabel": "10.7 微分方程的应用 · 补充第 28 题",
+      "star": 3,
+      "hasImage": true,
+      "figureCount": 11,
+      "figures": [
+        {
+          "version": "c9d3de45d74a69d3",
+          "fid": "4cbc778bcabccb00b51ad06f"
+        },
+        {
+          "version": "d226609a2ad1f931",
+          "fid": "c0d71315322776fd8b88ca3a"
+        },
+        {
+          "version": "1142712481d00eac",
+          "fid": "1fd4783ac0955579d3e973cd"
+        },
+        {
+          "version": "e28343d45b1c13a2",
+          "fid": "5de27650fe4e11ded46d2b84"
+        },
+        {
+          "version": "4ed0faa15e9b39e0",
+          "fid": "175b55aaef168b8e7bad474e"
+        },
+        {
+          "version": "5e79c5afd381c6f3",
+          "fid": "c4b66fd777963a93de708a9c"
+        },
+        {
+          "version": "73d0b5ed4b637198",
+          "fid": "7e4f2330648cbbf78fbb042e"
+        },
+        {
+          "version": "ad6ce9f7acdef12d",
+          "fid": "64500a29004f320021c7adb7"
+        },
+        {
+          "version": "19705142680d35a2",
+          "fid": "9d70e22f96e1869d8b447621"
+        },
+        {
+          "version": "fefc3699c3d8d85c",
+          "fid": "c35ef976b39ea1ab1a289ed3"
+        },
+        {
+          "version": "037f7fcd94206572",
+          "fid": "1bb6332a4f4f0342340573ca"
+        }
+      ],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高数补充（neu小站版/10.7 微分方程的应用(60题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-calculus-437874b8815738a2",
+      "subjectId": "calculus",
+      "chapterId": "s-3b18eecdd531",
+      "sourceLabel": "1.4 极限的运算法则 · 补充第 19 题",
+      "star": 3,
+      "hasImage": true,
+      "figureCount": 8,
+      "figures": [
+        {
+          "version": "f937f4da86462c8c",
+          "fid": "1213ac855009fd3ece8dcc74"
+        },
+        {
+          "version": "eedf6a083f6a3b3a",
+          "fid": "e62821a489377451da77ae60"
+        },
+        {
+          "version": "d00a3e765058b237",
+          "fid": "c5608c42d2355119d1d9796c"
+        },
+        {
+          "version": "c8ef629a3c29719f",
+          "fid": "7b86b050b69ba32f98e48b8c"
+        },
+        {
+          "version": "cc97f19171e4e993",
+          "fid": "0cd414be2a8ed2f38848cd0e"
+        },
+        {
+          "version": "2f2281bc417989c5",
+          "fid": "efef4b0bdc9359903a9332d8"
+        },
+        {
+          "version": "2320427cb5b59f05",
+          "fid": "081c3884538b72f093e58a0a"
+        },
+        {
+          "version": "deff838f6be62016",
+          "fid": "114bc5c40edd45d04dd4c212"
+        }
+      ],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高数补充（neu小站版/1.4 极限的运算法则(60题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-calculus-551495a4a31232b0",
+      "subjectId": "calculus",
+      "chapterId": "s-0d086626c4b8",
+      "sourceLabel": "5.2.3 根植判别法 · 补充第 13 题",
+      "star": 3,
+      "hasImage": true,
+      "figureCount": 13,
+      "figures": [
+        {
+          "version": "c23d9fd27f62213a",
+          "fid": "3638db791e9ff599fd0d2006"
+        },
+        {
+          "version": "c2a4745b103a8c0c",
+          "fid": "fa83cc097b42c7764e646755"
+        },
+        {
+          "version": "0a47c3ab250c2657",
+          "fid": "fdd2321e5ee51414504f64e9"
+        },
+        {
+          "version": "6ed1e9d9b175ded0",
+          "fid": "6641df0aa8d07c1510a0d07a"
+        },
+        {
+          "version": "e7a0428ff8085914",
+          "fid": "6acc9b84c335ecc09455526a"
+        },
+        {
+          "version": "7a66ab486f882c29",
+          "fid": "1d1c5f8e36a30196a934271e"
+        },
+        {
+          "version": "a8d55880ce1f2548",
+          "fid": "01e97ec3916353ecf1278c8c"
+        },
+        {
+          "version": "a4d855a6c9e83d2d",
+          "fid": "a417d5ba5e178fbadd755e1d"
+        },
+        {
+          "version": "6981d5fdee2aec9e",
+          "fid": "fed9f7a260c5ca25de64ed19"
+        },
+        {
+          "version": "a46daf76788547ca",
+          "fid": "007ab91629fbd48e2dc9f6e4"
+        },
+        {
+          "version": "117172ed4c7e8ff5",
+          "fid": "8b25b44e111456875e930d0c"
+        },
+        {
+          "version": "8d5e7c79087af477",
+          "fid": "7304aa13d591836aeacab8da"
+        },
+        {
+          "version": "d1b5063cf0de8824",
+          "fid": "3cd0e00d9e4812b613671f8f"
+        }
+      ],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高数补充（neu小站版/5.2.3 根植判别法(50题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-calculus-74b4c9639a6e7566",
+      "subjectId": "calculus",
+      "chapterId": "u-section-945b753ddb97",
+      "sourceLabel": "10.4.2 可化为全微分方程的方程 · 补充第 19 题",
+      "star": 3,
+      "hasImage": true,
+      "figureCount": 10,
+      "figures": [
+        {
+          "version": "fdc519b8d058e793",
+          "fid": "6bba118854e20095f54f275d"
+        },
+        {
+          "version": "adb6c5975466c048",
+          "fid": "e7e10bb56120216078fc0125"
+        },
+        {
+          "version": "31655e8549d31360",
+          "fid": "37ebf69eefb46a3af8e6f6b0"
+        },
+        {
+          "version": "e17e000c6b168572",
+          "fid": "e4980d09fa80cc869077c07e"
+        },
+        {
+          "version": "3d08c0290bf4685c",
+          "fid": "bd61b792b9a569a9eb8ee70c"
+        },
+        {
+          "version": "a57e6dd269b13069",
+          "fid": "f2cf405ae1fe6fecfcceda72"
+        },
+        {
+          "version": "eedf6a083f6a3b3a",
+          "fid": "e60a34292371b8d4a099d634"
+        },
+        {
+          "version": "4084f06bec3dc53b",
+          "fid": "6cd276b922add8b17828bcb6"
+        },
+        {
+          "version": "10524c7d50c050d7",
+          "fid": "c930ae46ce219948eb4e4750"
+        },
+        {
+          "version": "b3b1bbe7a07111fd",
+          "fid": "861e0814e90fa8364e9988c0"
+        }
+      ],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高数补充（neu小站版/10.4.2 可化为全微分方程的方程(38题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-calculus-975e250b79e46a3f",
+      "subjectId": "calculus",
+      "chapterId": "s-09902fc40239",
+      "sourceLabel": "1.9 函数间断点及其判断 · 补充第 48 题",
+      "star": 3,
+      "hasImage": true,
+      "figureCount": 2,
+      "figures": [
+        {
+          "version": "b550c04f6198eef3",
+          "fid": "887176e76338cdc2ba98630b"
+        },
+        {
+          "version": "4cf680c8d65b3317",
+          "fid": "8ee748bd5c37a154d2a4310b"
+        }
+      ],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高数补充（neu小站版/1.9 函数间断点及其判断(109题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-calculus-b56548b2ac62a5c2",
+      "subjectId": "calculus",
+      "chapterId": "u-section-f09afa1abb78",
+      "sourceLabel": "9.1.2 第一类曲线积分的计算 · 补充第 34 题",
+      "star": 3,
+      "hasImage": true,
+      "figureCount": 11,
+      "figures": [
+        {
+          "version": "9a2cde70630a4d1d",
+          "fid": "07965f7778c53961d05719de"
+        },
+        {
+          "version": "fcececf51a368b1e",
+          "fid": "72a5e75186d5a274ab04fed9"
+        },
+        {
+          "version": "2ea921e43d4b1d7f",
+          "fid": "5edb81c6fab05cdb2cef35a9"
+        },
+        {
+          "version": "50aa756e17e6d91c",
+          "fid": "1661f9ea69366b2e7c0c5f80"
+        },
+        {
+          "version": "3188e2c7ed6cacbd",
+          "fid": "506a382ce747be2a1613a63c"
+        },
+        {
+          "version": "5df6b5257011e98e",
+          "fid": "90073e7926d0f8f9ce2defc8"
+        },
+        {
+          "version": "c31a2e9b7cab3388",
+          "fid": "82be7c603222512fcaa24335"
+        },
+        {
+          "version": "b3b1bbe7a07111fd",
+          "fid": "86fb88a35f249d04889c592d"
+        },
+        {
+          "version": "7a66ab486f882c29",
+          "fid": "1df44b0ce0dc7f51039e966b"
+        },
+        {
+          "version": "872099d36d21e741",
+          "fid": "f3109d709beb7ceca454b7c3"
+        },
+        {
+          "version": "95d3dfeb620e2ddc",
+          "fid": "80bba31e1a3b7c3c4a1daee6"
+        }
+      ],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高数补充（neu小站版/9.1.2 第一类曲线积分的计算(56题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-calculus-bb48fc72e54917a6",
+      "subjectId": "calculus",
+      "chapterId": "s-565d562db0f9",
+      "sourceLabel": "2.2.3 初等函数的导数 · 补充第 22 题",
+      "star": 3,
+      "hasImage": true,
+      "figureCount": 6,
+      "figures": [
+        {
+          "version": "6e53e34be3618eb6",
+          "fid": "fcfaab78c3047ebcea6e8bb3"
+        },
+        {
+          "version": "e28343d45b1c13a2",
+          "fid": "5dd09acb9fa7d06af4658f3c"
+        },
+        {
+          "version": "1e444fb8c1ed976b",
+          "fid": "ba06bc8113204961cd31c72c"
+        },
+        {
+          "version": "0af476193f7356d6",
+          "fid": "24a8d240b4a78aef1a32d45f"
+        },
+        {
+          "version": "ab1dec0836a403bd",
+          "fid": "2a65fd13e2ec54cc7b58ebc3"
+        },
+        {
+          "version": "d8e9e1781400ac21",
+          "fid": "274dc4ae88e0d662862510cc"
+        }
+      ],
+      "answer": "C",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高数补充（neu小站版/2.2.3 初等函数的导数(22题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-calculus-cee822ea691af1af",
+      "subjectId": "calculus",
+      "chapterId": "s-220685c01868",
+      "sourceLabel": "7.2.2 高阶偏导数 · 补充第 9 题",
+      "star": 3,
+      "hasImage": true,
+      "figureCount": 8,
+      "figures": [
+        {
+          "version": "42433417ab4d770e",
+          "fid": "84d7740cf5b252bc14fd2513"
+        },
+        {
+          "version": "ea669b9147b61ca8",
+          "fid": "6e0c945776bd2280a4624ffa"
+        },
+        {
+          "version": "fb962d1015b6aa6f",
+          "fid": "48fbc7d2f4f4c348335d1859"
+        },
+        {
+          "version": "843b718ff29a7b27",
+          "fid": "0603a79039db943de5637232"
+        },
+        {
+          "version": "872099d36d21e741",
+          "fid": "f3c1147e07611ad5b8ae0986"
+        },
+        {
+          "version": "42433417ab4d770e",
+          "fid": "84430df5729887d272e21c4b"
+        },
+        {
+          "version": "a4b17fb4eb5f6fa7",
+          "fid": "cad1a0dd10ac9f0336a8b899"
+        },
+        {
+          "version": "fbd2bb2961e4e5b7",
+          "fid": "98c778793f9c45d4a5180786"
+        }
+      ],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高数补充（neu小站版/7.2.2 高阶偏导数(28题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-calculus-e227e8de1419d913",
+      "subjectId": "calculus",
+      "chapterId": "s-0f4090bf6ac6",
+      "sourceLabel": "2.3.1 二阶导数 · 补充第 13 题",
+      "star": 3,
+      "hasImage": true,
+      "figureCount": 6,
+      "figures": [
+        {
+          "version": "13156eecf5be55bc",
+          "fid": "9bf9d17dd488651ee4e4bfca"
+        },
+        {
+          "version": "4ea151cf2b829745",
+          "fid": "bf533230675dbcf0bd4acb94"
+        },
+        {
+          "version": "165c15cda5170055",
+          "fid": "1079b183ec75a8f80d47f902"
+        },
+        {
+          "version": "0a47c3ab250c2657",
+          "fid": "fd875b28f5641a63c580e807"
+        },
+        {
+          "version": "b3f5a8a7a0dd189f",
+          "fid": "9a9ed39041509ae0cc8b37c3"
+        },
+        {
+          "version": "d619dc2ed48821f3",
+          "fid": "d34d5538e2f95546dac13fbb"
+        }
+      ],
+      "answer": "C",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高数补充（neu小站版/2.3.1 二阶导数(43题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0049",
+      "subjectId": "linear",
+      "chapterId": "s-3f9ab53c7f4d",
+      "sourceLabel": "线性变换、欧几里得空间 · 第 49 题",
+      "star": 3,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "C",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/线性变换、欧几里得空间.pdf",
+      "sourcePage": 21
+    },
+    {
+      "id": "s-8df004948022-q0091",
+      "subjectId": "linear",
+      "chapterId": "s-8df004948022",
+      "sourceLabel": "矩阵及其运算、分块矩阵 · 第 91 题",
+      "star": 3,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": false,
+      "sourceFile": "question-bank/线性代数/矩阵及其运算、分块矩阵.pdf",
+      "sourcePage": 41
+    },
+    {
+      "id": "s-95526ab77b54-q0072",
+      "subjectId": "linear",
+      "chapterId": "s-95526ab77b54",
+      "sourceLabel": "行列式概念、性质及其计算 · 第 72 题",
+      "star": 3,
+      "hasImage": true,
+      "figureCount": 1,
+      "figures": [
+        {
+          "version": "3e5218b4c1ff6ef5",
+          "fid": "c8cf06ec1b9e9a0af5218f14"
+        }
+      ],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/行列式概念、性质及其计算.pdf",
+      "sourcePage": 37
+    },
+    {
+      "id": "u-linear-01b9131adf74dc32",
+      "subjectId": "linear",
+      "chapterId": "s-75664c9f6b8d",
+      "sourceLabel": "矩阵相似及相似对角化 · 补充第 11 题",
+      "star": 3,
+      "hasImage": true,
+      "figureCount": 12,
+      "figures": [
+        {
+          "version": "10ba2fee3602801a",
+          "fid": "edb7bb6f20723829882d36cc"
+        },
+        {
+          "version": "21ec48b2a5f1dfee",
+          "fid": "3945d1a1a74007708d0cf982"
+        },
+        {
+          "version": "6346038ea7aff608",
+          "fid": "a2dc1bb7ba8f77c1b304a60f"
+        },
+        {
+          "version": "a70673634b3d0b4e",
+          "fid": "617e30280e77e62a0932213e"
+        },
+        {
+          "version": "900ba795b23dcba0",
+          "fid": "a98e9feab49f8686c30f9465"
+        },
+        {
+          "version": "fd4d92a4b7305d38",
+          "fid": "6d3b9d6164717ef7790e4c32"
+        },
+        {
+          "version": "3f981261854c79aa",
+          "fid": "143633920ea866ca74322744"
+        },
+        {
+          "version": "151ada5ac1f3485a",
+          "fid": "58f05705e999aa0284a041bb"
+        },
+        {
+          "version": "037a760fa6870916",
+          "fid": "eeb8511f57b0e9e56f3aad9e"
+        },
+        {
+          "version": "44853c798f74d4fa",
+          "fid": "e26fabd9ae35033c2e7af748"
+        },
+        {
+          "version": "f937f4da86462c8c",
+          "fid": "12614ca242c2f973ad5b4fd0"
+        },
+        {
+          "version": "a9b4b60bddbaef8b",
+          "fid": "04ae25909f652545a142975d"
+        }
+      ],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线代（补充，neu小站版/矩阵相似及相似对角化(35题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-linear-1d3c9edda8e852c3",
+      "subjectId": "linear",
+      "chapterId": "s-c24640ce8c58",
+      "sourceLabel": "逆矩阵、矩阵方程 · 补充第 7 题",
+      "star": 3,
+      "hasImage": true,
+      "figureCount": 8,
+      "figures": [
+        {
+          "version": "e7a0428ff8085914",
+          "fid": "6a365d0f86088fe0c1c62738"
+        },
+        {
+          "version": "7a06a00c53f76efc",
+          "fid": "053db529f7a99d39228c56c9"
+        },
+        {
+          "version": "4dd7c3a9600878da",
+          "fid": "e87497cf75148465f41270f5"
+        },
+        {
+          "version": "433af200a3a2d402",
+          "fid": "aa93bc64bb108df0b9659b85"
+        },
+        {
+          "version": "251577339106fae4",
+          "fid": "972bc4f30c781a12ed2a4b4e"
+        },
+        {
+          "version": "a3d9245712e4d05d",
+          "fid": "2eb91378824fe862f59d186e"
+        },
+        {
+          "version": "b06439d24160963d",
+          "fid": "9e4e7354aa9f8cc91c3fb480"
+        },
+        {
+          "version": "4666c6417f547326",
+          "fid": "7a04e6eb1a95422fb1a7f55b"
+        }
+      ],
+      "answer": "C",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线代（补充，neu小站版/逆矩阵、矩阵方程(60题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-linear-317d786f9a6c9cbb",
+      "subjectId": "linear",
+      "chapterId": "s-84552c1954bb",
+      "sourceLabel": "二次型概念、惯性定理、正定二次型 · 补充第 9 题",
+      "star": 3,
+      "hasImage": true,
+      "figureCount": 5,
+      "figures": [
+        {
+          "version": "de53bb4d85223124",
+          "fid": "0ea2b2bfece38a3c089035ee"
+        },
+        {
+          "version": "6c7b9afb26016a7d",
+          "fid": "52cb9f0468f59abaa9eba77d"
+        },
+        {
+          "version": "a9b4b60bddbaef8b",
+          "fid": "04bb13a7c32e54db68c7de51"
+        },
+        {
+          "version": "98e7bbae603af2a5",
+          "fid": "ff3d272b76656374e21a8ec9"
+        },
+        {
+          "version": "80720d18fbf47d89",
+          "fid": "cc74a93cffaa8b00499ee601"
+        }
+      ],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线代（补充，neu小站版/二次型概念、惯性定理、正定二次型(59题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-linear-61015153b49c3494",
+      "subjectId": "linear",
+      "chapterId": "s-c24640ce8c58",
+      "sourceLabel": "逆矩阵、矩阵方程 · 补充第 42 题",
+      "star": 3,
+      "hasImage": true,
+      "figureCount": 6,
+      "figures": [
+        {
+          "version": "6c7b9afb26016a7d",
+          "fid": "52dbc224bac1d143c84ad8a1"
+        },
+        {
+          "version": "10524c7d50c050d7",
+          "fid": "c9f0f3934fe995e7f20ee112"
+        },
+        {
+          "version": "371e4af5d5ab129c",
+          "fid": "99c398add3a4a0d7d97564fe"
+        },
+        {
+          "version": "165c15cda5170055",
+          "fid": "10dce8f8f87f8121140f50e5"
+        },
+        {
+          "version": "13156eecf5be55bc",
+          "fid": "9b23a8213a3d3fd24d37ab96"
+        },
+        {
+          "version": "e2eac7a1a723bf98",
+          "fid": "eab9c6267e6e5c570c0f31fc"
+        }
+      ],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线代（补充，neu小站版/逆矩阵、矩阵方程(60题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-linear-a157683d9063bbe9",
+      "subjectId": "linear",
+      "chapterId": "s-7b6cbc76dc54",
+      "sourceLabel": "线性方程组解判定及其求解 · 补充第 32 题",
+      "star": 3,
+      "hasImage": true,
+      "figureCount": 7,
+      "figures": [
+        {
+          "version": "fe86b15543239409",
+          "fid": "763c15f3bdd2fcff41f4232e"
+        },
+        {
+          "version": "6e53e34be3618eb6",
+          "fid": "fc8e0bfe1f8aa85264c7c802"
+        },
+        {
+          "version": "b3b1bbe7a07111fd",
+          "fid": "864660117802d1b02dfc9a06"
+        },
+        {
+          "version": "fdc519b8d058e793",
+          "fid": "6bb516cd738cc0dccbd6f7a8"
+        },
+        {
+          "version": "1b9223c7f4e351d1",
+          "fid": "1c85d10902a19a822557f16b"
+        },
+        {
+          "version": "037a760fa6870916",
+          "fid": "eef824ddf2381bc4b1bb9a92"
+        },
+        {
+          "version": "1b11a55ce53d3f42",
+          "fid": "ecce1fa52d1902a980bbbf5d"
+        }
+      ],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线代（补充，neu小站版/线性方程组解判定及其求解(35题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-linear-a7dbc513797e3f03",
+      "subjectId": "linear",
+      "chapterId": "s-c24640ce8c58",
+      "sourceLabel": "逆矩阵、矩阵方程 · 补充第 1 题",
+      "star": 3,
+      "hasImage": true,
+      "figureCount": 7,
+      "figures": [
+        {
+          "version": "e7554a1c25e9b217",
+          "fid": "340b3df13add0414ebd78e53"
+        },
+        {
+          "version": "e7a0428ff8085914",
+          "fid": "6acb13ef377882708d36305d"
+        },
+        {
+          "version": "5d17dd972fa3442f",
+          "fid": "a58b54f8c50be3524c5c8788"
+        },
+        {
+          "version": "2ff1fc2a4430ba8a",
+          "fid": "f144bbcd9944e2b599815db3"
+        },
+        {
+          "version": "cc97f19171e4e993",
+          "fid": "0c198e4409ae8731217e7f47"
+        },
+        {
+          "version": "403f353414a58801",
+          "fid": "3a79505eb6e506a2f93346c5"
+        },
+        {
+          "version": "1aca6eff367d52dd",
+          "fid": "330ba0a862d1fc57e1fa2a7c"
+        }
+      ],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线代（补充，neu小站版/逆矩阵、矩阵方程(60题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-linear-af5298fb70d81481",
+      "subjectId": "linear",
+      "chapterId": "s-ca771d9279f3",
+      "sourceLabel": "矩阵特征值和特征向量 · 补充第 10 题",
+      "star": 3,
+      "hasImage": true,
+      "figureCount": 6,
+      "figures": [
+        {
+          "version": "9f6b004c0ae9c3c4",
+          "fid": "1e87c4e669899bf3df78fe3b"
+        },
+        {
+          "version": "fd4d92a4b7305d38",
+          "fid": "6d6fd72b5119b870ffce6de8"
+        },
+        {
+          "version": "92ea0963cc0f7357",
+          "fid": "cb94042d414ab3ba4c702ab7"
+        },
+        {
+          "version": "1aca6eff367d52dd",
+          "fid": "3362e44d0d6bceec7d5f7905"
+        },
+        {
+          "version": "7ba15489d053527a",
+          "fid": "d184461a3ff1ef4da8af966d"
+        },
+        {
+          "version": "8d5e7c79087af477",
+          "fid": "7352752f2e80c5a404f41a78"
+        }
+      ],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线代（补充，neu小站版/矩阵特征值和特征向量(35题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-linear-c35c3f36b9559f18",
+      "subjectId": "linear",
+      "chapterId": "s-c24640ce8c58",
+      "sourceLabel": "逆矩阵、矩阵方程 · 补充第 13 题",
+      "star": 3,
+      "hasImage": true,
+      "figureCount": 6,
+      "figures": [
+        {
+          "version": "eb9286ddae7862d5",
+          "fid": "6f80449f82f375c53bcc49ca"
+        },
+        {
+          "version": "e7a0428ff8085914",
+          "fid": "6a4f517bbc01385d68f71038"
+        },
+        {
+          "version": "371e4af5d5ab129c",
+          "fid": "995087f8718c97f00ddab70a"
+        },
+        {
+          "version": "063086b411850715",
+          "fid": "d0b539f1ff1d84e9ac8a2d4d"
+        },
+        {
+          "version": "44807843d229d4e4",
+          "fid": "135f5a2a2ebb7d0946137b64"
+        },
+        {
+          "version": "13156eecf5be55bc",
+          "fid": "9bf30ce2672572935e00da94"
+        }
+      ],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线代（补充，neu小站版/逆矩阵、矩阵方程(60题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-linear-d7393698de23d83e",
+      "subjectId": "linear",
+      "chapterId": "s-c24640ce8c58",
+      "sourceLabel": "逆矩阵、矩阵方程 · 补充第 38 题",
+      "star": 3,
+      "hasImage": true,
+      "figureCount": 10,
+      "figures": [
+        {
+          "version": "62cc291675a537b4",
+          "fid": "b5fa66b804883d6b8f33fa46"
+        },
+        {
+          "version": "07e0b0cbd30bc719",
+          "fid": "95f3a1cd8382e012a1d8a356"
+        },
+        {
+          "version": "67bc4d5a2acf51a4",
+          "fid": "18378dca21c937aa08b1eeff"
+        },
+        {
+          "version": "9ae8cb49c3a67d4b",
+          "fid": "93828ebf07f172234bfe9f2e"
+        },
+        {
+          "version": "b681e0094409f471",
+          "fid": "4420718d576bf3c59e592b45"
+        },
+        {
+          "version": "fd4d92a4b7305d38",
+          "fid": "6d528270760419e340a3bb9f"
+        },
+        {
+          "version": "1b9223c7f4e351d1",
+          "fid": "1c0d9361163e65eb9a333f23"
+        },
+        {
+          "version": "a51df5fcd2736455",
+          "fid": "b6082795bfc2ea43203bf2b6"
+        },
+        {
+          "version": "78713f9313835e24",
+          "fid": "198e3b7d3e0fe64130f98ffd"
+        },
+        {
+          "version": "3188e2c7ed6cacbd",
+          "fid": "50d5c9c26bf23badcb7af300"
+        }
+      ],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线代（补充，neu小站版/逆矩阵、矩阵方程(60题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "s-09902fc40239-q0037",
+      "subjectId": "calculus",
+      "chapterId": "s-09902fc40239",
+      "sourceLabel": "1.9 函数间断点及其判断 · 第 37 题",
+      "star": 4,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第一章/1.9 函数间断点及其判断.pdf",
+      "sourcePage": 13
+    },
+    {
+      "id": "s-447e052c5a79-q0024",
+      "subjectId": "calculus",
+      "chapterId": "s-447e052c5a79",
+      "sourceLabel": "5.1.1 常数项系数的概念 · 第 24 题",
+      "star": 4,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第五章/5.1.1 常数项系数的概念.pdf",
+      "sourcePage": 11
+    },
+    {
+      "id": "s-5213d062494c-q0010",
+      "subjectId": "calculus",
+      "chapterId": "s-5213d062494c",
+      "sourceLabel": "3.5 函数的最值 · 第 10 题",
+      "star": 4,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第三章/3.5 函数的最值.pdf",
+      "sourcePage": 4
+    },
+    {
+      "id": "s-5ab605e621bb-q0009",
+      "subjectId": "calculus",
+      "chapterId": "s-5ab605e621bb",
+      "sourceLabel": "1.3.3 无穷小与无穷大的概念、关系 · 第 9 题",
+      "star": 4,
+      "hasImage": true,
+      "figureCount": 1,
+      "figures": [
+        {
+          "version": "7a06a00c53f76efc",
+          "fid": "05328d1bf5617a626ca1b417"
+        }
+      ],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第一章/1.3.3 无穷小与无穷大的概念、关系.pdf",
+      "sourcePage": 3
+    },
+    {
+      "id": "s-67dfdf376ff7-q0007",
+      "subjectId": "calculus",
+      "chapterId": "s-67dfdf376ff7",
+      "sourceLabel": "5.3.1 交错级数的收敛性 · 第 7 题",
+      "star": 4,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第五章/5.3.1 交错级数的收敛性.pdf",
+      "sourcePage": 3
+    },
+    {
+      "id": "s-866d4371e8c0-q0003",
+      "subjectId": "calculus",
+      "chapterId": "s-866d4371e8c0",
+      "sourceLabel": "6.6 空间曲线及其方程 · 第 3 题",
+      "star": 4,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第六章/6.6 空间曲线及其方程.pdf",
+      "sourcePage": 2
+    },
+    {
+      "id": "s-879efc8fc465-q0017",
+      "subjectId": "calculus",
+      "chapterId": "s-879efc8fc465",
+      "sourceLabel": "5.6.1 狄利克雷收敛定理 · 第 17 题",
+      "star": 4,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "C",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第五章/5.6.1 狄利克雷收敛定理.pdf",
+      "sourcePage": 8
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0014",
+      "subjectId": "calculus",
+      "chapterId": "s-cb71d4d9fbf8",
+      "sourceLabel": "1.7 无穷小的比较 · 第 14 题",
+      "star": 4,
+      "hasImage": true,
+      "figureCount": 1,
+      "figures": [
+        {
+          "version": "85ceecb0ef7ea194",
+          "fid": "f549f8bdf1e87e241b9f30cd"
+        }
+      ],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第一章/1.7 无穷小的比较.pdf",
+      "sourcePage": 6
+    },
+    {
+      "id": "s-ec108dd15714-q0027",
+      "subjectId": "calculus",
+      "chapterId": "s-ec108dd15714",
+      "sourceLabel": "5.3.2 绝对收敛与条件收敛 · 第 27 题",
+      "star": 4,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第五章/5.3.2 绝对收敛与条件收敛.pdf",
+      "sourcePage": 10
+    },
+    {
+      "id": "s-ec2fb00b2cfd-q0036",
+      "subjectId": "calculus",
+      "chapterId": "s-ec2fb00b2cfd",
+      "sourceLabel": "6.2.1 数量积 · 第 36 题",
+      "star": 4,
+      "hasImage": true,
+      "figureCount": 1,
+      "figures": [
+        {
+          "version": "05b1ff96de71583e",
+          "fid": "c272e74cf7335354a480eba5"
+        }
+      ],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第六章/6.2.1 数量积.pdf",
+      "sourcePage": 16
+    },
+    {
+      "id": "s-f3cd1df4fea4-q0001",
+      "subjectId": "calculus",
+      "chapterId": "s-f3cd1df4fea4",
+      "sourceLabel": "7.2.1 偏导数的定义及其计算 · 第 1 题",
+      "star": 4,
+      "hasImage": true,
+      "figureCount": 1,
+      "figures": [
+        {
+          "version": "62cc291675a537b4",
+          "fid": "b588a561ad4f024a9db0fc75"
+        }
+      ],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第七章/7.2.1 偏导数的定义及其计算.pdf",
+      "sourcePage": 1
+    },
+    {
+      "id": "s-f50301da5c36-q0021",
+      "subjectId": "calculus",
+      "chapterId": "s-f50301da5c36",
+      "sourceLabel": "5.2.2 比值判别法 · 第 21 题",
+      "star": 4,
+      "hasImage": true,
+      "figureCount": 1,
+      "figures": [
+        {
+          "version": "7d2db3e72165b5d6",
+          "fid": "d41c8af4d357523c01c8e028"
+        }
+      ],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第五章/5.2.2 比值判别法.pdf",
+      "sourcePage": 11
+    },
+    {
+      "id": "s-0364a819e85d-q0006",
+      "subjectId": "linear",
+      "chapterId": "s-0364a819e85d",
+      "sourceLabel": "矩阵合同，化二次型为标准形 · 第 6 题",
+      "star": 4,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/矩阵合同，化二次型为标准形.pdf",
+      "sourcePage": 3
+    },
+    {
+      "id": "s-290e78b42279-q0013",
+      "subjectId": "linear",
+      "chapterId": "s-290e78b42279",
+      "sourceLabel": "初等变换和初等矩阵 · 第 13 题",
+      "star": 4,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "C",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/初等变换和初等矩阵.pdf",
+      "sourcePage": 7
+    },
+    {
+      "id": "s-84552c1954bb-q0018",
+      "subjectId": "linear",
+      "chapterId": "s-84552c1954bb",
+      "sourceLabel": "二次型概念、惯性定理、正定二次型 · 第 18 题",
+      "star": 4,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/二次型概念、惯性定理、正定二次型.pdf",
+      "sourcePage": 7
+    },
+    {
+      "id": "s-84552c1954bb-q0028",
+      "subjectId": "linear",
+      "chapterId": "s-84552c1954bb",
+      "sourceLabel": "二次型概念、惯性定理、正定二次型 · 第 28 题",
+      "star": 4,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "C",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/二次型概念、惯性定理、正定二次型.pdf",
+      "sourcePage": 11
+    },
+    {
+      "id": "s-87ec18daf39a-q0021",
+      "subjectId": "linear",
+      "chapterId": "s-87ec18daf39a",
+      "sourceLabel": "基础解系和解的结构 · 第 21 题",
+      "star": 4,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/基础解系和解的结构.pdf",
+      "sourcePage": 10
+    },
+    {
+      "id": "s-87ec18daf39a-q0035",
+      "subjectId": "linear",
+      "chapterId": "s-87ec18daf39a",
+      "sourceLabel": "基础解系和解的结构 · 第 35 题",
+      "star": 4,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/基础解系和解的结构.pdf",
+      "sourcePage": 17
+    },
+    {
+      "id": "s-87ec18daf39a-q0039",
+      "subjectId": "linear",
+      "chapterId": "s-87ec18daf39a",
+      "sourceLabel": "基础解系和解的结构 · 第 39 题",
+      "star": 4,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/基础解系和解的结构.pdf",
+      "sourcePage": 19
+    },
+    {
+      "id": "s-8df004948022-q0048",
+      "subjectId": "linear",
+      "chapterId": "s-8df004948022",
+      "sourceLabel": "矩阵及其运算、分块矩阵 · 第 48 题",
+      "star": 4,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "C",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/矩阵及其运算、分块矩阵.pdf",
+      "sourcePage": 22
+    },
+    {
+      "id": "s-b95f0205c67d-q0001",
+      "subjectId": "linear",
+      "chapterId": "s-b95f0205c67d",
+      "sourceLabel": "线性空间 · 第 1 题",
+      "star": 4,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/线性空间.pdf",
+      "sourcePage": 1
+    },
+    {
+      "id": "u-linear-1eff416880675992",
+      "subjectId": "linear",
+      "chapterId": "s-0364a819e85d",
+      "sourceLabel": "矩阵合同，化二次型为标准形 · 补充第 44 题",
+      "star": 4,
+      "hasImage": true,
+      "figureCount": 16,
+      "figures": [
+        {
+          "version": "b3b1bbe7a07111fd",
+          "fid": "869450275de3605ca59ca2f8"
+        },
+        {
+          "version": "b3f5a8a7a0dd189f",
+          "fid": "9a61e53686baa99bd6d1800c"
+        },
+        {
+          "version": "6471d67dfa3b0c10",
+          "fid": "a8b0503e78d39e82df3b11c3"
+        },
+        {
+          "version": "53701df2f7e5ca25",
+          "fid": "8a1fa74169688d2ab2724df7"
+        },
+        {
+          "version": "435955bc2507ae1c",
+          "fid": "4933cfd7c86a9e5b2fd2a2dc"
+        },
+        {
+          "version": "da60bf5f982b9824",
+          "fid": "261c7b7b46e7ac389abd8d76"
+        },
+        {
+          "version": "ddca9dd595e9d41c",
+          "fid": "417fb765d62abc178c939f9b"
+        },
+        {
+          "version": "1773c970aeed046a",
+          "fid": "df966b707b7645bb3899e521"
+        },
+        {
+          "version": "da4182531fc3614f",
+          "fid": "d9fbfa48217039180ecf6c02"
+        },
+        {
+          "version": "01ed09b0ba170af7",
+          "fid": "e5ad9169e1d02e56255f39bc"
+        },
+        {
+          "version": "85ceecb0ef7ea194",
+          "fid": "f5292d53413043c24d0d8f14"
+        },
+        {
+          "version": "da60bf5f982b9824",
+          "fid": "26fc54488efedefa24750357"
+        },
+        {
+          "version": "ad6ce9f7acdef12d",
+          "fid": "64d50999e96bd76a2ac68fc0"
+        },
+        {
+          "version": "e2eac7a1a723bf98",
+          "fid": "ea118c94d0b1c4d0931d360d"
+        },
+        {
+          "version": "4cf680c8d65b3317",
+          "fid": "8e46c1cc3a354d044d82bd68"
+        },
+        {
+          "version": "7ba15489d053527a",
+          "fid": "d1956412b5e6b559ead83e54"
+        }
+      ],
+      "answer": "C",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线代（补充，neu小站版/矩阵合同，化二次型为标准形(60题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-linear-b91ca3a192d83a82",
+      "subjectId": "linear",
+      "chapterId": "s-0364a819e85d",
+      "sourceLabel": "矩阵合同，化二次型为标准形 · 补充第 17 题",
+      "star": 4,
+      "hasImage": true,
+      "figureCount": 37,
+      "figures": [
+        {
+          "version": "d1b5063cf0de8824",
+          "fid": "3ca4705787d27f11506fed33"
+        },
+        {
+          "version": "63a2edb6bc620764",
+          "fid": "ae8a5eada5276556fd224667"
+        },
+        {
+          "version": "4cd0c8a9582f3060",
+          "fid": "892395fdf6477ecb17cbb036"
+        },
+        {
+          "version": "63a2edb6bc620764",
+          "fid": "ae2e12ad0fdb6f7f91c40e8b"
+        },
+        {
+          "version": "9726f60f4142e212",
+          "fid": "46424dccfb3cbdade9708f5f"
+        },
+        {
+          "version": "0b75f0cc34192788",
+          "fid": "635da0ce6176cb461c2b59f8"
+        },
+        {
+          "version": "62cc291675a537b4",
+          "fid": "b5f0fbf86b15796cee3a5c0c"
+        },
+        {
+          "version": "d1b5063cf0de8824",
+          "fid": "3c3655ed082e1299de0eafb6"
+        },
+        {
+          "version": "19705142680d35a2",
+          "fid": "9d91e363921e825088c11750"
+        },
+        {
+          "version": "fd802011cbb3bba9",
+          "fid": "54816b359a046cb2f923434a"
+        },
+        {
+          "version": "fdc519b8d058e793",
+          "fid": "6b6e047f2a5ebaddc9a61943"
+        },
+        {
+          "version": "fd4d92a4b7305d38",
+          "fid": "6d2fbf7f383692cc403d9c35"
+        },
+        {
+          "version": "7af49b67b0574d1d",
+          "fid": "4ffccd9f6b1e7d723bbc8bc1"
+        },
+        {
+          "version": "2320427cb5b59f05",
+          "fid": "08b1cd9167fb24ff2e0dcfbc"
+        },
+        {
+          "version": "808eaa7306a9a1c0",
+          "fid": "f6ac4f7190c7d58c56a6c740"
+        },
+        {
+          "version": "6471d67dfa3b0c10",
+          "fid": "a8a923d8f28790265b0756bb"
+        },
+        {
+          "version": "33de7a588771b889",
+          "fid": "5563fdb0df66c79a76cec032"
+        },
+        {
+          "version": "0b75f0cc34192788",
+          "fid": "6373042a0b73ab2eed0b14fe"
+        },
+        {
+          "version": "e28343d45b1c13a2",
+          "fid": "5d3d2a656c77932b1b5ada6c"
+        },
+        {
+          "version": "7a06a00c53f76efc",
+          "fid": "05cdc00a20457fe14200dcdc"
+        },
+        {
+          "version": "165c15cda5170055",
+          "fid": "1080443e170cc79d1194dbb8"
+        },
+        {
+          "version": "478f4cc97560c252",
+          "fid": "3832377af63858677b589884"
+        },
+        {
+          "version": "d5b28b03edf6987f",
+          "fid": "60d947ecc1bd091c88c0f9dc"
+        },
+        {
+          "version": "5d17dd972fa3442f",
+          "fid": "a5a75911a76f9c4ea714e369"
+        },
+        {
+          "version": "1da511302347f832",
+          "fid": "5a7b4ae0df3b49cb9f93bc2e"
+        },
+        {
+          "version": "4ed0faa15e9b39e0",
+          "fid": "177024c3cf10c05f9eee7baa"
+        },
+        {
+          "version": "2e17dd8783cdf4f8",
+          "fid": "d2fe05e215e0889471bfc26b"
+        },
+        {
+          "version": "bfe58dd53b5cceda",
+          "fid": "6217a6f52a077ff210850c3d"
+        },
+        {
+          "version": "e778fd82ccb6f3a8",
+          "fid": "9c773fec83ce62fee9f2a20f"
+        },
+        {
+          "version": "5e91b717514bd290",
+          "fid": "205ba9fa3f47572f72146154"
+        },
+        {
+          "version": "ce4f9ba9279e91d7",
+          "fid": "c1c348a767b1f8047db5ff46"
+        },
+        {
+          "version": "ff02260a503cac3c",
+          "fid": "8f50c33b69445143d3e1867c"
+        },
+        {
+          "version": "c16b32d86892b578",
+          "fid": "216a69ccd0926435e0cebf1d"
+        },
+        {
+          "version": "046302fde663cfe9",
+          "fid": "da9207d5c564951d93a6a6d9"
+        },
+        {
+          "version": "2e17dd8783cdf4f8",
+          "fid": "d2dc37beb7a1233966460b0c"
+        },
+        {
+          "version": "3319faaca41a1c93",
+          "fid": "7ddfec5710c5814cf85fc4f1"
+        },
+        {
+          "version": "e89ba7983dac7091",
+          "fid": "2817c4a1fb970339eef497dd"
+        }
+      ],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线代（补充，neu小站版/矩阵合同，化二次型为标准形(60题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "u-linear-c4f02a80056ac4ce",
+      "subjectId": "linear",
+      "chapterId": "s-84552c1954bb",
+      "sourceLabel": "二次型概念、惯性定理、正定二次型 · 补充第 50 题",
+      "star": 4,
+      "hasImage": true,
+      "figureCount": 10,
+      "figures": [
+        {
+          "version": "063086b411850715",
+          "fid": "d07fc559b3b221619ff41416"
+        },
+        {
+          "version": "44807843d229d4e4",
+          "fid": "13212a54a540632571d0f8d1"
+        },
+        {
+          "version": "2e086b93b692d519",
+          "fid": "b1023d695a3f6f96c64665a9"
+        },
+        {
+          "version": "435955bc2507ae1c",
+          "fid": "49076e739113b599ec79a404"
+        },
+        {
+          "version": "435955bc2507ae1c",
+          "fid": "4945c4608497e2662ef610a9"
+        },
+        {
+          "version": "3f981261854c79aa",
+          "fid": "146c7d422d662c82e18c05b6"
+        },
+        {
+          "version": "ad6ce9f7acdef12d",
+          "fid": "6412f6250e33a2b503344fdd"
+        },
+        {
+          "version": "07e0b0cbd30bc719",
+          "fid": "95ee73de97b119464e9052a1"
+        },
+        {
+          "version": "6471d67dfa3b0c10",
+          "fid": "a8de632d403769dad094d3b6"
+        },
+        {
+          "version": "39c8f171b57140cb",
+          "fid": "4e3581085dc196b9e0f23784"
+        }
+      ],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线代（补充，neu小站版/二次型概念、惯性定理、正定二次型(59题).html",
+      "sourcePage": null
+    },
+    {
+      "id": "s-04739e185898-q0008",
+      "subjectId": "calculus",
+      "chapterId": "s-04739e185898",
+      "sourceLabel": "2.6 参数方程确定的函数导数 · 第 8 题",
+      "star": 5,
+      "hasImage": true,
+      "figureCount": 1,
+      "figures": [
+        {
+          "version": "fd802011cbb3bba9",
+          "fid": "548059a09c292c4ae5bd7be7"
+        }
+      ],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第二章/2.6 参数方程确定的函数导数.pdf",
+      "sourcePage": 4
+    },
+    {
+      "id": "s-0d086626c4b8-q0020",
+      "subjectId": "calculus",
+      "chapterId": "s-0d086626c4b8",
+      "sourceLabel": "5.2.3 根植判别法 · 第 20 题",
+      "star": 5,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第五章/5.2.3 根植判别法.pdf",
+      "sourcePage": 10
+    },
+    {
+      "id": "s-0d086626c4b8-q0024",
+      "subjectId": "calculus",
+      "chapterId": "s-0d086626c4b8",
+      "sourceLabel": "5.2.3 根植判别法 · 第 24 题",
+      "star": 5,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第五章/5.2.3 根植判别法.pdf",
+      "sourcePage": 12
+    },
+    {
+      "id": "s-0d086626c4b8-q0049",
+      "subjectId": "calculus",
+      "chapterId": "s-0d086626c4b8",
+      "sourceLabel": "5.2.3 根植判别法 · 第 49 题",
+      "star": 5,
+      "hasImage": true,
+      "figureCount": 1,
+      "figures": [
+        {
+          "version": "371e4af5d5ab129c",
+          "fid": "9905afa0a47ee9092453289e"
+        }
+      ],
+      "answer": "C",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第五章/5.2.3 根植判别法.pdf",
+      "sourcePage": 23
+    },
+    {
+      "id": "s-7161973d9f23-q0002",
+      "subjectId": "calculus",
+      "chapterId": "s-7161973d9f23",
+      "sourceLabel": "5.2.4 积分审敛法 · 第 2 题",
+      "star": 5,
+      "hasImage": true,
+      "figureCount": 1,
+      "figures": [
+        {
+          "version": "d67723683e30f445",
+          "fid": "be3c60fe84cb4e19600000ff"
+        }
+      ],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第五章/5.2.4 积分审敛法.pdf",
+      "sourcePage": 1
+    },
+    {
+      "id": "s-75adf2f29de2-q0034",
+      "subjectId": "calculus",
+      "chapterId": "s-75adf2f29de2",
+      "sourceLabel": "5.2.1 比较判别法 · 第 34 题",
+      "star": 5,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第五章/5.2.1 比较判别法.pdf",
+      "sourcePage": 16
+    },
+    {
+      "id": "s-dd41bfe2cc51-q0012",
+      "subjectId": "calculus",
+      "chapterId": "s-dd41bfe2cc51",
+      "sourceLabel": "2.1.2 左右导数 · 第 12 题",
+      "star": 5,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第二章/2.1.2 左右导数.pdf",
+      "sourcePage": 6
+    },
+    {
+      "id": "s-e4ae0a44a89e-q0032",
+      "subjectId": "calculus",
+      "chapterId": "s-e4ae0a44a89e",
+      "sourceLabel": "5.4.1 幂级数及收敛域 · 第 32 题",
+      "star": 5,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/高等数学/第五章/5.4.1 幂级数及收敛域.pdf",
+      "sourcePage": 12
+    },
+    {
+      "id": "s-0364a819e85d-q0048",
+      "subjectId": "linear",
+      "chapterId": "s-0364a819e85d",
+      "sourceLabel": "矩阵合同，化二次型为标准形 · 第 48 题",
+      "star": 5,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/矩阵合同，化二次型为标准形.pdf",
+      "sourcePage": 21
+    },
+    {
+      "id": "s-0364a819e85d-q0050",
+      "subjectId": "linear",
+      "chapterId": "s-0364a819e85d",
+      "sourceLabel": "矩阵合同，化二次型为标准形 · 第 50 题",
+      "star": 5,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/矩阵合同，化二次型为标准形.pdf",
+      "sourcePage": 22
+    },
+    {
+      "id": "s-3f9ab53c7f4d-q0037",
+      "subjectId": "linear",
+      "chapterId": "s-3f9ab53c7f4d",
+      "sourceLabel": "线性变换、欧几里得空间 · 第 37 题",
+      "star": 5,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/线性变换、欧几里得空间.pdf",
+      "sourcePage": 17
+    },
+    {
+      "id": "s-75664c9f6b8d-q0014",
+      "subjectId": "linear",
+      "chapterId": "s-75664c9f6b8d",
+      "sourceLabel": "矩阵相似及相似对角化 · 第 14 题",
+      "star": 5,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "C",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/矩阵相似及相似对角化.pdf",
+      "sourcePage": 7
+    },
+    {
+      "id": "s-75664c9f6b8d-q0019",
+      "subjectId": "linear",
+      "chapterId": "s-75664c9f6b8d",
+      "sourceLabel": "矩阵相似及相似对角化 · 第 19 题",
+      "star": 5,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "A",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/矩阵相似及相似对角化.pdf",
+      "sourcePage": 9
+    },
+    {
+      "id": "s-7b6cbc76dc54-q0007",
+      "subjectId": "linear",
+      "chapterId": "s-7b6cbc76dc54",
+      "sourceLabel": "线性方程组解判定及其求解 · 第 7 题",
+      "star": 5,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "C",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/线性方程组解判定及其求解.pdf",
+      "sourcePage": 3
+    },
+    {
+      "id": "s-7b6cbc76dc54-q0027",
+      "subjectId": "linear",
+      "chapterId": "s-7b6cbc76dc54",
+      "sourceLabel": "线性方程组解判定及其求解 · 第 27 题",
+      "star": 5,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/线性方程组解判定及其求解.pdf",
+      "sourcePage": 13
+    },
+    {
+      "id": "s-7b6cbc76dc54-q0031",
+      "subjectId": "linear",
+      "chapterId": "s-7b6cbc76dc54",
+      "sourceLabel": "线性方程组解判定及其求解 · 第 31 题",
+      "star": 5,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/线性方程组解判定及其求解.pdf",
+      "sourcePage": 15
+    },
+    {
+      "id": "s-84552c1954bb-q0047",
+      "subjectId": "linear",
+      "chapterId": "s-84552c1954bb",
+      "sourceLabel": "二次型概念、惯性定理、正定二次型 · 第 47 题",
+      "star": 5,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "D",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/二次型概念、惯性定理、正定二次型.pdf",
+      "sourcePage": 20
+    },
+    {
+      "id": "s-84552c1954bb-q0052",
+      "subjectId": "linear",
+      "chapterId": "s-84552c1954bb",
+      "sourceLabel": "二次型概念、惯性定理、正定二次型 · 第 52 题",
+      "star": 5,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/二次型概念、惯性定理、正定二次型.pdf",
+      "sourcePage": 22
+    },
+    {
+      "id": "s-87ec18daf39a-q0017",
+      "subjectId": "linear",
+      "chapterId": "s-87ec18daf39a",
+      "sourceLabel": "基础解系和解的结构 · 第 17 题",
+      "star": 5,
+      "hasImage": true,
+      "figureCount": 1,
+      "figures": [
+        {
+          "version": "7517b88bed7451a9",
+          "fid": "795701b98b3d7cf3efc41c57"
+        }
+      ],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/基础解系和解的结构.pdf",
+      "sourcePage": 9
+    },
+    {
+      "id": "s-8df004948022-q0018",
+      "subjectId": "linear",
+      "chapterId": "s-8df004948022",
+      "sourceLabel": "矩阵及其运算、分块矩阵 · 第 18 题",
+      "star": 5,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "C",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/矩阵及其运算、分块矩阵.pdf",
+      "sourcePage": 9
+    },
+    {
+      "id": "s-8df004948022-q0049",
+      "subjectId": "linear",
+      "chapterId": "s-8df004948022",
+      "sourceLabel": "矩阵及其运算、分块矩阵 · 第 49 题",
+      "star": 5,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "C",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/矩阵及其运算、分块矩阵.pdf",
+      "sourcePage": 22
+    },
+    {
+      "id": "s-95526ab77b54-q0031",
+      "subjectId": "linear",
+      "chapterId": "s-95526ab77b54",
+      "sourceLabel": "行列式概念、性质及其计算 · 第 31 题",
+      "star": 5,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "C",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/行列式概念、性质及其计算.pdf",
+      "sourcePage": 16
+    },
+    {
+      "id": "s-ca771d9279f3-q0012",
+      "subjectId": "linear",
+      "chapterId": "s-ca771d9279f3",
+      "sourceLabel": "矩阵特征值和特征向量 · 第 12 题",
+      "star": 5,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "B",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/矩阵特征值和特征向量.pdf",
+      "sourcePage": 5
+    },
+    {
+      "id": "s-ca771d9279f3-q0019",
+      "subjectId": "linear",
+      "chapterId": "s-ca771d9279f3",
+      "sourceLabel": "矩阵特征值和特征向量 · 第 19 题",
+      "star": 5,
+      "hasImage": false,
+      "figureCount": 0,
+      "figures": [],
+      "answer": "C",
+      "analysisMissing": false,
+      "answerVerified": true,
+      "sourceFile": "question-bank/线性代数/矩阵特征值和特征向量.pdf",
+      "sourcePage": 7
+    }
+  ],
+  "completedUnits": [
+    "unit01",
+    "unit02",
+    "unit03",
+    "unit06",
+    "unit07",
+    "unit09"
+  ]
+}

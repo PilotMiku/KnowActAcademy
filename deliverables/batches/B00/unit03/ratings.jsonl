@@ -1,0 +1,10 @@
+{"id": "u-linear-9035135ea40c9ad6", "sourceStar": 1, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "需由定义判断 A+B 正定，并识别 AB 未必对称故未必正定，不只是直接辨认定义。", "confidence": "high"}
+{"id": "s-18e7b6afee96-q0011", "sourceStar": 1, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "需把 |y-7|<0.001 化为 |x-2|<0.001/3 再选 δ，含一步不等式变形。", "confidence": "high"}
+{"id": "u-linear-cb22152fa385243e", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "套用内积公式，注意 BC 与 CA 夹角为 120°，属基础短计算。", "confidence": "high"}
+{"id": "s-a8e49a9421ff-q0008", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "直接套用极坐标面积公式 1/2∫r²dθ 并积分，属基础应用。", "confidence": "high"}
+{"id": "u-calculus-975e250b79e46a3f", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "需分别求左右极限并据 e^{1/(x-1)} 的性态判断间断点类型，衔接多步。", "confidence": "high"}
+{"id": "s-8df004948022-q0091", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "逐条核对分块对角矩阵性质，并识别 (3) 缺少可逆条件，属条件辨析。", "confidence": "medium"}
+{"id": "s-ec2fb00b2cfd-q0036", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "正交条件定方向（叉积）+ 投影公式 + 解线性方程组，步骤多但路径标准，无参数讨论。", "confidence": "medium"}
+{"id": "s-5213d062494c-q0010", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "求导、找驻点、二阶导判别、求值，属常规求最值流程。", "confidence": "high"}
+{"id": "s-7161973d9f23-q0002", "sourceStar": 5, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "对两个级数分别用积分审敛法并计算反常积分，需嵌套换元，计算量较大但方法固定。", "confidence": "medium"}
+{"id": "s-75adf2f29de2-q0034", "sourceStar": 5, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "需用等价无穷小 ln sec x ~ x²/2 与 p 级数敛散性分析参数范围，含参数边界判断。", "confidence": "medium"}

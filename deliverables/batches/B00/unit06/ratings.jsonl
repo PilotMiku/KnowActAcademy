@@ -1,0 +1,10 @@
+{"id": "u-calculus-b4b38b3e06230354", "sourceStar": 1, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "需区分收敛的必要条件与充分条件，并用调和级数等反例排除其余三个命题，略高于直接辨认基本性质。", "confidence": "medium"}
+{"id": "s-c24640ce8c58-q0019", "sourceStar": 1, "newStar": 1, "ratingStatus": "AGREE", "reason": "直接辨认逆矩阵的四条基本性质，属定义/性质级。", "confidence": "high"}
+{"id": "u-calculus-4baa78d463463b03", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需补辅助线段 OA 构成闭曲线，再用格林公式化为二重积分并求半圆面积，多步衔接。", "confidence": "high"}
+{"id": "u-calculus-baf061223dae4f4e", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "由分母趋于 0 得分子趋于 0，解出 a=1 并简单验证，属基础短计算。", "confidence": "high"}
+{"id": "u-calculus-32c3ae65a6b695a3", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "需写出切线方程、求 y 轴截距、依题意列微分方程，属方法选择加多步。", "confidence": "high"}
+{"id": "u-linear-a7dbc513797e3f03", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "需用伴随矩阵性质 (A*)*=|A|^{n-2}A，再求行列式，属多步公式衔接。", "confidence": "high"}
+{"id": "u-linear-c4f02a80056ac4ce", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "正交变换下标准形系数为特征值，由迹相等直接得 2a+6=12，仅一步计算。", "confidence": "medium"}
+{"id": "s-879efc8fc465-q0017", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需识别正弦级数和函数为奇函数并判断端点 x=4 处收敛到 0，属多步概念衔接。", "confidence": "medium"}
+{"id": "s-0364a819e85d-q0050", "sourceStar": 5, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "需由标准形定特征值、由第三列定特征向量并重构 A，再判断 A+E 正定性，方法组合多但路径标准。", "confidence": "medium"}
+{"id": "s-8df004948022-q0018", "sourceStar": 5, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "逐项判断矩阵运算性质，需举反例否定三项、用行列式分解证明 C，属进阶辨析。", "confidence": "medium"}

@@ -1,0 +1,10 @@
+{"id": "u-calculus-9dba69339fed2daf", "sourceStar": 1, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "需分别讨论 \\(x\\to\\pm\\infty\\) 与 \\(x\\to0^\\pm\\) 的指数极限，属于基础计算与辨析。", "confidence": "high"}
+{"id": "s-18e7b6afee96-q0006", "sourceStar": 1, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "需先限制邻域再放大 \\(|x+2|\\)，属于短证明/计算。", "confidence": "high"}
+{"id": "u-linear-5fe1d3778c395863", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "通过初等行变换求秩并判断齐次方程组解的情况，属于基本运算。", "confidence": "high"}
+{"id": "s-5213d062494c-q0002", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需两次求导并利用导数单调性判断原函数单调性。", "confidence": "high"}
+{"id": "s-95526ab77b54-q0072", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "需用行变换消去两行中的 \\(x\\) 再判断次数。", "confidence": "high"}
+{"id": "s-3f9ab53c7f4d-q0049", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "直接代入内积定义解一元二次方程，属基础计算。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0014", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需有理化并使用等价无穷小，步骤较多但方法常规。", "confidence": "high"}
+{"id": "s-447e052c5a79-q0024", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需用错位相减法求等差乘等比型级数和。", "confidence": "high"}
+{"id": "s-0d086626c4b8-q0049", "sourceStar": 5, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "两次套用根值判别法并计算极限，属多步常规应用。", "confidence": "high"}
+{"id": "s-0d086626c4b8-q0024", "sourceStar": 5, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "两次套用根值判别法，需处理 \\((n/(n+1))^n\\) 的极限。", "confidence": "high"}

@@ -1,0 +1,60 @@
+{"id": "s-18e7b6afee96-q0009", "sourceStar": 1, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "需先约分并识别绝对值不等式，属于短计算而非直接辨认定义。", "confidence": "high"}
+{"id": "s-0cda94732a27-q0008", "sourceStar": 1, "newStar": 1, "ratingStatus": "AGREE", "reason": "直接辨认无限循环小数的极限含义。", "confidence": "high"}
+{"id": "s-ec2fb00b2cfd-q0013", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "写出数量积并利用 \\(|\\vec a|^2\\) 约去，属于基本公式的短计算。", "confidence": "high"}
+{"id": "s-0f286abb4d17-q0006", "sourceStar": 2, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "直接考查连续、可导、可微三者关系的基本结论。", "confidence": "high"}
+{"id": "s-f3cd1df4fea4-q0025", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "需把偏导数定义与齐次条件结合，并处理 \\(x\\to0\\) 的极限。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0004", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "直接使用“无穷小乘有界量”或夹逼准则，属基础应用。", "confidence": "high"}
+{"id": "s-5ab605e621bb-q0009", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需先判断分子分母的极限，再由倒数关系判断无穷大。", "confidence": "high"}
+{"id": "s-09902fc40239-q0037", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "需按 \\(|x|<1,|x|=1,|x|>1\\) 分类讨论极限并判断间断点。", "confidence": "high"}
+{"id": "s-04739e185898-q0008", "sourceStar": 5, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "参数方程二阶导数需要连续两次求导并化简三角式，步骤较多但路径标准。", "confidence": "high"}
+{"id": "s-0d086626c4b8-q0020", "sourceStar": 5, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "两次套用根值判别法并计算极限，属多步常规应用。", "confidence": "high"}
+{"id": "u-calculus-9dba69339fed2daf", "sourceStar": 1, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "需分别讨论 \\(x\\to\\pm\\infty\\) 与 \\(x\\to0^\\pm\\) 的指数极限，属于基础计算与辨析。", "confidence": "high"}
+{"id": "s-18e7b6afee96-q0006", "sourceStar": 1, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "需先限制邻域再放大 \\(|x+2|\\)，属于短证明/计算。", "confidence": "high"}
+{"id": "u-linear-5fe1d3778c395863", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "通过初等行变换求秩并判断齐次方程组解的情况，属于基本运算。", "confidence": "high"}
+{"id": "s-5213d062494c-q0002", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需两次求导并利用导数单调性判断原函数单调性。", "confidence": "high"}
+{"id": "s-95526ab77b54-q0072", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "需用行变换消去两行中的 \\(x\\) 再判断次数。", "confidence": "high"}
+{"id": "s-3f9ab53c7f4d-q0049", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "直接代入内积定义解一元二次方程，属基础计算。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0014", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需有理化并使用等价无穷小，步骤较多但方法常规。", "confidence": "high"}
+{"id": "s-447e052c5a79-q0024", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需用错位相减法求等差乘等比型级数和。", "confidence": "high"}
+{"id": "s-0d086626c4b8-q0049", "sourceStar": 5, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "两次套用根值判别法并计算极限，属多步常规应用。", "confidence": "high"}
+{"id": "s-0d086626c4b8-q0024", "sourceStar": 5, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "两次套用根值判别法，需处理 \\((n/(n+1))^n\\) 的极限。", "confidence": "high"}
+{"id": "u-linear-9035135ea40c9ad6", "sourceStar": 1, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "需由定义判断 A+B 正定，并识别 AB 未必对称故未必正定，不只是直接辨认定义。", "confidence": "high"}
+{"id": "s-18e7b6afee96-q0011", "sourceStar": 1, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "需把 |y-7|<0.001 化为 |x-2|<0.001/3 再选 δ，含一步不等式变形。", "confidence": "high"}
+{"id": "u-linear-cb22152fa385243e", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "套用内积公式，注意 BC 与 CA 夹角为 120°，属基础短计算。", "confidence": "high"}
+{"id": "s-a8e49a9421ff-q0008", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "直接套用极坐标面积公式 1/2∫r²dθ 并积分，属基础应用。", "confidence": "high"}
+{"id": "u-calculus-975e250b79e46a3f", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "需分别求左右极限并据 e^{1/(x-1)} 的性态判断间断点类型，衔接多步。", "confidence": "high"}
+{"id": "s-8df004948022-q0091", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "逐条核对分块对角矩阵性质，并识别 (3) 缺少可逆条件，属条件辨析。", "confidence": "medium"}
+{"id": "s-ec2fb00b2cfd-q0036", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "正交条件定方向（叉积）+ 投影公式 + 解线性方程组，步骤多但路径标准，无参数讨论。", "confidence": "medium"}
+{"id": "s-5213d062494c-q0010", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "求导、找驻点、二阶导判别、求值，属常规求最值流程。", "confidence": "high"}
+{"id": "s-7161973d9f23-q0002", "sourceStar": 5, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "对两个级数分别用积分审敛法并计算反常积分，需嵌套换元，计算量较大但方法固定。", "confidence": "medium"}
+{"id": "s-75adf2f29de2-q0034", "sourceStar": 5, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "需用等价无穷小 ln sec x ~ x²/2 与 p 级数敛散性分析参数范围，含参数边界判断。", "confidence": "medium"}
+{"id": "u-calculus-b4b38b3e06230354", "sourceStar": 1, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "需区分收敛的必要条件与充分条件，并用调和级数等反例排除其余三个命题，略高于直接辨认基本性质。", "confidence": "medium"}
+{"id": "s-c24640ce8c58-q0019", "sourceStar": 1, "newStar": 1, "ratingStatus": "AGREE", "reason": "直接辨认逆矩阵的四条基本性质，属定义/性质级。", "confidence": "high"}
+{"id": "u-calculus-4baa78d463463b03", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需补辅助线段 OA 构成闭曲线，再用格林公式化为二重积分并求半圆面积，多步衔接。", "confidence": "high"}
+{"id": "u-calculus-baf061223dae4f4e", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "由分母趋于 0 得分子趋于 0，解出 a=1 并简单验证，属基础短计算。", "confidence": "high"}
+{"id": "u-calculus-32c3ae65a6b695a3", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "需写出切线方程、求 y 轴截距、依题意列微分方程，属方法选择加多步。", "confidence": "high"}
+{"id": "u-linear-a7dbc513797e3f03", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "需用伴随矩阵性质 (A*)*=|A|^{n-2}A，再求行列式，属多步公式衔接。", "confidence": "high"}
+{"id": "u-linear-c4f02a80056ac4ce", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "正交变换下标准形系数为特征值，由迹相等直接得 2a+6=12，仅一步计算。", "confidence": "medium"}
+{"id": "s-879efc8fc465-q0017", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需识别正弦级数和函数为奇函数并判断端点 x=4 处收敛到 0，属多步概念衔接。", "confidence": "medium"}
+{"id": "s-0364a819e85d-q0050", "sourceStar": 5, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "需由标准形定特征值、由第三列定特征向量并重构 A，再判断 A+E 正定性，方法组合多但路径标准。", "confidence": "medium"}
+{"id": "s-8df004948022-q0018", "sourceStar": 5, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "逐项判断矩阵运算性质，需举反例否定三项、用行列式分解证明 C，属进阶辨析。", "confidence": "medium"}
+{"id": "s-3f9ab53c7f4d-q0010", "sourceStar": 1, "newStar": 1, "ratingStatus": "AGREE", "reason": "直接判断线性变换矩阵的基本性质（零变换矩阵不可逆），属概念辨认。", "confidence": "high"}
+{"id": "s-c24640ce8c58-q0044", "sourceStar": 1, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "需逐项验证：由 |AB|=|A||B|≠0 判定可逆，识别 (AB)^{-1}=B^{-1}A^{-1} 的逆序，并对 k=0、A+B 取反例，属套用性质的短判断而非直接辨认定义。", "confidence": "high"}
+{"id": "u-calculus-fe9f0f7dd7cdf811", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "读出方向向量 (0,1,2) 并与 x 轴单位向量作数量积得 0，判断过原点且垂直，属常规公式短算。", "confidence": "high"}
+{"id": "u-linear-ec93d629abaf60d8", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "按坐标定义解 3 阶线性方程组（或初等行变换），路径固定，属基础计算。", "confidence": "medium"}
+{"id": "u-calculus-b56548b2ac62a5c2", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "需依次写出弧微分、化简被积函数、换元并套用华里士公式，属多步衔接的常规计算。", "confidence": "high"}
+{"id": "u-calculus-bb48fc72e54917a6", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "直接套用 (log_a x)'=1/(x ln a) 一个求导公式，无多步衔接。", "confidence": "high"}
+{"id": "s-f3cd1df4fea4-q0001", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "需用定义求原点处偏导数，再求非原点处偏导表达式并沿 y=x 判定极限不存在，涉及定义与路径分析。", "confidence": "high"}
+{"id": "s-87ec18daf39a-q0021", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "需由三组和向量求特解，并利用秩 1 确定齐次解空间维数为 2、构造两个线性无关的齐次解后写出通解。", "confidence": "high"}
+{"id": "s-3f9ab53c7f4d-q0037", "sourceStar": 5, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "只需检验线性变换定义（f(0)=b≠0 即否），其余为显然的零变换、恒等变换、数乘，属直接辨认基本概念。", "confidence": "high"}
+{"id": "s-8df004948022-q0049", "sourceStar": 5, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "计算 AB、BA 并比较对应元素，解两个一次方程得 x−y=−1，属套用矩阵乘法公式的短计算。", "confidence": "high"}
+{"id": "s-565d562db0f9-q0019", "sourceStar": 1, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "对复合函数用链式法则求导，属套用求导公式的短计算，而非直接辨认定义。", "confidence": "high"}
+{"id": "s-f3cd1df4fea4-q0021", "sourceStar": 1, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "需对隐函数方程两边求导并解出偏导数，是套用隐函数求导公式的短计算。", "confidence": "high"}
+{"id": "u-linear-a908c6fd0885ca9f", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需先由 \\(B\\) 的元素识别出 \\(B=PAQ\\) 的初等变换结构，再用 \\((PAQ)^{-1}=Q^{-1}A^{-1}P^{-1}\\) 计算，属多步方法衔接。", "confidence": "high"}
+{"id": "u-linear-5a0fe78186bc2f71", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "依次完成矩阵乘法、矩阵减法、数乘求 \\(A\\)，再算 3 阶行列式，需衔接多个步骤。", "confidence": "high"}
+{"id": "u-linear-d7393698de23d83e", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "需由 \\(A^{2}+A-6E=0\\) 因式分解出 \\(A(A+E)=6E\\) 并识别逆矩阵，属选择方法的短推导。", "confidence": "high"}
+{"id": "u-linear-61015153b49c3494", "sourceStar": 3, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "需在非交换情形下因式分解 \\(A^{2}-AB-2B^{2}\\) 并凑出 \\((A+2B-E)(A-B)=O\\)，再用 \\(|A-B|\\neq0\\) 论证可逆，最后代入计算。", "confidence": "high"}
+{"id": "s-0364a819e85d-q0006", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "写出二次型矩阵并求其特征值（或直接用 \\(2x_{1}x_{2}\\le x_{1}^{2}+x_{2}^{2}\\)）即可得最大值，属方法选择型短题。", "confidence": "high"}
+{"id": "s-87ec18daf39a-q0039", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "需按 \\(r=m,\\ r=n,\\ r<n,\\ m=n\\) 分情形比较 \\(R(A)\\) 与 \\(R(A,b)\\)，判断解的存在性与唯一性。", "confidence": "high"}
+{"id": "s-75664c9f6b8d-q0019", "sourceStar": 5, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "需含参数计算 3 阶特征多项式、判断二重特征值的几何重数并化为秩条件求 \\(k\\)，步骤较多但路径标准。", "confidence": "high"}
+{"id": "s-ca771d9279f3-q0012", "sourceStar": 5, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "\\(0\\) 是特征值 \\(\\Leftrightarrow|A|=0\\) \\(\\Leftrightarrow A\\) 奇异，是基本定义与性质的直接等价，无需推理链。", "confidence": "high"}

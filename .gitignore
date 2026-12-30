@@ -17,3 +17,6 @@ __pycache__/
 tmp/
 
 /四六级原始资料/
+
+/.dumate/
+/deliverables/batches/B00/unit*/_viewtmp/

@@ -1,0 +1,10 @@
+{"id": "s-18e7b6afee96-q0009", "originalAnswer": "A", "recomputedAnswer": "A", "status": "PASS", "verification": "化简 \\(y=x+1\\) 后，\\(|y-2|=|x-1|\\)，直接得 \\(\\delta=0.5\\)。"}
+{"id": "s-0cda94732a27-q0008", "originalAnswer": "D", "recomputedAnswer": "D", "status": "PASS", "verification": "\\(0.\\dot9=\\sum_{k=1}^{\\infty}9\\cdot10^{-k}=1\\)。"}
+{"id": "s-ec2fb00b2cfd-q0013", "originalAnswer": "D", "recomputedAnswer": "D", "status": "PASS", "verification": "计算 \\(\\vec a\\cdot\\vec p=0\\)，故夹角 \\(90^\\circ\\)。"}
+{"id": "s-0f286abb4d17-q0006", "originalAnswer": "D", "recomputedAnswer": "D", "status": "PASS", "verification": "可导 \\(\\Leftrightarrow\\) 可微 \\(\\Rightarrow\\) 连续；连续 \\(\\not\\Rightarrow\\) 可导。"}
+{"id": "s-f3cd1df4fea4-q0025", "originalAnswer": "D", "recomputedAnswer": "D", "status": "PASS", "verification": "用齐次条件得 \\(f(0,1+x)=f(0,1)\\)，故偏导数为 \\(0\\)。"}
+{"id": "s-c7705bea6524-q0004", "originalAnswer": "B", "recomputedAnswer": "B", "status": "PASS", "verification": "无穷小 \\(x^2\\) 乘有界量 \\(\\sin(1/x)\\)，极限为 \\(0\\)。"}
+{"id": "s-5ab605e621bb-q0009", "originalAnswer": "D", "recomputedAnswer": "D", "status": "PASS", "verification": "分子趋于正数，分母趋于 \\(0\\)，商趋于 \\(\\infty\\)。"}
+{"id": "s-09902fc40239-q0037", "originalAnswer": "A", "recomputedAnswer": "A", "status": "PASS", "verification": "\\(|x|<1\\) 时 \\(x^{2n}\\to0\\)；\\(|x|>1\\) 时 \\(x^{2n}\\to\\infty\\)；\\(|x|=1\\) 时分母为 \\(0\\)。"}
+{"id": "s-04739e185898-q0008", "originalAnswer": "D", "recomputedAnswer": "D", "status": "PASS", "verification": "先求一阶导 \\(\\cot(t/2)\\)，再除以 \\(dx/dt=a(1-\\cos t)\\)，化简得 \\(-\\csc^4(t/2)/(4a)\\)。"}
+{"id": "s-0d086626c4b8-q0020", "originalAnswer": "D", "recomputedAnswer": "D", "status": "PASS", "verification": "两题均用根值判别法，极限分别为 \\(3\\) 和 \\(3/e\\)，均大于 1。"}

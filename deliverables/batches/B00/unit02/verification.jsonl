@@ -1,0 +1,10 @@
+{"id": "u-calculus-9dba69339fed2daf", "originalAnswer": "A", "recomputedAnswer": "A", "status": "PASS", "verification": "\\(x\\to\\pm\\infty\\) 时 \\(1/x\\to0\\)，极限为 \\(1\\)；\\(x\\to0^+\\) 时为 \\(+\\infty\\)，\\(x\\to0^-\\) 时为 \\(0\\)。"}
+{"id": "s-18e7b6afee96-q0006", "originalAnswer": "B", "recomputedAnswer": "B", "status": "PASS", "verification": "在 \\(1<x<3\\) 内 \\(|x+2|<5\\)，故 \\(|x^2-4|<5|x-2|\\)，取 \\(\\delta=0.001/5=0.0002\\)。"}
+{"id": "u-linear-5fe1d3778c395863", "originalAnswer": "C", "recomputedAnswer": "C", "status": "PASS", "verification": "系数矩阵秩为 \\(3\\)，等于未知数个数，齐次方程组仅有零解。"}
+{"id": "s-5213d062494c-q0002", "originalAnswer": "A", "recomputedAnswer": "A", "status": "PASS", "verification": "\\(f'\\) 单调递减且 \\(f'(\\pi)=0\\)，故 \\(f\\) 单调递增，最大值在 \\(x=\\pi\\) 处取得。"}
+{"id": "s-95526ab77b54-q0072", "originalAnswer": "A", "recomputedAnswer": "A", "status": "PASS", "verification": "行变换后后两行为常数，故行列式至多一次。"}
+{"id": "s-3f9ab53c7f4d-q0049", "originalAnswer": "C", "recomputedAnswer": "C", "status": "PASS", "verification": "单位向量条件给出 \\(\\lambda^2+1/4=1\\)，取非负根。"}
+{"id": "s-cb71d4d9fbf8-q0014", "originalAnswer": "B", "recomputedAnswer": "B", "status": "PASS", "verification": "有理化后分子 \\(\\tan x-\\sin x\\sim x^3/2\\)，分母 \\(\\to2\\)，故等价于 \\(x^3/4\\)。"}
+{"id": "s-447e052c5a79-q0024", "originalAnswer": "B", "recomputedAnswer": "B", "status": "PASS", "verification": "错位相减得 \\(2S_n/3\\to1/2\\)，所以 \\(S=3/4\\)。"}
+{"id": "s-0d086626c4b8-q0049", "originalAnswer": "C", "recomputedAnswer": "C", "status": "PASS", "verification": "两根值极限分别为 \\(1/2\\) 与 \\(0\\)，均小于 1。"}
+{"id": "s-0d086626c4b8-q0024", "originalAnswer": "B", "recomputedAnswer": "B", "status": "PASS", "verification": "两根值极限分别为 \\(2/e\\) 与 \\(0\\)，均小于 1。"}
