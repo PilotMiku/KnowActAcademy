@@ -78,10 +78,15 @@
   position:absolute;inset:auto 0;display:block;width:auto;height:auto;clip:auto;clip-path:none;
   margin:10px 0 0;font-size:13px;color:inherit;font-variant-numeric:tabular-nums;
 }
-.welcome-shell[data-leaving] .welcome-enter { cursor:progress; }
-.welcome-shell[data-leaving] .welcome-enter span i { display:inline-block; font-style:normal; }
-.welcome-shell[data-leaving] .welcome-enter svg { stroke-width:2.5; }
+:is(.welcome-shell,.start-today)[data-leaving] .drop-action { cursor:progress; }
+:is(.welcome-shell,.start-today)[data-leaving] .drop-action span i { display:inline-block; font-style:normal; }
+:is(.welcome-shell,.start-today)[data-leaving] .drop-action svg { stroke-width:2.5; }
 .welcome-shell[data-leaving] :is(.welcome-sky,.welcome-flight) * { animation-play-state:paused; }
+/* Let the live button sit above the viewport sweep while the sky and quote bend below it. */
+.welcome-shell[data-leaving=success] { isolation:auto; }
+.welcome-shell[data-leaving=success] .welcome-main { z-index:auto; }
+:is(.welcome-shell,.start-today)[data-leaving=success] .drop-action { position:relative; z-index:101; }
+body:has(:is(.welcome-shell,.start-today)[data-leaving=success]) > [data-sweep-band] { z-index:100 !important; }
 @keyframes entry-letter { from { opacity:0; filter:blur(10px) brightness(0); } }
 @keyframes entry-spin { to { transform:rotate(1turn); } }
 @keyframes entry-merge { from { transform:scale(.96); } to { transform:scale(1); } }
@@ -98,19 +103,19 @@
   to { transform:scale(var(--reach)); opacity:0; }
 }
 @media (prefers-reduced-motion:no-preference) {
-  html[data-motion=full] .welcome-shell[data-leaving] .welcome-enter span i {
+  html[data-motion=full] :is(.welcome-shell,.start-today)[data-leaving] .drop-action span i {
     animation:entry-letter .25s ease-out both;
   }
-  html[data-motion=full] .welcome-shell[data-leaving=pending] .welcome-enter {
+  html[data-motion=full] :is(.welcome-shell,.start-today)[data-leaving=pending] .drop-action {
     animation:entry-merge .32s var(--ease-settle) both;
   }
-  html[data-motion=full] .welcome-shell[data-leaving=pending] .welcome-enter svg {
+  html[data-motion=full] :is(.welcome-shell,.start-today)[data-leaving=pending] .drop-action svg {
     animation:entry-spin .8s linear infinite;
   }
-  html[data-motion=full] .welcome-shell[data-leaving=success] .welcome-enter {
+  html[data-motion=full] :is(.welcome-shell,.start-today)[data-leaving=success] .drop-action {
     animation:entry-success 1.36s ease-in-out both;
   }
-  html[data-motion=full] .welcome-shell[data-leaving=success] .welcome-enter path {
+  html[data-motion=full] :is(.welcome-shell,.start-today)[data-leaving=success] .drop-action path {
     stroke-dasharray:25;
     animation:draw-tick .42s cubic-bezier(.65,0,.35,1) .12s both;
   }
@@ -263,10 +268,13 @@ html[data-theme="dark"] .welcome-sheets { color:#9ceaff9c; }
 .welcome-quote h1 span:last-child {
   background:linear-gradient(110deg,#0062d8,#305cad);
   background-clip:text;
-  color:transparent;
+  /* The sweep paints glyphs with their computed color, without the gradient. */
+  color:#185fc4;
+  -webkit-text-fill-color:transparent;
 }
 html[data-theme="dark"] .welcome-quote h1 span:last-child {
   background-image:linear-gradient(110deg,#a4d3ff,#8badf2);
+  color:#97bffc;
 }
 @media(max-width:600px) {
   .welcome-sheets { height:34%; }
@@ -279,7 +287,7 @@ html[data-theme="dark"] .welcome-quote h1 span:last-child {
   .welcome-quote footer,.welcome-enter { margin-top:16px; }
 }
 @media(forced-colors:active) {
-  .welcome-quote h1 span:last-child { color:CanvasText; }
+  .welcome-quote h1 span:last-child { color:CanvasText; -webkit-text-fill-color:currentColor; }
   .welcome-sky { display:none; }
 }
 

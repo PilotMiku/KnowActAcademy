@@ -8,6 +8,7 @@ import { studyRows, changes, applyChanges, mergeStudy } from '../dist/peer-merge
 import { checkCet } from '../dist/peer-cet.mjs';
 import { encode, decode } from '../dist/peer-codec.mjs';
 import { readCode } from '../dist/peer-link.mjs';
+import { newInvite, exchangeSignal, PairingUnavailable } from '../dist/peer-signal.mjs';
 import { createPreparation } from '../dist/preparation.mjs';
 
 const bank = normalizeBank({ ...fixture, revision:'pdf-123abc' });
@@ -177,6 +178,34 @@ test('wrong, expired and unrelated pairing codes are rejected and decompression 
   await assert.rejects(readCode(await code([id,at,'answer','']), {id:crypto.randomUUID(), at}), /回传码/);
   await assert.rejects(readCode(await code([id,at,'offer','garbage'])),/无效/);
   await assert.rejects(decode(await encode('a'.repeat(50000)),16000), /过长/);
+});
+
+test('one-scan pairing passes only encrypted connection codes and rejects invalid or expired invitations', async t => {
+  const invite = newInvite(Date.now());
+  const signal = new AbortController().signal;
+  const offer = { type:'offer', code:'ZX1.' + crypto.randomUUID() };
+  assert.deepEqual(await readCode(invite.code), invite);
+  assert.throws(() => newInvite(Date.now() - 310000), /过期/);
+  await assert.rejects(readCode(invite.code.slice(0,-1)), /无效/);
+  await assert.rejects(readCode(invite.code, offer), /连接码/);
+  let body, status = 200;
+  const fetch = t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.match(url, /^https:\/\/ppng\.io\/knowact-v2-[a-f0-9]{64}$/);
+    assert.equal(options.credentials,'omit');
+    assert.equal(options.referrerPolicy,'no-referrer');
+    if (options.method === 'POST') body = options.body;
+    return new Response(options.method === 'POST' ? 'OK' : body, {status});
+  });
+  await assert.rejects(exchangeSignal(invite, 'offer', signal, {type:'offer', code:'unrelated'}), /无效/);
+  assert.equal(fetch.mock.callCount(), 0);
+  await exchangeSignal(invite, 'offer', signal, offer);
+  assert.ok(!body.includes(offer.code) && !body.includes(invite.code));
+  assert.equal(await exchangeSignal(invite, 'offer', signal), offer.code);
+  await assert.rejects(exchangeSignal(invite, 'answer', signal), /无效/);
+  await assert.rejects(exchangeSignal(newInvite(Date.now()), 'offer', signal), /无效/);
+  status = 503;
+  await assert.rejects(exchangeSignal(invite, 'offer', signal), PairingUnavailable);
+  await assert.rejects(exchangeSignal(invite, 'offer', AbortSignal.abort()), {name:'AbortError'});
 });
 
 test('reading position, independent paused sessions and repeated no-op sync retain the last useful snapshot',async () => {

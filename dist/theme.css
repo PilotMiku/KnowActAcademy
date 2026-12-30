@@ -197,36 +197,67 @@ html[data-theme="dark"] [data-source-format="html"] .rich img.native-formula-ima
 .formula-view > [hidden] { display:none; }
 /* Reserve room for the expanded lens at both ends. Keep the track still
    when the percentage changes between two and three digits. */
-.image-zoom-controls .glass-range { flex:1; min-width:90px; height:44px; margin-inline:12px; }
-.image-zoom-controls output { width:3em; }
+.image-zoom-controls .glass-range {
+  --zoom-accent:#3291ff; --zoom-track:#c6c5c9; --zoom-surface:#dedfe2;
+  flex:1; min-width:90px; height:48px; margin-inline:20px;
+}
+html[data-theme=dark] .image-zoom-controls .glass-range { --zoom-track:#34353b; --zoom-surface:#17181c; }
+.image-zoom-reading {
+  display:grid; align-items:center; justify-items:end; width:3.5em;
+  color:var(--blue); font-weight:500; font-variant-numeric:tabular-nums;
+}
+.image-zoom-reading > * { grid-area:1/1; }
+.image-zoom-reading:has(.t-reel) output { opacity:0; }
+.image-zoom-reading .t-reel { pointer-events:none; }
+.image-zoom-reading .t-reel::after { content:"%"; }
+.image-zoom-controls .glass-range[data-glass-ready]::before {
+  height:12px;
+  background:linear-gradient(to right,var(--zoom-accent) var(--fill),var(--zoom-track) var(--fill));
+}
+.image-zoom-controls .glass-range[data-glass-ready] > .glass-optics {
+  max-width:calc(100% + 60px); filter:drop-shadow(0 1px 1px #00123018);
+}
+/* A native range also handles touchstart itself. Only the painted track
+   handles pointers once ready. The input stays focusable and labelled. */
+.image-zoom-controls .glass-range[data-glass-ready] { touch-action:pan-y; cursor:grab; }
+.image-zoom-controls .glass-range[data-glass-ready]:active { cursor:grabbing; }
+.image-zoom-controls .glass-range[data-glass-ready] #image-zoom { pointer-events:none; }
+/* The slider stays under the pointer as the image changes size. Oversized
+   formulas and bitmaps continue to scroll from the top left. */
+.image-zoom-viewport {
+  display:grid; grid-template-columns:minmax(0,1fr); align-items:safe center;
+  height:clamp(120px, 75dvh - 340px, 360px);
+}
 #image-zoom { width:100%; height:44px; margin:0; }
 /* Native fallback, including the first frame while the shader warms up. */
 @media not ((forced-colors:active) or (prefers-contrast:more) or (prefers-reduced-transparency:reduce)) {
   #image-zoom {
-    appearance:none; padding:0 8px; border:0; cursor:grab;
+    appearance:none; padding:0; border:0; cursor:grab;
     --zoom-fill:20%; /* 100% on the 50–300% scale */
-    --zoom-thumb:var(--accent);
-    background:linear-gradient(to right,var(--accent) var(--zoom-fill),var(--line) var(--zoom-fill))
-      center / calc(100% - 34px) 5px no-repeat;
+    --zoom-thumb:white;
+    --zoom-rim:0 0 0 1px #0001,0 2px 5px #00123040;
+    background:linear-gradient(to right,var(--zoom-accent) var(--zoom-fill),var(--zoom-track) var(--zoom-fill))
+      center / 100% 12px no-repeat;
+    border-radius:999px;
   }
   #image-zoom:active {
     cursor:grabbing;
     --zoom-thumb:linear-gradient(155deg,#ffffffed,transparent 46%,#ffffff66),
-      color-mix(in srgb,var(--accent) 35%,transparent);
+      color-mix(in srgb,var(--zoom-accent) 15%,transparent);
     --zoom-rim:inset 0 1px 1px white,inset 0 -1px 2px #ffffff99,
-      0 0 0 1px var(--accent),0 3px 6px #16356033;
+      0 0 0 1px #0012301a,0 3px 6px #16356033;
   }
   @media (prefers-reduced-motion:no-preference) {
     html[data-motion=full] #image-zoom { --zoom-transition:transform 170ms cubic-bezier(.22,1.35,.36,1); }
-    html[data-motion=full]:not([data-light-effects]) #image-zoom:active { --zoom-scale:scale(1.85,1.4); }
+    html[data-motion=full]:not([data-light-effects]) #image-zoom:active { --zoom-scale:scale(1.85,1.76); }
   }
   #image-zoom::-webkit-slider-thumb {
-    appearance:none; width:18px; height:18px; border:0; border-radius:50%;
+    appearance:none; width:49.5px; height:25.5px; border:0; border-radius:999px;
     background:var(--zoom-thumb); box-shadow:var(--zoom-rim,none);
     transform:var(--zoom-scale,none); transition:var(--zoom-transition,none);
   }
   #image-zoom::-moz-range-thumb {
-    width:18px; height:18px; border:0; border-radius:50%;
+    width:49.5px; height:25.5px; border:0; border-radius:999px;
     background:var(--zoom-thumb); box-shadow:var(--zoom-rim,none);
     transform:var(--zoom-scale,none); transition:var(--zoom-transition,none);
   }
@@ -237,6 +268,9 @@ dialog:has(.image-zoom-viewport) .dialog-head,dialog:has(.image-zoom-viewport) .
 @media(max-width:600px) {
   dialog .image-gallery { flex-wrap:nowrap; overflow-x:auto; padding-bottom:6px; }
   .image-gallery .btn { flex-shrink:0; }
+  .image-zoom-controls { display:grid; grid-template-columns:auto 1fr auto; }
+  .image-zoom-controls .glass-range { grid-row:2; grid-column:1/-1; margin-inline:12px; }
+  .image-zoom-reading { justify-items:start; }
 }
 .collection-meta { flex-wrap:wrap; align-items:center; min-width:0; }
 .collection-meta > span { max-width:100%; overflow-wrap:anywhere; }

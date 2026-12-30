@@ -57,6 +57,14 @@ try {
   report.offlineSectionCards=true;
   report.offlineReloadPracticeAndFigures=true;
   report.corruptDownloadRollbackAndRetry=true;
+  await page.goto(baseURL+'/#/data');
+  await page.locator('[data-action="peer-quick"]').click();
+  await page.getByText(/已切换为离线互扫/).waitFor();
+  await page.locator('.peer-code[src]').waitFor();
+  assert.match(await page.locator('.peer-panel textarea').inputValue(), /^ZX1\./);
+  await page.keyboard.press('Escape');
+  await page.locator('#dialog').waitFor({state:'hidden'});
+  report.offlinePairing=true;
   await context.setOffline(false);
   await page.goto(baseURL+'/#/offline');await page.locator('.offline-package').waitFor();
   // Simulate a new deployment with unchanged question bytes and a distinct shell version.

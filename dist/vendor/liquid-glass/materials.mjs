@@ -315,3 +315,20 @@ export function drawTrack(ctx, o) {
     ctx.restore();
     return box;
 }
+const TRACK = 32;
+const LENS = {
+    w: 245,
+    h: 120
+};
+const REST = {
+    w: 132,
+    h: 68
+};
+const PRESS_LEAD = 22;
+const trackHeights = {
+    sm: 8,
+    md: 12,
+    lg: 18,
+    xl: 26
+};
+export { TRACK, LENS, REST, PRESS_LEAD, trackHeights };

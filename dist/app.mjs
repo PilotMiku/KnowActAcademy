@@ -75,7 +75,7 @@ import { applyPreferences, applyGlassTint, defaultStudySettings } from "./prefer
 import { supportsRevision } from './question-aliases.mjs';
 import { displaySettingsHTML } from "./preferences-view.mjs";
 import { questionNotesHTML, installQuestionNotes } from "./question-notes.mjs";
-import { mountWelcome, catalogProgress, cancelWelcomeExit } from "./welcome.mjs";
+import { mountWelcome, catalogProgress, cancelWelcomeExit, enterStudy } from "./welcome.mjs";
 import { createSaveScheduler } from "./save-scheduler.mjs";
 import { fetchJSON, loadMath } from "./resources.mjs";
 import { createBackup, MAX_BACKUP_BYTES, PROGRESS_BACKUP_FORMAT } from "./backup-codec.mjs";
@@ -329,8 +329,7 @@ function bankNotice() {
     ? `<div class="notice">${icon("info", 17)}<div><strong>题库准备中，学习空间已就绪</strong><p>导入 NeuMathe 原题后，题目、答案与解析将按原始数据展示。</p></div><a class="btn small" href="#/library">去导入 ${icon("arrow", 12)}</a></div>`
     : "";
 }
-function getFilters() {
-  const { page, query } = route();
+function getFilters({ page, query } = route()) {
   const chapters = page === "practice" ? practiceChapters(bank, query) : undefined;
   return {
     subjectId: query.get("subject") ?? "",
@@ -804,7 +803,13 @@ const linearPractice = createLinearPractice({ render, isActive: () => route().pa
 linearPractice.install(app);
 let renderPending = false;
 let lastView = "";
-let preparedHome;
+let preparedPage;
+
+function prepareMarkup(hash, markup) {
+  const template = document.createElement('template');
+  template.innerHTML = markup;
+  return { hash, content:template.content, bank, state, knowledge, version:localEditVersion };
+}
 
 // The catalog and saved progress already start loading on the welcome page.
 // Build the overview off-screen once, while the action button is running.
@@ -815,14 +820,36 @@ export async function prepareHome(shell) {
   artwork.src = new URL('./assets/flight.svg', import.meta.url).href;
   await afterPaint();
   if (bankError || !shell.isConnected || !shell.hasAttribute('data-leaving')) return;
-  const template = document.createElement('template');
-  template.innerHTML = dashboard('');
-  return { content:template.content, bank, state, knowledge, version:localEditVersion };
+  return prepareMarkup('#/', dashboard(''));
 }
 
 export function enterHome(home) {
-  preparedHome = home;
+  preparedPage = home;
   go("/");
+}
+
+function loadStudyAids() {
+  return aidsRequest ??= import('./study-aids.mjs').then(module => { studyAids = module; })
+    .catch(error => { aidsRequest = null; throw error; });
+}
+
+function prepareMath() {
+  return loadMath().catch(() => toast('公式组件暂时无法加载，将显示原文'))
+    .finally(() => { mathReady = true; });
+}
+
+function enterPractice(link) {
+  const hash = link.hash;
+  const target = { page:'practice', query:new URLSearchParams(hash.split('?')[1]) };
+  return enterStudy(link.closest('.start-today'), async shell => {
+    await Promise.all([afterPaint(), loadPage('practice'), !studyAids && loadStudyAids(), !mathReady && prepareMath()]);
+    if (!shell.isConnected || !shell.hasAttribute('data-leaving')) return;
+    return prepareMarkup(hash, pageContent(target));
+  }, prepared => {
+    if (!prepared) return;
+    preparedPage = prepared;
+    go(hash.slice(1));
+  }).catch(() => toast('练习内容暂时无法加载，请检查网络后重试'));
 }
 
 let contentLoad = null;
@@ -853,7 +880,7 @@ function pageContent(r, countWrong) {
     case 'account': return accountPage(countWrong);
     case 'practice':
       if (r.query.has('session') && state.practice) return practiceSession();
-      return pages.practice.practiceSetupHTML({ bank, state, filters:getFilters(), query:r.query, studyAids,
+      return pages.practice.practiceSetupHTML({ bank, state, filters:getFilters(r), query:r.query, studyAids,
         filtersHTML, chapterCards, collectionRow, practiceOptionsOpen, practiceProgressOpen,
         shownRows:pagePositions.practiceListSize() });
     case 'prepare': return preparationPage();
@@ -879,6 +906,7 @@ function pageContent(r, countWrong) {
 // Give mobile navigation a paint of its own. The placeholder also keeps
 // the bars usable while the math, reading or English modules arrive.
 function renderRoute(r, oldHash) {
+  if (preparedPage?.hash === location.hash) return render();
   const {page,query} = r;
   const tabs = app.querySelector('.local-tabs');
   if (!tabs || !matchMedia('(max-width:1100px)').matches || !routes[page] ||
@@ -921,14 +949,9 @@ function render() {
     if (storageReady && (pageRequest || needsAids || needsMath)) {
       const stillCurrent = () => (!switching || switching.isConnected) && route().page === page;
       if (!switching) app.innerHTML = `<main class="boot" role="status"><div>正在准备学习内容…${skeleton(3)}</div></main>`;
-      if (needsAids) aidsRequest ??= import('./study-aids.mjs').then(module => { studyAids = module; });
-      const math = needsMath && loadMath()
-        .catch(() => toast('公式组件暂时无法加载，将显示原文'))
-        .finally(() => { mathReady = true; });
-      Promise.all([pageRequest, needsAids && aidsRequest, math]).then(() => {
+      Promise.all([pageRequest, needsAids && loadStudyAids(), needsMath && prepareMath()]).then(() => {
         if (stillCurrent()) render();
       }, () => {
-        aidsRequest = null;
         if (stillCurrent()) app.innerHTML = '<main class="boot" role="alert"><p>学习内容暂时无法加载。</p><a href="#/">回到学习概览</a><button class="btn" onclick="location.reload()">重新加载</button></main>';
       });
       return;
@@ -945,8 +968,8 @@ function draw() {
   if (storageReady) applyPreferences(state);
   const r = route();
   const page = routes[r.page] ? r.page : "dashboard";
-  const home = preparedHome;
-  preparedHome = null;
+  const prepared = preparedPage;
+  preparedPage = null;
   const practice = ["practice", "prepare"].includes(page) && r.query.has("session") && !r.query.has("summary") ? state.practice : null;
   if (displayedPractice && displayedPractice !== practice) {
     pausePracticeQuestion(displayedPractice);
@@ -1007,16 +1030,16 @@ function draw() {
   const theme = button(icon(document.body.classList.contains("dark") ? "sun" : "moon", 19), "toggle-theme", 'aria-label="切换明暗主题"', "icon-btn navigation-control");
   const menu = button(icon("menu", 20), "toggle-menu",
     `aria-label="${mobileOpen ? "收起导航" : "打开导航"}" aria-controls="primary-navigation" aria-expanded="${mobileOpen}"`, "icon-btn navigation-control local-menu");
-  const reuseHome = home && location.hash === '#/' && home.bank === bank && home.state === state &&
-    home.knowledge === knowledge && home.version === localEditVersion;
-  const content = reuseHome ? '' : contentNotice || pageContent({ ...r, page }, countWrong);
+  const reuse = prepared && location.hash === prepared.hash && prepared.bank === bank && prepared.state === state &&
+    prepared.knowledge === knowledge && prepared.version === localEditVersion;
+  const content = reuse ? '' : contentNotice || pageContent({ ...r, page }, countWrong);
   const markup = `<div class="local-shell"><header class="local-header"><div class="local-navbar">${brand}${toolbar}<div class="local-header-actions">${studyFullscreen.control()}<div class="local-utility-actions">${utilityActions}</div>${theme}${menu}</div></div></header>${studySidebar(page, countWrong, mobileOpen)}<main id="main" class="local-main" tabindex="-1">${content}<div class="save-indicator" data-failed="${saveFailed}"><span data-save-message role="status" aria-live="polite">${esc(saveMessage)}</span>${button("重试保存", "retry-save", saveFailed ? "" : "hidden", "btn small")}</div><footer class="footer"><a href="#/welcome" aria-label="查看起始页">知行学习 · 练习与知识复习</a><a href="#/data">数据与备份</a><a href="#/offline">离线题库</a><a href="#/quality">题目质量与纠错</a>${page === 'dashboard' ? '' : button("学习指南", "open-guide", "", "text-btn")}</footer></main>${activeSession || page === "linear-practice" ? "" : studyTabs(page)}</div>`;
   const restoreQuestionPosition = renderStudyLayout(app, markup, activeSession ? {
     key: page + ':' + activeSession.id,
     questionId: contentPending ? null : activeSession.questionIds[activeSession.index],
     index: activeSession.index,
   } : null);
-  if (reuseHome) app.querySelector('.local-main').prepend(home.content);
+  if (reuse) app.querySelector('.local-main').prepend(prepared.content);
   pagePositions.restoreSidebar();
   updateNavigationGlass(app);
   updateNavigationFeedback();
@@ -1819,6 +1842,7 @@ async function handleAction(action, el) {
       selectFile("merge");
       break;
     case "peer-create":
+    case "peer-quick":
     case "peer-scan":
     case "peer-history":
       await startPeer(action.slice(5));
@@ -2157,6 +2181,13 @@ document.addEventListener("click", (event) => {
   if (mobileOpen && !event.target.closest('.local-nav,.local-utility-actions,[data-action="toggle-menu"]')) {
     closeMenu();
     if (event.target.closest('.local-main')) { event.preventDefault(); return; }
+  }
+  const start = event.target.closest('.start-today .drop-action');
+  if (start && !event.defaultPrevented && event.button === 0 &&
+      !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+    event.preventDefault();
+    enterPractice(start);
+    return;
   }
   if (event.target.closest('[data-guide-destination]')) {
     rememberEntry({ guideDismissed: true });

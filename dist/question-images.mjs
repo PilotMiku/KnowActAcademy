@@ -30,7 +30,7 @@ export function imageViewerHTML(images) {
     <div class="image-zoom-controls">
       <label for="image-zoom">缩放</label>
       <div class="glass-range"><input id="image-zoom" type="range" min="50" max="300" step="10" value="100" aria-valuetext="100%"></div>
-      <output id="image-zoom-value" for="image-zoom">100%</output>
+      <span class="image-zoom-reading"><output id="image-zoom-value" for="image-zoom">100%</output></span>
       ${button('还原', 'reset-image-zoom', '', 'btn small')}
     </div>
     <p class="image-viewer-note">清晰公式支持无损缩放，可对照原图。长公式与题图可左右或上下滚动。</p>

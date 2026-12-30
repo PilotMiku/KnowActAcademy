@@ -8,8 +8,8 @@ export function createLibraryPages({ getBank, getState = () => ({}), sync, getCo
     return `<section class="card peer-card">
       <div class="peer-copy"><div class="peer-caption">${icon('refresh',16)} 跨设备学习</div>
       <h2>扫码同步</h2>
-      <p>连接同一 Wi-Fi，互扫二维码，合并作答、笔记、阅读和四六级进度。</p>
-      <div class="peer-actions">${button(icon('grid',17) + ' 发起同步','peer-create','','btn primary')}${button(icon('fullscreen',17) + ' 扫一扫','peer-scan')}</div></div>
+      <p>两台设备连接同一 Wi-Fi。一台发起，另一台扫一次即可配对。核对后合并作答、笔记、阅读和四六级进度。</p>
+      <div class="peer-actions">${button(icon('grid',17) + ' 发起同步','peer-quick','','btn primary')}${button(icon('fullscreen',17) + ' 扫一扫','peer-scan')}${button('离线互扫','peer-create','','text-btn')}</div></div>
       <div class="peer-aside"><p>${last ? esc(last.source) + ' · ' + esc(new Date(last.at).toLocaleString('zh-CN', {hour12:false})) : '免登录，记录在设备间直接传输'}</p>
       ${button(icon('clock',16) + ' 同步记录','peer-history','','text-btn')}
       ${button(icon('upload',16) + ' 合并备份文件','peer-file','','text-btn')}</div></section>`;

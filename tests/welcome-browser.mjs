@@ -165,12 +165,22 @@ try {
   assert.equal(await page.evaluate(() => document.activeElement.id), 'main');
   assert.equal(await page.evaluate(() => location.hash), '');
   await page.getByRole('link', { name: '进入学习', exact: true }).focus();
-  await page.evaluate(() => {
+  const sweepStage = await page.evaluate(() => {
     window.entryStages = [];
     document.addEventListener('animationend', e => {
       if (['entry-merge','entry-success','draw-tick','entry-sweep'].includes(e.animationName))
         entryStages.push([e.animationName,location.hash]);
     });
+    // The distortion is drawn on a viewport canvas. Its removal, like the
+    // fallback ring's animationend, must precede the route change.
+    new MutationObserver(records => {
+      for (const record of records) for (const node of record.removedNodes) {
+        if (node.matches?.('canvas[data-sweep-band]')) entryStages.push(['entry-distortion',location.hash]);
+      }
+    }).observe(document.body, {childList:true});
+    if (document.documentElement.hasAttribute('data-light-effects')) return null;
+    return document.startViewTransition && document.querySelector('.welcome-enter[data-glass-ready]')
+      ? 'entry-distortion' : 'entry-sweep';
   });
   await page.keyboard.press('Enter');
   await page.getByRole('status').filter({ hasText: '正在准备学习空间' }).waitFor();
@@ -179,10 +189,12 @@ try {
   assert.equal(await enterLink.getAttribute('aria-disabled'),'true');
   assert.equal(await page.evaluate(() => location.hash),'');
   assert.equal(await page.locator('.boot').count(),0);
+  assert.equal(await page.locator('[data-sweep-band],.welcome-wave').count(),0);
   releaseBank();
   await page.locator('.local-hero').waitFor();
   const stages = await page.evaluate(() => entryStages);
-  assert.deepEqual(stages.map(([name])=>name).sort(), ['draw-tick','entry-merge','entry-success','entry-sweep']);
+  assert.deepEqual(stages.map(([name])=>name).sort(), ['draw-tick','entry-merge','entry-success',sweepStage].filter(Boolean).sort());
+  assert.equal(await page.locator('[data-sweep-band],.welcome-wave').count(),0);
   assert.ok(stages.every(([,hash])=>!hash),'the welcome link changes route only after the wave and the check finish');
   assert.equal(await page.evaluate(() => location.hash), '#/');
   await page.reload();

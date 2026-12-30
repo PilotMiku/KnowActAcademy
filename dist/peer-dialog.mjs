@@ -2,6 +2,7 @@ import { button, esc, icon } from './ui.mjs';
 import { decode } from './peer-codec.mjs';
 import { scanCode, showCode } from './peer-qr.mjs';
 import { pair, readCode } from './peer-link.mjs';
+import { pairingOrigin } from './peer-signal.mjs';
 import { inviteText } from './peer-invite.mjs';
 import { snapshot, previewFile, nextJournal, restorePoint } from './peer-progress.mjs';
 import { readCet, applyCet, assertCetCurrent } from './peer-cet.mjs';
@@ -108,7 +109,7 @@ export async function runPeer({ mode, file, invite, dialog, bank, state, token, 
   token.controller.signal.addEventListener('abort', cancel, { once:true });
   window.addEventListener('pagehide', cancel);
   dialog.addEventListener('close', cancel);
-  const peer = mode === 'create' || mode === 'scan';
+  const peer = mode === 'create' || mode === 'quick' || mode === 'scan';
   const source = peer ? '扫码同步' : mode === 'file' ? '文件合并' : '恢复快照';
   let saved = false, step = 1;
   const render = html => {
@@ -132,18 +133,22 @@ export async function runPeer({ mode, file, invite, dialog, bank, state, token, 
     });
   }
   const working = message => render(`<h3 role="status">${message}…</h3><progress aria-label="正在处理"></progress>`);
-  async function code(ticket, reply) {
+  async function code(ticket, reply, { fallback, switchOffline } = {}) {
+    const quick = ticket.type === 'invite';
     const text = reply ? ticket.code : inviteText(ticket.code, location);
     const hint = text === ticket.code ? '连接同一 Wi-Fi，在知行学习「数据备份」中点「扫一扫」。'
       : '连接同一 Wi-Fi，用手机相机扫码打开知行学习，或在「数据备份」里点「扫一扫」。';
     render(`<h3>${reply ? '请用发起设备扫回传码' : '用另一台设备扫一扫'}</h3>
-      <p>${reply ? '请保持此页打开，等待对方扫码。' : hint}</p>
+      ${fallback ? '<p class="peer-alert" role="status">已切换为离线互扫。' + (reply ? '请在发起设备上点「扫描回传码」。' : '请让对方扫描下方新码。如果对方已显示回传码，直接点「扫描回传码」。') + '</p>' : ''}
+      <p>${reply ? '请保持此页打开，等待对方扫码。' : hint}${quick ? ' 扫码后保持两端页面打开，等待显示相同的六位数字。' : ''}</p>
       <img class="peer-code"><p class="peer-expiry"><time></time> · 仅限自己的设备使用</p>
-      ${reply ? '' : footer(next('扫描回传码'))}
+      ${quick ? footer('<button type="button" class="text-btn" data-offline>无法配对？切换到离线互扫</button>') : ''}
+      ${reply || quick ? '' : footer(next('扫描回传码'))}
       <details><summary>没有相机？复制连接码</summary><textarea class="input" rows="2" readonly aria-label="连接码文本"></textarea>
         <button type="button" class="btn small" data-copy>复制连接码</button></details>`);
     await showCode(root, ticket, reply, signal, text);
-    if (!reply) await wait();
+    if (switchOffline) root.querySelector('[data-offline]').onclick = switchOffline;
+    if (!reply && !quick) await wait();
   }
   try {
     const journal = await readSyncJournal();
@@ -157,11 +162,21 @@ export async function runPeer({ mode, file, invite, dialog, bank, state, token, 
         check();
         assertCetCurrent(local.cet);
       },
-      offer: ticket => code(ticket, false),
-      reply: ticket => code(ticket, true),
-      async scan(offer) {
-        if (!offer && invite != null) {
-          await readCode(invite);
+      offer: (ticket, options) => code(ticket, false, options),
+      reply: (ticket, options) => code(ticket, true, options),
+      async allowPairing(scanned) {
+        render(`<h3>${scanned ? '已识别一次扫码邀请' : '只扫一次，两端配对'}</h3>
+          <p>${scanned ? '请确认邀请来自你自己的设备。当前浏览器有 ' + state.attempts.length + ' 条作答。' : '两台设备连接同一 Wi-Fi，另一台在「数据备份」中点「扫一扫」。'}</p>
+          <p>继续后，${esc(new URL(pairingOrigin).hostname)} 将临时转发加密的配对信息，能看到双方网络地址。学习记录在核对数字并同意后由两台设备直传。</p>
+          <p>不想使用外部服务，可关闭后在发起设备上选择「离线互扫」。</p>
+          ${footer(next(scanned ? '同意并自动配对' : '同意并生成二维码'))}`);
+        await wait();
+        ui.check();
+      },
+      async scan(offer, offline = false) {
+        if (!offer && !offline && invite != null) {
+          const ticket = await readCode(invite);
+          if (ticket.type === 'invite') return ticket;
           render(`<h3>已识别发起码</h3>
             <p>请确认这是你刚在另一台设备上发起的同步，并使用平时学习的浏览器打开。</p>
             <p>当前浏览器有 ${state.attempts.length} 条作答。生成回传码后，请用发起设备扫描。核对数字并同意后才会交换记录。</p>
@@ -171,12 +186,13 @@ export async function runPeer({ mode, file, invite, dialog, bank, state, token, 
           return readCode(invite);
         }
         render(`<h3>${offer ? '扫描对方的回传码' : '扫描另一台设备上的发起码'}</h3>
+          ${offline ? '<p class="peer-alert">临时配对不可用。请让发起设备切换到「离线互扫」，再扫描新码。</p>' : ''}
           <video muted playsinline hidden aria-label="扫码取景"></video><p role="status"></p>
           ${footer('<button class="btn small" type="button" data-camera>重开 / 切换相机</button><button class="btn small" type="button" data-image>识别图片</button>')}
           <input type="file" hidden accept="image/*" aria-label="二维码图片">
           <details><summary>粘贴连接码</summary><textarea class="input" rows="3" aria-label="粘贴连接码" spellcheck="false" autocomplete="off"></textarea>
           <button type="button" class="btn small" data-paste>使用连接码</button></details>`);
-        return scanCode(root, offer, signal);
+        return scanCode(root, offer, signal, offline);
       },
       async consent(digits) {
         step = 2;
@@ -216,7 +232,7 @@ export async function runPeer({ mode, file, invite, dialog, bank, state, token, 
       },
     };
     let result;
-    if (peer) result = await pair(local, mode === 'create', ui, link);
+    if (peer) result = await pair(local, mode, ui, link);
     else {
       if (file) {
         result = await previewFile(local, file);
@@ -242,7 +258,7 @@ export async function runPeer({ mode, file, invite, dialog, bank, state, token, 
       : /[\u4e00-\u9fff]/.test(reason?.message) ? reason.message : '请检查网络或文件格式，使用新版浏览器重试。';
     root.innerHTML = `<h3>${saved ? '本机已保存，未收到对方确认' : '本机未合并'}</h3><p>${esc(message)}</p>
       ${saved ? '<p>请检查另一端，重新同步不会重复计算相同作答。</p>' : ''}
-      ${footer(button('关闭', 'close-dialog') + (peer ? button('重新配对', 'peer-' + mode, '', 'btn primary') : ''))}`;
+      ${footer(button('关闭', 'close-dialog') + (mode === 'quick' ? button('离线互扫', 'peer-create') : '') + (peer ? button('重新配对', 'peer-' + mode, '', 'btn primary') : ''))}`;
   } finally {
     window.removeEventListener('pagehide', cancel);
     token.controller.signal.removeEventListener('abort', cancel);

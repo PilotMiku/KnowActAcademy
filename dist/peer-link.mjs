@@ -1,8 +1,8 @@
 import { encode, decode, digest } from './peer-codec.mjs';
 import { MAX_BACKUP_BYTES } from './backup-codec.mjs';
 import { negotiate, receiveProgress } from './peer-progress.mjs';
+import { newInvite, readInvite, exchangeSignal, PairingUnavailable, pairingLifetime as lifetime } from './peer-signal.mjs';
 
-const lifetime = 300000;
 const invalid = () => new Error('收到的同步信息无效，请在两端重新发起同步');
 const interrupted = '连接中断。请连接同一 Wi-Fi，允许访问本地网络，或改用文件合并。';
 const chunkSize = 12 * 1024;
@@ -25,6 +25,7 @@ const expand = text => text.replace(/~([0-9a-i~])/g, (_, token) => token === '~'
 
 export async function readCode(value, offer) {
   const code = value.trim();
+  if (!offer && code.startsWith('ZX2.')) return readInvite(code);
   if (!code.startsWith(prefix) || code.length > 2100) throw new Error('请使用知行学习本次生成的二维码或连接码');
   let ticket;
   try { ticket = await decode(Uint8Array.from(atob(code.slice(prefix.length)), v => v.charCodeAt(0)), limit); }
@@ -125,11 +126,12 @@ function inbox(channel, signal, fail) {
   return { send, read, transmit, receive };
 }
 
-export async function pair(local, initiator, ui, controller) {
+export async function pair(local, mode, ui, controller) {
   if (!globalThis.isSecureContext || !globalThis.RTCPeerConnection || !crypto.subtle ||
       !globalThis.CompressionStream || !globalThis.DecompressionStream)
     throw new Error('请用新版浏览器通过 HTTPS 打开知行学习，或使用文件备份');
   const signal = controller.signal;
+  const initiator = mode !== 'scan';
   const pc = new RTCPeerConnection({ iceServers: [] });
   let timer, link, connected, completed = false;
   const opened = new Promise(resolve => { connected = resolve; });
@@ -150,25 +152,71 @@ export async function pair(local, initiator, ui, controller) {
     if (pc.connectionState === 'failed') fail(new Error(interrupted));
   };
   try {
-    let offer, answer;
+    let offer, answer, invite;
+    const expiry = ticket => deadline(Math.max(0, Math.min(lifetime, ticket.at + lifetime - Date.now())), '发起码已过期，请重新配对');
+    // Keep the same WebRTC offer when a pipe fails. If only the return
+    // trip failed, the other device can already show its answer as a QR.
+    function offlineFallback(error) {
+      signal.throwIfAborted();
+      if (!(error instanceof PairingUnavailable)) throw error;
+      invite = null;
+    }
     if (initiator) {
+      const quick = mode === 'quick' && navigator.onLine !== false;
+      if (quick) await ui.allowPairing(false);
       attach(pc.createDataChannel('zhixing-v1'));
       offer = await makeCode(pc, signal);
-      deadline(lifetime, '发起码已过期，请重新发起同步');
-      await ui.offer(offer);
-      answer = await ui.scan(offer);
+      expiry(offer);
+      if (quick) {
+        invite = newInvite(offer.at);
+        const attempt = new AbortController();
+        onAbort(signal, () => attempt.abort(signal.reason));
+        await ui.offer(invite, { switchOffline: () => attempt.abort(new PairingUnavailable()) });
+        try {
+          await exchangeSignal(invite, 'offer', attempt.signal, offer);
+          ui.working('已扫码，等待另一台设备自动回传');
+          answer = await readCode(await exchangeSignal(invite, 'answer', attempt.signal), offer);
+        } catch (error) { offlineFallback(error); }
+      }
+      if (!answer) {
+        await ui.offer(offer, { fallback: mode === 'quick' });
+        answer = await ui.scan(offer);
+      }
       ui.working('正在连接另一台设备');
       await pc.setRemoteDescription(answer);
     } else {
       offer = await ui.scan();
-      deadline(Math.max(0, Math.min(lifetime, offer.at + lifetime - Date.now())), '发起码已过期，请重新配对');
-      ui.working('正在生成回传码');
+      expiry(offer);
+      if (offer.type === 'invite') {
+        invite = offer;
+        try {
+          if (navigator.onLine === false) throw new PairingUnavailable();
+          await ui.allowPairing(true);
+          ui.working('正在获取加密配对信息');
+          offer = await readCode(await exchangeSignal(invite, 'offer', signal));
+          if (offer.type !== 'offer' || offer.at !== invite.at) throw invalid();
+        } catch (error) {
+          offlineFallback(error);
+          clearTimeout(timer);
+          offer = await ui.scan(null, true);
+          expiry(offer);
+        }
+      }
+      ui.working(invite ? '正在自动回传配对信息' : '正在生成回传码');
       pc.ondatachannel = event => attach(event.channel);
       await pc.setRemoteDescription(offer);
       answer = await makeCode(pc, signal, offer);
-      await ui.reply(answer);
+      if (invite) {
+        try {
+          await exchangeSignal(invite, 'answer', signal, answer);
+          ui.working('正在连接另一台设备');
+        } catch (error) {
+          offlineFallback(error);
+          await ui.reply(answer, { fallback:true });
+        }
+      } else await ui.reply(answer);
     }
-    if (initiator) deadline(30000, interrupted);
+    if (initiator || invite) deadline(30000, interrupted);
     await opened;
     signal.throwIfAborted();
     deadline(lifetime, '核对时间已过，请重新配对');

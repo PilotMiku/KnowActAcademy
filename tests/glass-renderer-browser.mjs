@@ -242,7 +242,8 @@ for (const [engine, options] of engines) {
       const settled = async percent => {
         await page.waitForFunction(value => {
           const host = document.querySelector('.image-zoom-controls .glass-range');
-          const x = 20.5 + (host.clientWidth - 41) * (value - 50) / 250;
+          // Only the lens is inset. The fill still reaches both ends.
+          const x = host.clientWidth * (value - 50) / 250;
           return document.querySelector('#image-zoom-value').textContent === value + '%' &&
             Math.abs(parseFloat(host.style.getPropertyValue('--fill')) - x) < 1;
         },percent);
@@ -255,13 +256,41 @@ for (const [engine, options] of engines) {
       await page.locator('[data-action=reset-image-zoom]').click();
       await settled(100);
       const rect = await zoom.boundingBox();
-      await page.mouse.move(rect.x + rect.width * .2,rect.y + rect.height / 2);
+      const lens = await track.locator('canvas').elementHandle();
+      // Count opaque rows in the actual lens, excluding its soft shadow.
+      // A working range input alone cannot verify the press animation.
+      const lensSize = held => page.waitForFunction(({lens,held}) => {
+        const {width,height} = lens;
+        const data = lens.getContext('2d').getImageData(0,0,width,height).data;
+        let top = height, bottom = 0;
+        for (let y = 0; y < height; y++) {
+          if (data[4 * (y * width + Math.floor(width / 2)) + 3] < 200) continue;
+          top = Math.min(top,y);
+          bottom = y;
+        }
+        const size = (bottom - top + 1) * lens.clientHeight / height;
+        return held ? size > 38 : size > 20 && size < 30;
+      }, {lens,held});
+      await lensSize(false);
+      // Press off-centre, still inside the white pill. A native track jump
+      // here would change the zoom before the drag even started.
+      const grab = rect.x + rect.width * .2 - 18;
+      await page.mouse.move(grab,rect.y + rect.height / 2);
       await page.mouse.down();
-      await page.mouse.move(rect.x + rect.width * .8,rect.y + rect.height / 2,{steps:8});
+      await lensSize(true);
+      assert.equal(await zoom.inputValue(), '100');
+      await page.mouse.move(grab + rect.width * .6,rect.y + rect.height / 2,{steps:8});
       await page.mouse.up();
       const percent = Number(await zoom.inputValue());
-      assert.ok(percent > 220);
+      assert.equal(percent,250);
       await settled(percent);
+      await lensSize(false);
+      assert.ok(Math.abs((await zoom.boundingBox()).y - rect.y) < 1, 'the slider stays under the pointer while zooming');
+      assert.equal(await zoom.getAttribute('aria-valuetext'), percent + '%');
+      await page.waitForFunction(value => {
+        const digits = document.querySelectorAll('.image-zoom-reading .t-reel-digit');
+        return [...digits].filter(el => el.style.opacity === '1').map(el => el.textContent).join('') === String(value);
+      }, percent);
       await waitForIdle();
       await page.evaluate(()=>{window.watch='.image-zoom-controls canvas';window.pageDraws=0;});
       await page.waitForTimeout(350);

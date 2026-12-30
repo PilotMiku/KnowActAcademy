@@ -22,6 +22,39 @@ const dataPage = async p => {
   await p.goto(baseURL + '/#/data');
   await p.locator('.peer-card').waitFor();
 };
+// Keep signaling in the test process. The browsers still exchange progress
+// over a real WebRTC channel, including the multi-frame draft below.
+const envelopes = [];
+const pipes = new Map();
+let unavailable = false, dropReply = false;
+async function signalPipe(route) {
+  const request = route.request();
+  const path = request.url();
+  const headers = {'access-control-allow-origin':'*','content-type':'text/plain'};
+  assert.match(path, /^https:\/\/ppng\.io\/knowact-v2-[a-f0-9]{64}$/);
+  if (unavailable) return route.fulfill({status:503, headers, body:'unavailable'});
+  if (!pipes.has(path)) {
+    let send, finish;
+    const read = new Promise(resolve => { send = resolve; });
+    const received = new Promise(resolve => { finish = resolve; });
+    pipes.set(path,{send,read,finish,received});
+  }
+  const pipe = pipes.get(path);
+  if (request.method() === 'POST') {
+    const body = request.postData();
+    assert.match(body,/^[\w-]{16}\.[\w-]+$/);
+    assert.ok(body.length < 4096 && !body.includes('ZX1.') && !body.includes('ZX2.'));
+    envelopes.push(body);
+    pipe.send(body);
+    await pipe.received;
+    return route.fulfill({headers,body:'OK'});
+  }
+  const body = await pipe.read;
+  pipes.delete(path);
+  if (dropReply) unavailable = true;
+  await route.fulfill({headers,body});
+  pipe.finish();
+}
 async function transfer(from, to, image) {
   const picture = from.locator('.peer-code[src]');
   await picture.waitFor();
@@ -34,23 +67,81 @@ async function transfer(from, to, image) {
     await to.locator('[data-paste]').click();
   }
 }
-async function connect(image, invite = false) {
-  await action(desktop, 'peer-create');
+async function scanWithCamera() {
+  const qr = await desktop.locator('.peer-code[src]').getAttribute('src');
+  await phone.evaluate(async () => {
+    const make = (await import('./vendor/qr/qrcode.mjs')).default;
+    const wrong = make(0, 'M');
+    wrong.addData('unrelated');
+    wrong.make();
+    const canvas = document.createElement('canvas');
+    canvas.width = 1280;
+    canvas.height = 720;
+    const ctx = canvas.getContext('2d');
+    window.showFrame = async src => {
+      const image = new Image();
+      image.src = src;
+      await image.decode();
+      ctx.fillStyle = '#939394';
+      ctx.fillRect(0, 0, 1280, 720);
+      ctx.save();
+      ctx.translate(650, 346);
+      ctx.rotate(.1);
+      ctx.drawImage(image, -140, -140, 280, 280);
+      ctx.restore();
+    };
+    await showFrame(wrong.createDataURL(6, 24));
+    navigator.mediaDevices.getUserMedia = async () => {
+      delete navigator.mediaDevices.getUserMedia;
+      window.testCamera = canvas.captureStream(10);
+      await showFrame(wrong.createDataURL(6, 24));
+      return testCamera;
+    };
+  });
+  await action(phone, 'peer-scan');
+  await phone.getByText(/请使用知行学习本次生成的二维码/).waitFor();
+  await phone.evaluate(src => showFrame(src), qr);
+  await phone.getByText('已识别一次扫码邀请').waitFor();
+  assert.equal(await phone.evaluate(() => testCamera.getTracks()[0].readyState), 'ended');
+}
+async function connect(image, invite = false, quick = false) {
+  const sent = envelopes.length;
+  await action(desktop, quick || unavailable ? 'peer-quick' : 'peer-create');
+  if (unavailable) {
+    await next(desktop);
+    await desktop.getByText(/已切换为离线互扫/).waitFor();
+  } else if (quick) {
+    await desktop.getByText(/将临时转发加密的配对信息/).waitFor();
+    assert.equal(envelopes.length,sent);
+    await next(desktop);
+    await desktop.locator('.peer-code[src]').waitFor();
+    assert.ok((await desktop.locator('.peer-panel textarea').inputValue()).length < 80);
+  }
   if (invite) {
     await desktop.locator('.peer-code[src]').waitFor();
     const code = await desktop.locator('.peer-panel textarea').inputValue();
     const link = baseURL + '/#/data?pair=' + encodeURIComponent(code);
     await phone.goto(link);
-    await phone.getByText('已识别发起码').waitFor();
+    await phone.getByText(quick ? '已识别一次扫码邀请' : '已识别发起码').waitFor();
     assert.equal(new URL(phone.url()).hash, '#/data');
     assert.equal(await phone.locator('.peer-panel video').count(), 0);
-    await next(phone);
+    if (!quick) await next(phone);
+  } else if (quick && !secondEngine) {
+    await scanWithCamera();
   } else {
     await action(phone, 'peer-scan');
     await transfer(desktop, phone, image);
   }
-  await next(desktop);
-  await transfer(phone, desktop, image);
+  if (quick) {
+    await phone.getByText('已识别一次扫码邀请').waitFor();
+    assert.equal(await phone.locator('.peer-code').count(),0);
+    await next(phone);
+    if (dropReply) await both(p => p.getByText(/已切换为离线互扫/).waitFor());
+  }
+  if (!quick || dropReply) {
+    await next(desktop);
+    await transfer(phone, desktop, image);
+  }
   const pins = await both(p => p.locator('.peer-pin').textContent());
   assert.match(pins[0], /^\d{3} \d{3}$/);
   assert.equal(...pins);
@@ -65,6 +156,7 @@ async function complete() {
   await both(p => p.getByRole('button', { name:'完成', exact:true }).click());
 }
 try {
+  await both(p => p.route('https://ppng.io/**', signalPipe));
   await desktop.goto(baseURL + '/#/practice?subject=calculus&chapter=s-6b82188494c1');
   await desktop.getByRole('button', { name:/顺序练习/ }).click();
   await desktop.locator('[data-action="answer-option"][data-value="A"]').click();
@@ -87,7 +179,9 @@ try {
     await page.screenshot({path:'artifacts/peer-'+name+'.png'});
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth > innerWidth), false);
   }
-  await connect(true);
+  await connect(true, false, true);
+  assert.equal(envelopes.length,2);
+  assert.equal(pipes.size,0);
   await phone.screenshot({path:'artifacts/peer-confirm.png'});
   assert.equal((await state(phone)).attempts.length,0);
   await complete();
@@ -105,11 +199,23 @@ try {
   await connect(false, true);
   assert.deepEqual(await versions(), before, 'identical progress should not write or rotate snapshots');
   await both(p => p.getByRole('button', { name:'完成', exact:true }).click());
+  assert.equal(envelopes.length,2,'offline pairing uses no signaling relay');
+  // An interrupted answer must reuse the same offer so only the return
+  // QR is needed. Exercise the system-camera URL and history cleanup too.
+  dropReply = true;
+  await connect(true, true, true);
+  dropReply = unavailable = false;
+  assert.equal(envelopes.length,3);
+  assert.deepEqual(await versions(), before);
+  await both(p => p.getByRole('button', { name:'完成', exact:true }).click());
   await phone.goto(baseURL+'/#/practice?session=1');
   await phone.getByRole('button',{name:'取消收藏',exact:true}).first().click();
   await phone.waitForFunction(async () => (await (await import('./storage.mjs')).readSavedState()).favorites.length===0);
   await dataPage(phone);
-  await connect(false);
+  unavailable = true;
+  await connect(true);
+  unavailable = false;
+  assert.equal(envelopes.length,3,'fallback uses no further signaling');
   assert.match(await desktop.locator('.peer-stat').innerText(), /增量 · 发出 0 项/);
   assert.match(await desktop.locator('.peer-counts').innerText(), /移除收藏/);
   await complete();

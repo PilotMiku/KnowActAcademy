@@ -199,11 +199,26 @@ export function mountWelcome(app) {
     app.innerHTML = welcomePage();
     drawGalaxy(app.querySelector(".welcome-galaxy"));
     mountFlight(app.querySelector(".welcome-flight"));
+    warmStudyEntry(app.querySelector('.welcome-enter'));
   }
   document.title = "知行学习 · 行是知之始 知是行之成";
 }
 
 let activeExit = null;
+let sweep;
+const fullEffects = () => !document.documentElement.hasAttribute('data-light-effects') &&
+  !matchMedia('(prefers-reduced-transparency: reduce), (forced-colors: active), (prefers-contrast: more)').matches;
+
+// Keep the first tap independent of the optional WebGL modules.
+function warmStudyEntry(entry, exit) {
+  if (!entry || !document.startViewTransition || !motionEnabled() || !fullEffects()) return;
+  import('./vendor/liquid-glass/glass-sweep.mjs').then(kit => {
+    sweep = kit;
+    if (!entry.isConnected || (exit && activeExit !== exit)) return;
+    const stop = kit.warmSweep(entry, 'center');
+    if (exit) exit.stopWarm = stop;
+  }).catch(() => {}); // An older offline cache still has the CSS ring.
+}
 let latestProgress;
 export function catalogProgress(progress) {
   latestProgress = progress;
@@ -220,6 +235,7 @@ export function cancelWelcomeExit() {
   const exit = activeExit;
   if (!exit) return;
   activeExit = null;
+  exit.stopWarm?.();
   exit.wave?.remove();
   exit.entry.removeAttribute('aria-disabled');
   exit.label.textContent = exit.rest;
@@ -232,7 +248,7 @@ export function cancelWelcomeExit() {
 
 // Match the Action Button's quick letters, spinner and drawn check. Keep
 // the existing link, its glass canvas and the droplet spring throughout.
-function showAction(exit, phase) {
+function showAction(exit, phase, distorted = false) {
   const { shell, entry, label, icon, status } = exit;
   const pending = phase === 'pending';
   shell.dataset.leaving = phase;
@@ -247,8 +263,8 @@ function showAction(exit, phase) {
   icon.innerHTML = pending
     ? '<path d="M21 12a9 9 0 1 1-6.22-8.56"/>'
     : '<path d="M4.5 12.75l6 6 9-13.5"/>';
-  if (!pending && motionEnabled() && !document.documentElement.hasAttribute('data-light-effects')) {
-    // The blue centre sweep scales a single gradient on the compositor.
+  if (!pending && !distorted && motionEnabled() && fullEffects()) {
+    // Keep the compositor-only ring when the WebGL sweep cannot play.
     const box = entry.getBoundingClientRect();
     const x = box.left + box.width/2, y = box.top + box.height/2;
     const reach = Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
@@ -258,7 +274,7 @@ function showAction(exit, phase) {
     wave.style.left = x+'px';
     wave.style.top = y+'px';
     wave.style.setProperty('--reach',String(reach / 120));
-    shell.append(wave);
+    document.body.append(wave);
   }
   const animations = [entry, exit.wave].filter(Boolean)
     .flatMap(el => el.getAnimations?.({subtree:true}) ?? []);
@@ -266,29 +282,72 @@ function showAction(exit, phase) {
     .map(a => a.finished));
 }
 
+function startSweep(exit, work) {
+  if (!sweep || !fullEffects()) return false;
+  try {
+    return sweep.sweepPage({
+      ...sweep.sweepFrom(exit.entry, 'center'), work,
+      colors:['#0b3fb8', '#0a6cff', '#5aa9ff', '#d6e9ff'],
+      // Keep the inward pull and a narrow band of blur around the refracted
+      // text. Fade the rim and particles within the 1.36s success animation.
+      tune:{ wave:{
+        travel:1.55, easeX1:.4, easeY1:.8, easeX2:.55,
+        amplitude:25, blur:7, blurAhead:15, blurBehind:32,
+        rimFade:1.28, hairlineLinger:.25, hairlineFade:1, particleLife:.9,
+      } },
+      change() {
+        // Both sides still show the same page. Release the frozen copy so
+        // WebKit keeps drawing the live check above the wave.
+        document.activeViewTransition?.skipTransition();
+        exit.wave = document.querySelector('body > [data-sweep-band]');
+        if (activeExit !== exit || !exit.shell.isConnected) exit.wave?.remove();
+      },
+    });
+  } catch {
+    return false;
+  }
+}
+
 export async function enterStudy(shell, prepare, navigate) {
   if (!shell || activeExit) return;
-  const entry = shell.querySelector('.welcome-enter');
+  const entry = shell.querySelector('.drop-action');
   const label = entry.querySelector('span'), icon = entry.querySelector('svg');
   const exit = { shell, entry, label, icon, rest:label.textContent, arrow:icon.innerHTML, status:shell.querySelector('[role=status]') };
   activeExit = exit;
   entry.setAttribute('aria-disabled','true');
-  exit.timer = setTimeout(() => {
-    exit.status.classList.add('welcome-progress');
-    if (latestProgress) catalogProgress(latestProgress);
-  }, 1400);
-  const [home] = await Promise.all([prepare(shell), showAction(exit, 'pending')]);
+  if (entry.matches('.welcome-enter')) {
+    exit.timer = setTimeout(() => {
+      exit.status.classList.add('welcome-progress');
+      if (latestProgress) catalogProgress(latestProgress);
+    }, 1400);
+  } else {
+    // Most dashboard visits don't start practice. Warm the sweep only on
+    // activation so browsing other pages doesn't need extra WebGL contexts.
+    warmStudyEntry(entry, exit);
+  }
+  const pending = showAction(exit, 'pending');
+  const work = Promise.all([prepare(shell), pending]);
+  let destination;
+  try {
+    [destination] = await work;
+  } catch (error) {
+    if (activeExit !== exit) return;
+    cancelWelcomeExit();
+    throw error;
+  }
   clearTimeout(exit.timer);
   if (activeExit !== exit) return;
   exit.status.classList.remove('welcome-progress');
   // A failed catalog load has its own recovery screen. Never announce success for it.
-  if (home && motionEnabled()) {
-    await showAction(exit, 'success');
+  if (destination && motionEnabled()) {
+    await showAction(exit, 'success', startSweep(exit, work));
     // Animation.finished resolves before the browser presents the final frame.
     await afterPaint();
+    // Never let a slow GPU delay entry or leave a wave on the dashboard.
+    exit.wave?.remove();
   }
   if (activeExit === exit) {
-    if (shell.isConnected) await navigate(home);
+    if (shell.isConnected) await navigate(destination);
     else cancelWelcomeExit();
   }
 }

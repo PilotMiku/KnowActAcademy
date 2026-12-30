@@ -92,6 +92,8 @@ body {
 .local-hero.dashboard-heading {justify-content:space-between;align-items:center}
 .dashboard-heading time {margin-left:auto;font-variant-numeric:tabular-nums}
 .dashboard-start .daily-tasks {position:relative;isolation:isolate}
+.dashboard-start .daily-tasks:has(.start-today[data-leaving=success]) {isolation:auto}
+.dashboard-start .daily-tasks:has(.start-today[data-leaving=success])::before {z-index:0}
 .daily-tasks::before {
   content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
   background:url("./assets/flight.svg") right center / 100% 100% no-repeat;
@@ -330,7 +332,7 @@ body.dark .daily-tasks::before {opacity:.55}
     html[data-motion=full] .drop-action:hover {--merge:1}
   }
   html[data-motion=full] .drop-action:active,
-  html[data-motion=full] .welcome-shell[data-leaving] .drop-action {
+  html[data-motion=full] :is(.welcome-shell,.start-today)[data-leaving] .drop-action {
     --merge:1;
     --flow:180ms var(--ease-settle);
     --settle:220ms var(--ease-settle);

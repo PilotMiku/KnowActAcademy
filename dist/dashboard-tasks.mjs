@@ -75,7 +75,7 @@ export function dailyTasksHTML(bank, state, stats, now, subjectId) {
     items.push(`<article><strong>待复习 ${tasks.due} 题</strong><p>先巩固快忘记的题，再练新题</p>${button("复习到期题", "start-spaced", "", items.length ? "btn" : "btn primary")}</article>`);
   }
   if (!items.length)
-    items.push(`<article class="start-today">${dropAction("选择今天的练习", practiceHref(subjectId), "btn primary")}<a class="text-btn" href="#/calendar">制定复习日历</a></article>`);
+    items.push(`<article class="start-today">${dropAction("开始学习", practiceHref(subjectId), "btn primary")}<span class="sr-only" role="status"></span><a class="text-btn" href="#/calendar">制定复习日历</a></article>`);
   const heading = tasks.calendar && !tasks.calendar.dailyCapacity
     ? tasks.calendar.days[0].budget ? '今天时间较短' : '今天是休息日'
     : tasks.remaining ? `还差 <em>${tasks.remaining}</em> 题` : '今日目标已完成';

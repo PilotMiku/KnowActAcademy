@@ -4,6 +4,48 @@ import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
 
 const browser = await chromium.launch(browserOptions), errors = [], report = {};
 
+async function checkStudyEntry(viewport) {
+  const page = await browser.newPage({viewport, hasTouch:viewport.width < 600, reducedMotion:'no-preference'});
+  page.on('pageerror', error => errors.push(error.message));
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  await page.route('**/practice-setup.mjs', async route => { await gate; await route.continue(); });
+  try {
+    await page.goto(baseURL + '/#/?subject=linear');
+    const start = page.locator('.start-today .drop-action');
+    await start.waitFor();
+    assert.equal(await start.innerText(), '开始学习');
+    await page.evaluate(() => {
+      window.entryFrames = [];
+      document.addEventListener('animationstart', event => {
+        if (event.target.closest('.start-today')) entryFrames.push([event.animationName, location.hash]);
+      });
+      new MutationObserver(records => {
+        for (const record of records) for (const node of record.addedNodes)
+          if (node.matches?.('.route-loading,.boot') || node.querySelector?.('.route-loading,.boot'))
+            entryFrames.push(['placeholder', location.hash]);
+      }).observe(document.querySelector('#app'), { childList:true, subtree:true });
+    });
+    const request = page.waitForRequest('**/practice-setup.mjs');
+    if (viewport.width < 600) await start.tap();
+    else await start.press('Enter');
+    await request;
+    await page.waitForFunction(() => entryFrames.some(([name]) => name === 'entry-merge'));
+    assert.equal(await start.innerText(), '正在准备');
+    assert.equal(new URL(page.url()).hash, '#/?subject=linear');
+    release();
+    await page.locator('.practice-start').waitFor();
+    assert.equal(new URL(page.url()).hash, '#/practice?subject=linear');
+    assert.equal(await page.locator('#subject-filter').inputValue(), 'linear');
+    const frames = await page.evaluate(() => entryFrames);
+    assert.ok(frames.some(([name, hash]) => name === 'draw-tick' && hash === '#/?subject=linear'));
+    assert.ok(!frames.some(([name]) => name === 'placeholder'));
+  } finally {
+    release();
+    await page.close();
+  }
+}
+
 async function checkFirstVisit() {
   const fresh = await browser.newPage({viewport:{width:320,height:568}, reducedMotion:'reduce'});
   fresh.on('pageerror', error => errors.push(error.message));
@@ -64,6 +106,8 @@ async function checkFirstVisit() {
 }
 
 try {
+  await checkStudyEntry({width:1280,height:840});
+  await checkStudyEntry({width:390,height:844});
   await checkFirstVisit();
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   page.on('pageerror', error => errors.push(error.message));
