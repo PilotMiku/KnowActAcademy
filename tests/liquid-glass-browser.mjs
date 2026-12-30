@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { webkit } from 'playwright';
+import { expect } from 'playwright/test';
 import { chromium, browserOptions, baseURL, configureGlassPage, softwareWebGL } from './browser-helpers.mjs';
 
 const engines = [[chromium, browserOptions]];
@@ -337,7 +338,12 @@ for (const [engine, options] of engines) {
     assert.notEqual(await coat(), light);
     assert.equal(await courseColor(), staticFill);
     await page.keyboard.press('Escape');
-    await page.waitForFunction(async () => (await (await import('./storage.mjs')).readSavedState()).studySettings.glassTint === 100);
+    // The End key save can still be queued behind the drag. Poll the resolved
+    // IndexedDB value because waitForFunction treats a pending Promise as truthy.
+    await expect.poll(() => page.evaluate(async () => {
+      const { readSavedState } = await import('./storage.mjs');
+      return (await readSavedState()).studySettings.glassTint;
+    }), { timeout: 30_000 }).toBe(100);
     await page.reload();
     await page.locator('.dashboard-heading').waitFor();
     await toolbar.locator('[data-action="display-settings"]').click();
