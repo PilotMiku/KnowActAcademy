@@ -36,6 +36,8 @@ export function createStudyFullscreen(root, getPreference) {
       ? root.querySelector('.question-main') ?? root.querySelector('.local-main > :first-child')
       : null;
     const top = anchor?.getBoundingClientRect().top;
+    // The previous stem offset included a different header and session title.
+    root.querySelector('.local-main[data-study-session]')?.style.removeProperty('margin-top');
     layout = value;
     update();
     if (anchor) window.scrollBy({ top:anchor.getBoundingClientRect().top - top, behavior:'instant' });

@@ -7,16 +7,22 @@ const stateOf=page=>page.evaluate(async()=> (await import('./storage.mjs')).read
 try {
   const context=await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true,reducedMotion:'reduce'});
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
+  await page.setViewportSize({width:390,height:844});
   await page.goto(baseURL+'/#/practice?subject=calculus&chapter=s-6b82188494c1');
   await page.locator('.question-excerpt .katex').first().waitFor();
   const previews = page.locator('.collection-item .question-excerpt');
+  assert.equal(await previews.count(),3);
   assert.equal(await previews.evaluateAll(items => items.every(item => !!item.textContent)),true);
   assert.equal(await previews.last().locator('.katex').count(),0);
-  await previews.last().scrollIntoViewIfNeeded();
-  await previews.last().locator('.katex').first().waitFor();
+  await previews.first().evaluate(node => { window.firstPreview = node; });
+  await previews.nth(2).evaluate(node => node.closest('article').scrollIntoView({block:'end',behavior:'instant'}));
+  await previews.nth(2).locator('.katex').first().waitFor();
+  await previews.nth(5).waitFor();
+  assert.equal(await previews.count(),6);
+  assert.ok(await previews.first().evaluate(node => node === window.firstPreview));
   await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
   assert.equal(await previews.filter({ has:page.locator('.katex') }).count(),12);
-  await page.setViewportSize({width:390,height:844});
+  assert.equal(await page.locator('[data-practice-more]').count(),0);
   const ninth = page.locator('article.collection-item').nth(8);
   const previousTop = await ninth.evaluate(async row => {
     await document.fonts.ready;
@@ -38,9 +44,14 @@ try {
   await page.locator('.question-pagination a').filter({hasText:'下一页'}).click();
   await page.locator('.question-pagination [aria-current="page"]').filter({hasText:/^2$/}).waitFor();
   assert.match(await page.locator('.section-head').last().innerText(),/第 13–24 题/);
+  assert.ok((await questionIds()).length < 12);
+  await page.setViewportSize({width:1440,height:4000});
+  await previews.nth(11).waitFor();
+  await page.setViewportSize({width:1440,height:1000});
   const secondPage = await questionIds();
   assert.equal(secondPage.length, 12);
   assert.equal(new Set([...firstPage, ...secondPage]).size, 24);
+  report.incrementalQuestionList=true;
   await page.reload();await page.locator('[aria-current="page"]').filter({hasText:'2'}).waitFor();
   await page.locator('[data-action="show-question-preview"]').first().click();
   await page.locator('#dialog .preview-option').first().waitFor();

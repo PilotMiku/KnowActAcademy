@@ -49,6 +49,7 @@ dialog:has([data-practice-subject], [data-action="choose-practice-again"]) .dial
 .practice-view-switch a { display:flex; gap:5px; align-items:center; justify-content:center; padding:12px 15px; font-size:14px; min-height:44px; border-bottom:2px solid transparent; }
 .practice-view-switch a[aria-current] { color:var(--blue); border-color:var(--blue); font-weight:600; }
 .practice-view-switch .practice-prepare-link { margin-left:auto; color:var(--muted); font-size:12px; }
+.practice-question-list .practice-load-more { display:flex; width:max-content; margin:16px auto; padding-inline:22px; }
 @media(max-width:600px) {
   .practice-setup.practice-start { padding:18px; }
   .practice-primary-actions .btn { flex:1; padding:10px 8px; font-size:13px; }

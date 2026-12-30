@@ -858,7 +858,8 @@ function pageContent(r, countWrong) {
     case 'practice':
       if (r.query.has('session') && state.practice) return practiceSession();
       return pages.practice.practiceSetupHTML({ bank, state, filters:getFilters(), query:r.query, studyAids,
-        filtersHTML, chapterCards, collectionRow, practiceOptionsOpen, practiceProgressOpen });
+        filtersHTML, chapterCards, collectionRow, practiceOptionsOpen, practiceProgressOpen,
+        shownRows:pagePositions.practiceListSize() });
     case 'prepare': return preparationPage();
     case 'spaced': return spacedReviewPage();
     case 'knowledge': return knowledgePage(knowledge, state, r, { esc, attr, icon, button, head });
@@ -939,7 +940,10 @@ function render() {
     draw();
   });
 }
+let unmountPracticeList;
 function draw() {
+  unmountPracticeList?.();
+  unmountPracticeList = undefined;
   readingController.detach();
   clearInterval(timerInterval);
   if (storageReady) applyPreferences(state);
@@ -1015,7 +1019,6 @@ function draw() {
     key: page + ':' + activeSession.id,
     questionId: contentPending ? null : activeSession.questionIds[activeSession.index],
     index: activeSession.index,
-    wasGraded: practice ? id => practice.responses[id]?.graded : null,
   } : null);
   if (reuseHome) app.querySelector('.local-main').prepend(home.content);
   pagePositions.restoreSidebar();
@@ -1040,6 +1043,8 @@ function draw() {
       }
     });
   }
+  if (page === 'practice' && !activeSession)
+    unmountPracticeList = pages.practice.mountPracticeList(main, bank, collectionRow);
   renderRich(app, page === "exam" && exam?.status === "submitted");
   if (page === "final-exams") {
     for (const column of app.querySelectorAll('.final-exam-transcript')) renderMath(column);

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
-import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { chromium, browserOptions, baseURL, assertMobileStemPosition } from './browser-helpers.mjs';
 
 const browser = await chromium.launch(browserOptions), errors = [], report = [];
 async function ready(page, index) {
@@ -19,7 +19,8 @@ async function switchQuestion(page, key, index, focusedIndex = String(index)) {
     current:document.querySelector('[aria-current="step"]')?.dataset.index }));
   assert.equal(after.current, String(index));
   if (focusedIndex !== null) assert.equal(after.focused, focusedIndex, 'keyboard focus follows the current navigation/action button');
-  assert.ok(Math.abs(after.y - before) < 3, `${key} to question ${index + 1} moved the page from ${before} to ${after.y}`);
+  if (page.viewportSize().width <= 600 && key !== 'ArrowLeft') await assertMobileStemPosition(page);
+  else assert.ok(Math.abs(after.y - before) < 3, `${key} to question ${index + 1} moved the page from ${before} to ${after.y}`);
 }
 async function assertSidebarRetained(sidebar) {
   assert.ok(await sidebar.evaluate(el =>
@@ -73,7 +74,9 @@ try {
     try {
       await page.keyboard.press('ArrowRight');
       await page.getByRole('status').filter({hasText:'正在加载题目'}).waitFor();
-      assert.ok(Math.abs(await page.evaluate(() => scrollY) - beforeLoad) < 3, 'loading must retain scroll');
+      const loadingY = await page.evaluate(() => scrollY);
+      if (width === 390) assert.equal(loadingY, 0, 'show the loading message on mobile');
+      else assert.ok(Math.abs(loadingY - beforeLoad) < 3, 'desktop loading must retain scroll');
       if (sidebar) await assertSidebarRetained(sidebar);
     } finally {
       release();
@@ -81,7 +84,8 @@ try {
     await ready(page, 51);
     if (sidebar) await assertSidebarRetained(sidebar);
     assert.equal(await page.evaluate(() => document.activeElement.dataset.index), '51');
-    assert.ok(Math.abs(await page.evaluate(() => scrollY) - beforeLoad) < 3, 'loaded question must retain scroll');
+    if (width === 390) await assertMobileStemPosition(page);
+    else assert.ok(Math.abs(await page.evaluate(() => scrollY) - beforeLoad) < 3, 'desktop question must retain scroll');
     await page.unroute('**/question-content/*.json');
 
     await page.locator('[data-action="question-learning"]').click();

@@ -5,7 +5,36 @@ import { filterQuestions } from '../dist/core.mjs';
 import { chapterMethodMixes } from '../dist/method-mix.mjs';
 
 const browser = await chromium.launch(browserOptions), errors = [], report = [], answerScreens = [];
+
+async function checkManualList() {
+  const page = await browser.newPage({viewport:{width:390,height:844}, reducedMotion:'reduce'});
+  page.on('pageerror', error => errors.push(error.message));
+  await page.addInitScript(() => { window.IntersectionObserver = undefined; });
+  await page.goto(baseURL + '/#/practice?subject=linear');
+  const rows = page.locator('.practice-question-list article');
+  const more = page.getByRole('button', {name:'加载更多', exact:true});
+  await more.waitFor();
+  assert.equal(await rows.count(), 3);
+  await more.press('Enter');
+  assert.equal(await rows.count(), 6);
+  assert.ok(await rows.nth(3).locator('.collection-stem').evaluate(el => el === document.activeElement));
+  await more.click();
+  assert.equal(await rows.count(), 9);
+  await page.reload();
+  await rows.nth(8).waitFor();
+  assert.equal(await rows.count(), 9);
+  await more.evaluate(el => { window.oldMore = el; });
+  await page.locator('#subject-filter').selectOption('calculus');
+  await page.waitForFunction(() => !window.oldMore.isConnected);
+  await page.evaluate(() => window.oldMore.click());
+  assert.equal(await rows.count(), 3);
+  assert.ok((await rows.allTextContents()).every(text => text.includes('高等数学')));
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  await page.close();
+}
+
 try {
+  await checkManualList();
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   page.on('pageerror', error => errors.push(error.message));
   const answerPage = await browser.newPage({ reducedMotion: 'reduce', isMobile: true, hasTouch: true, viewport: { width: 320, height: 568 } });

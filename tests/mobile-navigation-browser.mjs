@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import { webkit } from 'playwright';
-import { chromium, browserOptions, baseURL, revealQuestionTools } from './browser-helpers.mjs';
+import { chromium, browserOptions, baseURL, revealQuestionTools, assertMobileStemPosition } from './browser-helpers.mjs';
 
 // page.evaluate (including frame waits) and browser shutdown do not inherit
 // Playwright's action timeout. Bound each stage from Node, outside WebKit.
@@ -96,14 +96,6 @@ async function submitLongQuestion(page) {
   await page.locator('.result-summary').waitFor();
   await page.waitForFunction(() => scrollY > 600);
 }
-async function assertStemAtTop(page) {
-  const { stemTop, toolbarBottom } = await page.evaluate(() => ({
-    stemTop: document.querySelector('#practice-question-title').getBoundingClientRect().top,
-    toolbarBottom: document.querySelector('.local-header').getBoundingClientRect().bottom,
-  }));
-  assert.ok(stemTop >= toolbarBottom - 1 && stemTop <= toolbarBottom + 40,
-    'Next question should start below the toolbar (' + stemTop + ' vs ' + toolbarBottom + ')');
-}
 async function frozenViewportUnit(browser, name) {
   const width = 390, height = 844;
   const page = await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true,deviceScaleFactor:3});
@@ -118,10 +110,14 @@ async function frozenViewportUnit(browser, name) {
     await page.goto(baseURL + '/#/practice?subject=calculus&chapter=s-6b82188494c1');
     await page.locator('[data-action="start-practice"][data-mode="sequential"]').tap();
     await ready(page,0);
-    await page.evaluate(() => scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}));
-    const before = await page.evaluate(() => scrollY);
     await page.locator('[data-action="next-question"]').tap();
     await ready(page,1);
+    await assertMobileStemPosition(page);
+    // Going back still preserves the reader's position across a delayed resize.
+    await page.evaluate(() => scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}));
+    const before = await page.evaluate(() => scrollY);
+    await page.locator('.question-actions [data-action="navigate-question"]').tap();
+    await ready(page,0);
     await page.waitForTimeout(1200);
     await resizeViewport(page, width, height + 120);
     const after = await page.evaluate(() => scrollY);
@@ -138,6 +134,8 @@ async function frozenViewportUnit(browser, name) {
       await submitLongQuestion(page);
       await page.getByRole('button', {name:'下一题', exact:true}).tap();
       await page.getByRole('status').filter({hasText:'正在加载题目'}).waitFor();
+      const loading = await page.locator('.question-placeholder p').boundingBox();
+      assert.ok(loading.y > 0 && loading.y + loading.height < height, 'loading message is on screen after a long question');
       // Simulate a heading losing a line after the initial scroll, before paint.
       await page.evaluate(() => {
         const style = document.createElement('style');
@@ -152,7 +150,20 @@ async function frozenViewportUnit(browser, name) {
       });
     } finally { release(); }
     await ready(page, 51);
-    await assertStemAtTop(page);
+    await assertMobileStemPosition(page);
+    await page.locator('.local-header [data-action="toggle-study-fullscreen"]').tap();
+    await page.locator('[data-action="next-question"]').tap();
+    await ready(page, 52);
+    await assertMobileStemPosition(page);
+    await page.locator('.local-header [data-action="toggle-study-fullscreen"]').tap();
+    await page.locator('.practice-session-heading').waitFor({state:'visible'});
+    const headingGap = await page.evaluate(() => document.querySelector('.practice-session-heading').getBoundingClientRect().top
+      - document.querySelector('.local-header').getBoundingClientRect().bottom);
+    assert.ok(headingGap >= 0 && headingGap < 40, 'fullscreen spacing must not push the restored header down');
+    await resizeViewport(page, height, width);
+    await page.locator('[data-action="next-question"]').tap();
+    await ready(page, 53);
+    await assertMobileStemPosition(page);
   } finally {
     checkpoint(name + ' close frozen viewport page');
     await page.close();
@@ -205,18 +216,17 @@ for (const [name, engine, options] of engines) {
       await page.evaluate(() => window.scrollTo({top:350,behavior:'instant'}));
       progress('tap through questions');
       for (const index of [1,2,3]) {
-        const before = await page.evaluate(() => scrollY);
         const rect = await page.locator('[data-action="next-question"]').boundingBox();
         await page.touchscreen.tap(rect.x + rect.width / 2, rect.y + rect.height / 2);
         await ready(page, index);
         await page.waitForTimeout(400);
-        assert.ok(Math.abs(await page.evaluate(() => scrollY) - before) < 3, 'tapping next must preserve the mobile viewport');
+        await assertMobileStemPosition(page);
       }
       await page.evaluate(() => window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}));
       progress('viewport expansion');
-      const beforeResize = await page.evaluate(() => scrollY);
       await page.locator('[data-action="next-question"]').tap();
       await ready(page, 4);
+      await assertMobileStemPosition(page);
       // Toolbar changes can arrive after slow content/figure decoding or a pause
       // to read. They must not depend on a short wall-clock window after a tap.
       await page.waitForTimeout(1200);
@@ -233,14 +243,13 @@ for (const [name, engine, options] of engines) {
       });
       assert.ok(Math.abs(orderedResize.before - orderedResize.after) < 3, `${name} ${width}px scroll-before-resize must retain reading position (${orderedResize.before} → ${orderedResize.after})`);
       await resizeViewport(page, width, height + 120);
-      const afterResize = await page.evaluate(() => scrollY);
-      assert.ok(Math.abs(afterResize - beforeResize) < 3, `${name} ${width}px toolbar/keyboard viewport expansion must not lift the question (${beforeResize} → ${afterResize})`);
+      await assertMobileStemPosition(page);
       // Reproduce a slow WebKit frame: the resize reached its target, but a new
       // scroll arrives before any queued animation frames can run.
       progress('new reading position');
       const scrolledPosition = await page.evaluate(() => {
         dispatchEvent(new Event('resize'));
-        window.scrollTo({top:scrollY - 240,behavior:'instant'});
+        window.scrollTo({top:scrollY + 240,behavior:'instant'});
         return scrollY;
       });
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
@@ -254,9 +263,9 @@ for (const [name, engine, options] of engines) {
       await ready(page, 0);
       progress('swipe forward and back');
       // Cover a continuous gesture lasting over a second on slower phones.
-      const beforeSwipe = await swipe(page, name, practiceSwipeTarget, -150, 0, {slow:width === 390});
+      await swipe(page, name, practiceSwipeTarget, -150, 0, {slow:width === 390});
       await ready(page, 1);
-      assert.ok(Math.abs(await page.evaluate(() => scrollY) - beforeSwipe) < 3, 'swipe preserves reading position');
+      await assertMobileStemPosition(page);
       await swipe(page, name, practiceSwipeTarget, 150);
       await ready(page, 0);
       await swipe(page, name, practiceSwipeTarget, 150);
@@ -338,7 +347,7 @@ for (const [name, engine, options] of engines) {
       await submitLongQuestion(page);
       await page.getByRole('button', {name:'下一题', exact:true}).tap();
       await ready(page, 84);
-      await assertStemAtTop(page);
+      await assertMobileStemPosition(page);
 
       progress('exam swipes');
       await page.goto(baseURL + '/#/exams');
@@ -349,6 +358,7 @@ for (const [name, engine, options] of engines) {
       await ready(page, 0);
       await swipe(page, name, '.question-main > .question-top', -150);
       await ready(page, 1);
+      await assertMobileStemPosition(page);
       await swipe(page, name, '.question-main > .question-top', 150);
       await ready(page, 0);
       report.push({engine:name,width,taps:true,viewportExpansion:true,delayedViewportExpansion:true,scrollBeforeResize:true,scrollTakeover:true,swipes:true,boundaries:true,nativeVerticalAndFormulaScroll:name === 'chromium',notesAndDialogs:true,exam:true});

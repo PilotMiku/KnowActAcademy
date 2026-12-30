@@ -5,7 +5,7 @@ export function reducedMotion() {
 let previousScene = null;
 let pendingFocus = null;
 let viewportRestore = null;
-let pendingStem = null;
+const isPhone = () => matchMedia('(max-width:600px), (pointer:coarse) and (orientation:landscape) and (max-height:600px)').matches;
 const updates = new WeakMap();
 function reserveViewport(main, position) {
   const offset = position.y - position.top;
@@ -19,13 +19,17 @@ function reserveViewport(main, position) {
 // Keep the reading position until the next interaction, including when toolbar
 // resizing arrives after slow content/figure decoding. User input takes over.
 for (const type of ['touchstart', 'pointerdown', 'wheel', 'keydown'])
-  window.addEventListener(type, () => { viewportRestore = pendingStem = null; }, { capture:true, passive:true });
+  window.addEventListener(type, () => { viewportRestore = null; }, { capture:true, passive:true });
 function restoreResizedViewport() {
   const saved = viewportRestore;
   if (!saved) return;
-  if (!saved.main.isConnected || saved.width !== innerWidth ||
+  if (!saved.main.isConnected || (saved.stem ? !isPhone() : saved.width !== innerWidth) ||
       document.activeElement?.matches('input,textarea,select,[contenteditable]')) {
     viewportRestore = null; return;
+  }
+  if (saved.stem) {
+    alignStem(saved);
+    return;
   }
   const resize = {};
   saved.resize = resize;
@@ -66,46 +70,47 @@ window.addEventListener('scroll', () => {
         movedFrom(saved.position)) viewportRestore = null;
   }));
 }, { passive:true });
-// The heading can reflow after the first scroll. Check the actual gap during
-// the next two frames only, and yield immediately to input or a new render.
-function showGradedSuccessor(root, stem) {
-  const header = root.querySelector('.local-header');
-  stem.scrollIntoView({ block:'start', behavior:'instant' });
-  if (!header) return;
-  pendingStem = stem;
-  function align(frames) {
-    if (pendingStem !== stem || !stem.isConnected) return;
-    const gap = stem.getBoundingClientRect().top - header.getBoundingClientRect().bottom;
-    if (gap < 8 || gap > 16)
-      window.scrollBy({ top:gap - 12, behavior:'instant' });
-    if (frames > 1) requestAnimationFrame(() => align(frames - 1));
-    else pendingStem = null;
-  }
-  requestAnimationFrame(() => align(2));
+// Measure the actual stem after rendering, including wrapped headings. Tall
+// phones and fullscreen can need a little space even when already at scroll 0.
+function alignStem(saved, frames = 0) {
+  if (saved !== viewportRestore || !saved.stem.isConnected) return;
+  const { main, stem, header } = saved;
+  const viewport = window.visualViewport;
+  const quarter = (viewport?.offsetTop ?? 0) + (viewport?.height ?? innerHeight) / 4;
+  const target = Math.max(quarter, (header?.getBoundingClientRect().bottom ?? 0) + 12);
+  const previousInset = parseFloat(main.style.marginTop) || 0;
+  const delta = Math.round(scrollY + stem.getBoundingClientRect().top - previousInset - target);
+  const inset = Math.max(0, -delta);
+  saved.position = { x:scrollX, y:Math.max(0, delta) };
+  saved.height = innerHeight;
+  saved.visualHeight = viewport?.height;
+  const scroll = Math.abs(scrollY - saved.position.y) > 0.5;
+  if (inset !== previousInset) main.style.marginTop = inset ? inset + 'px' : '';
+  if (scroll) window.scrollTo({ top:saved.position.y, behavior:'instant' });
+  // A heading can lose a line before paint. Never chase the reader's scroll.
+  if (frames) requestAnimationFrame(() => alignStem(saved, frames - 1));
 }
 
 export function renderStudyLayout(root, html, scene = null) {
-  pendingStem = null;
+  viewportRestore = null;
   const template = document.createElement('template');
   template.innerHTML = html;
   const sameSession = scene && previousScene?.key === scene.key;
   const questionChanged = sameSession && scene.questionId && scene.questionId !== previousScene.questionId;
-  const stem = questionChanged && scene.wasGraded?.(previousScene.questionId) && matchMedia('(max-width:600px)').matches
-    ? template.content.querySelector('#practice-question-title') : null;
+  const advancing = sameSession && scene.index > previousScene.index && isPhone();
+  const stem = advancing && template.content.querySelector('.question-main > .question-title');
   const existingMain = root.querySelector('.local-main');
   // A mobile switch already has the right shell on screen. Moving its
   // canvases into a template would interrupt a drag and lose link focus.
   const keepShell = existingMain?.getAttribute('aria-busy') === 'true' &&
     !scene && !!template.content.querySelector('.local-tabs') && !!root.querySelector('.local-tabs');
-  const position = sameSession && existingMain && !stem ? { x:scrollX, y:scrollY,
+  if (advancing || questionChanged) existingMain?.style.removeProperty('margin-top');
+  const position = sameSession && existingMain && !advancing ? { x:scrollX, y:scrollY,
     top:existingMain.getBoundingClientRect().top + scrollY } : null;
   // The mobile viewport can grow after a tap dismisses the keyboard/toolbars.
   // A live viewport unit keeps the scroll range valid after that later resize.
   if (position) reserveViewport(existingMain, position);
-  else {
-    viewportRestore = null;
-    if (stem) existingMain?.style.removeProperty('min-height');
-  }
+  if (advancing) existingMain?.style.removeProperty('min-height');
   if (!sameSession) pendingFocus = null;
   const focused = document.activeElement;
   // A filter change redraws its own page while the list is folding back.
@@ -231,7 +236,12 @@ export function renderStudyLayout(root, html, scene = null) {
   }
   // Keep the last visible question across a loading state, for direction and focus.
   previousScene = sameSession && !scene.questionId ? previousScene : scene;
-  if (stem) return () => showGradedSuccessor(root, stem);
+  if (advancing) return () => {
+    // Keep a delayed chunk's loading message and retry button in view too.
+    if (!stem) return window.scrollTo({ top:0, behavior:'instant' });
+    viewportRestore = { main, stem, header:root.querySelector('.local-header') };
+    alignStem(viewportRestore, 2);
+  };
   return position ? () => {
     window.scrollTo({ left:position.x, top:position.y, behavior:'instant' });
     viewportRestore = { main:existingMain, position, width:innerWidth, height:innerHeight, visualHeight:window.visualViewport?.height, resize:null };

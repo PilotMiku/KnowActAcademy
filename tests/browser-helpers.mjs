@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import assert from 'node:assert/strict';
 import { existsSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 
@@ -57,4 +58,14 @@ export async function revealQuestionTools(page) {
   const trigger = tools.locator(':scope > summary');
   if (await trigger.getAttribute('aria-expanded') !== 'true') await trigger.click();
   await waitForGlassMenu(page);
+}
+
+export async function assertMobileStemPosition(page) {
+  const { top, quarter, toolbar } = await page.evaluate(() => ({
+    top:document.querySelector('.question-main > .question-title').getBoundingClientRect().top,
+    quarter:visualViewport.offsetTop + visualViewport.height / 4,
+    toolbar:document.querySelector('.local-header').getBoundingClientRect().bottom,
+  }));
+  assert.ok(top > toolbar && Math.abs(top - quarter) < 3,
+    `Next stem at ${top}px, expected ${quarter}px with toolbar ending at ${toolbar}px`);
 }

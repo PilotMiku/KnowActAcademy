@@ -293,6 +293,11 @@ try {
   report.saveRetryPreservesProgress = true;
 
   await page.goto(baseURL + '/#/practice?subject=linear&chapter=linear-chapter-1&view=questions');
+  const rows = page.locator('.practice-question-list article');
+  for (const count of [3, 6, 9]) {
+    await rows.nth(count - 1).evaluate(row => row.scrollIntoView({block:'end',behavior:'instant'}));
+    await rows.nth(count).waitFor();
+  }
   const practiceButton = page.locator('[data-action="practice-one"]').nth(10);
   await practiceButton.scrollIntoViewIfNeeded();
   const questionId = await practiceButton.getAttribute('data-id');

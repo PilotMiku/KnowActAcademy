@@ -100,7 +100,8 @@ export function createPagePositions(app) {
     positions.delete(hash);
     const expanded = [...app.querySelectorAll(sections)].filter(node => node.open).map(sectionId);
     const year = app.querySelector('.cet-section select[aria-label="真题年份"]')?.value;
-    positions.set(hash, { y:scrollY, offsets, expanded, year, anchor:visibleQuestion() });
+    const shownRows = app.querySelector('.practice-question-list')?.querySelectorAll('.collection-item').length;
+    positions.set(hash, { y:scrollY, offsets, expanded, year, shownRows, anchor:visibleQuestion() });
     if (positions.size > 50) positions.delete(positions.keys().next().value);
   }
   window.addEventListener('pagehide', () => {
@@ -160,6 +161,7 @@ export function createPagePositions(app) {
   }
 
   return { capture, restore, sameList, destination, rememberSidebar, restoreSidebar, visibleQuestion,
+    practiceListSize() { return positions.get(location.hash)?.shownRows; },
     leave() { capture(); displayed = null; },
     queryChanged() { if (displayed) displayed = location.hash; } };
 }
