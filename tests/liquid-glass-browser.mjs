@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { webkit } from 'playwright';
 import { expect } from 'playwright/test';
-import { chromium, browserOptions, baseURL, configureGlassPage, softwareWebGL } from './browser-helpers.mjs';
+import { afterWelcome, chromium, browserOptions, baseURL, configureGlassPage, softwareWebGL } from './browser-helpers.mjs';
 
 const engines = [[chromium, browserOptions]];
 if (existsSync(webkit.executablePath())) engines.push([webkit, { headless:true }]);
@@ -175,7 +175,7 @@ async function assertDropAction(page, action) {
 for (const [engine, options] of engines) {
   const browser = await engine.launch(options);
   try {
-    const page = await browser.newPage({ viewport:{width:1440,height:900}, colorScheme:'light', reducedMotion:'no-preference' });
+    const page = await browser.newPage({ ...afterWelcome, viewport:{width:1440,height:900}, colorScheme:'light', reducedMotion:'no-preference' });
     configureGlassPage(page);
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -281,6 +281,20 @@ for (const [engine, options] of engines) {
       await assertControlFill(target);
     }
     await checkSlide('.course-tabs', courses.nth(1));
+    assert.notEqual(await sidebar.locator('a[href="#/practice"] path').getAttribute('d'),
+      await sidebar.locator('a[href="#/cet"] path').getAttribute('d'));
+    await sidebar.locator('a[href="#/ai"]').click();
+    const saved = page.locator('.ai-tab[data-page="saved"]');
+    await page.locator('.ai-tabs [aria-current][data-page="ask"]').waitFor();
+    await checkSlide('.ai-tabs',saved);
+    await saved.press('ArrowRight');
+    await page.locator('#ai-address').waitFor();
+    assert.equal(await page.locator('.ai-tabs a[aria-current]').getAttribute('data-page'),'settings');
+    await sidebar.locator('a[href="#/data"]').click();
+    await page.locator('.backup-tabs').waitFor();
+    await checkSlide('.backup-tabs',page.locator('.backup-tabs [href="#/offline"]'));
+    await page.locator('#offline-chapter').waitFor();
+    assert.equal(await sidebar.locator('a[aria-current]').getAttribute('href'),'#/data');
     await checkSlide('.local-nav', sidebar.locator('a[href="#/calendar"]'));
     await page.locator('#revision-plan-form').waitFor();
     await page.goto(baseURL + '/#/knowledge?group=xigai');
@@ -460,6 +474,16 @@ for (const [engine, options] of engines) {
     await assertNavigationGlass(dock, engine === chromium, 8);
     await assertNavigationGlass(sidebar, engine === chromium);
 
+    await page.emulateMedia({ reducedMotion:'no-preference' });
+    await page.waitForFunction(() => document.documentElement.dataset.motion === 'full');
+    await page.locator('.practice-question [data-action=open-tutor]').click();
+    await page.locator('#practice-tutor .ai-tabs').waitFor();
+    await checkSlide('.ai-tabs',saved);
+    await checkSlide('.ai-tabs',page.locator('.ai-tab[data-page="settings"]'));
+    await page.keyboard.press('Escape');
+    await page.locator('#ai-tutor').waitFor({state:'detached'});
+    await page.emulateMedia({ reducedMotion:'reduce' });
+    await page.waitForFunction(() => document.documentElement.dataset.motion === 'reduced');
     await page.goto(baseURL + '/#/welcome');
     const shortcuts = page.getByRole('navigation', { name:'学习方式' });
     await shortcuts.waitFor();

@@ -11,6 +11,13 @@ export function createPageResources(context) {
     ['gpa', () => import('./gpa.mjs')],
     ['quality', async () => (await import('./quality-pages.mjs')).createQualityPages(context)],
     ['library', async () => (await import('./library-pages.mjs')).createLibraryPages(context)],
+    ['ai', async () => {
+      const [module] = await Promise.all([
+        import('./tutor.mjs'),
+        loadStylesheet('./tutor.css', document.querySelector('#gpa-styles')),
+      ]);
+      return module;
+    }],
     ['exams', async () => (await import('./exam-setup.mjs')).createExamSetup({ ...context, defaultCount:25 })],
     ['cet', async () => {
       const [module] = await Promise.all([

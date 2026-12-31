@@ -20,8 +20,10 @@
 .cet-media-error:empty{display:none}.cet-track strong{overflow-wrap:anywhere}.cet-section select{max-width:100%}
 
 /* The level switch selects a course; the tabs select an activity inside it. */
-.cet-controls,.cet-feature{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.cet-controls{flex-wrap:wrap;margin:.9rem 0 1.25rem}
+.cet-heading,.cet-feature{display:flex;align-items:center;gap:1rem}
+.cet-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin:0 0 1rem}
+.cet-heading {flex-wrap:wrap}
+.cet-feature {justify-content:space-between}
 .cet-heading h1{margin:0;font-size:clamp(1.6rem,3vw,2.35rem);letter-spacing:-.035em}
 .cet-controls .cet-level{display:inline-flex;flex-wrap:nowrap;background:var(--side);border:1px solid var(--line);border-radius:1rem;padding:.22rem;gap:.15rem}
 .cet-level .btn,.cet-views .btn{background:transparent;border:0;color:var(--muted);box-shadow:none}
@@ -31,7 +33,6 @@
 .cet-views .btn{min-height:44px;border-radius:0;padding:.55rem .15rem;border-bottom:3px solid transparent}
 .cet-views .btn[aria-current]{border-bottom-color:var(--accent);color:var(--accent)}
 .cet-section .cet-feature{background:linear-gradient(110deg,var(--accent-light),var(--surface) 85%);border:1px solid var(--line)}
-.cet-feature-type{display:flex;align-items:center;gap:.4rem;color:var(--accent);font-size:.85rem;font-weight:650}
 .cet-feature h2{margin:.4rem 0;font-size:clamp(1.15rem,2.5vw,1.65rem)}
 .cet-feature p{margin:0}.cet-feature-progress,.cet-time,.cet-sessions small{color:var(--muted)}
 .cet-feature a{flex:none}
@@ -39,10 +40,10 @@
 .cet-sessions>details{padding:0 .85rem;border:1px solid var(--line);border-radius:.8rem}
 .cet-sessions>details[open]{grid-column:1/-1}
 .cet-sessions>details>summary{padding:.85rem 0}
-.cet-section .cet-listening {padding-top:1rem}
-.cet-listening .cet-player {padding:.8rem 1rem;margin:.7rem 0 0;background:var(--side);border-radius:1rem}
-.cet-listening .cet-player label {display:flex;align-items:center;gap:.4rem;margin:0;font-size:.82rem;color:var(--muted)}
-.cet-listening .cet-player select {width:auto;min-width:4.3rem}
+.cet-section .cet-listening-main {padding-top:1rem}
+.cet-listening-main .cet-player {padding:.8rem 1rem;margin:.7rem 0 0;background:var(--side);border-radius:1rem}
+.cet-listening-main .cet-player label {display:flex;align-items:center;gap:.4rem;margin:0;font-size:.82rem;color:var(--muted)}
+.cet-listening-main .cet-player select {width:auto;min-width:4.3rem}
 .cet-set-switch summary {list-style:none;display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:44px;padding:.2rem 0}
 .cet-set-switch summary::-webkit-details-marker {display:none}
 .cet-set-switch summary h2 {font-size:clamp(1rem,2vw,1.22rem);margin:0}
@@ -55,11 +56,11 @@
 .cet-answered {margin-right:auto;font-variant-numeric:tabular-nums;color:var(--muted);font-size:.82rem}
 .cet-listening-progress .cet-progress {height:5px;margin:0}
 .cet-listening #cet-numbers {padding:1rem 0 .25rem}
-.cet-listening .cet-dots {grid-template-columns:repeat(auto-fit,minmax(34px,1fr));max-width:none;gap:6px}
+.cet-listening .cet-dots {grid-template-columns:repeat(5,minmax(0,1fr));max-width:none;gap:6px}
 .cet-listening .cet-dot {min-height:36px}
 .cet-question-actions button.btn.primary {margin-left:auto}
-.cet-question-actions select {width:auto;min-width:0;padding:.4rem;min-height:42px}
-.cet-question-actions label {display:flex;align-items:center;gap:.5rem;color:var(--muted);font-size:13px;white-space:nowrap}
+.cet-sheet-head select {width:auto;min-width:0;padding:.4rem;min-height:42px}
+.cet-sheet-head label {display:flex;align-items:center;gap:.5rem;color:var(--muted);font-size:13px;white-space:nowrap}
 .cet-question fieldset{min-width:0}
 .cet-question legend{margin:.65rem 0;font-weight:700;color:var(--ink)}
 .cet-question fieldset label{display:flex;align-items:center;gap:.8rem;position:relative;min-height:48px;padding:.7rem .9rem;margin:.45rem 0;border:1px solid var(--line);border-radius:.8rem;line-height:1.55;cursor:pointer}
@@ -78,33 +79,30 @@
 .cet-question fieldset:disabled label,.cet-question fieldset:disabled input{cursor:default}
 .cet-reader[open]>.cet-pages{background:var(--surface);border-block:1px solid var(--line);padding:1rem .5rem;margin-block:.4rem}
 .cet-prose{font-size:var(--reading-font-size,1rem);line-height:var(--study-line-height,1.9)}
-@media(min-width:375px) and (max-width:650px){
-  .cet-controls{display:grid;grid-template-columns:minmax(0,1fr) max(100px,27%)}
-  .cet-language{display:none}
-}
 @media(max-width:650px){
-  .cet-controls{gap:.5rem;margin:.75rem 0 1rem}
-  #app .cet-controls nav{width:100%}
+  .cet-language{display:none}
+  .cet-controls{gap:.6rem;margin-bottom:.75rem}
+  .cet-heading {justify-content:space-between;gap:8px}
+  .cet-heading h1{font-size:clamp(1.15rem,6.3vw,1.6rem)}
+  #app .cet-controls .cet-level {width:110px}
+  #app .cet-controls .cet-views {width:100%}
   #app .cet-controls nav>a{flex:1;min-height:44px;padding-inline:2px;font-size:clamp(12px,3.2vw,14px)}
-  .cet-feature{flex-wrap:wrap}.cet-feature .btn{min-height:44px}
+  .cet-feature .btn{min-height:44px}
   .cet-sessions{grid-template-columns:minmax(0,1fr)}
-  .cet-section .cet-listening {padding-top:.6rem;margin-top:.65rem}
-  .cet-listening .cet-player {display:grid;grid-template-columns:auto auto 1fr;gap:.55rem .4rem;padding:.65rem;margin-top:.3rem}
-  .cet-listening .cet-player .btn {padding-inline:.65rem;gap:.35rem}
-  .cet-listening .cet-player label {grid-area:1/3;justify-self:end}
-  .cet-listening .cet-player select {min-height:40px;padding-inline:.35rem}
-  .cet-listening .cet-timeline {grid-area:2/1/3/4}
-  .cet-listening .cet-player a {grid-area:2/3;align-self:end;justify-self:end;min-height:0;padding:0;font-size:.78rem;z-index:1}
+  .cet-section .cet-listening-main {padding-top:.6rem;margin-top:.65rem}
+  .cet-listening-main .cet-player {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem .5rem;padding:.5rem .65rem;margin-top:0}
+  .cet-listening-main .cet-player label {grid-area:1/2;justify-self:end;font-size:0;gap:0}
+  .cet-listening-main .cet-player select {min-height:40px;padding-inline:.35rem}
+  .cet-listening-main .cet-timeline {grid-area:1/1/3/2}
+  .cet-listening-main .cet-player a {grid-area:2/2;align-self:end;justify-self:end;min-height:0;padding:0;font-size:.78rem;z-index:1}
   .cet-listening .cet-media-error {grid-column:1/-1}
   .cet-listening-tools {gap:.85rem}
   .cet-question fieldset {margin:.65rem 0}
   .cet-listening .cet-question legend {margin-bottom:.4rem}
   .cet-question fieldset label {font-size:.92rem;line-height:1.45;padding:.62rem .7rem}
   .cet-question-actions button.btn.primary {margin:0}
-  .cet-question-actions select {flex:1}
-  .cet-question-actions [data-next] {grid-area:1/2}
+  .cet-sheet-head select {flex:1}
   .cet-listening .cet-dots {grid-template-columns:repeat(5,1fr)}
-  .cet-question-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
 }
 
 .cet-document-link{display:block;padding:.8rem .25rem;color:var(--accent);border-bottom:1px solid var(--line);overflow-wrap:anywhere}
@@ -115,8 +113,6 @@
 
 .cet-note-book h2 small{margin-left:.5rem;font-size:.85rem;color:var(--muted);font-weight:500}
 .cet-note-preview{max-width:65ch;line-height:1.7}
-.cet-note-article header label{display:block;margin-top:.65rem}
-.cet-note-article header select{max-width:min(100%,32rem)}
 .cet-note-content{font-size:var(--reading-font-size,1rem);line-height:var(--study-line-height,1.9);overflow-wrap:anywhere}
 .cet-note-content table{display:block;overflow-x:auto;max-width:100%;border-collapse:collapse}
 .cet-note-content td,.cet-note-content th{border:1px solid var(--line);padding:.35rem .6rem;min-width:5rem}
@@ -368,7 +364,7 @@
 .cet-note-empty{margin:.6rem 0;color:var(--muted)}
 .cet-note-help{display:block;margin-top:.8rem}
 
-.cet-note-jump{display:flex;align-items:center;gap:.6rem;margin-top:.75rem;color:var(--muted);font-size:.85rem}
+.cet-note-jump{display:flex;align-items:center;min-width:0;width:8rem;color:var(--muted);font-size:.85rem}
 .cet-note-jump select{min-width:0;flex:1;max-width:min(100%,32rem)}
 .cet-note-siblings{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.7rem 0;border-block:1px solid var(--line)}
 .cet-note-siblings .btn{min-height:38px}
@@ -565,10 +561,8 @@
   .cet-set-switch summary h2{font-size:.92rem;text-wrap:balance}
   .cet-listening-tools {gap:.45rem}
   .cet-listening-tools .text-btn,.cet-answered{font-size:.75rem}
-  .cet-listening .cet-player .btn{padding-inline:.45rem;font-size:.75rem}
-  .cet-listening .cet-player label{font-size:0;gap:0}
-  .cet-listening .cet-player select{font-size:.82rem}
-  .cet-question-actions label{gap:.2rem}
+  .cet-listening-main .cet-player select{font-size:.82rem}
+  .cet-sheet-head label{gap:.2rem}
 }
 .cet-listening-set{display:grid;gap:2px;text-align:center;padding:.42rem .25rem;border:1px solid var(--line);border-radius:.65rem;color:var(--muted);font-size:var(--fs-xs);white-space:nowrap}
 .cet-listening-set:hover{border-color:var(--accent);color:var(--accent)}
@@ -596,3 +590,143 @@
 .cet6-stream iframe { display:block; border:0; width:100%; aspect-ratio:16/9; min-height:200px; margin:.8rem auto; background:#151719; border-radius:10px }
 .cet6-archive>summary { padding:.75rem 0; cursor:pointer; border-top:1px solid var(--line) }
 .cet6-stream + p { margin-top:.8rem }
+
+/* Keep the filters at the same height, even when the latest session changes. */
+.cet-section .cet-catalog {margin-top:0}
+.cet-shortcut {margin:0 0 1rem}
+.cet-shortcut .cet-feature,.cet-section .cet-shortcut .cet-latest {
+  padding:.6rem 1rem;
+  border-radius:.9rem;
+  margin:0;
+  box-shadow:none;
+}
+.cet-shortcut .cet-feature h2,.cet-shortcut .cet-latest h2 {font-size:.94rem;margin:0}
+.cet-shortcut .cet-feature p,.cet-shortcut .cet-latest small {font-size:.8rem}
+.cet-shortcut .cet-latest-head {flex-wrap:nowrap}
+.cet-shortcut .btn {padding-inline:14px;white-space:nowrap;font-size:.85rem}
+.cet-section .cet-catalog .section-head {align-items:center;margin:0 0 1rem}
+.cet-section .cet-catalog .cet-paper-filters {align-items:end;flex-wrap:nowrap;gap:12px}
+.cet-section .cet-catalog .cet-paper-filters label {display:grid;gap:5px;min-width:0}
+.cet-section .cet-catalog .cet-paper-filters label:first-child {flex:1}
+.cet-section .cet-catalog .cet-paper-filters label+label {flex:none;width:98px}
+@media (max-width:650px) {
+  .cet-section .cet-catalog .section-head h2 {position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+  .cet-section .cet-catalog .cet-paper-filters label {font-size:.8rem}
+  .cet-section .cet-catalog .cet-paper-filters label+label {width:82px}
+  .cet-shortcut .cet-feature,.cet-section .cet-shortcut .cet-latest {padding:.55rem .65rem;gap:.5rem}
+  .cet-shortcut .cet-feature h2,.cet-shortcut .cet-latest h2 {font-size:.82rem}
+  .cet-shortcut .cet-feature p,.cet-shortcut .cet-latest small {font-size:.74rem}
+  .cet-shortcut .btn {padding-inline:10px;font-size:.8rem}
+}
+
+/* The recording and its controls survive every question change. */
+.cet-listening {display:grid;grid-template-columns:minmax(0,1fr) minmax(17rem,31%);gap:16px;align-items:start}
+.cet-listening-side {min-width:0}
+.cet-listening-side .card {padding:16px}
+.cet-listening-side .card h2 {font-size:1.05rem}
+.cet-listening-side .cet-sheet {padding-block:12px}
+.cet-listening .card:first-child {margin-top:0}
+.cet-sheet-head,.cet-transport,.cet-question-actions {display:flex;align-items:center;gap:8px}
+.cet-sheet-head,.cet-question-actions {justify-content:space-between}
+.cet-transport .btn {white-space:nowrap;gap:.35rem}
+.cet-transport:empty {display:none}
+.cet-sheet-head .text-btn {display:flex;align-items:center;gap:4px;font-weight:650;min-height:44px}
+.cet-sheet-head .text-btn svg {transform:rotate(90deg)}
+.cet-sheet-head .text-btn[aria-expanded=true] svg {transform:rotate(-90deg)}
+.cet-sheet-head select {font-size:.86rem}
+.cet-sheet-head .glass-select-field {width:100px}
+.cet-sheet .cet-dots {margin:0 0 12px}
+.cet-sheet [data-grade],.cet-sheet [data-reset] {width:100%}
+.cet-grade-confirm {font-size:.9rem}
+.cet-grade-confirm .btn {font-size:.85rem;padding-inline:11px}
+.cet-sheet .cet-dot {border-radius:10px;aspect-ratio:auto}
+.cet-listening .cet-question-actions {position:sticky;bottom:8px;background:var(--surface);padding-block:10px;z-index:3}
+.cet-listening .cet-question-actions:has(.cet-transport:empty) {justify-content:center}
+.cet-listening .cet-question {scroll-margin-bottom:70px}
+.cet-listening-main .cet-exam-source {margin-bottom:0}
+@media(min-width:901px){
+  .cet-listening-side {
+    position:sticky;
+    top:calc(var(--toolbar-height) + var(--toolbar-offset) + 8px);
+    max-height:calc(100dvh - var(--toolbar-height) - var(--toolbar-offset) - 20px);
+    overflow:auto;
+    padding:0 4px;
+  }
+  .cet-listening-side .card {border:1px solid var(--line);box-shadow:none}
+  .cet-listening-side .cet-sheet .cet-dot {min-width:0;min-height:40px}
+  .cet-listening-main .cet-player {flex-wrap:nowrap}
+  .cet-listening-main .cet-player a {font-size:.8rem}
+}
+@media(min-width:901px) and (max-height:815px){
+  .cet-section[data-view=listening] .cet-controls {gap:8px;margin-bottom:10px}
+  .cet-listening .cet-listening-main {padding:10px 20px}
+  .cet-listening-main .cet-player {margin-top:0;padding:7px 12px}
+  .cet-listening-main .cet-question fieldset {margin:8px 0}
+  .cet-listening-main .cet-question legend {margin:0}
+  .cet-listening-main .cet-question label {min-height:44px;padding-block:6px}
+}
+@media(max-width:900px){
+  .cet-listening {grid-template-columns:minmax(0,1fr);gap:0}
+  .cet-listening-column {display:contents}
+  .cet-listening .cet-transcript {order:2;margin-top:0}
+  .cet-listening-side {display:contents}
+  .cet-listening-side .card:not(.cet-sheet) {order:3;margin-top:0}
+  .cet-listening .cet-sheet {margin-top:0;scroll-margin-bottom:80px}
+  .cet-listening .cet-sheet .cet-dot {min-height:44px}
+}
+@media(max-width:600px) {
+  .local-shell:has(.cet-listening) > .local-tabs {display:none}
+  html:has(.cet-listening) {scroll-padding-bottom:calc(85px + env(safe-area-inset-bottom))}
+  .cet-listening .cet-question {scroll-margin-bottom:0}
+  .cet-listening .cet-question fieldset {margin:.6rem 0}
+  .cet-listening .cet-question label {line-height:1.36;margin:.38rem 0;padding:.54rem .6rem}
+  .cet-listening .cet-question legend {font-size:.97rem;margin:.25rem 0}
+  .cet-listening .cet-listening-main {padding:8px 14px 14px}
+  .cet-listening .cet-exam-source {font-size:.7rem}
+  #app .cet-listening .cet-question-actions {
+    position:fixed;inset:auto 0 0;z-index:34;flex-wrap:nowrap;justify-content:center;
+    border-top:1px solid var(--line);padding:9px 8px calc(9px + env(safe-area-inset-bottom));
+    background:var(--surface);gap:clamp(4px,2vw,12px);
+  }
+  #app .cet-listening .listening-button-group {margin:0}
+  #app .cet-listening .listening-button-group button {height:44px;min-height:44px}
+  #app .cet-listening .cet-question-actions .btn {font-size:clamp(.78rem,3.5vw,.88rem);min-height:44px;padding-inline:clamp(7px,2.5vw,14px)}
+  .cet-listening .cet-transport {gap:.35rem}
+  .cet-listening .cet-transport button:first-child {border:0;background:none;box-shadow:none}
+  .cet-section:has(.cet-mini:not([hidden])) .cet-transport {display:none}
+  .cet-section:has(.cet-mini:not([hidden])) .cet-question {scroll-margin-bottom:76px}
+}
+@media(max-width:355px){
+  #app .cet-listening .cet-question-actions .btn {padding-inline:7px;font-size:12px}
+  .cet-listening .cet-play-icon {display:none}
+}
+
+/* A single active task replaces the previous full stack of exercises. */
+.cet-workbench {display:grid;grid-template-columns:12rem minmax(0,1fr);gap:18px;align-items:start}
+.cet-workbench .card {margin-top:0}
+.cet-workbench [data-activity][hidden] {display:none}
+.cet-activity-list {display:grid;gap:6px;padding:6px;background:var(--side);border-radius:18px}
+.cet-activity-list .btn {border:0;background:none;box-shadow:none;justify-content:flex-start}
+.cet-activity-list .btn[aria-pressed=true] {color:var(--accent);background:var(--surface);box-shadow:var(--key-shadow)}
+.cet-workbench [data-activity] > p {line-height:1.75}
+.cet-translation {max-width:44rem;overflow-wrap:anywhere}
+.cet-translation .cet-part {margin-top:1rem}
+.cet-note-article .cet-note-siblings {display:grid;grid-template-columns:1fr auto 1fr;gap:6px}
+.cet-note-siblings > :first-child {justify-self:start}
+.cet-note-siblings > :last-child {justify-self:end}
+.cet-note-article .cet-note-siblings .btn {white-space:nowrap}
+.cet-note-article .cet-note-jump .glass-select-field {min-width:0}
+.cet-note-article .cet-note-toc-host > summary,.cet-note-source summary {font-size:.85rem;color:var(--accent)}
+.cet-note-toc-host .cet-note-toc-label {display:none}
+.cet-note-toc-host .cet-note-toc {padding-top:0}
+.cet-note-content .cet-note-source {margin:.2rem 0;padding-inline:.75rem}
+.cet-note-source .cet-note-meta {margin-top:0}
+@media(max-width:900px) {
+  .cet-workbench {grid-template-columns:minmax(0,1fr);gap:12px}
+  .cet-activity-list {grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .cet-activity-list .btn {font-size:.85rem;padding:4px;justify-content:center;min-height:44px}
+  .cet-note-article header .subtitle {display:none}
+  .cet-note-article header h1 {margin:0}
+  .cet-note-article .cet-note-siblings .btn {padding-inline:.5rem;font-size:13px}
+  .cet-note-article .cet-note-jump {width:min(7.5rem,31vw)}
+}

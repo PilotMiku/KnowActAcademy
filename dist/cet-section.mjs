@@ -9,6 +9,7 @@ import { mountPractice } from './cet.mjs';
 import { examToolbar, mountExamMode } from './cet-exam-mode.mjs';
 
 let catalogPromise;
+const paperFilter = {year:'', text:''};
 async function catalog() {
   catalogPromise ??= fetch('./cet-content/catalog.json').then(res => {
     if (!res.ok) throw new Error();
@@ -28,10 +29,11 @@ export function cetPage(query) {
     `<a class="btn ${id===current?'primary':''}" href="${link(id)}" ${id===current?'aria-current="page"':''}
       ${prefix ? `aria-label="${prefix}${name}"` : ''}>${prefix ? `<span><span class="cet-language">${prefix}</span>${name}</span>` : name}</a>`).join('');
   return `<div class="cet-section" data-level="${level}" data-view="${view}">
-    <header class="cet-heading"><h1>英语四六级</h1></header>
     <div class="cet-controls">
+      <header class="cet-heading"><h1>英语四六级</h1>
+        <nav class="flex cet-level" aria-label="考试级别">${tabs([['cet4','四级'],['cet6','六级']],level,l=>href(l,view),'英语')}</nav>
+      </header>
       <nav class="flex cet-views" aria-label="四六级学习内容">${tabs([['papers','历年真题'],['listening',level==='cet4'?'四级听力':'六级听力'],['practice','综合练习'],['notes','学习积累']],view,v=>href(level,v))}</nav>
-      <nav class="flex cet-level" aria-label="考试级别">${tabs([['cet4','四级'],['cet6','六级']],level,l=>href(l,view),'英语')}</nav>
     </div>
     <div class="cet-body"></div></div>`;
 }
@@ -91,9 +93,10 @@ export async function mountCet(root) {
     const sessions = paperSessions(entries, level);
     const dates = [...sessions.keys()].sort().reverse();
     const years = [...new Set(dates.map(d=>d.slice(0,4)))];
-    body.innerHTML = `<div class="cet-featured">${level === 'cet6' ? latestListening() : ''}${listeningEntry(level, listeningSets)}</div><section class="card"><div class="section-head"><h2>历年真题</h2>
+    body.innerHTML = `<section class="card cet-catalog"><div class="section-head"><h2>历年真题</h2>
       <div class="cet-paper-filters"><label>搜索 <input type="search" aria-label="搜索真题" placeholder="套次、主题或资料名"></label>
       <label>年份 <select aria-label="真题年份"><option value="">全部</option>${years.map(y=>`<option>${esc(y)}</option>`).join('')}</select></label></div></div>
+      <div class="cet-shortcut"></div>
       <div class="cet-sessions">${dates.map(date=>{
       const group = sessions.get(date);
       const setCount = group.has('all') ? 3 : [...group.keys()].filter(key => /^[123]$/.test(key)).length;
@@ -104,14 +107,16 @@ export async function mountCet(root) {
         `${setCount} 套 · ${fileCount} 份资料${playable ? ' · ' + playable + ' 套可练听力' : ''}`;
       const count = level === 'cet6' ? recordingCount(date) : 0;
       return `<details data-date="${attr(date)}"><summary><span>${esc(date.replace('.', ' 年 '))} 月</span><small>${info}${count ? ' · ' + count + ' 段可听' : ''}</small></summary><div class="cet-files"><div class="cet-files-head"><span>套次</span><span>资料</span><span>听力</span></div></div></details>`;
-    }).join('')}</div></section>`;
-    bindRecordings(body);
+    }).join('')}</div><p class="cet-no-results muted" hidden>没有符合条件的场次，请换个年份或关键词。</p></section>`;
     const yearSelect = body.querySelector('select[aria-label="真题年份"]');
     const search = body.querySelector('input[aria-label="搜索真题"]');
+    const shortcut = body.querySelector('.cet-shortcut');
     const renderers = new Map();
     const applyPaperFilters = () => {
       const year = yearSelect.value;
       const query = search.value.trim().toLowerCase();
+      paperFilter.year = year;
+      paperFilter.text = search.value;
       for (const group of body.querySelectorAll('[data-date]')) {
         const matchesYear = !year || group.dataset.date.startsWith(year);
         if (query && matchesYear) renderers.get(group)();
@@ -127,12 +132,26 @@ export async function mountCet(root) {
           group.querySelector('.cet6-stream')?.replaceChildren();
         }
       }
+      const first = body.querySelector('[data-date]:not([hidden])');
+      body.querySelector('.cet-no-results').hidden = !!first;
+      const latest = level === 'cet6' && first?.dataset.date === '2026.12';
+      const playable = listeningSets.filter(set => set.level === level && set.audio && set.date.startsWith(year));
+      // Don't recommend an unrelated session while searching by paper name.
+      const choice = query ? '' : latest ? 'latest' : playable[0]?.id || '';
+      if (shortcut.dataset.choice === choice) return;
+      shortcut.dataset.choice = choice;
+      shortcut.hidden = !choice;
+      shortcut.innerHTML = !choice ? '' : latest ? latestListening() : listeningEntry(level, playable);
+      bindRecordings(shortcut);
     };
     yearSelect.onchange = applyPaperFilters;
     search.oninput = applyPaperFilters;
     for (const group of body.querySelectorAll('[data-date]')) {
       renderers.set(group, mountPaperSet(group, level, sessions.get(group.dataset.date), {listeningSets}));
     }
+    if (years.includes(paperFilter.year)) yearSelect.value = paperFilter.year;
+    search.value = paperFilter.text;
+    applyPaperFilters();
   } catch {
     if (!body.isConnected) return;
     body.innerHTML = '<p role="alert">资料目录加载失败。</p><button class="btn">重试</button>';

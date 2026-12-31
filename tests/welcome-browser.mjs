@@ -87,6 +87,33 @@ try {
   assert.equal(await early.evaluate(() => location.hash), '#/');
   await early.close();
 
+  // First arrival is based on the local day, including a cold deep link.
+  const daily = await browser.newPage({ viewport:{width:390,height:844}, reducedMotion:'reduce', timezoneId:'Asia/Shanghai' });
+  daily.on('pageerror', error => errors.push(error.message));
+  const enter = daily.locator('.welcome-enter');
+  await daily.clock.setFixedTime(new Date('2026-12-31T15:59:00Z'));
+  await daily.goto(baseURL + '/#/practice?subject=linear');
+  await enter.click();
+  await daily.locator('.practice-start').waitFor();
+  assert.equal(await daily.locator('#subject-filter').inputValue(),'linear');
+  await daily.reload();
+  await daily.locator('.practice-start').waitFor();
+  await daily.clock.setFixedTime(new Date('2026-12-31T16:01:00Z'));
+  await daily.locator('.local-tabs a[href="#/account"]').click();
+  await daily.locator('.account-groups').waitFor();
+  await daily.reload();
+  await enter.click();
+  await daily.locator('.account-groups').waitFor();
+  await daily.goto(baseURL + '/');
+  await daily.locator('.local-hero').waitFor();
+  assert.equal(await daily.locator('.tutorial').count(),0);
+  await daily.clock.setFixedTime(new Date('2027-01-01T16:03:00Z'));
+  await daily.goto(baseURL + '/');
+  await enter.click();
+  await daily.locator('.local-hero').waitFor();
+  assert.equal(await daily.locator('.tutorial').count(),0);
+  await daily.close();
+
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, colorScheme: 'light' });
   const bankGate = new Promise(resolve => { releaseBank = resolve; });
   await context.route('**/data/question-catalog-*.json*', async route => { await bankGate; await route.continue(); });
@@ -164,7 +191,7 @@ try {
   await page.keyboard.press('Enter');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'main');
   assert.equal(await page.evaluate(() => location.hash), '');
-  await page.getByRole('link', { name: '进入学习', exact: true }).focus();
+  await page.getByRole('link', { name: '开始学习', exact: true }).focus();
   const sweepStage = await page.evaluate(() => {
     window.entryStages = [];
     document.addEventListener('animationend', e => {

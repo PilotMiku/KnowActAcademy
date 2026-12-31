@@ -1,4 +1,4 @@
-import { chromium, browserOptions, baseURL, revealPreparationOptions } from "./browser-helpers.mjs";
+import { afterWelcome, chromium, browserOptions, baseURL, revealPreparationOptions } from "./browser-helpers.mjs";
 import { readFile, writeFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { normalizeBank, filterQuestions } from "../dist/core.mjs";
@@ -36,7 +36,7 @@ async function noOverflow(page) {
 }
 
 try {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 1060 }, acceptDownloads: true });
+  const page = await browser.newPage({ ...afterWelcome, viewport: { width: 1440, height: 1060 }, acceptDownloads: true });
   page.on("pageerror", (e) => errors.push(e.message));
   const randomURL = `${baseURL}/#/practice?subject=linear&chapter=linear-chapter-1`;
   await page.goto(randomURL);
@@ -170,6 +170,7 @@ try {
   await page.goto(`${baseURL}/#/prepare`);
   await page.locator("#prepare-subject").waitFor();
   assert.match(await page.locator("#prepare-availability").innerText(), /不足 20 题/);
+  assert.match(await page.locator('[data-action="begin-preparation"]').innerText(), /开始 6 题测评/);
   await revealPreparationOptions(page);
   await page.locator("#prepare-round-policy").selectOption("fixed");
   await page.locator('[data-action="begin-preparation"]').click();

@@ -33,7 +33,7 @@ export function guideHTML({ tutorial = false, replay = false, subjectId } = {}) 
   const back = button(icon('back',15) + '上一步', 'tutorial-back', '', 'text-btn');
   return `<section class="card learning-guide tutorial" aria-label="新手教程" data-step="1">
     <div class="tutorial-head">
-      <h2 tabindex="-1">新手教程 <small>1 / 3</small><span class="sr-only"></span></h2>
+      <h2 tabindex="-1"><span class="lesson-label">新手教程</span>${replay ? '' : button('新手教程 '+icon('chevron',13),'expand-guide','aria-expanded="false"','text-btn lesson-toggle')} <small>1 / 3</small><span class="sr-only"></span></h2>
       <span class="tutorial-progress" aria-hidden="true"><i></i><i></i><i></i></span>
       ${replay ? '' : button('跳过', 'dismiss-guide', '', 'text-btn')}
     </div>

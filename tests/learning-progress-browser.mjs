@@ -1,4 +1,4 @@
-import { chromium, browserOptions, baseURL, revealPracticeOptions } from "./browser-helpers.mjs";
+import { afterWelcome, chromium, browserOptions, baseURL, revealPracticeOptions } from "./browser-helpers.mjs";
 import assert from "node:assert/strict";
 import { writeFile } from "node:fs/promises";
 import { fixture } from "./fixture.mjs";
@@ -25,7 +25,7 @@ async function expectProgress(page, { completion, accuracy, count }, within = ".
   assert.equal(await card.locator("[data-progress-accuracy]").innerText(), accuracy);
 }
 try {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 1060 } });
+  const page = await browser.newPage({ ...afterWelcome, viewport: { width: 1440, height: 1060 } });
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(`${baseURL}/#/library`);
   await page.getByRole("button", { name: "选择题库文件" }).click();

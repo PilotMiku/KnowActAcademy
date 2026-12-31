@@ -3,7 +3,7 @@ import { createTabBarMotion } from './vendor/liquid-glass/tab-bar-motion.mjs';
 import { bindTabLens } from './vendor/liquid-glass/tab-lens.mjs';
 import { mountTabsLens } from './vendor/liquid-glass/tabs-lens.mjs';
 
-const segments = ['.local-nav','.course-tabs','.practice-view-switch','.reference-view-tabs','.cet-level','.cet-views'];
+const segments = ['.local-nav','.course-tabs','.practice-view-switch','.reference-view-tabs','.cet-level','.cet-views','.ai-tabs','.backup-tabs'];
 
 function decoration(tag) {
   const el = document.createElement(tag);
@@ -123,19 +123,20 @@ export function createSelection(engine) {
         motion.select([...next.querySelectorAll('a')].findIndex(a => a.classList.contains('active')));
       } else stop();
     },
-    update(root) {
+    updateSegment(selector,root) {
       if (!ctx) return;
-      for (const selector of segments) {
-        const next = root?.querySelector(selector);
-        const current = lists.get(selector);
-        if (current?.track !== next) {
-          const previous = current?.index;
-          current?.dispose();
-          lists.delete(selector);
-          if (next) lists.set(selector,mountSegments(next,previous));
-        }
-        lists.get(selector)?.update();
+      const next = root?.querySelector(selector);
+      const current = lists.get(selector);
+      if (current?.track !== next) {
+        const previous = current?.index;
+        current?.dispose();
+        lists.delete(selector);
+        if (next) lists.set(selector,mountSegments(next,previous));
       }
+      lists.get(selector)?.update();
+    },
+    update(root) {
+      for (const selector of segments) selection.updateSegment(selector,root);
       selection.selectTab(root?.querySelector('.local-tabs'));
     },
   };

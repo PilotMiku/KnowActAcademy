@@ -33,20 +33,28 @@ export function insightsHTML(bank,state,summary) {
     <p>${week.review ? `其中 ${week.review} 道最近答错或拿不准，建议先复习这些题。` : '最近一次作答都答对了，可以按间隔复习安排继续巩固。'}</p>
     ${week.review ? '<a class="btn small" href="#/practice?status=weekly&batch=10">练习本周薄弱题</a>' : '<a class="btn small" href="#/spaced">查看复习安排</a>'}</section>` : '';
   if (!summary.sections.length) return report;
-  return report + `<section class="card mastery-map"><h2>小节掌握地图</h2>
+  return report + `<section class="card mastery-map"><h2>小节练习记录</h2>
     <p class="format-note">点选小节开始练习。待巩固包含最近答错或拿不准的题，隔日巩固按连续两次在不同日期确定答对计算。</p>
-    ${bank.subjects.map(subject => subject.chapters.filter(c=>!c.parentId).map(chapter=>{
-      const rows = summary.sections.filter(s=>s.subjectId===subject.id && s.parentId===chapter.id && s.total);
-      if (!rows.length) return '';
-      return `<details><summary>${esc(subject.name)} · ${esc(chapter.name)}（已练 ${rows.filter(s=>s.covered).length}/${rows.length} 小节）</summary><div>
-      ${rows.map(row => {
-        const stage = !row.covered ? '未练' : row.review ? '待巩固' : row.stable === row.total ? '已巩固' : '练习中';
-        const query = new URLSearchParams({subject:row.subjectId,chapter:row.chapterId,batch:10});
-        if (row.review) query.set('status','fragile');
-        return `<a href="#/practice?${esc(query)}" data-stage="${stage}"><strong>${esc(row.name)}</strong>
-          <span>${stage}${row.review ? ' '+row.review+' 题' : ''} · 已练 ${row.covered}/${row.total} · 隔日巩固 ${row.stable}</span></a>`;
-      }).join('')}</div></details>`;
-    }).join('')).join('')}</section>`;
+    ${bank.subjects.map(subject => {
+      const sections = summary.sections.filter(row => row.subjectId === subject.id && row.total);
+      if (!sections.length) return '';
+      const chapters = subject.chapters.filter(c=>!c.parentId).map(chapter=>{
+        const rows = sections.filter(s=>s.parentId===chapter.id);
+        if (!rows.length) return '';
+        return `<h3>${esc(chapter.name)}（已练 ${rows.filter(s=>s.covered).length}/${rows.length} 小节）</h3>
+          ${rows.map(row => {
+            const stage = !row.covered ? '未练' : row.review ? '待巩固' : row.stable === row.total ? '已巩固' : '练习中';
+            const query = new URLSearchParams({subject:row.subjectId,chapter:row.chapterId,batch:10});
+            if (row.review) query.set('status','fragile');
+            return `<a href="#/practice?${esc(query)}" data-stage="${stage}"><strong>${esc(row.name)}</strong>
+              <span>${stage}${row.review ? ' '+row.review+' 题' : ''} · 已练 ${row.covered}/${row.total} · 隔日巩固 ${row.stable}</span></a>`;
+          }).join('')}`;
+      }).join('');
+      return `<details name="section-report">
+        <summary>${esc(subject.name)} · 已练 ${sections.filter(row=>row.covered).length} / ${sections.length} 小节</summary>
+        <div>${chapters}</div>
+      </details>`;
+    }).join('')}</section>`;
 }
 
 // A short session is always a prefix of today's ranked plan.

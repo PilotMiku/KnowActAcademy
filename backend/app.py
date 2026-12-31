@@ -12,6 +12,11 @@ import time
 import zlib
 from urllib.parse import urlsplit
 
+if __package__:
+    from .tutor import Tutor
+else:
+    from tutor import Tutor
+
 MAX_BODY = 10 * 1024 * 1024
 MAX_PROGRESS = 50 * 1024 * 1024
 FORMAT = 'zhixing.progress.v1'
@@ -67,8 +72,9 @@ def valid_payload(payload):
 
 
 class ProgressAPI:
-    def __init__(self, database, origins):
+    def __init__(self, database, origins, tutor=None):
         self.database = str(database)
+        self.tutor = tutor
         self.origins = set(origins)
         for origin in self.origins:
             parsed = urlsplit(origin)
@@ -94,17 +100,21 @@ class ProgressAPI:
             return respond('403 Forbidden', {'error': '当前网站来源未获允许'})
         path = environ.get('PATH_INFO', '')
         method = environ.get('REQUEST_METHOD', '')
-        if path not in ['/v1/health', '/v1/progress']:
+        ai = self.tutor and path in ('/v1/ai/models', '/v1/ai/chat', '/v1/ai/variants', '/v1/ai/test')
+        if not ai and path not in ['/v1/health', '/v1/progress']:
             return respond('404 Not Found', {'error': '接口不存在'})
         if method == 'OPTIONS':
-            if (not origin or environ.get('HTTP_ACCESS_CONTROL_REQUEST_METHOD') not in ['GET', 'PUT'] or
+            methods = ['GET', 'POST'] if ai else ['GET', 'PUT']
+            if (not origin or environ.get('HTTP_ACCESS_CONTROL_REQUEST_METHOD') not in methods or
                     any(h.strip().lower() not in ['authorization', 'content-type', 'if-match', 'content-encoding']
                         for h in environ.get('HTTP_ACCESS_CONTROL_REQUEST_HEADERS', '').split(',') if h.strip())):
                 return respond('403 Forbidden', {'error': '跨域请求未获允许'})
-            headers.extend([('Access-Control-Allow-Methods', 'GET, PUT, OPTIONS'),
+            headers.extend([('Access-Control-Allow-Methods', ', '.join(methods + ['OPTIONS'])),
                             ('Access-Control-Allow-Headers', 'Authorization, Content-Type, If-Match, Content-Encoding'),
                             ('Access-Control-Max-Age', '600')])
             return respond('200 OK', {'ok': True})
+        if ai:
+            return self.tutor.handle(environ, start_response, headers, respond, self.database)
         if path == '/v1/health':
             if method != 'GET':
                 return respond('405 Method Not Allowed', {'error': '方法不支持'})
@@ -180,7 +190,8 @@ class ProgressAPI:
 
 def create_app():
     return ProgressAPI(os.environ.get('ZHIXING_DB', '/data/zhixing.sqlite3'),
-                       [x.strip() for x in os.environ.get('ZHIXING_ORIGINS', '').split(',') if x.strip()])
+                       [x.strip() for x in os.environ.get('ZHIXING_ORIGINS', '').split(',') if x.strip()],
+                       tutor=Tutor.configured())
 
 
 if __name__ == '__main__':

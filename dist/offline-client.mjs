@@ -42,6 +42,8 @@ export function createOfflineManager(onChange) {
   async function status() {
     const result = await workerRequest(registration.active ?? registration.waiting, {type:'status'});
     state.packages = result.packages;
+    state.usedBytes = result.usedBytes;
+    state.cached = new Set(result.cached);
     state.version = result.version;
   }
   async function ensure() {

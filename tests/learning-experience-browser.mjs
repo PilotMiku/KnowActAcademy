@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
-import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { afterWelcome, chromium, browserOptions, baseURL } from './browser-helpers.mjs';
 
 const browser = await chromium.launch(browserOptions), errors = [], report = {};
 
@@ -12,6 +12,7 @@ async function checkStudyEntry(viewport) {
   await page.route('**/practice-setup.mjs', async route => { await gate; await route.continue(); });
   try {
     await page.goto(baseURL + '/#/?subject=linear');
+    await page.locator('.welcome-enter').click();
     const start = page.locator('.start-today .drop-action');
     await start.waitFor();
     assert.equal(await start.innerText(), '开始学习');
@@ -50,6 +51,7 @@ async function checkFirstVisit() {
   const fresh = await browser.newPage({viewport:{width:320,height:568}, reducedMotion:'reduce'});
   fresh.on('pageerror', error => errors.push(error.message));
   await fresh.goto(baseURL + '/#/');
+  await fresh.locator('.welcome-enter').click();
   const tutorial = fresh.locator('main .tutorial');
   const tryOne = tutorial.getByRole('button', {name:'试答一题'});
   await tryOne.waitFor();
@@ -62,7 +64,8 @@ async function checkFirstVisit() {
   await fresh.waitForSelector('[data-guide-practice][href*="subject=linear"]', { state:'attached' });
   assert.equal(await dailyLink.getAttribute('href'), '#/practice?subject=linear');
   await fresh.evaluate(() => scrollTo({top:0, behavior:'instant'}));
-  const dailyTop = async () => (await fresh.locator('.daily-tasks').boundingBox()).y;
+  // The expanded lesson can scroll into view below the goal on short phones.
+  const dailyTop = async () => fresh.locator('.daily-tasks').evaluate(el=>el.getBoundingClientRect().top+scrollY);
   const top = await dailyTop();
   await tryOne.click();
   const check = tutorial.getByRole('button', {name:'确认答案'});
@@ -97,6 +100,7 @@ async function checkFirstVisit() {
   const skip = await browser.newPage({reducedMotion:'reduce'});
   skip.on('pageerror', error => errors.push(error.message));
   await skip.goto(baseURL + '/#/');
+  await skip.locator('.welcome-enter').click();
   await skip.getByRole('button',{name:'跳过',exact:true}).click();
   await skip.locator('.tutorial').waitFor({state:'hidden'});
   await skip.reload();
@@ -398,7 +402,7 @@ try {
   await page.locator('#display-theme').selectOption('dark');
   await page.locator('#dialog [data-action="close-dialog"]').first().click();
   await page.screenshot({ path: 'artifacts/preparation-scope-mobile-dark.png', animations: 'disabled' });
-  const touchPage = await browser.newPage({ viewport:{width:390,height:844}, isMobile:true, hasTouch:true, reducedMotion:'reduce' });
+  const touchPage = await browser.newPage({ ...afterWelcome, viewport:{width:390,height:844}, isMobile:true, hasTouch:true, reducedMotion:'reduce' });
   await touchPage.addInitScript(() => {
     window.nativeFullscreenCalls = 0;
     Element.prototype.requestFullscreen = () => {

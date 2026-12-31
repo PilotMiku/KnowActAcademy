@@ -50,7 +50,7 @@ export function installCapsule(root, motion, selection) {
   // Keep the anchor semantics (including modifier clicks and link menus).
   // After a route redraw put keyboard focus back on the chosen link.
   const tracks = ['.local-nav', '.local-tabs', '.course-tabs', '.practice-view-switch',
-    '.reference-view-tabs', '.cet-level', '.cet-views'];
+    '.reference-view-tabs', '.cet-level', '.cet-views', '.ai-tabs', '.backup-tabs'];
   const phone = matchMedia('(max-width:600px)');
   const plain = matchMedia('(prefers-reduced-transparency:reduce), (prefers-contrast:more)');
   root.addEventListener('keydown', event => {
@@ -100,7 +100,7 @@ export function installCapsule(root, motion, selection) {
     // The shader owns vertical drags when available. On lighter phones use
     // the same moving CSS capsule as the bottom bar, along the other axis.
     const link = event.target.closest('.local-tabs a,.local-nav.open:not([data-glass-tabs]) .local-nav-group:first-child > a,' +
-      ':is(.course-tabs,.cet-level,.cet-views):not([data-glass-tabs]) > a');
+      ':is(.course-tabs,.cet-level,.cet-views,.tool-tabs):not([data-glass-tabs]) > a');
     if (!link || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     const track = link.parentElement;
     const vertical = track.classList.contains('local-nav-group');
@@ -180,7 +180,7 @@ export function installCapsule(root, motion, selection) {
     target.click();
   });
   root.addEventListener('click', event => {
-    if (handledPointer == null || !event.detail || !event.target.closest('.local-tabs,.local-nav,.course-tabs,.cet-level,.cet-views')) return;
+    if (handledPointer == null || !event.detail || !event.target.closest('.local-tabs,.local-nav,.course-tabs,.cet-level,.cet-views,.tool-tabs')) return;
     if (event.pointerId > 0 && event.pointerId !== handledPointer) return;
     handledPointer = null;
     event.preventDefault();
@@ -207,7 +207,7 @@ export function installCapsule(root, motion, selection) {
       target?.focus({preventScroll:true});
       focusAfterNavigation = null;
     }
-    for (const selector of ['.local-nav-content', '.local-tabs', '.course-tabs', '.knowledge-categories']) {
+    for (const selector of ['.local-nav-content', '.local-tabs', '.course-tabs', '.knowledge-categories', '.ai-tabs', '.backup-tabs']) {
       const track = root.querySelector(selector);
       const selected = track?.querySelector('a.active');
       const href = selected?.getAttribute('href');

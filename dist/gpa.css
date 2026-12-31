@@ -33,3 +33,56 @@
   .gpa-row .btn { grid-column:2; grid-row:1; justify-self:end; }
   .gpa .gpa-summary { grid-template-columns:1.7fr 1fr 1fr; gap:5px; font-size:12px; }
 }
+
+.gpa-sticky {
+  position:sticky;top:calc(var(--toolbar-offset) + var(--toolbar-height) + 8px);
+  z-index:6;min-width:0;
+}
+.gpa-row :is([data-edit],[data-done]),.gpa-columns {display:none}
+@media(min-width:851px) {
+  .gpa .gpa-summary {padding-block:12px}
+  .gpa .gpa-summary strong {margin-top:0}
+  .gpa-columns {
+    display:grid;grid-template-columns:minmax(125px,2fr) 1fr 1.2fr 1.2fr 76px 40px;
+    gap:10px;padding:12px 26px;margin-top:6px;color:var(--muted);font-size:13px;
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  }
+  .gpa-courses.card {margin-top:-10px;padding-top:0}
+  .gpa-courses .gpa-list {margin-top:0}
+  .gpa-row:first-child {border-top:0}
+  .gpa-row :is(label,.gpa-points) > span:first-child {
+    position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);
+  }
+  .gpa-row strong {margin-top:0}
+  .gpa .gpa-row,.gpa-row :is(input,select) {scroll-margin-top:170px}
+}
+@media(max-width:850px) {
+  .gpa {gap:8px}
+  .gpa-courses.card {padding-top:0}
+  .gpa-list {margin-top:0}
+  .gpa-row:first-child {border-top:0}
+  .gpa .gpa-sticky .gpa-summary {
+    grid-template-columns:minmax(0,1.65fr) minmax(0,1fr) minmax(0,1fr);
+    gap:6px;padding:10px 12px;font-size:12px;
+  }
+  .gpa .gpa-total {grid-column:auto;gap:8px}
+  .gpa .gpa-total svg {display:none}
+  .gpa .gpa-sticky .gpa-summary > div + div {display:block}
+  .gpa .gpa-sticky .gpa-summary strong {font-size:20px;margin:0}
+  .gpa .gpa-row,.gpa-row :is(input,select) {scroll-margin-block:90px calc(90px + var(--keyboard-inset,0px))}
+  .gpa .gpa-row:last-child {scroll-margin-bottom:calc(128px + var(--keyboard-inset,0px))}
+  .gpa-row.gpa-complete:not(.gpa-editing) {
+    grid-template-columns:minmax(0,1fr) auto;padding-block:6px;gap:6px;
+  }
+  .gpa-row.gpa-complete:not(.gpa-editing) :is(label,.gpa-points) {display:none}
+  .gpa-row.gpa-complete.gpa-editing [data-done] {display:inline-flex;justify-self:end}
+  .gpa-row.gpa-complete:not(.gpa-editing) [data-edit] {
+    display:flex;align-items:center;gap:6px;min-width:0;min-height:44px;text-align:left;
+    border:none;background:none;color:var(--ink);cursor:pointer;padding:0;
+  }
+  .gpa-row [data-edit] span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px}
+  .gpa-row [data-edit] span:first-child {flex:1;min-width:36px;font-weight:600;font-size:14px}
+  .gpa-row [data-edit] span + span {color:var(--muted);max-width:75%}
+  .gpa-row [data-edit] svg {flex:none;color:var(--accent)}
+  .gpa-row [data-done] {grid-column:2;min-height:44px}
+}

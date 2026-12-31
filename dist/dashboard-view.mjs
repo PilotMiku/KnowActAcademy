@@ -69,15 +69,27 @@ export function compactDashboard({ bank, state, knowledge, activeSubject, select
   return `<header class="local-hero dashboard-heading"><h1>学习概览</h1>
     <time>${date}</time></header>
     <div class="dashboard-start">${dailyTasksHTML(bank, state, stats, now, selectedId)}${guide}</div>
-    ${expiredCalendarHTML(state.revisionPlan)}
     ${courseTabs(bank, knowledge, activeSubject)}
+    ${expiredCalendarHTML(state.revisionPlan)}
     ${reading ? `<section class="card reading-resume"><div><span class="pill blue">最近阅读</span><h2>${esc(reading.title)}</h2><p>接着上次保存的位置阅读。</p></div><a class="btn" href="#/knowledge/${encodeURIComponent(reading.id)}">继续阅读</a></section>` : ''}
     <div class="section-head dashboard-chapters" aria-live="polite">${chapterHeading(activeSubject)}</div>
     ${chapters}
-    <div class="dashboard-links"><a class="btn" href="#/review">错题回顾</a><a class="btn" href="#/favorites">我的收藏</a><a class="btn" href="#/reference">数学章节速查</a><a class="btn" href="#/stats">学习统计</a><a class="btn" href="#/gpa">GPA 计算器</a><a class="btn" href="#/data">数据与备份</a>${button('学习指南', 'open-guide', '', 'btn')}</div>
+    <div class="dashboard-links"><a class="btn" href="#/review">错题回顾</a><a class="btn" href="#/favorites">我的收藏</a><a class="btn" href="#/reference">数学章节速查</a><a class="btn" href="#/stats">学习统计</a><a class="btn" href="#/gpa">GPA 计算器</a><a class="btn" href="#/data">备份与离线</a>${button('学习指南', 'open-guide', '', 'btn')}</div>
     <details class="card overview-details"><summary>题库与累计学习数据</summary><section class="local-stat-strip">${[['book',questionCounts(bank.questions).total.toLocaleString(),'题目记录（含补充）'],['folder',bank.subjects.reduce((n,s)=>n+s.chapters.filter(c=>!c.parentId).length,0),'已接入章节'],['target',stats.today,'今日完成'],['chart',stats.total?stats.accuracy+'%':'—','累计正确率']].map(([i,v,l])=>`<div>${icon(i,22)}<span><b>${v}</b><small>${l}</small></span></div>`).join('')}</section><p class="format-note question-count-note">${esc(questionCountDescription(bank.questions))}</p></details>`;
 }
 
 export function weakSectionsHTML(summary) {
-  return `<p class="format-note">覆盖量按不同题目去重；最近正确率每题只取最近一次有效作答；隔日巩固要求最近两次确定答对分属不同日期，不等同于长期掌握。</p><section class="card weak-sections"><h2>优先巩固的小节</h2>${summary.weak.length ? summary.weak.map(row => `<article><div><strong>${esc(row.name)}</strong><p>待巩固 ${row.review} 题 · 最近正确率 ${row.accuracy}% · 已覆盖 ${row.covered} / ${row.total} 题</p></div><a class="btn small" href="#/practice?subject=${encodeURIComponent(row.subjectId)}&chapter=${encodeURIComponent(row.chapterId)}&status=fragile&batch=10">针对练习</a></article>`).join('') : '<p>暂无需要优先巩固的小节。最近答错或拿不准的题会按小节汇总在这里。</p>'}</section>`;
+  const link = row => `<article>
+    <div><strong>${esc(row.name)}</strong><p>待巩固 ${row.review} 题 · 已覆盖 ${row.covered} / ${row.total} 题</p></div>
+    <a class="btn small" href="#/practice?subject=${encodeURIComponent(row.subjectId)}&chapter=${encodeURIComponent(row.chapterId)}&status=fragile&batch=10">针对练习</a>
+  </article>`;
+  const [first, ...rest] = summary.weak;
+  const practiced = summary.subjects.some(row => row.covered);
+  return `<section class="card weak-sections">
+    <h2>${first ? '优先巩固的小节' : '下一步'}</h2>
+    ${first ? link(first) : practiced
+      ? '<p>暂无需要优先巩固的小节，可按复习安排回顾做过的题。</p><a class="btn small" href="#/spaced">查看复习安排</a>'
+      : '<p>开始练习后，这里会列出答错或拿不准的小节。</p><a class="btn small primary" href="#/practice">开始学习</a>'}
+    ${rest.length ? `<details><summary>另有 ${rest.length} 个小节待巩固</summary>${rest.map(link).join('')}</details>` : ''}
+  </section>`;
 }

@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { afterWelcome, chromium, browserOptions, baseURL } from './browser-helpers.mjs';
 
 const browser = await chromium.launch(browserOptions);
 try {
-  const page = await browser.newPage({viewport:{width:390,height:844}});
+  const page = await browser.newPage({ ...afterWelcome, viewport:{width:390,height:844}});
   page.setDefaultTimeout(12000);
   await page.goto(baseURL + '/#/cet?level=cet6&view=papers');
   const recent = page.locator('[data-date="2026.12"]');

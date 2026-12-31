@@ -24,6 +24,8 @@ export function practiceListHTML({ offset, rows, pagination }, collectionRow, se
 }
 
 export function mountPracticeList(root, bank, collectionRow) {
+  const directory = root.querySelector('.practice-directory');
+  if (directory) return mountDirectory(root,bank,directory);
   const more = root.querySelector('[data-practice-more]');
   if (!more) return;
   const { remaining, offset, search } = JSON.parse(more.dataset.practiceMore);
@@ -75,7 +77,7 @@ function practiceControls(query) {
   return `<div class="practice-extra-controls"><div class="field"><label for="practice-status">练习范围</label><select id="practice-status" data-filter="status"><option value="">全部题目</option><option value="unseen" ${query.get("status") === "unseen" ? "selected" : ""}>只练未做题</option><option value="unmastered" ${query.get("status") === "unmastered" ? "selected" : ""}>只练未掌握题</option><option value="fragile" ${query.get("status") === "fragile" ? "selected" : ""}>最近答错或拿不准</option><option value="weekly" ${query.get("status") === "weekly" ? "selected" : ""}>近七天薄弱题</option></select></div><div class="field"><label for="random-distribution">随机刷题顺序</label><select id="random-distribution" data-filter="distribution"><option value="random">全部题目打乱</option><option value="balanced" ${query.get("distribution") === "balanced" ? "selected" : ""}>按大章节交替刷题</option></select></div><div class="field"><label for="practice-difficulty">五星难度</label><select id="practice-difficulty" data-filter="difficulty"><option value="">全部难度</option>${Object.entries(starLabels).map(([id,label])=>`<option value="${id}" ${query.get('difficulty')===id?'selected':''}>${'★'.repeat(Number(id))}${'☆'.repeat(5-Number(id))} · ${label}</option>`).join('')}<option value="unrated" ${query.get('difficulty')==='unrated'?'selected':''}>待标注</option></select></div><div class="field"><label for="practice-concept">逐题知识点</label><input class="input" id="practice-concept" data-filter="concept" value="${attr(query.get('concept') || '')}" placeholder="例如：函数奇偶性"></div><p class="format-note">难度采用 1～5 星建议，个人标注优先于编辑标注与自动初评。自动初评按知识点、题型及可识别解题要点估计，尚未经实测校准，可在学习标注中调整。备考范围的题答对即掌握，可选择“其实不会做”改记错题，后续保留少量间隔抽测；其他范围按连续两次确定答对筛选。</p></div>`;
 }
 
-export function practiceSetupHTML({ bank, state, filters, query, studyAids, filtersHTML, chapterCards,
+export function practiceSetupHTML({ bank, state, filters, query, studyAids, filtersHTML,
   collectionRow, shownRows, practiceOptionsOpen, practiceProgressOpen }) {
   const questions = practicePool(bank, filters, state);
   const hasChapter = !!(filters.chapterId || filters.chapters?.length);
@@ -98,9 +100,16 @@ export function practiceSetupHTML({ bank, state, filters, query, studyAids, filt
     : '#/reference?' + new URLSearchParams([...(scopeSubject ? [['subject',scopeSubject]] : []),...(filters.chapterId ? [['chapter',filters.chapterId]] : [])]);
   const resumeAction = state.practice ? 'resume-practice' : state.suspendedPractice ? 'resume-suspended-practice' : '';
   const resume = resumeAction ? button(`继续上次练习 ${icon("arrow", 14)}`, resumeAction, "", "btn glass-action practice-resume") : "";
+  const directory = view === 'chapters';
+  const batch = query.has('batch') ? Number(query.get('batch')) : hasChapter ? 0 : 10;
+  const subjectName = getBankIndex(bank).subjects.get(scopeSubject)?.name ?? '全部科目';
+  const overview = directory ? `<div class="directory-summary"><button type="button" class="directory-settings" aria-controls="practice-settings" aria-expanded="false">
+    ${icon('settings',17)} <span>${esc(subjectName)} · ${esc(chapterName || '全部章节')}</span>
+    <strong data-directory-size data-total="${questions.length}">${Math.min(questions.length,batch || questions.length)} 题</strong>${icon('chevron',14)}</button>
+    <button type="button" class="btn primary directory-start" ${questions.length?'':'disabled'}>顺序练习</button></div>` : '';
   return `${head("章节练习", "选好科目与章节，就可以开始。")}
     <section class="card practice-start practice-setup" aria-label="选择练习范围">
-      <div class="practice-wizard">
+      ${overview}<div id="practice-settings" class="practice-wizard" ${directory ? "hidden" : ""}>
         <section class="practice-wizard-step"><div class="practice-step-head"><h3><span class="practice-step-no">1</span> 选择范围</h3>
           ${button('常用练习', 'practice-presets', 'aria-haspopup="dialog"', 'btn small glass-action')}</div>
           ${filtersHTML(filters, true, "basic")}
@@ -117,7 +126,7 @@ export function practiceSetupHTML({ bank, state, filters, query, studyAids, filt
       </div>
     </section>
     <nav class="practice-view-switch" aria-label="浏览练习内容"><a href="${attr(href("questions"))}" ${view === "questions" ? 'aria-current="page"' : ""}>题目列表</a><a href="${attr(href("chapters"))}" ${view === "chapters" ? 'aria-current="page"' : ""}>章节目录</a><a href="#/prepare" class="practice-prepare-link">${icon("target", 14)} 备考测评</a></nav>
-    ${view === "chapters" ? `<div class="section-head"><h2>章节目录 <small>展开查看小节</small></h2></div>${bank.subjects.filter(s => !filters.subjectId || s.id === filters.subjectId).map(s => `<section class="subject-chapters"><h3 class="subject-label">${esc(s.name)}</h3>${chapterCards(true, s.id)}</section>`).join("")}`
+    ${directory ? directoryHTML(bank, filters, query)
       : questions.length ? `<div class="section-head"><h2>题目列表 <small>第 ${listing.offset + 1}–${listing.offset + listing.rows.length} 题 · 共 ${questions.length} 题</small></h2></div>${practiceListHTML(listing, collectionRow, filters.search, shownRows)}`
        : card?.exercises?.length && !advanced
         ? empty("本小节有自编自测", "可到知识卡练习填空和解答，完成后展开核对推导。", `<a class="btn primary" href="${attr(knowledgeURL)}">打开小节自测</a>`)
@@ -125,4 +134,90 @@ export function practiceSetupHTML({ bank, state, filters, query, studyAids, filt
     <nav class="final-exam-links final-exam-entry" aria-label="更多练习">${finalExamsLink()}${linearPracticeLink()}</nav>
     ${mixOptions.length ? `<section class="card method-mix-entry"><div class="field"><label for="method-mix-topic">${studyAids.METHOD_MIX_TITLE}</label><select id="method-mix-topic">${mixOptions.join('')}</select></div>${button('开始混练', 'start-method-mix', '', 'btn')}</section>` : ''}
     <details class="practice-progress" ${practiceProgressOpen ? "open" : ""}><summary><span>${icon("chevron", 13)} 学习进度</span><span>已完成 ${progress.completed} / ${progress.total} 题 · ${progress.completion}%</span></summary>${learningProgressCard(progress)}</details>`;
+}
+
+function directoryHTML(bank, filters, query) {
+  const index = getBankIndex(bank);
+  let selected = '';
+  const subjects = bank.subjects.filter(s => !filters.subjectId || s.id === filters.subjectId);
+  const rows = subjects.map(s => {
+    const chapters = s.chapters.filter(ch => !ch.parentId);
+    const focus = index.chapters.get(s.id).get(filters.chapterId);
+    return `<section class="subject-chapters"><h3 class="subject-label">${esc(s.name)}</h3>
+      <div class="chapter-grid">${chapters.map(c => {
+        const key = JSON.stringify([s.id,c.id]);
+        if ((focus?.parentId || focus?.id) === c.id) selected = key;
+        const count = questionCounts(index.chapterQuestions.get(s.id).get(c.id)).total;
+        return `<section class="chapter-card">
+          <button type="button" data-directory-key="${attr(key)}" aria-expanded="false">
+            <span>${esc(c.name)}</span>${icon('chevron',14)}
+          </button>
+          <a class="chapter-title" href="${attr(directoryHref(query,s.id,c.id))}" aria-label="练习${attr(c.name)}"><span class="pill">${count} 题</span></a>
+        </section>`;
+      }).join('')}</div></section>`;
+  }).join('');
+  return `<section class="practice-directory" data-selected="${attr(selected)}">
+    <div class="card directory-index">${rows}</div>
+    <div class="card directory-detail" aria-live="polite"></div>
+  </section>`;
+}
+
+function directoryHref(query, subject, chapter) {
+  const next = new URLSearchParams({ subject, chapter });
+  for (const key of ['batch','distribution','status','difficulty','type','concept','q'])
+    if (query.has(key)) next.set(key,query.get(key));
+  return '#/practice?' + next;
+}
+
+// Build only the active folder. Mobile and desktop share the same list node.
+function mountDirectory(root, bank, directory) {
+  const media = matchMedia('(max-width:800px)');
+  const index = getBankIndex(bank);
+  const detail = directory.querySelector('.directory-detail');
+  const list = document.createElement('div');
+  list.className = 'section-list';
+  const query = new URLSearchParams(location.hash.split('?')[1]);
+  const options = [...directory.querySelectorAll('[data-directory-key]')];
+  const chooser = root.querySelector('.directory-settings');
+  const wizard = root.querySelector('.practice-wizard');
+  function toggleSettings(open) {
+    chooser.setAttribute('aria-expanded', String(open));
+    wizard.hidden = !open;
+  }
+  function activate(option) {
+    for (const row of options) row.setAttribute('aria-expanded',String(row === option));
+    directory.dataset.selected = option?.dataset.directoryKey || '';
+    list.remove();
+    if (!option) return;
+    const [subject,id] = JSON.parse(option.dataset.directoryKey);
+    const chapter = index.chapters.get(subject).get(id);
+    const children = index.subjects.get(subject).chapters.filter(c => c.parentId === id);
+    list.innerHTML = `<h3>${esc(chapter.name)}</h3>` + [chapter,...children].map(c => {
+      const total = questionCounts(index.chapterQuestions.get(subject).get(c.id)).total;
+      const selected = query.get('chapter') === c.id && query.get('subject') === subject;
+      return `<a href="${attr(directoryHref(query,subject,c.id))}" ${selected?'aria-current="true"':''}>
+        <span>${c === chapter?'练习整章':esc(c.name)}</span><small>${total} 题 ${icon('arrow',14)}</small></a>`;
+    }).join('');
+    (media.matches ? option.parentElement : detail).append(list);
+    detail.scrollTop = 0;
+  }
+  function restore() {
+    activate(options.find(row => row.dataset.directoryKey === directory.dataset.selected) || (media.matches ? null : options[0]));
+  }
+  chooser.addEventListener('click', () => toggleSettings(wizard.hidden));
+  root.querySelector('.directory-start').addEventListener('click', () =>
+    wizard.querySelector('[data-action="start-practice"][data-mode="sequential"]').click());
+  directory.addEventListener('click',event => {
+    const row = event.target.closest('[data-directory-key]');
+    if (!row) return;
+    activate(media.matches && row.getAttribute('aria-expanded') === 'true' ? null : row);
+    if (media.matches && row.getBoundingClientRect().top < 120) row.scrollIntoView({block:'start',behavior:'instant'});
+  });
+  directory.addEventListener('directory-restore', () => {
+    toggleSettings(chooser.getAttribute('aria-expanded') === 'true');
+    restore();
+  });
+  media.addEventListener('change',restore);
+  restore();
+  return () => media.removeEventListener('change',restore);
 }

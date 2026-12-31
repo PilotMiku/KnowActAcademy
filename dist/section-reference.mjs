@@ -42,7 +42,13 @@ export function sectionCardContent(row,{questionCount = null, standalone = false
   else if (!row.exercises?.length)
     practice = '<p class="format-note">本小节暂无题目，可先通过知识卡复习。</p>';
   const detail = standalone ? '' : `<a class="btn small" href="#/reference?subject=${encodeURIComponent(row.subjectId)}&section=${encodeURIComponent(row.sectionId)}">${row.exercises?.length ? "开始或继续自测" : "单独查看卡片"}</a>`;
-  return `<div class="section-card-body"><h3>知识要点</h3><p>${esc(row.overview)}</p><h3>关键公式</h3><div class="rich" data-rich="${attr(row.formula)}"></div><h3>适用条件</h3><div class="rich" data-rich="${attr(row.condition)}"></div><h3>小例题</h3><div class="rich" data-rich="${attr(row.example)}"></div>${sectionWalkthrough(row)}<h3>易错提醒</h3><div class="rich section-card-warning" data-rich="${attr(row.warning)}"></div>${sectionExercises(row, selfChecks, standalone)}<div class="section-card-actions">${practice}${detail}</div></div>`;
+  return `<div class="section-card-body">
+    <div class="section-formula-example">
+      <div><h3>关键公式</h3><div class="rich" data-rich="${attr(row.formula)}"></div></div>
+      <div><h3>小例题</h3><div class="rich" data-rich="${attr(row.example)}"></div></div>
+    </div>
+    <h3>适用条件</h3><div class="rich" data-rich="${attr(row.condition)}"></div>
+    <h3>知识要点</h3><p>${esc(row.overview)}</p>${sectionWalkthrough(row)}<h3>易错提醒</h3><div class="rich section-card-warning" data-rich="${attr(row.warning)}"></div>${sectionExercises(row, selfChecks, standalone)}<div class="section-card-actions">${practice}${detail}</div></div>`;
 }
 export function filteredSectionCards(bank,query) {
   const subject = query.get('subject') || '', chapter = query.get('chapter') || '';
@@ -82,5 +88,41 @@ export function sectionReferencePage(bank,query,selfChecks) {
   const page = Number.isSafeInteger(requested) ? Math.max(1,Math.min(pages,requested)) : 1;
   const scopeSubjects = bank.subjects.filter(s => !subject || s.id === subject);
   const pagination = target => { const next = new URLSearchParams(query); next.set('page',target); return '#/reference?' + next; };
-  return `${title}${tabs}<form class="card section-reference-filters" data-reference-filter><div class="field"><label for="reference-subject">科目</label><select id="reference-subject" name="subject" data-reference-subject><option value="">全部科目</option>${bank.subjects.map(s => `<option value="${attr(s.id)}" ${s.id===subject?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div><div class="field"><label for="reference-chapter">大章</label><select id="reference-chapter" name="chapter" data-reference-chapter><option value="">全部大章</option>${scopeSubjects.map(s => `<optgroup label="${attr(s.name)}">${s.chapters.filter(c=>!c.parentId).map(c=>`<option value="${attr(c.id)}" ${c.id===chapter?'selected':''}>${esc(c.name)}</option>`).join('')}</optgroup>`).join('')}</select></div><div class="field section-reference-search"><label for="reference-search">查找小节或知识点</label><input class="input" id="reference-search" name="q" type="search" value="${attr(search)}" placeholder="例如：夹逼、换元、特征值"></div><button class="btn primary" type="submit">查找卡片</button></form><div class="section-reference-count"><p role="status" data-section-result-count>找到 ${rows.length} 个小节 · 共 ${available.length} 张知识卡</p>${subject||chapter||search?'<a class="text-btn" href="#/reference">清除筛选</a>':''}<span class="muted">点击小节展开查看</span></div><div class="section-reference-grid">${rows.slice((page-1)*pageSize,page*pageSize).map(row=>`<details class="card section-knowledge-card" data-section-id="${attr(row.sectionId)}"><summary>${meta(row)}<h2>${esc(row.title)}</h2><p>${esc(row.overview)}</p><span class="section-card-expand">查看知识卡 ${icon('chevron',14)}</span></summary>${content(row)}</details>`).join('')}</div>${!rows.length?'<section class="card study-empty">没有找到匹配的小节卡片，请调整科目、章节或关键词。<a class="text-btn" href="#/reference">查看全部卡片</a></section>':''}${pages>1?`<nav class="section-card-pagination" aria-label="知识卡片分页">${page>1?`<a class="btn" href="${attr(pagination(page-1))}">上一页</a>`:''}<span>第 ${page} / ${pages} 页</span>${page<pages?`<a class="btn" href="${attr(pagination(page+1))}">下一页</a>`:''}</nav>`:''}<p class="format-note">卡片为本站整理的学习提要，适用条件随公式列出，可结合原题与课程资料复习。</p>`;
+  const form = `<form class="section-reference-filters" data-reference-filter>
+    <div class="section-reference-search">
+      <label for="reference-search" class="sr-only">查找小节或知识点</label>
+      <input class="input" id="reference-search" name="q" type="search" value="${attr(search)}" placeholder="搜索知识点，如夹逼、换元">
+      <button class="btn primary" type="submit">查找卡片</button>
+    </div>
+    <div class="card reference-scope">
+      <div class="field"><label for="reference-subject">科目</label>
+        <select id="reference-subject" name="subject" data-reference-subject><option value="">全部科目</option>
+          ${bank.subjects.map(s => `<option value="${attr(s.id)}" ${s.id===subject?'selected':''}>${esc(s.name)}</option>`).join('')}
+        </select>
+      </div>
+      <div class="field"><label for="reference-chapter">大章</label>
+        <select id="reference-chapter" name="chapter" data-reference-chapter><option value="">全部大章</option>
+          ${scopeSubjects.map(s => `<optgroup label="${attr(s.name)}">${s.chapters.filter(c=>!c.parentId).map(c=>`<option value="${attr(c.id)}" ${c.id===chapter?'selected':''}>${esc(c.name)}</option>`).join('')}</optgroup>`).join('')}
+        </select>
+      </div>
+    </div>
+  </form>`;
+  const cards = rows.slice((page-1)*pageSize,page*pageSize).map((row, i) => `
+    <details class="card section-knowledge-card" data-section-id="${attr(row.sectionId)}" name="section-index" ${search.trim() && i === 0 ? 'open' : ''}>
+      <summary>${meta(row)}<h2>${esc(row.title)}</h2><p>${esc(row.overview)}</p>
+        <span class="section-card-expand">${icon('chevron',16)}</span>
+      </summary>${content(row)}
+    </details>`).join('');
+  return `<div class="section-index">${title}${tabs}
+    <div class="section-index-layout">
+      ${form}
+      <div class="section-index-results">
+        <div class="section-reference-count"><p role="status" data-section-result-count>找到 ${rows.length} 个小节 · 共 ${available.length} 张知识卡</p>
+          ${subject||chapter||search?'<a class="text-btn" href="#/reference">清除筛选</a>':''}
+          <span class="muted">点击小节展开查看</span>
+        </div>
+        <div class="section-reference-grid">${cards}</div>${!rows.length?'<section class="card study-empty">没有找到匹配的小节卡片，请调整科目、章节或关键词。<a class="text-btn" href="#/reference">查看全部卡片</a></section>':''}${pages>1?`<nav class="section-card-pagination" aria-label="知识卡片分页">${page>1?`<a class="btn" href="${attr(pagination(page-1))}">上一页</a>`:''}<span>第 ${page} / ${pages} 页</span>${page<pages?`<a class="btn" href="${attr(pagination(page+1))}">下一页</a>`:''}</nav>`:''}<p class="format-note">卡片为本站整理的学习提要，适用条件随公式列出，可结合原题与课程资料复习。</p>
+      </div>
+    </div>
+  </div>`;
 }

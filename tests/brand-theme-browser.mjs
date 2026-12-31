@@ -1,4 +1,4 @@
-import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { afterWelcome, chromium, browserOptions, baseURL } from './browser-helpers.mjs';
 import assert from 'node:assert/strict';
 
 const browser = await chromium.launch(browserOptions);
@@ -22,7 +22,7 @@ async function assertBrand(page, theme) {
 }
 
 try {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, colorScheme: 'light' });
+  const page = await browser.newPage({ ...afterWelcome, viewport: { width: 1440, height: 1000 }, colorScheme: 'light' });
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(baseURL + '/#/');
   await page.locator('.local-hero').waitFor();
@@ -49,7 +49,7 @@ try {
     releaseBank();
     await page.unroute('**/data/question-catalog-*.json*');
   }
-  await page.getByRole('link', { name: '进入学习', exact: true }).click();
+  await page.getByRole('link', { name: '开始学习', exact: true }).click();
   await page.locator('.local-hero').waitFor();
 
   await page.getByRole('button', { name: '学习显示设置', exact: true }).click();

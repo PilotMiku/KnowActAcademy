@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import { webkit } from 'playwright';
-import { chromium, browserOptions, baseURL, revealQuestionTools, assertMobileStemPosition } from './browser-helpers.mjs';
+import { afterWelcome, chromium, browserOptions, baseURL, revealQuestionTools, assertMobileStemPosition } from './browser-helpers.mjs';
 
 // page.evaluate (including frame waits) and browser shutdown do not inherit
 // Playwright's action timeout. Bound each stage from Node, outside WebKit.
@@ -98,7 +98,7 @@ async function submitLongQuestion(page) {
 }
 async function frozenViewportUnit(browser, name) {
   const width = 390, height = 844;
-  const page = await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true,deviceScaleFactor:3});
+  const page = await browser.newPage({ ...afterWelcome, viewport:{width,height},isMobile:true,hasTouch:true,deviceScaleFactor:3});
   try {
     await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value:{saveData:true} }));
     // Emulate a viewport unit that remains at its old value after resize.
@@ -191,7 +191,7 @@ for (const [name, engine, options] of engines) {
       }
       progress('open practice');
       const height = width === 320 ? 568 : 844;
-      const page = await browser.newPage({viewport:{width,height}, isMobile:true, hasTouch:true, deviceScaleFactor:3});
+      const page = await browser.newPage({ ...afterWelcome, viewport:{width,height}, isMobile:true, hasTouch:true, deviceScaleFactor:3});
       // On Linux CI WebKit composites the 3x viewport on the CPU. Let the
       // menu animation settle before tapping. Each stage still has a watchdog.
       if (name === 'webkit' && process.env.GITHUB_ACTIONS === 'true') page.setDefaultTimeout(90000);

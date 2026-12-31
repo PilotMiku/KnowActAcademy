@@ -44,6 +44,18 @@ const entryKey = () => 'zhixing-entry:' + new URL('./', location.href).pathname;
 export function entryPreferences() {
   try { return JSON.parse(localStorage.getItem(entryKey()) || '{}') || {}; } catch { return {}; }
 }
+function updateEntry(changes) {
+  try { localStorage.setItem(entryKey(), JSON.stringify({ ...entryPreferences(), ...changes })); } catch { /* Optional convenience. */ }
+}
 export function rememberEntry(changes = {}) {
-  try { localStorage.setItem(entryKey(), JSON.stringify({ ...entryPreferences(), entered: true, ...changes })); } catch { /* Optional convenience. */ }
+  updateEntry({ entered:true, ...changes });
+}
+
+// The first visit is per site and local calendar day. Showing the welcome
+// screen must not dismiss the first-time tutorial or mark a lesson started.
+export function needsWelcome() {
+  return entryPreferences().welcomeDay !== new Date().toDateString();
+}
+export function rememberWelcome() {
+  updateEntry({ welcomeDay:new Date().toDateString() });
 }

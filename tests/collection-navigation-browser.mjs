@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
-import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { afterWelcome, chromium, browserOptions, baseURL } from './browser-helpers.mjs';
 
 const browser = await chromium.launch(browserOptions), errors = [], report = {};
 try {
-  const page = await browser.newPage({ viewport:{ width:1440, height:1000 }, reducedMotion:'reduce', acceptDownloads:true });
+  const page = await browser.newPage({ ...afterWelcome, viewport:{ width:1440, height:1000 }, reducedMotion:'reduce', acceptDownloads:true });
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(baseURL + '/#/favorites');
   await page.locator('.local-main').waitFor();
@@ -104,6 +104,25 @@ try {
   await page.locator('.question-main').waitFor();
   const review = await page.evaluate(async () => (await import('./storage.mjs')).readSavedState());
   assert.deepEqual(review.practice.questionIds, expectedPage.map(q => q.id));
+  // The chapter action on the last page also includes the preceding page.
+  await page.goto(baseURL + '/#/review?sort=wrong&page=2');
+  await page.getByRole('button', { name:'复习本章', exact:true }).click();
+  await page.locator('.question-main').waitFor();
+  const chapterPractice = await page.evaluate(async () => (await import('./storage.mjs')).readSavedState());
+  assert.deepEqual(chapterPractice.practice.questionIds, seeded[1].questions.map(q => q.id));
+  report.fullChapterFromLastPage = true;
+  await page.goto(baseURL + '/#/favorites?page=2');
+  const selected = page.locator('[data-collection-selected]').last();
+  await selected.scrollIntoViewIfNeeded();
+  await selected.check();
+  const bar = page.locator('.collection-batch[data-selecting]');
+  assert.ok(await bar.evaluate(el => getComputedStyle(el).position === 'fixed' &&
+    el.getBoundingClientRect().bottom <= document.querySelector('.local-tabs').getBoundingClientRect().top));
+  assert.equal(await page.locator('[data-action="start-collection"]').isVisible(), false);
+  await bar.locator('[data-action="clear-collection-selection"]').click();
+  assert.equal(await selected.isChecked(), false);
+  assert.equal(await page.locator('[data-action="start-collection"]').isVisible(), true);
+  report.mobileSelectionToolbar = true;
   report.reviewGroupedByChapter = true;
   report.selectionKeepsFocusAndContent = true;
   report.crossPageAndFilteredSelections = true;
@@ -136,7 +155,7 @@ try {
   assert.equal(await toggle.getAttribute('aria-expanded'),'false');
   await toggle.click();
   await manage.click();
-  await nav.getByRole('menuitem',{ name:'数据备份', exact:true }).click();
+  await nav.getByRole('menuitem',{ name:'备份与离线', exact:true }).click();
   await page.locator('.backup-overview').first().waitFor();
   assert.equal(await toggle.getAttribute('aria-expanded'),'false');
   await toggle.click();

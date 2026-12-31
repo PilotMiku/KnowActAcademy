@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
-import { chromium, browserOptions, baseURL, revealPracticeOptions } from './browser-helpers.mjs';
+import { afterWelcome, chromium, browserOptions, baseURL, revealPracticeOptions } from './browser-helpers.mjs';
 
 const browser = await chromium.launch(browserOptions), report = {}, errors = [];
 try {
-  const migration = await browser.newContext();
+  const migration = await browser.newContext(afterWelcome);
   const old = await migration.newPage();
   await old.goto(baseURL + '/config.json');
   const source = JSON.parse(await readFile('dist/data/bank.json', 'utf8'));
@@ -54,7 +54,7 @@ try {
   report.v2Migration = true;
   await migration.close();
 
-  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const context = await browser.newContext({ ...afterWelcome, reducedMotion: 'reduce' });
   const page = await context.newPage(), requests = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('request', request => requests.push(request.url()));
@@ -73,6 +73,8 @@ try {
     const card = page.locator('.chapter-card').filter({ has: page.locator(`a.chapter-title[href="#/practice?subject=${subject.id}&chapter=${chapter.id}"]`) });
     const scope = new Set([chapter.id, ...(chapter.children ?? []).map(c=>c.id)]);
     const actual = recount.questions.filter(q => q.subjectId === subject.id && (scope.has(q.chapterId) || q.alsoInChapters?.some(id => scope.has(id))));
+    // Offscreen chapters defer rendering until their row approaches the viewport.
+    await card.scrollIntoViewIfNeeded();
     assert.equal(await card.locator('.pill').innerText(), `${actual.length} 题`);
   }
   await page.setViewportSize({ width: 390, height: 844 });
@@ -146,7 +148,7 @@ try {
   await context.close();
 
   const raw = JSON.parse(await readFile('_site/data/bank.json', 'utf8'));
-  const prefetchContext = await browser.newContext({ serviceWorkers: 'block' });
+  const prefetchContext = await browser.newContext({ ...afterWelcome, serviceWorkers: 'block' });
   const prefetchPage = await prefetchContext.newPage();
   const ids = ['s-6b82188494c1-q0001', 's-18e7b6afee96-q0003', 's-c5dfb069c99d-q0002'];
   const chunks = ids.map(id => data.bank.questions.find(q => q.id === id).contentChunk);
@@ -180,7 +182,7 @@ try {
   report.prefetchSurvivesFailedChunk = true;
   await prefetchContext.close();
 
-  const exports = await browser.newContext({ acceptDownloads: true });
+  const exports = await browser.newContext({ ...afterWelcome, acceptDownloads: true });
   const exportPage = await exports.newPage();
   await exportPage.goto(baseURL + '/#/library');
   await exportPage.locator('[data-action="export-bank"]').waitFor();

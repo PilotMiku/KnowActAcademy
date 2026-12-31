@@ -25,6 +25,7 @@ suites.push('neu-clarity-browser');
 suites.push('learning-followup-browser', 'final-exams-browser', 'linear-practice-browser');
 suites.push('practice-round-browser', 'revision-focus-browser');
 suites.push('gpa-browser', 'cet6-audio-browser', 'interface-motion-browser');
+suites.push('tutor-browser');
 const requested = process.argv.slice(2);
 // Derive the CI matrix from the local suite list so new tests cannot be omitted.
 if (requested.length === 1 && requested[0] === '--ci-matrix') {
@@ -94,7 +95,7 @@ try {
   const prefixLine = await start(python, ['server.py', '--port', '0', '--prefix', 'test-repo']);
   const baseURL = prefixLine.match(/http:\/\/\S+/)[0].replace(/\/$/, '');
   const backend = JSON.parse(await start(python, ['tests/live_api.py', new URL(baseURL).origin]));
-  const env = { LOCAL_NEUMATHE_URL: baseURL, ZHIXING_TEST_API: backend.url, ZHIXING_TEST_KEY: backend.key };
+  const env = { LOCAL_NEUMATHE_URL: baseURL, ZHIXING_TEST_API: backend.url, ZHIXING_TEST_KEY: backend.key, ZHIXING_TEST_AI: backend.ai };
   for (const file of requested.length ? requested : suites)
     await run(`tests/${file}.mjs`, env);
   console.log('Browser regression passed at root and /test-repo/, including real backend sync.');

@@ -12,6 +12,15 @@ export function configureGlassPage(page, timeout = 30000) {
 }
 export const baseURL =
   process.env.LOCAL_NEUMATHE_URL || "http://127.0.0.1:4178";
+// Suites opening a section directly exercise a second visit that day.
+// Leave entry, tutorial and all learning data untouched.
+export const afterWelcome = {
+  storageState: { cookies:[], origins:[{
+    origin:new URL(baseURL).origin,
+    localStorage:[{ name:'zhixing-entry:' + new URL('./', baseURL + '/').pathname,
+      value:JSON.stringify({ welcomeDay:new Date().toDateString() }) }],
+  }] },
+};
 const systemChrome =
   process.platform === "darwin"
     ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"

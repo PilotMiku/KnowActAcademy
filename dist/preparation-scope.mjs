@@ -11,6 +11,20 @@ export function descendants(chapters, id) {
   }
   return found;
 }
+// Count terminal sections once, whether selected directly or via an ancestor.
+export function selectedSections(chapters, selected) {
+  const children = new Map();
+  for (const chapter of chapters) {
+    if (!children.has(chapter.parentId)) children.set(chapter.parentId, []);
+    children.get(chapter.parentId).push(chapter.id);
+  }
+  const chosen = new Set(selected);
+  for (const id of chosen) {
+    for (const child of children.get(id) ?? []) chosen.add(child);
+  }
+  return chapters.filter(c => !children.has(c.id) && chosen.has(c.id)).length;
+}
+
 export function changeScope(chapters, current, id, checked) {
   const next = new Set(current), children = descendants(chapters, id);
   next.delete(id);

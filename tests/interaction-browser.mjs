@@ -1,4 +1,4 @@
-import { chromium, browserOptions, baseURL } from "./browser-helpers.mjs";
+import { afterWelcome, chromium, browserOptions, baseURL } from "./browser-helpers.mjs";
 import { writeFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { fixture } from "./fixture.mjs";
@@ -35,7 +35,7 @@ async function assertQuestionRetained(page) {
 }
 
 try {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 1060 } });
+  const page = await browser.newPage({ ...afterWelcome, viewport: { width: 1440, height: 1060 } });
   page.on("pageerror", (error) => errors.push(error.message));
   let releaseContent;
   const contentGate = new Promise(resolve => { releaseContent = resolve; });

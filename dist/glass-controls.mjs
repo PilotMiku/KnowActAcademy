@@ -2,6 +2,10 @@ import { icon } from './ui.mjs';
 import { mountPicker, pickerSelector } from './glass-settings.mjs';
 import { mountButtonGroup, mountGlassButton } from './glass-button-group.mjs';
 
+// Practice controls already load the kit. Let panels reuse its spring without
+// waiting for WebGL or pulling the shaders into the initial module graph.
+export let glassSpring;
+
 function mountField(input) {
   const host = document.createElement('span');
   host.className = 'glass-field';
@@ -194,6 +198,7 @@ export function installGlassControls(app,dialog) {
       loadLayer = import('./vendor/liquid-glass/layer.mjs').then(kit=>{
         addStyles('glass-layer-styles',kit.GLASS_CSS);
         layer = kit;
+        glassSpring = kit.springCurve;
         update();
       }).catch(console.warn);
     }

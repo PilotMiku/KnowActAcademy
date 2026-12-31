@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import { webkit, firefox } from 'playwright';
-import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { afterWelcome, chromium, browserOptions, baseURL } from './browser-helpers.mjs';
 
 const browser = await chromium.launch(browserOptions);
 const secondEngine = { webkit, firefox }[process.env.ZHIXING_PEER_BROWSER];
 const mobileBrowser = secondEngine ? await secondEngine.launch({headless:true}) : browser;
 const errors = [];
 const [desktop, phone] = await Promise.all([{width:1280,height:840},{width:375,height:812}].map(async viewport => {
-  const page = await (viewport.width < 600 ? mobileBrowser : browser).newPage({ viewport });
+  const page = await (viewport.width < 600 ? mobileBrowser : browser).newPage({ ...afterWelcome, viewport });
   page.setDefaultTimeout(secondEngine ? 35000 : 15000);
   page.on('pageerror', err => errors.push(err.message));
   page.on('console', msg => { if (msg.type() === 'error') console.log(msg.text().slice(0,170)); });
@@ -123,7 +123,17 @@ async function connect(image, invite = false, quick = false) {
     await desktop.locator('.peer-code[src]').waitFor();
     const code = await desktop.locator('.peer-panel textarea').inputValue();
     const link = baseURL + '/#/data?pair=' + encodeURIComponent(code);
+    if (quick) {
+      // The camera can open a fresh document before today's first visit.
+      await phone.evaluate(() => localStorage.removeItem('zhixing-entry:' + new URL('./',location.href).pathname));
+      await phone.goto(baseURL + '/config.json');
+    }
     await phone.goto(link);
+    if (quick) {
+      await phone.locator('.welcome-enter').waitFor();
+      await phone.waitForURL(baseURL + '/#/data');
+      await phone.locator('.welcome-enter').click();
+    }
     await phone.getByText(quick ? '已识别一次扫码邀请' : '已识别发起码').waitFor();
     assert.equal(new URL(phone.url()).hash, '#/data');
     assert.equal(await phone.locator('.peer-panel video').count(), 0);

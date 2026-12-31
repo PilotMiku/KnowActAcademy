@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
-import { chromium,browserOptions,baseURL } from './browser-helpers.mjs';
+import { afterWelcome, chromium,browserOptions,baseURL } from './browser-helpers.mjs';
 const browser=await chromium.launch(browserOptions), errors=[], report={};
 try {
-  const page=await browser.newPage({viewport:{width:1440,height:1000}});
+  const page=await browser.newPage({ ...afterWelcome, viewport:{width:1440,height:1000}});
   page.on('pageerror',error=>errors.push(error.message));
   await page.goto(baseURL+'/#/calendar');
   await page.locator('#revision-plan-form').waitFor();

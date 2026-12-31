@@ -1,4 +1,4 @@
-import { chromium, browserOptions, baseURL } from "./browser-helpers.mjs";
+import { afterWelcome, chromium, browserOptions, baseURL } from "./browser-helpers.mjs";
 import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { normalizeBank, filterQuestions, examQuestions, isScorable, validateBackup, BACKUP_FORMAT } from "../dist/core.mjs";
@@ -14,7 +14,7 @@ const chapterInput = (page, subjectId, chapterId) => page.locator(`[data-exam-ch
 const readStored = page => page.evaluate(async () => (await import('./storage.mjs')).readSavedData());
 
 try {
-  const context = await browser.newContext({ viewport: { width: 1440, height: 1060 } });
+  const context = await browser.newContext({ ...afterWelcome, viewport: { width: 1440, height: 1060 } });
   const page = await context.newPage();
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(`${baseURL}/#/exams`);
@@ -104,7 +104,7 @@ try {
   custom.questions.push({ ...custom.questions[0], id: "extra-question", chapterId: "extra" });
   custom.subjects.push({ id: "other", name: "另一科目", chapters: [{ id: "limits", name: "同 ID 章节" }] });
   custom.questions.push({ ...custom.questions[0], id: "other-question", subjectId: "other", chapterId: "limits" });
-  const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true });
+  const mobile = await browser.newContext({ ...afterWelcome, viewport: { width: 390, height: 844 }, isMobile: true });
   const mp = await mobile.newPage();
   mp.on("pageerror", (error) => errors.push(error.message));
   await mp.goto(`${baseURL}/#/library`);
@@ -139,6 +139,12 @@ try {
   }));
   await mp.getByRole("button", { name: "开始考试" }).click();
   await mp.locator("[data-timer]").waitFor();
+  assert.equal(await mp.locator('.local-header [data-exam-pending]').innerText(), '未答 5');
+  await mp.locator('.local-header .practice-question-position').click();
+  await mp.waitForFunction(() => document.activeElement?.id === 'question-navigation-title');
+  const timer = await mp.locator('.local-header [data-timer]').boundingBox();
+  assert.ok(timer.y >= 0 && timer.y < 75);
+  assert.equal(await mp.locator('.question-layout :is([data-action="open-tutor"],.method-hint)').count(), 0);
   const mobileExam = (await readStored(mp)).state.exams.at(-1);
   assert.deepEqual([...mobileExam.questionIds].sort(), ["extra-question", "qa-boolean", "qa-fill", "qa-multi", "qa-single"]);
   assert.equal(mobileExam.chapters.length, 2);

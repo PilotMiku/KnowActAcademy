@@ -43,6 +43,7 @@ try {
   page.on("pageerror", (e) => errors.push(e.message));
   await page.clock.install({ time: new Date("2026-10-26T04:00:00Z") });
   await page.goto(`${baseURL}/#/library`);
+  await page.locator('.welcome-enter').click();
   await page.getByRole("button", { name: "选择题库文件" }).click();
   await page.locator("#file-input").setInputFiles({ name: "qa-study.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(raw)) });
   await page.getByRole("button", { name: "确认导入", exact: true }).click();

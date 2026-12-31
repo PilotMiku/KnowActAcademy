@@ -47,6 +47,15 @@ export function createReadingController({ getState, canSave, schedule, toast }) 
   // The router owns scrolling; browser history restoration can otherwise undo ours.
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   let paper = null, ready = false, frame = 0, timer = null;
+  let progress = null, progressFrame = 0;
+  function updateProgress() {
+    progressFrame = 0;
+    if (!progress?.isConnected || !paper?.isConnected) return;
+    const {top, height} = paper.getBoundingClientRect();
+    const remaining = Math.max(1, height - innerHeight + 120);
+    const fraction = Math.max(0, Math.min(1, (120 - top) / remaining));
+    progress.textContent = ' · 已浏览 ' + Math.round(fraction * 100) + '%';
+  }
   function capture(scheduleSave = true) {
     clearTimeout(timer);
     if (!ready || !paper?.isConnected || !canSave()) return;
@@ -71,11 +80,15 @@ export function createReadingController({ getState, canSave, schedule, toast }) 
     ready = false;
     cancelAnimationFrame(frame);
     clearTimeout(timer);
+    cancelAnimationFrame(progressFrame);
+    progressFrame = 0;
+    progress = null;
     paper = null;
   }
   function mount(root) {
     paper = root.querySelector('[data-reading-article]');
     if (!paper) return;
+    progress = root.querySelector('[data-reading-progress]');
     const state = getState(), id = paper.dataset.readingArticle;
     if (canSave() && state.readingHistory?.[0]?.id !== id) {
       state.readingHistory = [{ id, at: Date.now() }, ...(state.readingHistory || []).filter(row => row.id !== id)].slice(0,10);
@@ -108,12 +121,13 @@ export function createReadingController({ getState, canSave, schedule, toast }) 
       const target = valid && saved.anchor !== "start" ? paper.querySelector(`#${saved.anchor}`) : paper;
       const top = valid && target ? window.scrollY + target.getBoundingClientRect().top + saved.offset : 0;
       window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
-      frame = requestAnimationFrame(() => { ready = true; paper.dataset.readingReady = "true"; });
+      frame = requestAnimationFrame(() => { ready = true; updateProgress(); paper.dataset.readingReady = "true"; });
     });
   }
   window.addEventListener("scroll", () => {
     if (!ready) return;
     clearTimeout(timer);
+    if (progress && !progressFrame) progressFrame = requestAnimationFrame(updateProgress);
     timer = setTimeout(capture, 200);
   }, { passive: true });
   return { capture, detach, mount };

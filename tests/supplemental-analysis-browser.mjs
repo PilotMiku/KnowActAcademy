@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
-import {chromium,browserOptions,baseURL} from './browser-helpers.mjs';
+import {afterWelcome, chromium,browserOptions,baseURL} from './browser-helpers.mjs';
 import {isScorable} from '../dist/core.mjs';
 const raw = JSON.parse(await readFile('_site/data/bank.json','utf8'));
 const questions = raw.questions.filter(q => q.analysisMissing);
 const browser = await chromium.launch(browserOptions), errors = [];
 try {
-  const page = await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
+  const page = await browser.newPage({ ...afterWelcome, viewport:{width:1440,height:1000},reducedMotion:'reduce'});
   page.on('pageerror',error => errors.push(error.message));
   await page.goto(baseURL + '/#/practice'); await page.locator('.practice-start').waitFor();
   await page.evaluate(async ids => {
@@ -41,6 +41,7 @@ try {
   assert.deepEqual((await page.locator('.big-stat b').allTextContents()).slice(0,3),['45','0','0']);
   await page.locator('#quality-issue').selectOption('supplemented');
   await page.locator('.collection-item').first().waitFor();
+  await page.locator('.quality-notes summary').click();
   assert.match(await page.locator('.quality-help').innerText(),/21 题已有完整/);
   await page.screenshot({path:'artifacts/supplemental-quality-desktop.png',fullPage:true,animations:'disabled'});
   const printable = await page.evaluate(async id => {

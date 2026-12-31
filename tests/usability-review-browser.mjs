@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
-import { chromium, browserOptions, baseURL, revealQuestionTools } from './browser-helpers.mjs';
+import { afterWelcome, chromium, browserOptions, baseURL, revealQuestionTools } from './browser-helpers.mjs';
 import { fixture } from './fixture.mjs';
 
 async function current(page, index) {
@@ -15,7 +15,7 @@ async function jump(page, number) {
 
 const browser = await chromium.launch(browserOptions), report = {}, errors = [];
 try {
-  const page = await browser.newPage({viewport:{width:1440,height:1000}});
+  const page = await browser.newPage({ ...afterWelcome, viewport:{width:1440,height:1000}});
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(baseURL + '/#/practice?subject=calculus&chapter=s-6b82188494c1');
   await page.locator('[data-action="start-practice"][data-mode="sequential"]').click();
@@ -92,7 +92,7 @@ try {
   }
   await page.close();
 
-  const custom = await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+  const custom = await browser.newPage({ ...afterWelcome, viewport:{width:390,height:844},reducedMotion:'reduce'});
   custom.on('pageerror', error => errors.push(error.message));
   await custom.goto(baseURL + '/#/library');
   await custom.getByRole('button', { name:'选择题库文件' }).waitFor();
@@ -139,7 +139,7 @@ try {
   report.examPendingUpdatesWithoutRerender = true;
   await custom.close();
 
-  const context = await browser.newContext({viewport:{width:390,height:844}}), offline = await context.newPage();
+  const context = await browser.newContext({ ...afterWelcome, viewport:{width:390,height:844}}), offline = await context.newPage();
   offline.on('pageerror', error => errors.push(error.message));
   await offline.goto(baseURL + '/#/offline');
   await offline.locator('#offline-chapter').selectOption('calculus:s-00ec8d743d0b');

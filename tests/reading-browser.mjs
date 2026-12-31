@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { chromium, browserOptions, baseURL } from "./browser-helpers.mjs";
+import { afterWelcome, chromium, browserOptions, baseURL } from "./browser-helpers.mjs";
 
 const data = JSON.parse(await readFile("dist/data/knowledge.json", "utf8"));
 const article = data.articles.find(a => a.title.startsWith("Codex"));
 const browser = await chromium.launch(browserOptions);
 try {
-  const context = await browser.newContext({ acceptDownloads: true, reducedMotion: "reduce",
+  const context = await browser.newContext({ ...afterWelcome, acceptDownloads: true, reducedMotion: "reduce",
     permissions: ["clipboard-read", "clipboard-write"] });
   const page = await context.newPage();
   const errors = [];

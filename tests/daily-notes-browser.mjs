@@ -1,4 +1,4 @@
-import { chromium, browserOptions, baseURL } from "./browser-helpers.mjs";
+import { afterWelcome, chromium, browserOptions, baseURL } from "./browser-helpers.mjs";
 import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 
@@ -6,7 +6,7 @@ const bank = JSON.parse(await readFile("_site/data/bank.json", "utf8"));
 const browser = await chromium.launch(browserOptions), errors = [];
 const text = '检查换元的条件。<img src=x onerror="window.noteExecuted=true">';
 try {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true, reducedMotion: "reduce" });
+  const page = await browser.newPage({ ...afterWelcome, viewport: { width: 1440, height: 1000 }, acceptDownloads: true, reducedMotion: "reduce" });
   page.on("pageerror", error => errors.push(error.message));
   await page.goto(`${baseURL}/#/`);
   await page.locator(".daily-tasks").waitFor();

@@ -1,6 +1,6 @@
 # 知行学习进度同步后端
 
-这是可选的 Python WSGI + SQLite 服务。前端在 GitHub Pages 托管题库与全部题图，后端只保存学习进度，适用于个人或小规模使用。默认没有公开注册入口，由服务器管理员为每位学习者创建单独的同步密钥。
+这是可选的 Python WSGI + SQLite 服务。前端在 GitHub Pages 托管题库与全部题图，后端默认只提供学习进度同步，适用于个人或小规模使用。默认没有公开注册入口，由服务器管理员为每位学习者创建单独的同步密钥。还可以单独开启 [AI 学习助手](#ai-学习助手)。
 
 ## Docker 部署
 
@@ -64,3 +64,40 @@ docker compose cp api:/data/backup.sqlite3 ./zhixing-backup.sqlite3
 误覆盖后，可在数据库副本中通过 `learners.name` 关联 `history.token_hash`，按 `history.version` 选取历史 `payload`，导出 JSON；先保留本机完整备份，再通过原设备恢复或由管理员以当前版本写回。不要直接修改运行中数据库的版本字段。
 
 如果需要大量用户、公开注册、密码找回或自动多端合并，应另行扩展账号和合并逻辑。当前版本选择明确上传/恢复，优先避免无提示的数据覆盖。
+
+## AI 学习助手
+
+本节介绍「知行服务」模式。答疑和变式题通过知行后端调用兼容 OpenAI Chat Completions 的接口。GitHub Pages 只负责静态网页。服务商 API Key 留在后端，浏览器只使用知行 AI 访问码。请只连接自己信任的后端。
+
+网页也提供[个人 API Key 直连模式](../README.md#ai-学习助手可选)，直接请求使用者指定的模型服务。直连请求不经过本后端，也不消耗知行服务调用额度。服务商需允许该网页来源跨域调用，失败时网页不会自动将密钥转交给其他地址。
+
+### 个人在电脑上使用
+
+1. 在项目根目录按 [本地运行](../README.md#本地运行) 构建网站。Mac 可双击 `启动AI学习助手.command` 同时启动网站与 AI 服务。如果已经运行了 `python3 server.py`，只需在另一个终端运行 `python3 backend/local_ai.py`。
+2. 按照服务商说明输入接口根地址（含版本段，例如 `https://api.openai.com/v1`）、一个或多个模型 ID、读图模型 ID 和服务商 API Key。模型 ID 用英文逗号分隔。不用读图可留空。密钥输入时不回显。程序自动拼接 `/chat/completions`，请勿重复填写。只在本机回环地址使用无密钥模型时可以跳过密钥。
+3. 打开 `http://127.0.0.1:4188/#/ai`，点「连接」。服务地址默认为 `http://127.0.0.1:8787`，填入终端显示的临时访问码，点击「连接并读取模型」。此步不调用模型。「测试模型」会发送一条简短请求，可能产生费用。
+4. 在练习题下点「问 AI」。保持终端开启，结束后用 Ctrl+C 退出。重启个人服务会更换访问码。使用其他端口时，例如 `python3 backend/local_ai.py --origin http://127.0.0.1:8080 --port 8788`，网页来源须与浏览器地址栏的协议、域名和端口一致。
+
+个人服务仅绑定本机回环地址。手机上的 `127.0.0.1` 指手机自身，手机使用请按下节部署 HTTPS 后端。
+
+### 部署到已有服务器
+
+在 `backend/.env` 设置以下变量，保留上文的 `ZHIXING_ORIGINS`。例如从现有站点访问，来源为 `https://pilotmiku.github.io`。不要将实际密钥写入代码、GitHub Pages、示例文件或截图。更新配置后在 `backend` 目录运行 `docker compose up -d --build`。
+
+| 变量 | 用途 |
+| --- | --- |
+| `ZHIXING_AI_BASE` | 模型服务 HTTPS 根地址，留空关闭 AI 路由 |
+| `ZHIXING_AI_KEY` | 服务商 API Key |
+| `ZHIXING_AI_TOKEN` | 独立的 AI 访问码，可用 `python3 -c 'import secrets; print(secrets.token_urlsafe(32))'` 生成。请与同步密钥、服务商密钥分开保管 |
+| `ZHIXING_AI_MODELS` | 允许选择的文本模型 ID，英文逗号分隔，第一项为默认模型 |
+| `ZHIXING_AI_VISION` | 可选，支持图文输入的模型 ID。与文本模型相同时也要显式填写 |
+| `ZHIXING_AI_DAILY` | 该服务每天共享的模型调用额度，默认 40 次，UTC 零点重置 |
+| `ZHIXING_AI_OUTPUT` | 单次请求的输出 token 上限，默认 3000，范围 128–16000 |
+
+网页中填写**知行后端**的 HTTPS 地址和 AI 访问码。反向代理应允许 POST 和 OPTIONS，支持流式传输，并设置足够的读取超时。AI 路由独立于同步服务，关闭 AI 不影响正常练习。一个部署使用一个 AI 访问码，适合个人或受信任的小组。替换访问码后重建服务即可撤销旧码。请另在模型服务商处设置消费预算。
+
+- `GET /v1/ai/models` 读取本站允许的模型和剩余额度。`POST /v1/ai/test` 调用默认或选定模型测试一次。
+- `POST /v1/ai/chat` 逐行返回 JSON。模型服务需支持流式 Chat Completions。有关接口字段可参阅[官方接口说明](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)。
+- `POST /v1/ai/variants` 按题型、目标星级和数量生成题目。单选题预留两次调用，将题干和选项单独交给同一模型再求解一次，答案不一致时整组丢弃。解答题预留一次，供自评。调用前扣减额度，失败或中断也可能已计入。星级是出题目标，所有生成题均待复核。
+- 提问仅附带当前题目、知识点、主动勾选的作答与题图、文字补充和本题最近四轮对话摘要。提示模式不带历史。模型提供方可能按照其服务条款处理请求。知行后端只记录每日调用次数，不保存题图或对话。访问码和临时聊天保存在网页内存，刷新或断开后清除。收藏和生成题存于本机浏览器，删除后无法恢复。
+- 运行 `npm run test:browser -- tutor-browser` 使用模拟模型验证端到端流程，不需要真实 API Key。

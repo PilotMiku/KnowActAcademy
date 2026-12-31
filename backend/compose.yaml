@@ -5,6 +5,13 @@ services:
     environment:
       ZHIXING_DB: /data/zhixing.sqlite3
       ZHIXING_ORIGINS: ${ZHIXING_ORIGINS:?请先设置前端域名}
+      ZHIXING_AI_BASE: ${ZHIXING_AI_BASE:-}
+      ZHIXING_AI_KEY: ${ZHIXING_AI_KEY:-}
+      ZHIXING_AI_TOKEN: ${ZHIXING_AI_TOKEN:-}
+      ZHIXING_AI_MODELS: ${ZHIXING_AI_MODELS:-}
+      ZHIXING_AI_VISION: ${ZHIXING_AI_VISION:-}
+      ZHIXING_AI_DAILY: ${ZHIXING_AI_DAILY:-40}
+      ZHIXING_AI_OUTPUT: ${ZHIXING_AI_OUTPUT:-3000}
     volumes:
       - progress:/data
     ports:

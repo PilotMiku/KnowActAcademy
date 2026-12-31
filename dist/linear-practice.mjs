@@ -3,6 +3,34 @@ import { attr, esc, head, icon } from './ui.mjs';
 export const linearPracticeLink = () =>
   '<a class="btn glass-action" href="#/linear-practice">' + icon('refresh', 15) + ' 线代随机练习</a>';
 
+// The worker lists template keys, not descriptions. Group its variants without
+// rolling questions (and without relying on the catalog's lexical ordering).
+const topics = {
+  1: ['三阶行列式','四阶行列式','四阶行列式','高阶行列式','高阶行列式','代数余子式','克拉默法则','齐次方程组求参数'],
+  2: ['矩阵乘法与转置','矩阵的幂','相似矩阵的幂','逆矩阵','矩阵方程','矩阵方程与行列式','初等变换'],
+  3: ['向量运算','向量方程','施密特正交化','线性相关性','线性相关性','向量的线性表示','极大无关组','向量组的秩','矩阵的秩','列向量变换','极大无关组与线性表示'],
+  4: ['维数与基','基下的坐标','基础解系','非零解与参数','特解与基础解系','含参数的方程组','方程组的通解','方程组的通解'],
+  5: ['特征值与特征向量','特征值与特征向量','特征值的运算','由秩求特征值','由秩求特征值','求变换矩阵','相似对角化','正交对角化'],
+  6: ['对称矩阵与正定性','相似与合同','正交变换法','配方法','正定性与参数','标准型与正交矩阵'],
+  7: ['线性空间的判定','维数与基','基下的坐标','基下的坐标','维数与基','施密特正交化','正交向量','线性变换的矩阵','线性变换的矩阵','过渡矩阵与坐标']
+};
+
+function preview(catalog, number) {
+  const scope = catalog.filter(item => !number || item.number === number);
+  const total = scope.reduce((sum, item) => sum + item.keys.length, 0);
+  const groups = scope.map(({title, keys, number}) => {
+    const counts = new Map();
+    for (const key of keys) {
+      const label = topics[number]?.[Number(key.split('_')[1]) - 1] || title;
+      counts.set(label, (counts.get(label) || 0) + 1);
+    }
+    return `<div><h3>${esc(title)} · ${keys.length} 题</h3><ul>${[...counts].map(([label,count]) =>
+      `<li>${esc(label)} <span>× ${count}</span></li>`).join('')}</ul></div>`;
+  });
+  return `<summary>题型预览 <span>${number ? esc(scope[0].title) : '全部章节'} · 预计 ${total} 题</span></summary>
+    <div class="linear-topics">${groups.join('')}</div>`;
+}
+
 export function createLinearEngine() {
   let worker;
   return async request => {
@@ -115,7 +143,9 @@ export function createLinearPractice({ render, isActive }) {
       busy = false;
       if (isActive()) {
         render();
-        document.querySelector(error ? '#linear-error' : focus)?.focus();
+        const target = document.querySelector(error ? '#linear-error' : focus);
+        if (target?.id === 'linear-question-0') target.scrollIntoView({block:'start', behavior:'instant'});
+        target?.focus();
       }
     }
   }
@@ -132,13 +162,16 @@ export function createLinearPractice({ render, isActive }) {
     const count = catalog?.reduce((total, item) => total + item.keys.length, 0);
     return head('线代随机练习', '按所选范围为每种题型随机生成一题。可以逐题作答，也可以直接查看答案和解析。',
       '<a class="btn" href="#/practice">返回章节练习</a>') +
-      '<section class="card linear-card" aria-label="随机出题设置">' +
+      '<section class="card linear-card linear-setup" aria-label="随机出题设置">' +
       (catalog ? '<form class="linear-controls" id="linear-roll-form"><div class="field">' +
         '<label for="linear-chapter">练习章节</label><select id="linear-chapter" name="chapter"' +
         (busy ? ' disabled' : '') + '><option value="0">全部章节（' + count + ' 种）</option>' +
         options + '</select></div><button class="btn primary"' +
         ' type="submit"' + (busy ? ' disabled' : '') + '>' + (items.length ? '重新出题' : '随机出题') +
-        '</button></form>' : !busy && error ? '<button type="button" class="btn" id="linear-retry">重新加载</button>' : '') +
+        '</button></form>' +
+        `<details class="linear-preview" aria-live="polite" ${matchMedia('(min-width: 901px)').matches ? 'open' : ''}
+          ${state.generated === chapter ? 'hidden' : ''}>${preview(catalog, chapter)}</details>`
+        : !busy && error ? '<button type="button" class="btn" id="linear-retry">重新加载</button>' : '') +
       (busy ? '<p class="format-note" role="status">' + (catalog ? '正在计算…' : '正在加载线代题库…') + '</p>' : '') +
       (error ? '<p id="linear-error" role="alert" tabindex="-1">' + esc(error) + '</p>' : '') +
       '</section>' + items.map((item, index) => questionCard(item, index, busy)).join('') +
@@ -167,7 +200,11 @@ export function createLinearPractice({ render, isActive }) {
       }
     });
     root.addEventListener('change', event => {
-      if (event.target.id === 'linear-chapter') state.chapter = Number(event.target.value);
+      if (event.target.id !== 'linear-chapter') return;
+      state.chapter = Number(event.target.value);
+      const panel = root.querySelector('.linear-preview');
+      panel.hidden = state.generated === state.chapter;
+      panel.innerHTML = preview(state.catalog, state.chapter);
     });
     root.addEventListener('input', event => {
       const form = event.target.closest('form[data-linear-question]');
@@ -190,6 +227,7 @@ export function createLinearPractice({ render, isActive }) {
             items.push({ question, chapter, answers: Object.create(null) });
           }
           state.items = items;
+          state.generated = state.chapter;
         }, '#linear-question-0');
       } else if (event.target.matches('form[data-linear-question]')) {
         event.preventDefault();

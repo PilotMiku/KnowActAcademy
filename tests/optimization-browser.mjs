@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { readFile, stat, writeFile } from 'node:fs/promises';
-import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { afterWelcome, chromium, browserOptions, baseURL } from './browser-helpers.mjs';
 
 const rawBank = JSON.parse(await readFile('_site/data/bank.json', 'utf8'));
 const browser = await chromium.launch(browserOptions);
 const report = {}, errors = [];
 try {
-  const legacyContext = await browser.newContext();
+  const legacyContext = await browser.newContext(afterWelcome);
   const legacyPage = await legacyContext.newPage();
   await legacyPage.goto(baseURL + '/config.json');
   await legacyPage.evaluate(async () => {
@@ -41,7 +41,7 @@ try {
   report.legacyMigration = true;
   await legacyContext.close();
 
-  const context = await browser.newContext({ viewport: { width: 1200, height: 800 }, reducedMotion: 'reduce', acceptDownloads: true });
+  const context = await browser.newContext({ ...afterWelcome, viewport: { width: 1200, height: 800 }, reducedMotion: 'reduce', acceptDownloads: true });
   let page = await context.newPage();
   page.on('pageerror', e => errors.push(e.message));
   const held = [];

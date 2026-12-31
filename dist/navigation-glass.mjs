@@ -48,7 +48,8 @@ export function installNavigationFeedback(root) {
   simple.addEventListener('change', updateOptics);
   new MutationObserver(updateOptics).observe(document.documentElement,
     { attributeFilter:['data-motion','data-light-effects','data-theme'] });
-  const updateCapsule = installCapsule(root, motion, () => optics?.selection);
+  // Keep the keyboard and pointer controller attached across page redraws.
+  const updateCapsule = installCapsule(document, motion, () => optics?.selection);
   let hovered, frame, pointer;
   let header, tabs, scrollFrame;
   // Change material only on crossing a content boundary. The SVG fallback
@@ -246,6 +247,15 @@ export function createNavigationGlass() {
       attach(lens, target);
     }
   }
+  // Reuse one bounded displacement map for transient panels. Only the
+  // transform changes during a morph, so no per-frame map generation.
+  let floating;
+  update.panelLens = target => {
+    if (simple.matches || lightEffects()) return;
+    floating ??= createLens(null, 'panel', panel);
+    attach(floating,target);
+    return () => { if (floating.target === target) attach(floating,null); };
+  };
   simple.addEventListener('change', () => update(document));
   return update;
 }

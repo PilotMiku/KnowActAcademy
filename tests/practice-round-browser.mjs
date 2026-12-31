@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
-import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { afterWelcome, chromium, browserOptions, baseURL } from './browser-helpers.mjs';
 const browser = await chromium.launch(browserOptions);
 try {
-  const p = await browser.newPage({ viewport:{ width:390, height:844 }, reducedMotion:'reduce' });
+  const p = await browser.newPage({ ...afterWelcome, viewport:{ width:390, height:844 }, reducedMotion:'reduce' });
   const errors = [];
   p.on('pageerror',e => errors.push(e.message));
   p.setDefaultTimeout(8000);
@@ -22,7 +22,9 @@ try {
   assert.ok(bytes < 2000000, 'Home resource budget exceeded: '+bytes);
   console.log('Home resources',bytes);
   await p.screenshot({path:'artifacts/round-home.png'});
+  await p.locator('[data-action=expand-guide]').click();
   await p.locator('[data-guide-destination]').first().click();
+  await p.locator('.directory-settings').click();
   assert.equal(await p.locator('#round-size').inputValue(),'10');
   await p.locator('#round-size').selectOption('custom');
   await p.locator('#round-custom').fill('2');
@@ -107,7 +109,7 @@ try {
   assert.equal(sprint.mode,'calendar');
   assert.ok(sprint.questionIds.length <= 10 && !sprint.questionIds.includes(first));
   assert.deepEqual(errors,[]);
-  const q = await browser.newPage();
+  const q = await browser.newPage(afterWelcome);
   await q.route('**/question-catalog-*',r=>r.abort());
   await q.goto(baseURL+'/#/');
   await q.getByRole('heading',{name:'题库加载失败'}).waitFor({timeout:8000});

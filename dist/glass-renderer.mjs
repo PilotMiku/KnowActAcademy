@@ -17,6 +17,7 @@ const surfaces = [
   ['.reference-view-tabs', 'track'],
   ['.cet-level', 'track'],
   ['.cet-views', 'track'],
+  ['.tool-tabs', 'track'],
   ['.drop-action', 'drop'],
   ['.practice-primary-actions .btn.primary:enabled, .collection-selection-controls .primary:enabled', 'primary'],
   ['.practice-resume', 'clear'],
@@ -467,7 +468,7 @@ export function installGlassRenderer(root) {
       }
       measure(host,kind);
     }
-    if (!active || !dialog.open) selection.update(active ? root : null);
+    selection.update(active ? root : null);
     engine.wake();
   }
   let pastSky = false;

@@ -1,12 +1,17 @@
 import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
-import { chromium,browserOptions,baseURL } from './browser-helpers.mjs';
+import { afterWelcome, chromium,browserOptions,baseURL } from './browser-helpers.mjs';
 const browser=await chromium.launch(browserOptions), errors=[], report={};
 try {
-  const context=await browser.newContext({viewport:{width:390,height:844}}), page=await context.newPage();
+  const context=await browser.newContext({ ...afterWelcome, viewport:{width:390,height:844}}), page=await context.newPage();
   page.on('pageerror',error=>errors.push(error.message));
   await page.goto(baseURL+'/#/offline');
   await page.locator('#offline-chapter').waitFor();
+  await page.locator('.local-nav a.active[href="#/data"]').waitFor({state:'attached'});
+  assert.equal(await page.locator('.local-nav a[href="#/offline"]').count(),0);
+  await page.locator('.backup-tabs a[href="#/data"]').click();
+  await page.locator('.backup-overview').first().waitFor();
+  await page.locator('.backup-tabs a[href="#/offline"]').click();
   await page.locator('#offline-chapter').press('Enter');
   const list = page.locator('#offline-chapter-list');
   await list.waitFor();
@@ -28,6 +33,12 @@ try {
   assert.equal(await page.locator('.page-head a[href="#/practice"]').count(), 0);
   const id='calculus:s-00ec8d743d0b';
   await page.locator('#offline-chapter').selectOption(id);
+  const estimate = await page.evaluate(async id=>{
+    const data = await (await fetch('./offline-manifest.json')).json();
+    const paths = new Set([...data.shell,...data.chapters.find(ch=>ch.id===id).assets]);
+    return (await import('./offline-view.mjs')).formatBytes([...paths].reduce((sum,path)=>sum+data.files[path].bytes,0));
+  },id);
+  assert.ok((await page.locator('#offline-estimate').innerText()).includes(estimate));
   let corrupted=false;
   const corruptBody=async route=>{
     const response=await route.fetch();corrupted=true;
@@ -42,6 +53,7 @@ try {
   await page.locator('[data-action="offline-download"]').click();
   await page.locator('.offline-package').waitFor({timeout:60000});
   assert.equal(await page.locator('.offline-package').count(),1);
+  assert.equal(await page.locator('#offline-estimate').innerText(),'所需资源已在本机');
   await page.screenshot({path:'artifacts/offline-mobile.png',animations:'disabled',fullPage:true});
   await page.evaluate(async()=>{ await caches.open('unrelated-cache'); });
   const beforeCaches=await page.evaluate(async()=>{
@@ -84,7 +96,7 @@ try {
   await page.locator('#dialog').waitFor({state:'hidden'});
   report.offlinePairing=true;
   await context.setOffline(false);
-  await page.goto(baseURL+'/#/offline');await page.locator('.offline-package').waitFor();
+  await page.locator('.backup-tabs a[href="#/offline"]').click();await page.locator('.offline-package').waitFor();
   // Simulate a new deployment with unchanged question bytes and a distinct shell version.
   const nextVersion='b'.repeat(64);
   await context.route('**/offline-manifest.json*',async route=>{

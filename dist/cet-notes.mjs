@@ -184,19 +184,21 @@ export async function mountCetNotes(body, level, docId, topicId) {
     const lessons = book.topics.filter(item => item.lesson);
     const position = lessons.indexOf(topic);
     const previous = lessons[position - 1], next = lessons[position + 1];
-    const siblings = position < 0 ? '' : `<nav class="cet-note-siblings" aria-label="专题翻页">
+    const jump = book.topics.length > 1 ? `<label class="cet-note-jump"><select aria-label="跳到专题">${book.topics.map(item =>
+      `<option value="${attr(item.id)}" ${item.id===topic.id?'selected':''}>${item === topic ?
+        position < 0 ? '跳到专题' : `${position + 1} / ${lessons.length} 篇` : esc(item.title)}</option>`).join('')}</select></label>` : '';
+    const siblings = center => position < 0 ? center : `<nav class="cet-note-siblings" aria-label="专题翻页">
       ${previous ? `<a class="btn" href="${attr(topicURL(level, book, previous.id))}">← 上一篇</a>` : '<span></span>'}
-      <span class="cet-note-position">${position + 1} / ${lessons.length}</span>
+      ${center}
       ${next ? `<a class="btn" href="${attr(topicURL(level, book, next.id))}">下一篇 →</a>` : '<span></span>'}
     </nav>`;
     body.innerHTML = back + `<article class="card cet-note-article">
-      <header><p class="subtitle">${esc(book.title)}</p><h1>${esc(topic.title)}</h1>
-      ${book.topics.length > 1 ? `<label class="cet-note-jump">跳到专题 <select aria-label="跳到专题">${book.topics.map(item =>
-        `<option value="${attr(item.id)}" ${item.id===topic.id?'selected':''}>${esc(item.title)}</option>`).join('')}</select></label>` : ''}
-      </header>${siblings}
-      <nav class="cet-note-toc-host" aria-label="本页目录"></nav>
+      <header><p class="subtitle">${esc([book.title,topic.meta?.exam,topic.meta?.no].filter(Boolean).join(' · '))}</p>
+        <h1>${esc(topic.meta?.topic || topic.title)}</h1></header>
+      ${siblings(jump)}
+      <details class="cet-note-toc-host"><summary>本页目录</summary></details>
       <div class="cet-note-content"></div>
-      ${siblings ? siblings.replace('cet-note-siblings', 'cet-note-siblings cet-note-siblings-bottom') : ''}
+      ${position < 0 ? '' : siblings(`<span class="cet-note-position">${position + 1} / ${lessons.length}</span>`).replace('cet-note-siblings', 'cet-note-siblings cet-note-siblings-bottom')}
     </article>`;
     document.title = topic.title + ' · 英语四六级';
     const select = body.querySelector('select');
@@ -207,8 +209,21 @@ export async function mountCetNotes(body, level, docId, topicId) {
     structureMeta(fragment);
     markEnglish(fragment);
     const toc = buildToc(fragment);
-    if (toc) body.querySelector('.cet-note-toc-host').replaceWith(toc);
-    else body.querySelector('.cet-note-toc-host').remove();
+    const directory = body.querySelector('.cet-note-toc-host');
+    if (toc) {
+      directory.open = matchMedia('(min-width: 901px)').matches;
+      directory.append(toc);
+    } else directory.remove();
+    const metadata = fragment.querySelector('.cet-note-meta');
+    if (metadata) {
+      const source = document.createElement('details');
+      source.className = 'cet-note-source';
+      source.innerHTML = '<summary>资料来源</summary>';
+      const note = metadata.nextElementSibling;
+      metadata.replaceWith(source);
+      source.append(metadata);
+      if (note?.matches('p') && note.textContent.startsWith('材料说明')) source.append(note);
+    }
     body.querySelector('.cet-note-content').append(fragment);
   } catch {
     body.innerHTML = '<p role="alert">学习积累加载失败。</p><button class="btn">重试</button>';

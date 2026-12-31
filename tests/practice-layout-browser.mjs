@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
-import { chromium, browserOptions, baseURL, revealPracticeOptions, revealQuestionTools } from './browser-helpers.mjs';
+import { afterWelcome, chromium, browserOptions, baseURL, revealPracticeOptions, revealQuestionTools } from './browser-helpers.mjs';
 import { filterQuestions } from '../dist/core.mjs';
 import { chapterMethodMixes } from '../dist/method-mix.mjs';
 
 const browser = await chromium.launch(browserOptions), errors = [], report = [], answerScreens = [];
 
 async function checkManualList() {
-  const page = await browser.newPage({viewport:{width:390,height:844}, reducedMotion:'reduce'});
+  const page = await browser.newPage({ ...afterWelcome, viewport:{width:390,height:844}, reducedMotion:'reduce'});
   page.on('pageerror', error => errors.push(error.message));
   await page.addInitScript(() => { window.IntersectionObserver = undefined; });
   await page.goto(baseURL + '/#/practice?subject=linear');
@@ -33,11 +33,46 @@ async function checkManualList() {
   await page.close();
 }
 
+async function checkDirectory() {
+  const page = await browser.newPage({ ...afterWelcome, viewport:{ width:390, height:844 }, reducedMotion:'reduce' });
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(baseURL + '/#/practice?view=chapters');
+  const folders = page.locator('.practice-directory [data-directory-key]');
+  await folders.first().waitFor();
+  assert.ok((await folders.first().boundingBox()).y < 420);
+  assert.equal(await page.locator('.practice-wizard').isVisible(),false);
+  assert.equal(await page.locator('.practice-directory .section-list').count(),0);
+  const folder = folders.nth(8);
+  await folder.click();
+  const list = page.locator('.practice-directory .section-list');
+  await list.waitFor();
+  const selected = await folder.getAttribute('data-directory-key');
+  const first = list.locator('a').first();
+  await first.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+  const y = await page.evaluate(()=>scrollY);
+  await first.click();
+  await page.locator('.practice-question-list').waitFor();
+  await page.goBack();
+  await page.locator('.practice-directory .section-list').waitFor();
+  await page.waitForFunction(y=>Math.abs(scrollY-y)<4,y);
+  assert.equal(await folder.getAttribute('aria-expanded'),'true');
+  await page.setViewportSize({ width:1440,height:900 });
+  await page.locator('.directory-detail .section-list').waitFor();
+  assert.equal(await page.locator('.practice-directory').getAttribute('data-selected'),selected);
+  await folders.first().click();
+  assert.equal(await list.count(),1);
+  assert.equal(await folder.getAttribute('aria-expanded'),'false');
+  await page.locator('.directory-start').click();
+  await page.locator('.practice-question').waitFor();
+  await page.close();
+}
+
 try {
+  await checkDirectory();
   await checkManualList();
-  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  const page = await browser.newPage({ ...afterWelcome, reducedMotion: 'reduce' });
   page.on('pageerror', error => errors.push(error.message));
-  const answerPage = await browser.newPage({ reducedMotion: 'reduce', isMobile: true, hasTouch: true, viewport: { width: 320, height: 568 } });
+  const answerPage = await browser.newPage({ ...afterWelcome, reducedMotion: 'reduce', isMobile: true, hasTouch: true, viewport: { width: 320, height: 568 } });
   answerPage.on('pageerror', error => errors.push(error.message));
   await answerPage.goto(baseURL + '/#/practice');
   await answerPage.getByRole('button', { name: '顺序练习', exact: true }).click();

@@ -37,6 +37,12 @@ function directory(data, query) {
   const year = years.includes(query.get('year')) ? query.get('year') : '';
   const papers = scope.filter(paper => !year || paper.year === year).sort((a, b) => b.year.localeCompare(a.year)
     || a.subject.localeCompare(b.subject) || a.term.localeCompare(b.term) || a.version.localeCompare(b.version));
+  const byYear = new Map();
+  for (const paper of papers) {
+    if (!byYear.has(paper.year)) byYear.set(paper.year, []);
+    byYear.get(paper.year).push(paper);
+  }
+  const compact = matchMedia('(max-width: 760px)').matches;
   return `${head('历年期末真题', '东北大学高等数学（上）与线性代数试卷。', '<a class="btn" href="#/practice">章节练习</a>')}
     <section class="card final-exam-index">
       <div class="final-exam-tools">
@@ -49,15 +55,20 @@ function directory(data, query) {
         </label>
       </div>
       <p class="muted" role="status">共 ${papers.length} 套</p>
-      <ul class="final-exam-list">
-        ${papers.map(paper => {
+      ${[...byYear].map(([name, group], index) => `
+      <details class="final-exam-year" data-date="final-${attr(name)}" ${!compact || !index ? 'open' : ''}>
+        <summary>${esc(name)} 学年 <small>${group.length} 套</small></summary>
+        <ul class="final-exam-list">
+        ${group.map(paper => {
           const section = entryPart(paper);
           const status = paper.parts.combined ? '题答合订' : paper.parts.solutions ? '有自编参考答案'
             : paper.parts.answers ? '有参考答案' : '暂无参考答案';
-          return `<li><div><a href="${attr(paperURL(paper, section))}">${esc(paperTitle(paper))}</a><p class="muted">${status}</p></div>
+          const label = [subjects[paper.subject], terms[paper.term], paper.version && paper.version + ' 卷'].filter(Boolean).join(' · ');
+          return `<li><div><a aria-label="${attr(paperTitle(paper))}" href="${attr(paperURL(paper, section))}">${esc(label)}</a><p class="muted">${status}</p></div>
             <a class="btn small" href="${attr(paperURL(paper, section))}" aria-label="${attr(paperTitle(paper) + ' · ' + parts[section])}">${section === 'paper' ? '查看试卷' : '查看合订卷'}</a></li>`;
         }).join('')}
-      </ul>
+        </ul>
+      </details>`).join('')}
     </section>`;
 }
 
@@ -137,26 +148,29 @@ function paperView(paper, body, query) {
     <span>第 ${index} / ${pages.length} 页</span>
     ${index < pages.length ? `<a class="btn" href="${attr(paperURL(paper, kind, index + 1, scan ? 'scan' : ''))}">下一页</a>` : ''}
   </nav>` : '';
-  const tabURL = key => {
-    const samePart = kind === key || solved && key === 'paper' || kind === 'paper' && key === 'solutions';
-    return paperURL(paper, key, samePart ? index : 1, scan && key !== 'solutions' ? 'scan' : '');
-  };
+  // An answer book may have fewer pages. Clamp for reading, but preserve the
+  // original page when switching straight back to the other part.
+  const tabURL = key => paperURL(paper, key,
+    Number.isSafeInteger(requestedPage) ? requestedPage : index, scan && key !== 'solutions' ? 'scan' : '');
   return `${head(esc(paperTitle(paper)), '', `<a class="btn" data-return-directory href="${attr(directoryURL(paper.subject))}">返回真题目录</a>`)}
     <section class="card final-exam-paper${solved || kind === 'answers' ? ' final-exam-solution' : ''}">
-      <div class="final-exam-tools">
+      <div class="final-exam-tools final-reader-tools">
+        <strong>${esc([paper.year, terms[paper.term], paper.version && paper.version + ' 卷'].filter(Boolean).join(' · '))}</strong>
         <nav class="final-exam-links" aria-label="试卷和答案">${Object.entries(parts).filter(([key]) => body.parts[key]).map(([key, title]) =>
     `<a class="btn small ${key === kind ? 'primary' : ''}" href="${attr(tabURL(key))}" ${key === kind ? 'aria-current="page"' : ''}>${title}</a>`).join('')}</nav>
+        ${prevNext()}
+        <details class="final-view-mode" ${matchMedia('(max-width: 760px)').matches ? '' : 'open'}>
+        <summary>查看方式</summary>
         <nav class="final-exam-links" aria-label="查看方式">
           ${solved ? '' : `<a class="btn small ${scan ? '' : 'primary'}" href="${attr(paperURL(paper, kind, index))}" ${scan ? '' : 'aria-current="page"'}>转写稿</a>
           <a class="btn small ${scan ? 'primary' : ''}" href="${attr(paperURL(paper, kind, index, 'scan'))}" ${scan ? 'aria-current="page"' : ''}>本页扫描</a>`}
           <a class="btn small" href="${attr(pdfURL)}" target="_blank" rel="noopener">${solved ? '对应原卷 PDF' : sourceIncludesAnswers ? '原 PDF（含答案）' : '原 PDF'}</a>
-        </nav>
+        </nav></details>
       </div>
       ${kind === 'combined' ? '<p class="format-note">这份原卷包含参考答案，可能与题目同页。</p>' : kind === 'paper' && !body.parts.answers && !body.parts.solutions ? '<p class="format-note">暂无参考答案。</p>' : ''}
       ${solved ? '<p class="format-note">本站自编解答，页码和题号对应原卷。</p>' : scan ? '' : page.reviewed
         ? `<p class="format-note">${kind === 'paper' ? '本页题面已对照原扫描校对。' : '本页已对照原扫描校对，部分解答有精简。完整步骤见本页扫描。'}</p>`
         : '<p class="format-note">OCR 转写稿待逐题校对。带点线的公式存疑，无法排版处保留原图。</p>'}
-      ${prevNext()}
       ${scan ? `<a href="${attr(scanURL)}" class="final-exam-scan" target="_blank" rel="noopener"><img src="${attr(scanURL)}" alt="${attr(paperTitle(paper) + ' · 原 PDF 第 ' + page.number + ' 页')}"></a>` : renderPageText(page, solved || kind === 'answers')}
       ${prevNext()}
     </section>`;

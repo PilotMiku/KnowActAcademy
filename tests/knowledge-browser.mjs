@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
-import { chromium, browserOptions, baseURL } from "./browser-helpers.mjs";
+import { afterWelcome, chromium, browserOptions, baseURL } from "./browser-helpers.mjs";
 const data = JSON.parse(await readFile("./dist/data/knowledge.json", "utf8"));
 const article = data.articles.find((a) => a.title.includes("以人民为中心"));
 const browser = await chromium.launch(browserOptions);
@@ -18,7 +18,7 @@ try {
     if (!r.url().startsWith(baseURL)) external.push(r.url());
   });
   await page.goto(baseURL);
-  await page.getByRole("link", { name: "进入学习", exact: true }).click();
+  await page.getByRole("link", { name: "开始学习", exact: true }).click();
   const entry = page.getByRole("navigation", { name: "选择学习科目" }).getByRole("link", { name: /^学习资料/ });
   const summary = await entry.locator("small").innerText();
   await entry.click();
@@ -264,8 +264,22 @@ try {
     ),
     true,
   );
-  scenarios.push("390px reading layout and knowledge catalog, dark theme");
-  const sandbox = await browser.newContext();
+  const inView = locator => locator.evaluate(el => el.getBoundingClientRect().bottom < document.querySelector('.local-tabs').getBoundingClientRect().top);
+  assert.ok(await inView(page.locator('.knowledge-group-title').nth(1)));
+  await page.locator('.knowledge-group-title').filter({ hasText: '习概资料' }).click();
+  await page.locator('.knowledge-title').first().waitFor();
+  assert.ok(await inView(page.locator('.knowledge-title').nth(2)));
+  await page.locator('.knowledge-categories').getByRole('link',{name:'笔记',exact:true}).click();
+  await page.waitForURL(/category=/);
+  const filtered = page.url();
+  await page.locator('.knowledge-title').first().click();
+  await page.locator('[data-reading-ready="true"]').waitFor();
+  assert.ok(await inView(page.locator('.reading-content > *').first()));
+  assert.equal(await page.locator('.reading-sources').evaluate(el=>el.open), false);
+  await page.getByRole('link',{name:'返回筛选结果'}).click();
+  await page.waitForURL(filtered);
+  scenarios.push("390px reading layout and knowledge catalog, dark theme, filtered return");
+  const sandbox = await browser.newContext(afterWelcome);
   const sp = await sandbox.newPage();
   sp.on("pageerror", (e) => errors.push(e.message));
   const unsafe = structuredClone(data);

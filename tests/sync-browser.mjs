@@ -1,4 +1,4 @@
-import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { afterWelcome, chromium, browserOptions, baseURL } from './browser-helpers.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { normalizeBank } from '../dist/core.mjs';
@@ -17,6 +17,7 @@ async function stateOf(page) {
 }
 async function connect(page) {
   await page.goto(baseURL + '/#/library');
+  await page.locator('.library-sync').click();
   await page.getByRole('button', { name: '连接同步服务器', exact: true }).click();
   await page.locator('#cloud-api').fill(api);
   await page.locator('#cloud-token').fill(key);
@@ -28,8 +29,8 @@ async function confirm(page, action) {
   await page.locator('[data-action="confirm-dialog"]').click();
 }
 try {
-  const one = await browser.newContext({ acceptDownloads: true });
-  const two = await browser.newContext({ acceptDownloads: true });
+  const one = await browser.newContext({ ...afterWelcome, acceptDownloads: true });
+  const two = await browser.newContext({ ...afterWelcome, acceptDownloads: true });
   const a = await one.newPage(), b = await two.newPage();
   for (const page of [a, b]) page.on('pageerror', error => errors.push(error.message));
   await a.goto(baseURL + '/#/practice?subject=calculus&chapter=s-6b82188494c1');

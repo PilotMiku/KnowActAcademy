@@ -1,15 +1,18 @@
 import assert from 'node:assert/strict';
-import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { afterWelcome, chromium, browserOptions, baseURL } from './browser-helpers.mjs';
 
 const browser = await chromium.launch(browserOptions);
 try {
-  const page = await browser.newPage({ viewport: {width:390, height:844} });
+  const page = await browser.newPage({ ...afterWelcome, viewport: {width:390, height:844} });
   await page.goto(baseURL + '/#/cet');
   await page.locator('.cet-sessions').waitFor();
   const controls = await page.locator('.cet-controls').elementHandle();
   const startY = await page.evaluate(async () => {
     await Promise.all(document.querySelector('main').getAnimations().map(a=>a.finished.catch(()=>{})));
-    scrollTo({top:58,behavior:'instant'});
+    // Both tabs must remain clear of the sticky app header for a physical click.
+    const top = document.querySelector('.cet-level').getBoundingClientRect().top -
+      document.querySelector('.local-header').getBoundingClientRect().bottom - 4;
+    scrollTo({top,behavior:'instant'});
     await new Promise(requestAnimationFrame);
     window.cetScrollPositions = [scrollY];
     window.addEventListener('scroll',()=>window.cetScrollPositions.push(scrollY));
@@ -44,8 +47,9 @@ try {
   assert.ok(await page.locator('.cet-level').evaluate(level => {
     const views = document.querySelector('.cet-views').getBoundingClientRect();
     const box = level.getBoundingClientRect();
-    return Math.abs(views.top - box.top) < 1 && views.right <= box.left;
-  }), 'The level picker should align with the activity tabs at 390px');
+    const title = document.querySelector('.cet-heading h1').getBoundingClientRect();
+    return title.right < box.left && title.bottom > box.top && views.top > box.bottom && views.width > innerWidth * .8;
+  }), 'The level picker should align with the title, above a full row of tabs');
   for (const [label,expected] of [['阅读真题试卷','Writing'],['阅读作文范文、听力原文与解析','OCR 转写']]) {
     const opened = page.waitForEvent('popup');
     await page.getByRole('link',{name:label,exact:true}).click();
@@ -68,6 +72,20 @@ try {
     await page.locator('#exam-sheet select').nth(i).selectOption(key);
   await page.locator('#exam-sheet button').first().click();
   assert.match(await page.locator('#exam-sheet [role=status]').innerText(),/25 \/ 25/);
+  await page.getByRole('button',{name:'写作',exact:true}).click();
+  await page.locator('#draft').fill('A draft.');
+  await page.getByRole('button',{name:'翻译',exact:true}).click();
+  await page.locator('.cet-translation').getByText(/洋山港/).first().waitFor();
+  await page.reload();
+  await page.locator('.cet-translation').getByText(/洋山港/).first().waitFor();
+  assert.equal(await page.locator('.cet-player:visible').count(),0);
+  await page.getByRole('button',{name:'写作',exact:true}).click();
+  assert.equal(await page.locator('#draft').inputValue(),'A draft.');
+  await page.getByRole('link',{name:'英语四级',exact:true}).click();
+  await page.getByRole('button',{name:'翻译',exact:true}).click();
+  await page.locator('.cet-translation').getByText(/中国政府十分重视环境保护/).first().waitFor();
+  await page.getByRole('button',{name:'真题听力',exact:true}).click();
+  await page.getByRole('link',{name:'英语六级',exact:true}).click();
   await page.locator('.cet-views').getByText('历年真题').click();
   await page.getByLabel('真题年份').selectOption('2024');
   assert.equal(await page.locator('[data-date]:visible').count(),2);
@@ -124,7 +142,12 @@ try {
   await listening.getByText('第 1 / 25 题',{exact:true}).waitFor();
   assert.equal(await page.locator('.cet-body audio').count(),5);
   assert.equal(await page.locator('.cet-other-track summary').filter({hasText:/2023年/}).count(),0);
-  await listening.locator('.cet-play').click();
+  await listening.locator('.cet-listening-main .cet-play').click();
+  assert.ok(await listening.evaluate(node => {
+    const toolbar = node.querySelector('.cet-question-actions').getBoundingClientRect();
+    const last = node.querySelector('.cet-question label:last-child').getBoundingClientRect();
+    return last.bottom < toolbar.top && toolbar.bottom <= innerHeight;
+  }), 'All four options must be visible above the phone playback controls');
   await page.waitForFunction(()=>document.querySelector('.cet-listening audio').currentTime>0.1);
   assert.equal(await listening.locator('#cet-numbers').isVisible(),false);
   await listening.locator('[aria-controls="cet-loop"]').click();
@@ -136,13 +159,15 @@ try {
   assert.equal(await listening.locator('.cet-answered').innerText(),'已答 1 / 25');
   assert.equal(await listening.locator('[role=progressbar]').getAttribute('aria-valuenow'),'4');
   assert.equal(await listening.locator('.cet-dot').count(),0);
-  await listening.locator('[aria-controls="cet-numbers"]').click();
+  const sheetButton = listening.locator('.cet-listening-tools [aria-controls="cet-numbers"]');
+  await sheetButton.click();
   assert.equal(await listening.locator('.cet-dot.answered').count(),1);
   await listening.locator('[data-cet-dot="2"]').click();
   await listening.getByText('第 3 / 25 题',{exact:true}).waitFor();
-  assert.equal(await listening.locator('.cet-dot:focus').getAttribute('aria-current'),'true');
+  assert.equal(await listening.locator('#cet-numbers').isVisible(),false);
+  await sheetButton.click();
+  assert.equal(await listening.locator('.cet-dot.current').getAttribute('aria-current'),'true');
   await listening.locator('[data-cet-dot="0"]').click();
-  await listening.locator('[aria-controls="cet-numbers"]').click();
   await listening.getByText('下一题',{exact:true}).click();
   await page.reload();
   await listening.getByText('第 2 / 25 题',{exact:true}).waitFor();
@@ -169,7 +194,11 @@ try {
   await page.reload();
   await listening.getByText('第 7 题 · 错题 2 / 2',{exact:true}).waitFor();
   await listening.locator('input[value=B]').check();
+  await listening.locator('[data-next]').click();
   await listening.getByRole('button',{name:'交卷判分'}).click();
+  await listening.getByRole('button',{name:'继续检查'}).click();
+  await listening.getByRole('button',{name:'交卷判分'}).click();
+  await listening.getByRole('button',{name:'确认交卷'}).click();
   assert.match(await listening.locator('[role=status].cet-result').innerText(),/错题重做答对 2 \/ 2/);
   await listening.getByRole('link',{name:/返回整套结果/}).click();
   await listening.getByText('听力答对 23 / 25 题。',{exact:true}).waitFor();
@@ -209,7 +238,8 @@ try {
   assert.equal(await page.locator('.cet-question input').count(),0);
   await page.getByRole('button',{name:'重试',exact:true}).click();
   await listening.getByText(/How to run one's business successfully/).waitFor();
-  const group = listening.locator('.listening-button-group');
+  await sheetButton.click();
+  const group = listening.locator('#cet-numbers');
   assert.equal(await group.locator('[data-grade]').isVisible(),true);
   assert.equal(await group.locator('[data-reset]').isVisible(),false);
   await listening.evaluate(card => {
@@ -218,6 +248,7 @@ try {
       if (n<24) card.querySelector('[data-next]').click();
     }
     card.querySelector('[data-grade]').click();
+    card.querySelector('[data-confirm-grade]').click();
   });
   assert.equal(await group.locator('[data-grade]').isVisible(),false);
   assert.equal(await group.locator('[data-reset]').isVisible(),true);

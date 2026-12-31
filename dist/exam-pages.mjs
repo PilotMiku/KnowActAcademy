@@ -7,12 +7,17 @@ import { icon, esc, attr, button, head, empty } from "./ui.mjs";
 
 export function createExamPages({ getBank, getState, subject, qById, shortDate, bankNotice,
   currentExam, currentQuestion, questionToolbar, sourceInfo, answerInput, questionNavigation, resultBox, names }) {
+  function recentTemplateButton() {
+    const recent = getState().examTemplates?.reduce((latest, template) =>
+      !latest || template.updatedAt > latest.updatedAt ? template : latest, null);
+    return recent ? button(`沿用 · ${esc(recent.name)}（${recent.count} 题）`, 'reuse-exam-template', `data-template="${attr(recent.id)}"`, 'btn small') : '';
+  }
   function examsPage() {
     const state = getState(), bank = getBank();
     const active = state.exams.find((e) => e.status === "active");
-    const create = button(`${icon("plus", 15)} 新建模拟考试`, "create-exam", "", "btn glass-action");
+    const create = button(`${icon("plus", 15)} 新建模拟考试`, "create-exam", "", "btn primary glass-action");
     return `${head("模拟考试", "按章节组卷，限时作答后查看成绩与错题。")}${bankNotice()}
-      <div class="final-exam-links final-exam-entry" role="group" aria-label="考试方式">${finalExamsLink()}${create}</div>
+      <div class="final-exam-links final-exam-entry" role="group" aria-label="考试方式">${finalExamsLink()}${create}<span class="exam-recent-template">${active ? '' : recentTemplateButton()}</span></div>
       ${active ? `<div class="notice">${icon("clock", 18)}<div><strong>有一场考试正在进行</strong><p>答案已保存，计时会继续。</p></div><a href="#/exam/${encodeURIComponent(active.id)}" class="btn small">继续考试 ${icon("arrow", 13)}</a></div>` : ""}<div class="section-head"><h2>考试记录</h2><span class="muted" style="font-size:11px">${state.exams.length} 场</span></div>${
       state.exams.length
         ? `<div class="stack">${[...state.exams]
@@ -22,7 +27,7 @@ export function createExamPages({ getBank, getState, subject, qById, shortDate, 
                 `<article class="card exam-card"><div class="exam-score ${e.status === "active" ? "active" : ""}">${e.status === "active" ? icon("clock", 28) : examResultSummary(bank, e).score ?? "—"}<small>${e.status === "active" ? "进行中" : "得分 / 100"}</small></div><div class="grow"><h3 style="font-size:13px">${examScope(e)}模拟考试</h3><p class="subtitle" style="font-size:10px">${shortDate(e.startedAt)} · ${e.questionIds.length} 题 · ${e.minutes} 分钟</p></div><a class="btn small" href="#/exam/${encodeURIComponent(e.id)}">${e.status === "active" ? "继续考试" : "查看报告"} ${icon("arrow", 12)}</a></article>`,
             )
             .join("")}</div>`
-        : `<section class="card">${empty("暂无考试记录", "新建模拟考试时可选择科目、章节、题量和时长。交卷后可在这里查看报告。", "")}</section>`
+        : `<p class="exam-record-empty">暂无考试记录，交卷后可在这里查看报告。</p>`
     }`;
   }
   function examScope(e) {
@@ -39,6 +44,10 @@ export function createExamPages({ getBank, getState, subject, qById, shortDate, 
   function timeRemaining(e) {
     const total = Math.max(0, Math.ceil((e.endsAt - Date.now()) / 1000));
     return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+  }
+  function examStatus(exam) {
+    const unanswered = exam.questionIds.filter(id => !hasResponse(qById(id), exam.answers[id])).length;
+    return `<span class="exam-status"><span>剩余时间</span><strong class="timer" role="timer" aria-label="剩余时间" data-timer="${attr(exam.id)}">${timeRemaining(exam)}</strong><span data-exam-pending>未答 ${unanswered}</span></span>`;
   }
   function examPage(query) {
     const e = currentExam();
@@ -62,7 +71,17 @@ export function createExamPages({ getBank, getState, subject, qById, shortDate, 
       .filter((id) => e.results[id] === false)
       .map(qById)
       .filter(isScorable);
-    return `${head("每一次检验，都带来新的方向。", "把分数放在一边，也看看自己真正学会了什么。", `<a href="#/exams" class="btn">${icon("back", 13)} 考试记录</a>`)}<section class="card score-hero"><span class="pill green">${e.timedOut ? "时间到，已自动交卷" : "本次考试已完成"}</span><div class="score">${outcome.score ?? "—"}<span style="font-size:19px"> 分</span></div><p>${examScope(e)}模拟考试</p><div class="score-meta"><span><b>${outcome.correct}/${outcome.total}</b>答对题目</span><span><b>${Math.min(e.minutes, Math.max(1, Math.ceil((e.submittedAt - e.startedAt) / 60000)))}</b>用时 / 分钟</span><span><b>${wrong.length}</b>待巩固题目</span></div>${outcome.excluded ? `<p class="format-note">${outcome.excluded} 道题待核实，仅供查阅，已从评分和章节统计中排除。</p>` : ""}</section>${examInsights(bank, e, { esc, attr, button })}${examChapterSummary(bank, e, { esc })}<div class="section-head"><h2>逐题回顾</h2><span class="muted" style="font-size:10px">本次错题已进入错题本</span></div><nav class="flex" aria-label="筛选试题">${filters}${retry}</nav>${ids.size ? "" : '<p class="format-note">当前筛选没有题目。</p>'}<div class="stack">${e.questionIds
+    return `${head("考试报告", `${shortDate(e.startedAt)} · ${e.questionIds.length} 题`, `<a href="#/exams" class="btn">${icon("back", 13)} 考试记录</a>`)}
+      <div class="exam-overview">
+      <section class="card score-hero"><span class="pill green">${e.timedOut ? "时间到，已自动交卷" : "本次考试已完成"}</span><div class="score">${outcome.score ?? "—"}<span style="font-size:19px"> 分</span></div><p>${examScope(e)}模拟考试</p><div class="score-meta"><span><b>${outcome.correct}/${outcome.total}</b>答对题目</span><span><b>${Math.min(e.minutes, Math.max(1, Math.ceil((e.submittedAt - e.startedAt) / 60000)))}</b>用时 / 分钟</span><span><b>${wrong.length}</b>待巩固题目</span></div>${outcome.excluded ? `<p class="format-note">${outcome.excluded} 道题待核实，仅供查阅，已从评分和章节统计中排除。</p>` : ""}</section>
+      <nav class="exam-filters" aria-label="筛选试题">${filters}</nav>
+      ${examInsights(bank, e, { esc, attr, button })}
+      </div>
+      ${examChapterSummary(bank, e, { esc })}
+      <div class="section-head" id="exam-review-start" tabindex="-1">
+        <h2>${filter === 'all' ? '逐题回顾' : examReviewFilters.find(([key]) => key === filter)[1]} · ${ids.size} 题</h2>
+        ${retry || '<span class="muted">本次错题已进入错题本</span>'}
+      </div>${ids.size ? "" : '<p class="format-note">当前筛选没有题目。</p>'}<div class="stack">${e.questionIds
       .map((id, i) => {
         if (!ids.has(id)) return "";
         const q = qById(id);
@@ -72,5 +91,5 @@ export function createExamPages({ getBank, getState, subject, qById, shortDate, 
       .join("")}</div>`;
   }
 
-  return { examsPage, examPage, timeRemaining };
+  return { examsPage, examPage, timeRemaining, examStatus, recentTemplateButton };
 }

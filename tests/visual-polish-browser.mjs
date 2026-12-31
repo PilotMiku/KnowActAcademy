@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
-import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { afterWelcome, chromium, browserOptions, baseURL } from './browser-helpers.mjs';
 
 const browser = await chromium.launch(browserOptions), errors = [], report = [];
 const ids = ['s-6b82188494c1-q0027', 's-866d4371e8c0-q0005', 's-8df004948022-q0077'];
@@ -12,7 +12,7 @@ async function saved(page) {
   return page.evaluate(async () => (await import('./storage.mjs')).readSavedState());
 }
 try {
-  const page = await browser.newPage({ viewport:{width:1440,height:1000}, reducedMotion:'reduce' });
+  const page = await browser.newPage({ ...afterWelcome, viewport:{width:1440,height:1000}, reducedMotion:'reduce' });
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(baseURL + '/#/practice');
   await page.locator('.practice-start').waitFor();

@@ -14,7 +14,7 @@ export function feedbackHTML(q, response, { mode = "practice", mistake = null, a
   const label = preparing && response.selfAssessment ? "已按不会做加入错题本"
     : response.correct === null ? "对照参考答案，自评本次作答"
     : response.correct ? mode === "exam" ? response.uncertain ? "本题答对，但标记为拿不准" : "本题回答正确" : preparing ? response.uncertain ? "本次答对但不确定 · 已掌握，后续优先抽测" : "本次答对 · 已掌握"
-      : response.uncertain ? "这次答对但不确定，建议再练一次" : "本次答对了，记得继续巩固" : "本次答错了，把思路再理一遍";
+      : response.uncertain ? "这次答对但不确定，建议再练一次" : '<span>本次答对了<span class="tool-long">，记得继续巩固</span></span>' : '<span>本次答错了<span class="tool-long">，把思路再理一遍</span></span>';
   let selfActions = "";
   if (preparing && response.selfAssessment)
     selfActions = button("撤销自评", "undo-preparation-incorrect", "", "btn small soft");
@@ -24,7 +24,7 @@ export function feedbackHTML(q, response, { mode = "practice", mistake = null, a
     <div class="result-summary"><div class="result-label">${icon(response.correct === false ? "mistake" : response.correct === null ? "info" : "check", 16)} ${label}</div>
     <div class="answer-line">${answerTitle}<span class="rich" data-rich="${attr(Array.isArray(q.answer) ? q.answer.join(q.type === "multiple" ? "、" : " / ") : q.answer)}"></span></div></div>
     <div class="self-assessment-actions"${selfActions ? "" : " hidden"}>${selfActions}</div>
-    ${methodFeedback}<div class="analysis"><b>${analysisTitle}</b><div class="rich" data-rich="${attr(analysis)}"></div></div>${aids}
+    <div class="analysis"><b>${analysisTitle}</b><div class="rich" data-rich="${attr(analysis)}"></div></div>${methodFeedback}${aids}
     <div class="result-footer">${followup}${q.type === "solution" && response.correct === null ? `<div class="flex self-grade-actions" style="margin-top:18px">${button("本次答对", "self-grade", 'data-correct="true"', "btn small")}${button("本次答错", "self-grade", 'data-correct="false"', "btn small soft")}</div>` : ""}${!preparing && mistake && !mistake.resolved ? `<div style="margin-top:14px">${button(`${icon("check", 12)} 标记已掌握`, "resolve-mistake", `data-id="${attr(q.id)}"`, "text-btn")}</div>` : ""}</div>
   </section>`;
 }

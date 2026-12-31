@@ -1,4 +1,5 @@
 import { brandIcon, dropAction } from "./ui.mjs";
+import { needsWelcome, rememberWelcome } from './preferences.mjs';
 import { mountFlight } from "./paper-flight.mjs";
 import { welcomeNavigation } from "./study-navigation.mjs";
 import { afterPaint, motionEnabled } from "./interface-motion.mjs";
@@ -187,16 +188,30 @@ export function welcomePage() {
         <h1><span>行是知之始</span><span>知是行之成</span></h1>
         <footer><span aria-hidden="true">--</span><cite>陶行知</cite></footer>
       </blockquote>
-      ${dropAction("进入学习", "#/", "welcome-enter")}
+      ${dropAction("开始学习", "#/", "welcome-enter")}
       <span class="sr-only" role="status"></span>
     </main>
     ${welcomeNavigation()}
   </div>`;
 }
 
+// Hold the initial route while the workspace loads. Later navigation within
+// this document, including a session that spans midnight, stays uninterrupted.
+export let dailyWelcome = false;
+export function beginVisit(app) {
+  dailyWelcome = location.hash !== '#/welcome' && needsWelcome();
+  if (dailyWelcome || location.hash === '#/welcome') mountWelcome(app);
+}
+export function leaveWelcome() {
+  dailyWelcome = false;
+  // Resuming a deep link can keep the same hash and skip hashchange.
+  cancelWelcomeExit();
+}
+
 export function mountWelcome(app) {
   if (!app.querySelector(".welcome-shell")) {
     app.innerHTML = welcomePage();
+    rememberWelcome();
     drawGalaxy(app.querySelector(".welcome-galaxy"));
     mountFlight(app.querySelector(".welcome-flight"));
     warmStudyEntry(app.querySelector('.welcome-enter'));

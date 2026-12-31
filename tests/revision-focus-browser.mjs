@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { afterWelcome, chromium, browserOptions, baseURL } from './browser-helpers.mjs';
 
 const browser = await chromium.launch(browserOptions);
 try {
-  const page = await browser.newPage({ viewport:{width:1360,height:900}, reducedMotion:'reduce' });
+  const page = await browser.newPage({ ...afterWelcome, viewport:{width:1360,height:900}, reducedMotion:'reduce' });
   page.setDefaultTimeout(8000);
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));

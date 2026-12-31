@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
-import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { afterWelcome, chromium, browserOptions, baseURL } from './browser-helpers.mjs';
 
 const browser = await chromium.launch(browserOptions);
-const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+const page = await browser.newPage({ ...afterWelcome, viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
 const errors = [];
 page.on('pageerror', error => errors.push(error.message));
 const saved = () => page.evaluate(async () => (await import('./storage.mjs')).readSavedState());
@@ -74,7 +74,13 @@ try {
   const form = page.locator('#revision-plan-form');
   await form.waitFor();
   const today = await page.evaluate(async () => (await import('./core.mjs')).dayKey());
+  const preview = form.locator('#revision-budget');
+  assert.match(await preview.innerText(), /30 天 · 900 分钟/);
+  const launch = await form.locator('[type="submit"]').boundingBox();
+  assert.ok(launch.y + launch.height < (await page.locator('.local-tabs').boundingBox()).y);
+  await form.locator('.revision-extra > summary').click();
   await form.locator('[name="weekendMinutes"]').fill('0');
+  assert.doesNotMatch(await preview.innerText(), /900 分钟/);
   await form.locator('[name="skippedDates"]').fill(today);
   await form.getByRole('button', { name: '生成复习日历' }).click();
   await page.locator('.revision-day.is-today').getByText('休息日').waitFor();

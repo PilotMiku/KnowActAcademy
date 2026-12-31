@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
-import { chromium, browserOptions, baseURL, revealPracticeOptions, revealQuestionTools } from './browser-helpers.mjs';
+import { afterWelcome, chromium, browserOptions, baseURL, revealPracticeOptions, revealQuestionTools } from './browser-helpers.mjs';
 
 const browser=await chromium.launch(browserOptions), errors=[], report={};
 const stateOf=page=>page.evaluate(async()=> (await import('./storage.mjs')).readSavedState());
 try {
-  const context=await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true,reducedMotion:'reduce'});
+  const context=await browser.newContext({ ...afterWelcome, viewport:{width:1440,height:1000},acceptDownloads:true,reducedMotion:'reduce'});
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
   await page.setViewportSize({width:390,height:844});
   await page.goto(baseURL+'/#/practice?subject=calculus&chapter=s-6b82188494c1');
@@ -184,7 +184,7 @@ try {
       await target.locator('.cloud-card .pill').filter({hasText:'已连接'}).waitFor();
     }
     await connect(page);await page.locator('[data-action="cloud-upload"]').click();await page.locator('[data-action="confirm-dialog"]').click();await page.locator('#toast').filter({hasText:'学习进度已上传'}).waitFor();
-    const second=await browser.newContext({acceptDownloads:true});const other=await second.newPage();other.on('pageerror',e=>errors.push(e.message));
+    const second=await browser.newContext({ ...afterWelcome, acceptDownloads:true});const other=await second.newPage();other.on('pageerror',e=>errors.push(e.message));
     await connect(other);await other.locator('[data-action="cloud-download"]').click();await other.locator('[data-action="confirm-dialog"]').click();await other.locator('#toast').filter({hasText:'服务器进度已恢复'}).waitFor();
     const synced=await stateOf(other);assert.deepEqual(synced.questionFeedback,restored.questionFeedback);assert.deepEqual(synced.questionAnnotations,restored.questionAnnotations);assert.deepEqual(synced.examTemplates,restored.examTemplates);assert.deepEqual(synced.readingHistory,restored.readingHistory);
     await second.close();report.realBackendNewRecords=true;
@@ -203,7 +203,7 @@ try {
   }
   await page.setViewportSize({width:390,height:844});await page.goto(baseURL+'/#/');await page.locator('.chapter-card').first().waitFor();
   await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:'artifacts/product-dashboard-mobile.png',fullPage:true,animations:'disabled'});
-  await page.goto(baseURL+'/#/quality');await page.locator('.quality-help').waitFor();await page.locator('[data-action="toggle-theme"]').click();
+  await page.goto(baseURL+'/#/quality?view=bank');await page.locator('.quality-notes summary').click();await page.locator('.quality-help').waitFor();await page.locator('[data-action="toggle-theme"]').click();
   await page.screenshot({path:'artifacts/product-quality-mobile-dark.png',fullPage:true,animations:'disabled'});
   assert.deepEqual(errors,[]);report.responsiveWidths=[320,390,1024,1440];report.errors=errors;
   await writeFile('artifacts/product-improvements-report.json',JSON.stringify(report,null,2));console.log('Product improvements passed:',JSON.stringify(report));

@@ -12,9 +12,28 @@ export function preparationStatusCard(metrics) {
   return `<section class="card preparation-live" aria-label="实时备考看板"><div class="preparation-live-head"><h2>实时备考看板</h2><span class="pill blue">答对即掌握 · 后续少量间隔抽测</span></div><div class="preparation-live-metrics"><div><span>预测得分（估算）</span><strong><span data-preparation-score data-live-field="score">${estimatedScore ?? "—"}</span><small> / 100 分</small></strong><p data-live-field="evidence">${evidence} · 覆盖 ${covered} 题 / ${sampleCoverage}%（需 ${requiredCoverage}） · 达标小节 ${qualifiedSections}/${totalSections} · 作答 ${trials} 次（需 ${requiredTrials}）${referenceExamScore === null ? "" : ` · 模拟 ${referenceExamScore} 分`}</p><p>训练表现 <b data-live-field="training">${trainingScore ?? "—"}</b> / 100</p><p>待巩固错题 <b data-preparation-pending data-live-field="pending">${pendingMistakes}</b> 题</p></div><div><span>当前掌握率</span><strong data-preparation-progress data-live-field="progress">${progress}%</strong><div class="progress-bar" data-progress-key="preparation-mastery" role="progressbar" aria-label="备考掌握进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><span style="width:${progress}%"></span></div><p data-preparation-mastery data-live-field="mastery">已掌握 ${mastered} / ${total} 题</p><p data-preparation-coverage data-live-field="coverage">已练 ${covered} / ${total} 题（${coverage}%）</p></div><div><span>本组答题进度</span><strong data-preparation-round-percent data-live-field="round-percent">${roundPercent}%</strong><div class="progress-bar" role="progressbar" aria-label="本组答题进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${roundPercent}"><span style="width:${roundPercent}%"></span></div><p data-preparation-round data-live-field="round">已完成 ${round.completed} / ${round.total} 题</p></div></div><details class="preparation-rules"><summary>查看预测与掌握规则</summary><p class="format-note">答对即掌握，移出普通重刷队列；如果其实不会做，可在答题反馈中选择“其实不会做”，撤销掌握并按错题加入错题本，后续优先巩固。至少隔一组或满一天后，仍会穿插少量已做题抽测，每组最多 3 题。优先高难度、曾错、拿不准和久未复习的题，也保留普通题随机名额。抽测答错同样回到待巩固。只有已掌握题时不为凑题量立即重刷，小题库可以次日再来。</p><p class="format-note">掌握率按最近一次有效作答统计；选择“其实不会做”按答错计入，抽测结果也会更新掌握率。训练表现包含未练题的保守估值；覆盖至少 ${requiredCoverage} 题、有效作答 ${requiredTrials} 次，且每个所选小节至少练过 2 道不同题（不足 2 题时取全部）后才显示预测；大题库还要求至少覆盖 10%。这些是练习参考门槛，不是统计置信度。样本不足时不生成预测。有本计划范围内的模拟成绩且样本达标时，取训练表现与最近模拟成绩的均值作参考，均不代表实际考试成绩。</p></details></section>`;
 }
 
-export function reviewCard(review, { button, icon }, { inPreparation = false } = {}) {
-  const next = review.upcoming[0];
-  return `<section class="card spaced-overview"><div><span class="pill blue">${icon("clock", 14)} 间隔复习</span><h2>${review.due.length ? `${review.due.length} 道题到了复习时间` : review.schedule.size ? "今天的到期题已复习完" : "给学过的题安排一次重温"}</h2><p class="subtitle">${review.schedule.size ? `${next ? `下次复习：${new Date(next.dueAt).toLocaleString("zh-CN", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}。` : ""}按 1、3、7、14、30、60 天逐步延长间隔，答错后回到 1 天。` : "完成答题后自动安排复习，到期题会在这里出现。"}${inPreparation ? "备考抽题也会提高范围内到期题的权重。" : ""}</p></div><div class="flex"><label class="review-budget">复习时长<select data-review-minutes><option value="0">按题量（最多 20 题）</option>${[5, 10, 20].map((minutes) => `<option value="${minutes}" ${String(minutes) === new URLSearchParams(globalThis.location?.hash.split("?")[1] || "").get("reviewMinutes") ? "selected" : ""}>约 ${minutes} 分钟</option>`).join("")}</select></label>${review.due.length ? button("开始到期复习", "start-spaced", inPreparation ? 'data-scope="preparation"' : "", "btn primary") : ""}<a class="btn" href="#/spaced">查看复习计划</a></div></section>`;
+export function reviewCard(review, { button, icon }, { inPreparation = false, filtered = false } = {}) {
+  const next = review.upcoming[0], due = review.due.length;
+  const empty = !review.schedule.size;
+  const title = due ? `${due} 道题到了复习时间` : !empty ? '目前没有到期题目'
+    : filtered ? '当前范围没有复习记录' : '还没有安排复习的题目';
+  const subtitle = empty ? filtered ? '试试其他科目或章节，或清除筛选查看全部安排。' : '完成答题并判分或自评后，会自动安排下次复习。'
+    : `${next ? `下次复习：${new Date(next.dueAt).toLocaleString("zh-CN", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}。` : ''}按 1、3、7、14、30、60 天逐步延长间隔，答错后回到 1 天。`;
+  const selected = new URLSearchParams(globalThis.location?.hash.split("?")[1] || "").get("reviewMinutes");
+  const start = due ? `<label class="review-budget">复习时长<select data-review-minutes>
+      <option value="0">按题量（最多 20 题）</option>
+      ${[5, 10, 20].map(minutes => `<option value="${minutes}" ${String(minutes) === selected ? "selected" : ""}>约 ${minutes} 分钟</option>`).join("")}
+    </select></label>
+    ${button("开始到期复习", "start-spaced", inPreparation ? 'data-scope="preparation"' : "", "btn primary")}` : '';
+  const action = inPreparation ? '<a class="btn" href="#/spaced">查看复习计划</a>'
+    : filtered ? '<a class="btn" href="#/spaced">清除筛选</a>' : !due ? '<a class="btn primary" href="#/practice">去练习</a>' : '';
+  return `<section class="card spaced-overview">
+    <div><span class="pill blue">${icon("clock", 14)} ${inPreparation ? "间隔复习" : "复习安排"}</span>
+      <h2>${title}</h2>
+      <p class="subtitle">${subtitle}${inPreparation ? "备考抽题也会提高范围内到期题的权重。" : ""}</p>
+    </div>
+    <div class="flex">${start}${action}</div>
+  </section>`;
 }
 
 export function conceptPanel(concepts, { esc, attr, button }) {

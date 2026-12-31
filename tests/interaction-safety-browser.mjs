@@ -1,13 +1,13 @@
 import test, { after } from "node:test";
 import assert from "node:assert/strict";
-import { chromium, browserOptions, baseURL } from "./browser-helpers.mjs";
+import { afterWelcome, chromium, browserOptions, baseURL } from "./browser-helpers.mjs";
 import { fixture } from "./fixture.mjs";
 
 const browser = await chromium.launch(browserOptions);
 after(() => browser.close());
 
 async function withPage(path, run) {
-  const context = await browser.newContext({ reducedMotion: "reduce" });
+  const context = await browser.newContext({ ...afterWelcome, reducedMotion: "reduce" });
   const page = await context.newPage(), errors = [];
   page.on("pageerror", error => errors.push(error.message));
   try {

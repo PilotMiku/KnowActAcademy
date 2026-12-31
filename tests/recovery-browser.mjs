@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
-import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { afterWelcome, chromium, browserOptions, baseURL } from './browser-helpers.mjs';
 import { emptyState, BACKUP_FORMAT } from '../dist/core.mjs';
 const browser = await chromium.launch(browserOptions), report = {}, errors = [];
 try {
@@ -10,7 +10,7 @@ try {
   state.favorites = [q.id];
   state.attempts.push({ id: 'legacy-review', questionId: q.id, subjectId: q.subjectId,
     chapterId: q.chapterId, answer: q.answer, correct: true, at: Date.now(), durationMs: 1000 });
-  const context = await browser.newContext({ acceptDownloads: true, reducedMotion: 'reduce' });
+  const context = await browser.newContext({ ...afterWelcome, acceptDownloads: true, reducedMotion: 'reduce' });
   const page = await context.newPage(); page.on('pageerror', e => errors.push(e.message));
   const missing = [];
   page.on('response', response => { if (response.status() === 404 && response.url().includes('/question-images/')) missing.push(response.url()); });
@@ -35,7 +35,7 @@ try {
   report.legacyBackup.retainedAttempts = after.state.attempts.length;
   await context.close();
 
-  const syncContext = await browser.newContext({ acceptDownloads: true, reducedMotion: 'reduce' });
+  const syncContext = await browser.newContext({ ...afterWelcome, acceptDownloads: true, reducedMotion: 'reduce' });
   const syncPage = await syncContext.newPage(); syncPage.on('pageerror', e => errors.push(e.message));
   const current = JSON.parse(await readFile('_site/data/bank.json', 'utf8'));
   const remote = { version: 1, payload: { format: 'zhixing.progress.v1', bankRevision: current.revision, state: emptyState() } };
@@ -50,6 +50,7 @@ try {
     await route.fulfill({ status: 200, headers, body: JSON.stringify(remote) });
   });
   await syncPage.goto(baseURL + '/#/library');
+  await syncPage.locator('.library-sync').click();
   await syncPage.locator('[data-action="cloud-connect"]').click();
   await syncPage.locator('#cloud-api').fill('http://127.0.0.1:9999');
   await syncPage.locator('#cloud-token').fill('a'.repeat(43));

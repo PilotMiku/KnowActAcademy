@@ -1,0 +1,182 @@
+/* Keep the scope, current count and launch action in view together. */
+.preparation-builder, #revision-plan-form {
+  --panel-top:calc(var(--toolbar-offset) + var(--toolbar-height) + 12px);
+  --panel-bottom:calc(86px + env(safe-area-inset-bottom));
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(250px,32%);
+  align-items:start;
+  column-gap:clamp(20px,3vw,42px);
+}
+.preparation-builder {margin-top:18px;grid-template-rows:auto 1fr}
+.preparation-builder > .field {grid-area:1 / 2;position:sticky;top:var(--panel-top);min-width:0}
+.preparation-builder .preparation-chapters {grid-area:1 / 1 / 3; margin:0}
+.preparation-builder .preparation-chapter-options {max-height:clamp(240px,47dvh,580px)}
+.preparation-builder .preparation-launch {
+  position:sticky;top:calc(var(--panel-top) + 88px);margin-bottom:0;
+  flex-direction:column;align-items:stretch;gap:14px;
+  background:color-mix(in srgb,var(--surface) 40%,var(--blue-light));
+}
+.preparation-dashboard > summary {cursor:pointer;padding:12px 0;font-weight:600}
+.preparation-dashboard {margin-bottom:16px}
+.preparation-setup .subtitle {margin-top:5px}
+#revision-plan-form {row-gap:16px}
+#revision-plan-form > :not(.revision-confirm) {grid-column:1}
+.revision-confirm {
+  grid-area:1 / 2 / 4;position:sticky;top:var(--panel-top);
+  padding:20px;border-radius:16px;
+  background:color-mix(in srgb,var(--surface) 54%,var(--blue-light));
+  display:grid;gap:12px;
+}
+.revision-confirm h3 {font-size:15px;margin-bottom:14px}
+#revision-budget {font-weight:650;font-size:15px;line-height:1.7;margin:0 0 6px}
+.revision-confirm #revision-scope-summary {color:var(--muted);margin:0}
+#revision-form-error {margin:0;font-size:13px;line-height:1.5;color:var(--danger)}
+#revision-form-error:empty {display:none}
+.revision-extra {grid-column:1/-1;min-width:0}
+.revision-extra summary {padding:13px 0;cursor:pointer;color:var(--accent);font-size:14px}
+.revision-extra summary span {font-size:12px;margin-inline-start:8px;color:var(--muted)}
+.revision-editor .revision-scope {margin:0}
+.revision-actions {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.revision-actions p {flex:1 1 300px}
+.revision-editor :is(input,select,button) {scroll-margin-block:14px 110px}
+
+@media(max-width:840px) {
+  .preparation-builder,#revision-plan-form {display:flex;flex-direction:column;align-items:stretch;gap:14px}
+  .preparation-setup .calendar-link {white-space:nowrap}
+  .preparation-setup .subtitle {margin:0}
+  .preparation-setup .subtitle span {display:none}
+  .preparation-builder {margin-top:8px}
+  .preparation-builder .preparation-chapters .btn {padding-inline:12px}
+  .preparation-builder > .field {position:static}
+  .preparation-builder .preparation-chapter-options {max-height:clamp(190px,31dvh,310px);margin-top:6px}
+  .preparation-builder .scope-help {font-size:12px;margin:6px 0}
+  .preparation-builder .preparation-launch,.revision-confirm {
+    position:sticky;z-index:5;top:auto;bottom:var(--panel-bottom);margin:0;
+    display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;
+    gap:6px 10px;padding:10px;border:1px solid var(--line);box-shadow:var(--shadow);
+    background:color-mix(in srgb,var(--surface) 72%,var(--blue-light));
+    border-radius:16px;
+  }
+  .preparation-launch #prepare-availability,.revision-confirm > div {
+    flex:1;min-width:0;font-size:12px;line-height:1.5;overflow-wrap:anywhere;
+  }
+  .preparation-builder .preparation-launch .btn,.revision-confirm .btn {font-size:13px;width:auto;padding-inline:12px}
+  .revision-confirm h3 {display:none}
+  #revision-budget {font-size:13px;margin:0;line-height:1.45}
+  .revision-confirm #revision-scope-summary {line-height:1.45;font-size:12px;margin-top:3px}
+  #revision-form-error {order:2;flex-basis:100%}
+  .revision-confirm {bottom:max(var(--panel-bottom),calc(6px + var(--keyboard-inset,0px)))}
+  .revision-editor .revision-fields {gap:10px}
+  #revision-plan-form > .revision-fields {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .revision-fields > .field:has(#revision-exam-date) {grid-column:1/-1;position:relative}
+  .revision-fields [data-action="revision-week"] {position:absolute;right:0;top:-12px}
+  .revision-fields > .field:has(#revision-title) {grid-column:1/-1}
+  .revision-editor #revision-plan-form {margin-top:12px}
+  .revision-fields .field:has(#revision-subject) {min-width:0;overflow-wrap:anywhere}
+  .revision-fields #revision-subject {text-overflow:ellipsis}
+  .revision-extra summary {padding-block:10px}
+  #revision-plan-form .revision-scope {padding:10px}
+  #revision-scope {max-height:40dvh}
+  #revision-plan-form :is(input,select,button) {scroll-margin-bottom:140px}
+  .preparation-builder :is(input,button,summary) {scroll-margin-bottom:90px}
+  .preparation-builder .preparation-chapters {scroll-padding-bottom:60px}
+  .revision-editor:has(input:focus) .revision-confirm div:has(+ #revision-form-error:not(:empty)) {display:none}
+}
+@media(max-width:400px) {
+  .preparation-builder .preparation-launch,.revision-confirm {margin-inline:-6px}
+  .revision-confirm .btn,.preparation-builder .preparation-launch .btn {padding-inline:9px}
+  .revision-confirm > div {font-size:12px}
+  .revision-extra summary span {font-size:11px;margin-inline-start:5px}
+}
+
+@media(max-width:355px) {
+  .revision-confirm #revision-scope-summary {font-size:11px}
+  .revision-confirm #revision-budget {font-size:12px}
+  .preparation-builder .scope-help {font-size:11px}
+  .preparation-builder .preparation-launch,.revision-confirm {padding:7px;gap:5px}
+  .revision-confirm .btn,.preparation-builder .preparation-launch .btn {padding-inline:7px;font-size:12px}
+  .preparation-builder .preparation-launch #prepare-availability {font-size:11px}
+}
+
+/* Exam builder and report */
+.exam-record-empty {font-size:14px;color:var(--muted);padding:18px 0;border-block:1px solid var(--line)}
+.final-exam-entry [data-action="create-exam"] {order:-2}
+.exam-recent-template {order:-1;min-width:0}
+.exam-recent-template:empty {display:none}
+.exam-recent-template .btn {max-width:100%;overflow-wrap:anywhere;white-space:normal}
+#dialog:has(.exam-builder) {
+  width:min(900px,calc(100vw - 24px)); max-height:calc(94dvh - var(--keyboard-inset,0px));
+  bottom:var(--keyboard-inset,0px);
+}
+.exam-builder {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-areas:"scope numbers" "scope extras";grid-template-rows:auto 1fr;
+  align-items:start;column-gap:28px;
+}
+.exam-builder .exam-scope {grid-area:scope}
+.exam-builder .exam-inputs {grid-area:numbers}
+.exam-builder .exam-extras {grid-area:extras}
+.exam-builder .exam-numbers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.exam-builder :is(input:not([type=checkbox]),select) {width:100%;min-width:0}
+.exam-builder .field {min-width:0;margin-bottom:10px}
+.exam-builder #exam-availability {font-size:14px;color:var(--ink);margin:6px 0}
+.exam-builder #exam-chapter-options {max-height:clamp(180px,36dvh,395px)}
+.exam-builder .exam-templates:not(:has(#exam-template option:nth-child(2))) {display:none}
+.exam-builder .exam-template-controls {margin:0;gap:8px;padding:0;border:0}
+.exam-builder .exam-template-controls .flex {flex-wrap:wrap}
+.exam-builder details {border:0;border-top:1px solid var(--line);margin:10px 0 0;padding:0}
+.exam-builder details > summary {padding:14px 0;font-size:14px;font-weight:600;margin:0;cursor:pointer}
+.exam-builder .exam-template-controls label {color:var(--muted);font-size:12px}
+#dialog:has(.exam-builder) .dialog-actions {padding-block:12px;align-items:center;border-top:1px solid var(--line);flex-wrap:wrap}
+#exam-limit {font-size:13px;color:var(--muted);margin-inline-end:auto}
+#exam-error {flex-basis:100%;margin:0;color:var(--danger);font-size:13px;line-height:1.5}
+#exam-error:empty {display:none}
+@media(max-width:760px) {
+  .exam-builder {display:flex;flex-direction:column;align-items:stretch;gap:8px}
+  .exam-builder #exam-chapter-options {max-height:26dvh}
+  #dialog:has(.exam-builder) .dialog-head {padding:8px 14px}
+  #dialog:has(.exam-builder) .dialog-body {padding:14px;scroll-padding-block:12px}
+  #dialog:has(.exam-builder) .dialog-actions {padding:10px 12px;gap:6px}
+  #dialog:has(.exam-builder) .dialog-actions .btn {padding-inline:9px;font-size:13px}
+  .exam-builder .exam-inputs #exam-availability {margin-block:0}
+  .exam-recent-template {order:2;flex-basis:100%}
+}
+.exam-status {display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);white-space:nowrap;line-height:1.2}
+.exam-status .timer {font-size:17px;letter-spacing:0}
+.exam-status .timer.urgent {color:var(--danger)}
+.exam-status [data-exam-pending] {font-variant-numeric:tabular-nums}
+.exam-overview {display:grid;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-bottom:22px}
+.exam-overview :is(.exam-next-steps,.score-hero) {margin:0;min-width:0;overflow-wrap:anywhere}
+.exam-overview .score-hero {align-self:stretch;display:grid;place-content:center;gap:8px}
+.exam-overview .score-hero .pill {justify-self:center}
+.exam-overview .exam-next-steps h2 {font-size:17px;margin-bottom:4px}
+.exam-overview .exam-next-steps p {margin:0}
+.exam-overview .exam-next-steps > .btn {margin-block:10px}
+.exam-overview .exam-next-steps article {padding:9px 0}
+.exam-overview .exam-next-steps article strong {font-size:14px}
+.exam-slow > summary {cursor:pointer;color:var(--accent);padding-top:14px;font-size:14px}
+.exam-filters {display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1;grid-row:2}
+#exam-review-start {flex-wrap:wrap;gap:8px}
+#exam-review-start h2 {font-size:17px}
+#exam-review-start span {font-size:12px}
+@media(max-width:760px) {
+  .exam-overview {display:flex;flex-direction:column;align-items:stretch;gap:14px}
+  .exam-overview .score-hero {padding:16px;gap:4px}
+  .exam-overview .score {font-size:48px}
+  .exam-overview .score-meta {gap:18px;margin-top:8px}
+  .exam-filters {gap:6px}
+  .exam-filters .btn {padding-inline:10px}
+  .exam-status > span:first-child {display:none}
+  .exam-status {gap:5px;font-size:12px}
+  .exam-status .timer {font-size:15px}
+  .local-session-context:has(.exam-status) .practice-question-position {white-space:nowrap;font-size:12px}
+}
+@media(max-width:400px) {
+  .local-session-context:has(.exam-status) {gap:4px}
+  .exam-status {display:grid;gap:0;text-align:center}
+  .exam-status .timer {font-size:14px}
+  .exam-status [data-exam-pending] {font-size:11px}
+}
+@media(max-width:350px) {
+  .local-session-context:has(.exam-status) .practice-question-position svg {display:none}
+}

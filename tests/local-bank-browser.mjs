@@ -32,7 +32,7 @@ try {
     }
   };
   await page.goto(origin);
-  await page.getByRole("link", { name: "进入学习", exact: true }).click();
+  await page.getByRole("link", { name: "开始学习", exact: true }).click();
   await page.locator(".local-hero").waitFor();
   assert.equal(await page.locator(".chapter-card").count(), Math.min(3, bank.subjects[0].chapters.length));
   await page.locator('.overview-details > summary').click();
@@ -260,7 +260,7 @@ try {
   const upgradePage = await migration.newPage();
   upgradePage.on("pageerror", (e) => errors.push(e.message));
   await upgradePage.goto(origin);
-  await upgradePage.getByRole("link", { name: "进入学习", exact: true }).click();
+  await upgradePage.getByRole("link", { name: "开始学习", exact: true }).click();
   await upgradePage.locator(".local-hero").waitFor();
   const oldBank = structuredClone(mathBank);
   oldBank.questions = oldBank.questions.filter(

@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { afterWelcome, chromium, browserOptions, baseURL } from './browser-helpers.mjs';
 
 const browser = await chromium.launch(browserOptions);
 try {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await browser.newPage({ ...afterWelcome, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const errors = [];
   const wasmRequests = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -19,12 +19,19 @@ try {
   const chapter = page.getByLabel('练习章节');
   await chapter.selectOption('1');
   assert.equal(await chapter.locator('option').count(), 8);
+  const preview = page.locator('.linear-preview');
+  assert.match(await preview.innerText(), /预计 9 题/);
+  await preview.locator('summary').click();
+  assert.match(await preview.innerText(), /克拉默法则/);
+  assert.doesNotMatch(await preview.innerText(), /逆矩阵/);
   await page.getByRole('button', { name: '随机出题' }).click();
   const chapterCount = Number((await chapter.locator('option:checked').textContent()).match(/（(\d+) 种/)[1]);
   const cards = page.locator('section[aria-labelledby^="linear-question-"]');
   const first = cards.first();
   const second = cards.nth(1);
   await first.getByRole('heading', { name: '第 1 题 · 行列式' }).waitFor();
+  assert.equal(await preview.isVisible(), false);
+  assert.ok(await first.evaluate(node => node.getBoundingClientRect().top < innerHeight / 2));
   assert.equal(await cards.count(), chapterCount);
   const stem = first.locator('[data-linear-math]').first();
   await stem.locator('.katex').first().waitFor();

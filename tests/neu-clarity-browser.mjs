@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
-import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { afterWelcome, chromium, browserOptions, baseURL } from './browser-helpers.mjs';
 
 const ids = ['u-linear-17c894477f3cf990', 'u-linear-ebaf25ab05feb525', 'u-calculus-801e7c98f1bfe7f3', 'u-calculus-6f3b5ba99624b436', 'u-calculus-9bc4cff8f2250ee8', 'u-calculus-3d6fc969c3dc8132'];
 const browser = await chromium.launch(browserOptions), errors = [];
 try {
-  const page = await browser.newPage({ viewport: { width: 1360, height: 1000 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
+  const page = await browser.newPage({ ...afterWelcome, viewport: { width: 1360, height: 1000 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(baseURL + '/#/practice');
   await page.locator('.practice-start').waitFor();

@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { webkit } from 'playwright';
-import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { afterWelcome, chromium, browserOptions, baseURL } from './browser-helpers.mjs';
 
 for (const [engine, options] of [[chromium,browserOptions],[webkit,{headless:true}]]) {
   const browser = await engine.launch(options), errors = [];
   try {
-    const page = await browser.newPage({viewport:{width:390,height:844}});
+    const page = await browser.newPage({ ...afterWelcome, viewport:{width:390,height:844}});
     page.on('pageerror', error => errors.push(error.message));
     await page.route('**/scroll-fixture', route => route.fulfill({contentType:'text/html',body:'<!doctype html><style>body{margin:0;overflow-anchor:none}</style><main id="list" style="height:1200px">题目列表</main>'}));
     await page.goto(baseURL+'/scroll-fixture');

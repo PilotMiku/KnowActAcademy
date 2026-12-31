@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { webkit } from 'playwright';
-import { chromium, browserOptions, baseURL, configureGlassPage, softwareWebGL } from './browser-helpers.mjs';
+import { afterWelcome, chromium, browserOptions, baseURL, configureGlassPage, softwareWebGL } from './browser-helpers.mjs';
 
 const engines = [[chromium, browserOptions]];
 if (existsSync(webkit.executablePath())) engines.push([webkit, { headless:true }]);
@@ -9,7 +9,7 @@ if (existsSync(webkit.executablePath())) engines.push([webkit, { headless:true }
 for (const [engine, options] of engines) {
   const browser = await engine.launch(options);
   try {
-    const page = await browser.newPage({viewport:{width:390,height:844}});
+    const page = await browser.newPage({ ...afterWelcome, viewport:{width:390,height:844}});
     configureGlassPage(page);
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));

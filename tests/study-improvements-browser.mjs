@@ -1,4 +1,4 @@
-import { chromium, browserOptions, baseURL, revealQuestionTools } from './browser-helpers.mjs';
+import { afterWelcome, chromium, browserOptions, baseURL, revealQuestionTools } from './browser-helpers.mjs';
 import assert from 'node:assert/strict';
 import { emptyState, normalizeBank, BACKUP_FORMAT } from '../dist/core.mjs';
 import { fixture } from './fixture.mjs';
@@ -9,7 +9,7 @@ async function stateOf(page) {
   return page.evaluate(async () => (await import('./storage.mjs')).readSavedState());
 }
 try {
-  const page=await browser.newPage({viewport:{width:1440,height:1000}});
+  const page=await browser.newPage({ ...afterWelcome, viewport:{width:1440,height:1000}});
   page.on('pageerror', e=>errors.push(e.message));
   await page.emulateMedia({colorScheme:'dark', reducedMotion:'reduce'});
   await page.goto(`${baseURL}/#/practice`);
@@ -96,7 +96,7 @@ try {
   await page.locator('.preparation-summary').waitFor();
   assert.equal(await page.locator('[data-action="next-training"]').isDisabled(),true);
   await page.clock.setFixedTime(new Date(Date.now()+86400000+60000));
-  await page.reload();await page.locator('.preparation-summary').waitFor();
+  await page.reload();await page.locator('.welcome-enter').click();await page.locator('.preparation-summary').waitFor();
   await page.locator('[data-action="next-training"]').click();
   await page.waitForFunction(()=>document.querySelectorAll('.question-index .index-btn').length===1);
   await page.screenshot({path:'artifacts/improved-study-desktop.png',fullPage:true});

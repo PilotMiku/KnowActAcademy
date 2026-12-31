@@ -3,8 +3,8 @@ import { button, esc, icon } from './ui.mjs';
 const groups = [
   ['学习', [
     ['dashboard', 'home', '学习概览', '/'],
-    ['practice', 'book', '题库练习'],
-    ['cet', 'book', '英语四六级'],
+    ['practice', 'notebook', '题库练习'],
+    ['cet', 'headphones', '英语四六级'],
     ['prepare', 'target', '备考模式'],
     ['exams', 'exam', '模拟考试'],
     ['knowledge', 'folder', '学习资料'],
@@ -18,15 +18,15 @@ const groups = [
   ]],
   ['管理', [
     ['library', 'grid', '题库管理'],
-    ['data', 'download', '数据备份'],
-    ['offline', 'download', '离线题库'],
+    ['ai', 'spark', 'AI 学习助手'],
+    ['data', 'download', '备份与离线'],
     ['quality', 'info', '题目质量与纠错'],
   ]],
 ];
 
 const parents = {
   exam: 'exams', 'final-exams': 'practice', 'linear-practice': 'practice',
-  reference: 'knowledge', spaced: 'calendar',
+  reference: 'knowledge', spaced: 'calendar', offline: 'data',
 };
 const tabForPage = {
   cet:'practice', dashboard:'dashboard', practice:'practice', prepare:'practice', exams:'practice',
@@ -48,10 +48,10 @@ export function selectStudyPage(root, page) {
   }
 }
 
-function navLink([key, symbol, label, path = '/' + key], page, current, wrongCount = 0) {
+function navLink([key, symbol, label, path = '/' + key], page, current, wrongCount = 0, detail = '') {
   const selected = key === current;
   const aria = key === page ? ' aria-current="page"' : selected ? ' aria-current="location"' : '';
-  const badge = key === 'review' && wrongCount ? '<small>' + wrongCount + '</small>' : '';
+  const badge = detail ? '<small>' + esc(detail) + '</small>' : key === 'review' && wrongCount ? '<small>' + wrongCount + '</small>' : '';
   return '<a class="navigation-control' + (selected ? ' active' : '') + '" href="#' + path + '"' +
     aria + '>' + icon(symbol, 17) + '<span>' + esc(label) + '</span>' + badge + '</a>';
 }
@@ -71,7 +71,7 @@ export function studySidebar(page, wrongCount, open) {
 
 export function studyTabs(page) {
   const tabs = [
-    ['dashboard', 'home', '学习', '/'], ['practice', 'book', '练习'],
+    ['dashboard', 'home', '学习', '/'], ['practice', 'notebook', '练习'],
     ['knowledge', 'folder', '资料'], ['account', 'person', '我的'],
   ];
   return '<nav class="local-tabs tab-bar" aria-label="快捷导航">' +
@@ -80,7 +80,7 @@ export function studyTabs(page) {
 
 export function welcomeNavigation() {
   const shortcuts = [
-    ['practice', 'book', '题库练习'],
+    ['practice', 'notebook', '题库练习'],
     ['prepare', 'target', '加权备考'],
     ['knowledge', 'folder', '知识复习'],
   ];
@@ -88,15 +88,48 @@ export function welcomeNavigation() {
     shortcuts.map(entry => navLink(entry, 'welcome', 'welcome')).join('') + '</nav>';
 }
 
-export function accountPage(wrongCount) {
-  return '<header class="page-head"><h1>我的</h1></header><div class="account-groups">' +
+const tools = new Map(groups.slice(1).flatMap(([,entries]) => entries.map(entry => [entry[0], entry])));
+const recentKey = 'zhixing-recent-tools:' + new URL('./', import.meta.url).pathname;
+let recent = [];
+try {
+  recent = JSON.parse(localStorage.getItem(recentKey) || '[]').filter(key => tools.has(key)).slice(0,2);
+} catch { /* Storage is optional. */ }
+
+export function rememberTool(page) {
+  const key = parents[page] ?? page;
+  if (!tools.has(key) || recent[0] === key) return;
+  recent = [key, ...recent.filter(id => id !== key)].slice(0,2);
+  try { localStorage.setItem(recentKey, JSON.stringify(recent)); } catch { /* In memory only. */ }
+}
+
+export function accountPage(wrongCount, state, bank) {
+  const details = {
+    review: wrongCount ? wrongCount + ' 题待复习' : '暂无错题',
+    favorites: state.favorites.length + ' 题',
+    stats: state.attempts.length + ' 次作答',
+    calendar: state.revisionPlan ? '已建计划' : '未建计划',
+    library: bank.questions.length.toLocaleString() + ' 题',
+    data: state.lastBackupAt ? '上次导出 ' + new Date(state.lastBackupAt).toLocaleDateString('zh-CN') : '尚未备份',
+    quality: Object.values(state.questionFeedback || {}).filter(row => row.status === 'open').length + ' 条待核对',
+  };
+  const shortcuts = recent.map(id => navLink(tools.get(id), 'account', 'account')).join('');
+  return '<header class="page-head"><h1>我的</h1></header>' +
+    (shortcuts ? '<nav class="account-recent" aria-label="最近使用"><h2>最近使用</h2>' + shortcuts + '</nav>' : '') +
+    '<div class="account-groups">' +
     groups.slice(1).map(([title, entries]) =>
       '<section class="card account-group"><h2>' + title + '</h2>' +
-      entries.map(entry => navLink(entry, 'account', 'account', wrongCount)).join('') + '</section>'
+      entries.map(entry => navLink(entry, 'account', 'account', wrongCount, details[entry[0]])).join('') + '</section>'
     ).join('') + '</div>';
 }
 
-export function practiceToolbar(practice, exam, pageTitle) {
+export function backupTabs(page) {
+  return '<nav class="tool-tabs backup-tabs" aria-label="备份与离线">' +
+    [['data', '同步与备份'], ['offline', '离线题库']].map(([key, label]) =>
+      '<a href="#/' + key + '"' + (page === key ? ' class="active" aria-current="page"' : '') + '>' + label + '</a>'
+    ).join('') + '</nav>';
+}
+
+export function practiceToolbar(practice, exam, pageTitle, status = '') {
   if (!practice && !exam) return '<span class="local-view-title">' + esc(pageTitle) + '</span>';
   const session = practice ?? exam;
   const back = practice
@@ -105,5 +138,5 @@ export function practiceToolbar(practice, exam, pageTitle) {
   return '<div class="local-session-context">' + back +
     '<span class="local-view-title">' + esc(pageTitle) + '</span>' +
     button('第 ' + (session.index + 1) + ' / ' + session.questionIds.length + ' 题 ' + icon('chevron', 12),
-      'show-question-navigation', 'aria-controls="question-navigation"', 'text-btn practice-question-position') + '</div>';
+      'show-question-navigation', 'aria-controls="question-navigation"', 'text-btn practice-question-position') + status + '</div>';
 }

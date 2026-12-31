@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import {chromium,browserOptions,baseURL,revealPracticeOptions,revealQuestionTools} from './browser-helpers.mjs';
+import {afterWelcome, chromium,browserOptions,baseURL,revealPracticeOptions,revealQuestionTools} from './browser-helpers.mjs';
 const browser=await chromium.launch(browserOptions),errors=[];
 const ids=['s-6b82188494c1-q0001','u-linear-c8eeb147cdfd7f6f'];
 try {
-  const page=await browser.newPage({viewport:{width:1360,height:1000},reducedMotion:'no-preference'});
+  const page=await browser.newPage({ ...afterWelcome, viewport:{width:1360,height:1000},reducedMotion:'no-preference'});
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(baseURL+'/#/practice');await page.locator('.practice-start').waitFor();
   await page.evaluate(async ids=>{

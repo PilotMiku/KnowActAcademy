@@ -136,8 +136,8 @@ export async function runPeer({ mode, file, invite, dialog, bank, state, token, 
   async function code(ticket, reply, { fallback, switchOffline } = {}) {
     const quick = ticket.type === 'invite';
     const text = reply ? ticket.code : inviteText(ticket.code, location);
-    const hint = text === ticket.code ? '连接同一 Wi-Fi，在知行学习「数据备份」中点「扫一扫」。'
-      : '连接同一 Wi-Fi，用手机相机扫码打开知行学习，或在「数据备份」里点「扫一扫」。';
+    const hint = text === ticket.code ? '连接同一 Wi-Fi，在知行学习「备份与离线」中点「扫一扫」。'
+      : '连接同一 Wi-Fi，用手机相机扫码打开知行学习，或在「备份与离线」里点「扫一扫」。';
     render(`<h3>${reply ? '请用发起设备扫回传码' : '用另一台设备扫一扫'}</h3>
       ${fallback ? '<p class="peer-alert" role="status">已切换为离线互扫。' + (reply ? '请在发起设备上点「扫描回传码」。' : '请让对方扫描下方新码。如果对方已显示回传码，直接点「扫描回传码」。') + '</p>' : ''}
       <p>${reply ? '请保持此页打开，等待对方扫码。' : hint}${quick ? ' 扫码后保持两端页面打开，等待显示相同的六位数字。' : ''}</p>
@@ -166,7 +166,7 @@ export async function runPeer({ mode, file, invite, dialog, bank, state, token, 
       reply: (ticket, options) => code(ticket, true, options),
       async allowPairing(scanned) {
         render(`<h3>${scanned ? '已识别一次扫码邀请' : '只扫一次，两端配对'}</h3>
-          <p>${scanned ? '请确认邀请来自你自己的设备。当前浏览器有 ' + state.attempts.length + ' 条作答。' : '两台设备连接同一 Wi-Fi，另一台在「数据备份」中点「扫一扫」。'}</p>
+          <p>${scanned ? '请确认邀请来自你自己的设备。当前浏览器有 ' + state.attempts.length + ' 条作答。' : '两台设备连接同一 Wi-Fi，另一台在「备份与离线」中点「扫一扫」。'}</p>
           <p>继续后，${esc(new URL(pairingOrigin).hostname)} 将临时转发加密的配对信息，能看到双方网络地址。学习记录在核对数字并同意后由两台设备直传。</p>
           <p>不想使用外部服务，可关闭后在发起设备上选择「离线互扫」。</p>
           ${footer(next(scanned ? '同意并自动配对' : '同意并生成二维码'))}`);

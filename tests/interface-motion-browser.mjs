@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { afterWelcome, chromium, browserOptions, baseURL } from './browser-helpers.mjs';
 
 const browser = await chromium.launch(browserOptions);
 try {
-  const page = await browser.newPage({viewport:{width:390,height:844}});
+  const page = await browser.newPage({ ...afterWelcome, viewport:{width:390,height:844}});
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   page.setDefaultTimeout(9000);
@@ -43,7 +43,7 @@ try {
   const bounds = await latest.boundingBox();
   assert.ok(bounds.y + bounds.height < 750);
   await page.locator('.cet-views a').nth(1).click();
-  const player = page.locator('.cet-listening .cet-player');
+  const player = page.locator('.cet-listening-main');
   await player.locator('.cet-wave').waitFor();
   await player.locator('.cet-play').click();
   await page.waitForFunction(() => document.querySelector('.cet-listening audio').currentTime > .1);

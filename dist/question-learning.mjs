@@ -55,7 +55,7 @@ export function questionHintsHTML(question, state) {
   const guide = questionGuidance(question, state.questionAnnotations);
   const hints = guide.hints ?? (guide.method ? [`本题可先关注：${guide.concepts.join('、') || '题干条件与所求量'}。`, guide.method] : []);
   if (!hints.length) return '';
-  return `<details class="method-hint"><summary>分层解题提示 · ${hints.length} 层</summary><p class="format-note">每次只展开下一层，完整答案仍在作答后查看。</p>${hints.map((text,index) => `<div class="hint-step" data-hint-step="${index}" hidden><b>提示 ${index + 1}</b><div class="rich" data-rich="${attr(text)}"></div></div>`).join('')}<button type="button" class="btn small" data-action="reveal-hint" data-id="${attr(question.id)}" data-level="0">查看第 1 层提示</button><p class="format-note">${esc(guide.evidence || '个人学习标注，供练习参考。')}</p></details>`;
+  return `<details class="method-hint"><summary><span class="tool-long">分层解题提示 · ${hints.length} 层</span><span class="tool-short">提示</span></summary><p class="format-note">每次只展开下一层，完整答案仍在作答后查看。</p>${hints.map((text,index) => `<div class="hint-step" data-hint-step="${index}" hidden><b>提示 ${index + 1}</b><div class="rich" data-rich="${attr(text)}"></div></div>`).join('')}<button type="button" class="btn small" data-action="reveal-hint" data-id="${attr(question.id)}" data-level="0">查看第 1 层提示</button><p class="format-note">${esc(guide.evidence || '个人学习标注，供练习参考。')}</p></details>`;
 }
 
 export function questionLearningCards(question, bank, state) {

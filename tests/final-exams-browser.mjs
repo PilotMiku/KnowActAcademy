@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import { chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { afterWelcome, chromium, browserOptions, baseURL } from './browser-helpers.mjs';
 
 const browser = await chromium.launch(browserOptions);
 try {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await browser.newPage({ ...afterWelcome, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
 
@@ -11,6 +11,8 @@ try {
   await page.getByRole('link', { name: '历年期末真题' }).click();
   await page.getByRole('heading', { name: '历年期末真题' }).waitFor();
   assert.equal(await page.locator('.final-exam-list li').count(), 42);
+  assert.equal(await page.locator('.final-exam-year[open]').count(), 1);
+  const revealView = () => page.locator('.final-view-mode > summary').click();
   await page.getByRole('link', { name: '线性代数', exact: true }).click();
   await page.waitForFunction(() => document.querySelectorAll('.final-exam-list li').length === 18);
   await page.getByRole('link', { name: '线性代数 · 2025-2026 · 春季 · A 卷', exact: true }).click();
@@ -40,10 +42,12 @@ try {
   assert.equal(await page.getByRole('link', { name: '参考答案', exact: true }).count(), 0);
   await page.getByText('文字与 LaTeX 源码', { exact: true }).click();
   assert.match(await page.locator('.final-exam-latex pre').innerText(), /\\dfrac\{1\}\{n\^3\}/);
+  await revealView();
   await page.getByRole('link', { name: '本页扫描' }).click();
   await page.waitForFunction(() => document.querySelector('.final-exam-scan img')?.naturalWidth > 0);
   const image = page.locator('.final-exam-scan img');
   assert.match(await image.getAttribute('src'), /\/1\.webp$/);
+  await revealView();
   const pdf = new URL(await page.getByRole('link', { name: '原 PDF', exact: true }).getAttribute('href'), page.url());
   assert.equal((await page.request.head(pdf.href)).status(), 200);
   await page.getByRole('link', { name: '下一页', exact: true }).first().click();
@@ -52,6 +56,7 @@ try {
   await page.getByRole('link', { name: '自编参考答案', exact: true }).click();
   await page.getByText('本站自编解答，页码和题号对应原卷。').waitFor();
   assert.match(await page.locator('.final-exam-transcript').innerText(), /无穷间断点/);
+  await revealView();
   assert.match(await page.getByRole('link', { name: '对应原卷 PDF' }).getAttribute('href'), /#page=2$/);
   assert.equal(await page.getByRole('link', { name: '本页扫描' }).count(), 0);
   await page.getByRole('link', { name: '试卷', exact: true }).click();
@@ -66,9 +71,11 @@ try {
   assert.ok(await page.locator('.final-exam-transcript').evaluate(el => el.scrollWidth <= el.clientWidth + 1));
   assert.match(await page.locator('.final-exam-transcript').textContent(), /（　　）/);
   assert.equal(await page.getByRole('link', { name: '试卷', exact: true }).getAttribute('aria-current'), 'page');
+  await revealView();
   assert.match(await page.getByRole('link', { name: '原 PDF（含答案）', exact: true }).getAttribute('href'), /#page=1$/);
   await page.getByRole('link', { name: '参考答案', exact: true }).click();
   await page.getByRole('link', { name: '参考答案', exact: true }).and(page.locator('[aria-current="page"]')).waitFor();
+  await revealView();
   assert.match(await page.getByRole('link', { name: '原 PDF', exact: true }).getAttribute('href'), /#page=3$/);
 
   await page.goto(baseURL + '/#/final-exams/calculus-2018-2019?part=paper&page=3');
@@ -86,7 +93,12 @@ try {
   await page.goto(baseURL + '/#/final-exams/calculus-2024-2025-b?part=answers&page=9');
   await page.locator('.final-exam-transcript .format-note').filter({ hasText: '原答案图后未写出面积' }).waitFor();
   assert.match(await page.locator('.final-exam-paper').innerText(), /部分解答有精简/);
+  await revealView();
   assert.match(await page.getByRole('link', { name: '原 PDF', exact: true }).getAttribute('href'), /#page=9$/);
+  await page.getByRole('link',{name:'试卷',exact:true}).click();
+  await page.getByRole('link',{name:'参考答案',exact:true}).and(page.locator('[aria-current]')).waitFor({state:'detached'});
+  await page.getByRole('link',{name:'参考答案',exact:true}).click();
+  await page.waitForURL(/part=answers&page=9$/);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
 
   await page.goto(`${baseURL}/#/final-exams/linear-2015-2016-spring`);
@@ -102,7 +114,7 @@ try {
       && getComputedStyle(formula).overflowX === 'auto')));
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
 
-  const desktop = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const desktop = await browser.newPage({ ...afterWelcome, viewport: { width: 1280, height: 900 } });
   desktop.on('pageerror', error => errors.push(error.message));
   await desktop.goto(`${baseURL}/#/final-exams/linear-2025-2026-fall?part=solutions&page=2`);
   await desktop.getByText('本站自编解答，页码和题号对应原卷。').waitFor();

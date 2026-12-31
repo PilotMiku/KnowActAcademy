@@ -87,11 +87,24 @@ self.addEventListener('message', event => {
     if (type === 'activate') { await self.skipWaiting(); return { activated:true }; }
     const cache = await caches.open(cacheName);
     if (type === 'status') {
-      const all = [];
-      for (const name of await caches.keys()) if (name.startsWith(prefix)) all.push(...await records(await caches.open(name)));
-      const packages = new Map();
-      for (const item of all) if (!packages.has(item.id) || item.version === version) packages.set(item.id,item);
-      return { version, packages:[...packages.values()].map(({ assets, ...row }) => row) };
+      const packages = new Map(), cached = [];
+      let usedBytes = 0;
+      for (const name of await caches.keys()) {
+        if (!name.startsWith(prefix)) continue;
+        const store = await caches.open(name);
+        const data = await (await store.match(manifestURL))?.json();
+        if (!data) continue;
+        for (const item of await records(store))
+          if (!packages.has(item.id) || item.version === version) packages.set(item.id,item);
+        // Shared fonts and question chunks occupy one entry per version.
+        for (const request of await store.keys()) {
+          const path = decodeURIComponent(request.url.slice(base.href.length));
+          if (!Object.hasOwn(data.files, path)) continue;
+          usedBytes += data.files[path].bytes;
+          if (name === cacheName) cached.push(path);
+        }
+      }
+      return { version, cached, usedBytes, packages:[...packages.values()].map(({ assets, ...row }) => row) };
     }
     if (busy) throw new Error('另一项离线操作正在进行，请稍候');
     busy = true;

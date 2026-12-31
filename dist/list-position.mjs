@@ -45,7 +45,7 @@ export function restoreListPosition(root, { hash, y, x = 0, anchor }) {
 // manage their own anchors, independently of the lists that launched them.
 export function createPagePositions(app) {
   const key = 'zhixing.pagePositions.v1';
-  const panels = ['.preparation-chapter-options', '#revision-scope', '.concept-chapter-list',
+  const panels = ['.directory-index', '.directory-detail', '.preparation-chapter-options', '#revision-scope', '.concept-chapter-list',
     '.cet-pages', '.cet-note-groups', '.cet-listening-sets'];
   let positions = new Map(), sidebarTop = 0, displayed, cancel;
   try {
@@ -101,7 +101,9 @@ export function createPagePositions(app) {
     const expanded = [...app.querySelectorAll(sections)].filter(node => node.open).map(sectionId);
     const year = app.querySelector('.cet-section select[aria-label="真题年份"]')?.value;
     const shownRows = app.querySelector('.practice-question-list')?.querySelectorAll('.collection-item').length;
-    positions.set(hash, { y:scrollY, offsets, expanded, year, shownRows, anchor:visibleQuestion() });
+    const directory = app.querySelector('.practice-directory')?.dataset.selected;
+    const settings = app.querySelector('.directory-settings')?.getAttribute('aria-expanded');
+    positions.set(hash, { y:scrollY, directory, settings, offsets, expanded, year, shownRows, anchor:visibleQuestion() });
     if (positions.size > 50) positions.delete(positions.keys().next().value);
   }
   window.addEventListener('pagehide', () => {
@@ -120,7 +122,9 @@ export function createPagePositions(app) {
 
   function restore(route, explicit) {
     const hash = location.hash || '#/';
-    const source = sameList(route) ? displayed : hash;
+    const switchingDirectory = route.page === 'practice' &&
+      (route.query.get('view') === 'chapters') !== (new URLSearchParams(displayed?.split('?')[1]).get('view') === 'chapters');
+    const source = sameList(route) && !switchingDirectory ? displayed : hash;
     displayed = null;
     const main = app.querySelector('.local-main');
     if (!main || main.querySelector('.question-placeholder')) return;
@@ -138,6 +142,12 @@ export function createPagePositions(app) {
       }
       for (const section of main.querySelectorAll(sections)) {
         if (saved.expanded.includes(sectionId(section))) section.open = true;
+      }
+      const directory = main.querySelector('.practice-directory');
+      if (directory && saved.directory !== undefined) {
+        if (source === hash) directory.dataset.selected = saved.directory;
+        main.querySelector('.directory-settings').setAttribute('aria-expanded', saved.settings || 'false');
+        directory.dispatchEvent(new Event('directory-restore'));
       }
       for (const selector of panels) {
         const panel = main.querySelector(selector);

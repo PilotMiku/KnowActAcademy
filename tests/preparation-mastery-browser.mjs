@@ -28,7 +28,7 @@ async function summary(page){const s=await stateOf(page);await visit(page,s.prac
 try{
  const page=await browser.newPage({viewport:{width:1440,height:1080},acceptDownloads:true,reducedMotion:'reduce'});
  page.on('pageerror',e=>errors.push(e.message));await page.clock.setFixedTime(new Date(base));
- await page.goto(baseURL+'/#/library');await page.getByRole('button',{name:'选择题库文件'}).click();
+ await page.goto(baseURL+'/#/library');await page.locator('.welcome-enter').click();await page.getByRole('button',{name:'选择题库文件'}).click();
  await page.locator('#file-input').setInputFiles({name:'qa-mastery.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(raw))});
  await page.getByRole('button',{name:'确认导入',exact:true}).click();await page.locator('.local-hero').waitFor();
  await page.goto(baseURL+'/#/prepare');await revealPreparationOptions(page);await page.locator('#prepare-round-policy').selectOption('fixed');
@@ -103,7 +103,7 @@ try{
  assert.match(await page.locator('[data-preparation-question-status]').innerText(),/已掌握/);
  assert.equal((await metrics(page)).stable,0);
  await summary(page);await page.clock.setFixedTime(new Date(base+86400000+10000));
- await page.reload();await page.locator('.preparation-summary').waitFor();
+ await page.reload();await page.locator('.welcome-enter').click();await page.locator('.preparation-summary').waitFor();
  await page.evaluate(()=>{Math.random=()=>0.5;});await page.locator('[data-action="next-training"]').click();
  p=(await stateOf(page)).practice;assert.ok(p.questionIds.includes('qa-single'));
  await grade(page,'qa-single',false);

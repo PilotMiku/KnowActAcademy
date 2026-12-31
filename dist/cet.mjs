@@ -1,4 +1,6 @@
 import { draftTimeKey } from './peer-cet.mjs';
+import { fetchJSON } from './resources.mjs';
+import { formatCetPage } from './cet-format.mjs';
 import { player, reader, bindPlayers } from './cet-reader.mjs';
 import {
   bindListeningAudio, clearListeningAnswers, listeningProgress,
@@ -55,7 +57,7 @@ export const examPapers = {
 function examHTML(id) {
   const exam = examPapers[id];
   const path = './cet-papers/' + id;
-  return `<section class="card"><h2>2024 年 12 月 · ${exam.title}</h2>
+  return `<section class="card" data-activity="paper"><h2>2024 年 12 月 · ${exam.title}</h2>
     ${reader('阅读真题试卷', exam.paper, true)}
     <h3>真题听力</h3>${player('真题配套听力', path+'/listening.mp3')}
     <details><summary>听力答题卡（25 题）</summary><p>对照试卷 Part II 选择答案，再交卷查看正确题数。</p>
@@ -113,9 +115,34 @@ function bindExamSheet(form, level, key) {
   };
 }
 
+// The two featured papers have the full Part IV on a single page. Reuse
+// the reader and keep the complete document links available if loading fails.
+async function loadTranslation(host, paper) {
+  if (host.dataset.ready) return;
+  host.dataset.ready = 'true';
+  host.textContent = '正在读取翻译真题…';
+  try {
+    const pages = await fetchJSON(paper);
+    const heading = /Part\s*IV\s+Translation/i;
+    const text = pages.find(page => heading.test(page.text))?.text;
+    if (!text) throw new Error('缺少翻译题');
+    host.innerHTML = formatCetPage(text.slice(text.search(heading)));
+  } catch {
+    delete host.dataset.ready;
+    host.innerHTML = '<p role="alert">题目暂时无法显示，可打开完整试卷查看。</p><button class="btn" type="button">重试</button>';
+    host.querySelector('button').onclick = () => loadTranslation(host, paper);
+  }
+}
+
 export function mountPractice(panel, id) {
   const set = sets[id];
-  panel.innerHTML = `${examHTML(id)}<h2>模拟练习 · ${set.title}</h2><section class="card"><h3>听力理解</h3><p>原创模拟 · 合成语音。听完短文后作答，每题 1 分。</p>
+  const activities = [['paper','真题听力'],['listen','模拟听力'],['write','写作'],['translate','翻译']];
+  const locationKey = new URL('./', location.href).pathname + ':' + id;
+  const activityKey = 'zhixing-cet-activity:' + locationKey;
+  panel.innerHTML = `<div class="cet-workbench">
+    <nav class="cet-activity-list" aria-label="练习目录">${activities.map(([key,label]) =>
+      `<button type="button" class="btn" data-open-activity="${key}">${label}</button>`).join('')}</nav>
+    ${examHTML(id)}<section class="card" data-activity="listen"><h2>${set.title}</h2><p>原创模拟 · 合成语音。听完短文后作答，每题 1 分。</p>
     ${player('英语听力短文', './assets/cet/'+set.file+'.wav')}
     <div class="cet-loop-controls ui-card"><span class="ui-chip">A-B 复听</span>
       <button class="ui-btn small" type="button" data-practice-a>设 A</button>
@@ -127,8 +154,32 @@ export function mountPractice(panel, id) {
     <details class="cet-transcript"><summary>听力原文 · 逐句定位</summary>
       <p class="cet-transcript-note">位置按文本长度估算，仅供跟读参考。</p>
       <div class="cet-transcript-body">${transcriptHTML([set.transcript.split(/(?<=[.!?])\s+/)])}</div></details></section>
-    <section class="card"><h3>写作练习</h3><p lang="en">${set.prompt}</p><label for="draft">我的作文（建议 ${set.words} 词）</label><textarea id="draft" lang="en" rows="7"></textarea>
-    <details><summary>查看参考范文</summary><article>${set.model.map(p => `<p lang="en">${p}</p>`).join('')}</article><p>本站练习范文，立意参考 <a href="${set.url}">${set.source}</a>。</p><p>同主题网络范文：<a href="${set.online}">新东方 · ${set.onlineTitle}</a></p></details></section>`;
+    <section class="card" data-activity="write"><h2>写作练习</h2><p lang="en">${set.prompt}</p><label for="draft">我的作文（建议 ${set.words} 词）</label><textarea id="draft" lang="en" rows="7"></textarea>
+    <details><summary>查看参考范文</summary><article>${set.model.map(p => `<p lang="en">${p}</p>`).join('')}</article><p>本站练习范文，立意参考 <a href="${set.url}">${set.source}</a>。</p><p>同主题网络范文：<a href="${set.online}">新东方 · ${set.onlineTitle}</a></p></details></section>
+    <section class="card" data-activity="translate">
+      <h2>2024 年 12 月 · ${examPapers[id].title}</h2>
+      <div class="cet-translation cet-prose"></div>
+      ${reader('阅读完整试卷', examPapers[id].paper, true)}
+      ${reader('阅读参考译文与解析', examPapers[id].analysis, true)}
+    </section></div>`;
+  const buttons = panel.querySelectorAll('[data-open-activity]');
+  function selectActivity(key) {
+    if (key === 'translate') loadTranslation(panel.querySelector('.cet-translation'), examPapers[id].paper);
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.openActivity === key));
+    for (const section of panel.querySelectorAll('[data-activity]')) {
+      section.hidden = section.dataset.activity !== key;
+      if (section.hidden) section.querySelector('audio')?.pause();
+    }
+  }
+  for (const button of buttons) button.onclick = () => {
+    const key = button.dataset.openActivity;
+    panel.closest('.cet-section').querySelector('[data-mini-close]')?.click();
+    selectActivity(key);
+    try { sessionStorage.setItem(activityKey, key); } catch {}
+  };
+  let current;
+  try { current = sessionStorage.getItem(activityKey); } catch {}
+  selectActivity(activities.some(([key]) => key === current) ? current : 'paper');
   bindPlayers(panel);
   const practiceAudio = panel.querySelector('.cet-loop-controls')?.closest('section')?.querySelector('audio');
   if (practiceAudio) {

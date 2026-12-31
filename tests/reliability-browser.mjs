@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { chromium, browserOptions, baseURL } from "./browser-helpers.mjs";
+import { afterWelcome, chromium, browserOptions, baseURL } from "./browser-helpers.mjs";
 
 const browser = await chromium.launch(browserOptions);
 const errors = [];
@@ -23,7 +23,7 @@ async function answer(page) {
 }
 try {
   for (const notifications of [true, false]) {
-    const context = await browser.newContext({ reducedMotion: "reduce", acceptDownloads: true,
+    const context = await browser.newContext({ ...afterWelcome, reducedMotion: "reduce", acceptDownloads: true,
       colorScheme: notifications ? "dark" : "light" });
     if (!notifications) await context.addInitScript(() => {
       Object.defineProperty(window, "BroadcastChannel", { value: undefined });
@@ -54,7 +54,7 @@ try {
     await context.close();
   }
 
-  const examContext = await browser.newContext({ reducedMotion: "reduce" });
+  const examContext = await browser.newContext({ ...afterWelcome, reducedMotion: "reduce" });
   const examPage = await open(examContext, "/exams");
   await examPage.getByRole("button", { name: "新建模拟考试" }).click();
   await examPage.locator("#exam-count").fill("1");
@@ -77,7 +77,7 @@ try {
   assert.equal(scheduleCount, 0);
   await examContext.close();
 
-  const timingContext = await browser.newContext({ reducedMotion: "reduce" });
+  const timingContext = await browser.newContext({ ...afterWelcome, reducedMotion: "reduce" });
   const page = await open(timingContext);
   await page.clock.install();
   await page.locator('[data-action="practice-one"]').first().click();

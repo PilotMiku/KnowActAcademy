@@ -1,0 +1,93 @@
+/* Preview the selected templates before rolling. */
+.linear-setup:has(.linear-preview:not([hidden])) {
+  display:grid;
+  grid-template-columns:minmax(16rem, .8fr) minmax(0, 1.2fr);
+  gap:24px;
+  align-items:start;
+}
+.linear-setup > p {grid-column:1/-1;margin:0}
+.linear-setup:has(.linear-preview:not([hidden])) .linear-controls {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:16px;
+}
+.linear-setup .linear-controls .field {max-width:none}
+.linear-preview {
+  padding:0 18px;
+  border-radius:16px;
+  background:var(--side);
+}
+.linear-preview summary,.final-exam-year summary,.final-view-mode summary {
+  padding:12px 0;
+  color:var(--ink);
+  font-weight:600;
+  cursor:pointer;
+}
+.linear-preview summary span,.final-exam-year small {
+  color:var(--accent);
+  font-size:.84rem;
+  font-weight:500;
+  margin-inline-start:.5em;
+}
+.linear-topics {max-height:min(43vh,24rem);overflow:auto;padding-bottom:14px}
+.linear-topics h3 {margin:12px 0 6px;font-size:.92rem}
+.linear-topics div:first-child h3 {margin-top:0}
+.linear-topics ul {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.linear-topics li {border-radius:10px;padding:5px 9px;font-size:.85rem;background:var(--surface)}
+.linear-topics li span {color:var(--muted);font-variant-numeric:tabular-nums}
+@media(max-width:900px){
+  .linear-setup:has(.linear-preview:not([hidden])) {grid-template-columns:minmax(0,1fr);gap:12px}
+  .linear-preview {padding:0 12px}
+  .linear-preview summary {font-size:.9rem}
+}
+@media(min-width:901px){
+  .linear-setup:has(.linear-preview:not([hidden])) .linear-controls {padding-top:10px}
+}
+
+/* Keep the paper and answer controls reachable inside a long transcript. */
+.final-exam-year {border-top:1px solid var(--line)}
+.final-exam-year summary {padding-block:16px}
+.final-exam-year .final-exam-list {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(21rem,100%),1fr));
+  gap:10px;
+  margin:0 0 18px;
+}
+.final-exam-year .final-exam-list li {
+  border:0;
+  padding:14px;
+  background:var(--side);
+  border-radius:14px;
+}
+.final-exam-list li .muted {font-size:.82rem}
+.final-reader-tools {
+  position:sticky;
+  top:calc(var(--toolbar-offset) + var(--toolbar-height) + 4px);
+  z-index:5;
+  background:var(--surface);
+  padding-block:8px;
+  border-bottom:1px solid var(--line);
+}
+.final-reader-tools strong {font-size:.88rem}
+.final-reader-tools .final-exam-pages {padding:0;font-size:.88rem;margin:0;gap:8px}
+.final-reader-tools .final-exam-pages a {padding:6px 12px;min-height:38px;font-size:.85rem}
+.final-view-mode summary {font-size:.86rem;color:var(--accent)}
+@media(min-width:761px){
+  .final-view-mode[open] > summary {display:none}
+}
+@media(max-width:760px){
+  .final-exam-year .final-exam-list li {padding:11px;font-size:.91rem}
+  .final-reader-tools strong {display:none}
+  .final-reader-tools .final-exam-pages {order:2;width:100%;margin:auto}
+  .final-reader-tools .final-exam-pages a {min-height:42px}
+  .final-view-mode[open] {width:100%}
+  .final-view-mode[open] summary {padding:2px 0 10px}
+  .final-reader-tools .final-exam-links {gap:5px}
+}

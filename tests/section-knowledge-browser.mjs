@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import {writeFile,readFile} from 'node:fs/promises';
-import {chromium,browserOptions,baseURL} from './browser-helpers.mjs';
+import {afterWelcome, chromium,browserOptions,baseURL} from './browser-helpers.mjs';
 import {sectionKnowledge} from '../dist/section-knowledge.mjs';
 const raw=JSON.parse(await readFile('_site/data/bank.json','utf8'));
 const browser=await chromium.launch(browserOptions),errors=[],report={};
 try {
-  const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
+  const page=await browser.newPage({ ...afterWelcome, viewport:{width:1440,height:1000},reducedMotion:'reduce'});
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(baseURL+'/#/reference');
   await page.getByRole('heading',{name:'数学小节知识卡',exact:true}).waitFor();
@@ -122,6 +122,15 @@ try {
     await page.locator('[data-section-result-count]').waitFor();
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   }
+  await page.goto(baseURL+'/#/reference?q='+encodeURIComponent('克拉默'));
+  const formula = page.locator('.section-knowledge-card[open] .section-formula-example .katex').first();
+  await formula.waitFor();
+  assert.ok(await formula.evaluate(el => el.getBoundingClientRect().bottom < document.querySelector('.local-tabs').getBoundingClientRect().top));
+  await page.goto(baseURL+'/#/reference?q='+encodeURIComponent('极限'));
+  await page.locator('.section-knowledge-card > summary').nth(1).click();
+  assert.equal(await page.locator('.section-knowledge-card[open]').count(),1);
+  assert.ok(await page.locator('.section-knowledge-card').nth(1).evaluate(el=>el.open));
+  report.mobileSearchAccordion=true;
   await page.locator('[data-action="toggle-theme"]').click();
   await page.goto(baseURL+'/#/reference?section=u-section-b67f4c343177');
   await page.locator('.section-card-detail').waitFor();

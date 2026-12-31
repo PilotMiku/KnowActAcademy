@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
-import { chromium, browserOptions, baseURL, assertMobileStemPosition } from './browser-helpers.mjs';
+import { afterWelcome, chromium, browserOptions, baseURL, assertMobileStemPosition } from './browser-helpers.mjs';
 
 const browser = await chromium.launch(browserOptions), errors = [], report = [];
 async function ready(page, index) {
@@ -29,7 +29,7 @@ async function assertSidebarRetained(sidebar) {
 }
 try {
   for (const width of [1440, 390]) {
-    const page = await browser.newPage({ viewport:{width,height:900}, reducedMotion:width === 390 ? 'reduce' : 'no-preference' });
+    const page = await browser.newPage({ ...afterWelcome, viewport:{width,height:900}, reducedMotion:width === 390 ? 'reduce' : 'no-preference' });
     page.on('pageerror', error => errors.push(error.message));
     // Exercise foreground loading without speculative content hiding it.
     await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value:{saveData:true} }));

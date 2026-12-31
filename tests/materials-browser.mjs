@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { chromium, browserOptions, baseURL } from "./browser-helpers.mjs";
+import { afterWelcome, chromium, browserOptions, baseURL } from "./browser-helpers.mjs";
 
 const data = JSON.parse(await readFile("dist/data/knowledge.json", "utf8"));
 const materials = JSON.parse(await readFile("data/study-materials.json", "utf8")).materials;
 const browser = await chromium.launch(browserOptions);
 try {
-  const page = await browser.newPage({ acceptDownloads: true });
+  const page = await browser.newPage({ ...afterWelcome, acceptDownloads: true });
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.goto(`${baseURL}/#/knowledge?group=${encodeURIComponent("category:开发工具")}`);
