@@ -1,0 +1,10 @@
+{"id": "s-447e052c5a79-q0021", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "分别使用通项趋零的必要条件、调和级数和几何级数的敛散性，再统计个数。", "confidence": "high"}
+{"id": "s-447e052c5a79-q0022", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "用相邻项相消写出部分和，再由数列的极限求尾项极限。", "confidence": "high", "reviewNote": "原自动初评为 4 星。第二位校对者确认通项已给出相邻两项之差的形式，无需自行裂项或讨论单调性，采用 2 星。"}
+{"id": "s-447e052c5a79-q0023", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "分别求几何部分和与裂项部分和，再合并取极限。", "confidence": "high"}
+{"id": "s-447e052c5a79-q0024", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "将系数中的自然数与等比因子分开，用错位相减求和并处理末项。", "confidence": "high"}
+{"id": "s-447e052c5a79-q0025", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "识别部分和中的等距分点与区间长度，化为定积分。", "confidence": "high"}
+{"id": "s-447e052c5a79-q0026", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "确定首项为一、公比为参数的相反数，直接套用几何级数求和公式。", "confidence": "high"}
+{"id": "s-447e052c5a79-q0027", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "把后两项看成相邻项之差，确定相消后留下的起始项。", "confidence": "high"}
+{"id": "s-447e052c5a79-q0028", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "构造相邻两项的差，消去中间项后核对首尾。", "confidence": "high"}
+{"id": "s-447e052c5a79-q0029", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "从首项的下标确定余项起点，再套用几何级数求和公式。", "confidence": "high"}
+{"id": "s-447e052c5a79-q0030", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "利用错位相减将奇数系数化为常数，处理尾项再求极限。", "confidence": "high"}

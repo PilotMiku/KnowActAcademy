@@ -17,7 +17,7 @@ test('transcription audit stays bound to the current bank and review baseline', 
   assert.equal(report.verifiedBaseline.optionScreeningInScope, 41);
   assert.equal(report.verifiedBaseline.combinedSlotsInScope, 178);
   assert.equal(report.summary.optionScreeningInScope, 41);
-  assert.equal(report.summary.answerConflictCandidates, 43);
+  assert.equal(report.summary.answerConflictCandidates, 39);
   assert.equal(report.summary.sameAnswerGroups, 16);
   assert.equal(report.summary.unverifiedWithFigures,
     report.summary.unverifiedWithReadableFormula + report.summary.unverifiedWithoutReadableFormula);
@@ -32,14 +32,14 @@ test('transcription audit stays bound to the current bank and review baseline', 
 
 test('stem matches are compared by option content even with matching answer letters', () => {
   const stems = report.groups.filter(group => group.kind === 'stem-only');
-  assert.equal(stems.length,58);
-  assert.deepEqual(report.summary.optionComparisons,{'different-options':29,'same-choice':29});
+  assert.equal(stems.length,54);
+  assert.deepEqual(report.summary.optionComparisons,{'different-options':29,'same-choice':25});
   const keys = new Map(bank.questions.map(q => [q.id,q.answer]));
   const letters = group => new Set(group.questionIds.map(id => keys.get(id))).size;
-  assert.equal(stems.filter(g=>g.comparison==='same-choice' && letters(g)>1).length,23);
+  assert.equal(stems.filter(g=>g.comparison==='same-choice' && letters(g)>1).length,19);
   assert.equal(stems.filter(g=>g.comparison==='different-options' && letters(g)===1).length,9);
-  assert.equal(report.summary.readableFormulaRecords,369);
-  assert.equal(report.summary.unverifiedFullyReadable,1);
+  assert.equal(report.summary.readableFormulaRecords,842);
+  assert.equal(report.summary.unverifiedFullyReadable,27);
 });
 
 test('variant review distinguishes numeric agreement from complete answers and missing stems', () => {

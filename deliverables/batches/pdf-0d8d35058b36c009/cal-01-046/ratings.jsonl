@@ -1,0 +1,10 @@
+{"id": "s-09902fc40239-q0065", "sourceStar": 5, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "分两处接点核对左右极限，须正确判断平移后余弦差商的负号。", "confidence": "high", "secondReview": "校对组 43 独立求得 C，同意 3 星。两处分界点分别计算，关键是把右支平移为带负号的正弦基本极限。"}
+{"id": "s-09902fc40239-q0066", "sourceStar": 5, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "左右两段都是变指数，需分别取对数、比较小量并核对给定点值。", "confidence": "high"}
+{"id": "s-09902fc40239-q0067", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "比较正负两个根附近平方的变化方向，再利用相邻整数奇偶性相反。", "confidence": "high", "secondReview": "校对组 43 独立复核同意 3 星。按正整数的预期条件比较正负根处相反的跳变方向。参数范围另列待裁定。"}
+{"id": "s-09902fc40239-q0068", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "分别代入两种复合次序并核对符号函数在零点的取值。", "confidence": "high"}
+{"id": "s-09902fc40239-q0069", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "先消去公共因子，再数不可消去的实极点。", "confidence": "high"}
+{"id": "s-09902fc40239-q0070", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "找出零点附近唯一发散项，再看反正切在两端的极限。", "confidence": "high"}
+{"id": "s-09902fc40239-q0071", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "在零点对指数差用一次等价无穷小。", "confidence": "high"}
+{"id": "s-09902fc40239-q0072", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "利用符号函数的值域化简一种复合，再用变号排除另一种。", "confidence": "high"}
+{"id": "s-09902fc40239-q0073", "sourceStar": 5, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "按幂指数的符号分情况，用不同数列验证振荡，再对照点值找出错误叙述。", "confidence": "high"}
+{"id": "s-09902fc40239-q0074", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "按自变量的符号取逐点极限，并核实分界点处的连续性。", "confidence": "high"}

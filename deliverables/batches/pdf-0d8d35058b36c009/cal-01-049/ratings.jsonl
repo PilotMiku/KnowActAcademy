@@ -1,0 +1,10 @@
+{"id": "s-f76bc88ff42f-q0021", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "把幂取对数，拆成对数和正切的两个基本极限，并保留两个常数因子。", "confidence": "high"}
+{"id": "s-f76bc88ff42f-q0022", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "把幂的对数分解，用半角公式求 \\(1-\\cos x\\) 与 \\(x^2\\) 的比值。", "confidence": "high"}
+{"id": "s-f76bc88ff42f-q0023", "sourceStar": 2, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "根号内在极限点为正，利用连续性直接代入。", "confidence": "high"}
+{"id": "s-f76bc88ff42f-q0024", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "先用恒等式找出底数与 \\(1\\) 的差，再把对数极限化为正切比值的平方。", "confidence": "high"}
+{"id": "s-f76bc88ff42f-q0025", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "用 \\(x-1\\) 换元，辨认基本极限的倒数。", "confidence": "high"}
+{"id": "s-f76bc88ff42f-q0026", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "须判断 \\(\\sin x/x-1\\) 的阶，再检查与 \\(1/x\\) 相乘后的极限。", "confidence": "high"}
+{"id": "s-f76bc88ff42f-q0027", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "把极限点平移到零，再将两个对数的比值拆成含正切的基本极限。", "confidence": "high"}
+{"id": "s-f76bc88ff42f-q0028", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "用连续函数的加减封闭性反证，并构造反例检验和差抵消及乘积两类断言。", "confidence": "high"}
+{"id": "s-f76bc88ff42f-q0029", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "利用正切与余切互为倒数，一次换元后直接套用基本极限。", "confidence": "high"}
+{"id": "s-f76bc88ff42f-q0030", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "将底数减 \\(1\\)，用和差化积求出二阶项的系数，再计算对数极限。", "confidence": "high"}

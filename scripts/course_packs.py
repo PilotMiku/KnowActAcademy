@@ -170,7 +170,14 @@ def compose_bank(base_bank, root=ROOT):
         'questions': questions,
         'coursePacks': summary,
     }
-    return remove_confirmed_duplicates(merged, reviewed), summary
+    result = remove_confirmed_duplicates(merged, reviewed)
+    history = Path(root) / 'data/compatible-bank-revisions.json'
+    if reviewed and history.is_file():
+        # An editorial revision also changes the underlying math and pack hashes.
+        # Keep backups from earlier bundled releases eligible for ID migration.
+        previous = json.loads(history.read_text(encoding='utf-8'))
+        result['previousRevisions'] = list(dict.fromkeys([*result['previousRevisions'], *previous]))
+    return result, summary
 
 
 def copy_pack_assets(root, staging):

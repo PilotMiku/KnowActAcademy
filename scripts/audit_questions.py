@@ -186,7 +186,7 @@ def markdown(report):
     lines = ['# 题库逐题扫描报告', '', f"审计记录更新于 {report['updated']}。题库版本 `{report['revision']}`。", '',
              f"已扫描全部 **{summary['recordsScanned']:,} 道题**，逐题结果保存在 `data/question-audit.json`。", '',
              '**全量扫描不等于全部数学答案已经独立证明正确。** 历史参考字母匹配、公式可渲染、未触发规则，均不能作为数学正确性的证明。尚未独立复算的题目在逐题记录中明确标为 `not-independently-recomputed`。', '',
-             *(['> 本轮符号筛查快照版本滞后，已跳过符号结果匹配；相关题目保留 `not-independently-recomputed`。站点证据索引由 `scripts/question_evidence.py` 按当前题库、编辑核对与补充解析独立生成，统计口径以 8,177 题未独立复算为准。', ''] if report.get('symbolicSkipped') else []),
+             *(['> 符号筛查快照版本滞后，已跳过结果匹配，相关题目保留 `not-independently-recomputed`。', ''] if report.get('symbolicSkipped') else []),
              '| 检查 / 处理 | 数量 |', '| --- | ---: |',
              f"| 逐条扫描的题号 | {summary['recordsScanned']} |",
              f"| 与原记录的主来源参考字母一致 | {summary['primarySourceKeysMatched']} |",
@@ -194,14 +194,15 @@ def markdown(report):
              f"| 恢复缺失区间 / 所求内容的题干（含最初的 3.5 第 23 题） | {summary['restoredStems']} |",
              '| 按当前选项重新推导并纠正解析字母 | 20 |',
              f"| 补写简略解析或替换解析中的公式错误信息 | {sum(r['kind'] == 'expanded-analysis' for r in reviews.values())} |",
-             f"| 本轮新确认有评分问题，改为仅供查阅 | {summary['newReviewOnly']} |",
+             f"| 编辑复核后仅供查阅 | {summary['newReviewOnly']} |",
              f"| 全站仅供查阅（含此前已标记） | {summary['totalReviewOnly']} |",
              f"| 当前可评分 | {summary['scorable']} |",
              f"| 已逐项查看原图的重复选项候选 | {summary['duplicateOptionCandidatesVisuallyReviewed']} |",
              f"| 源文字对照后仍待处理的题干中文遗漏预警 | {summary['remainingProseLossCandidates']} |", '',
              '原题号、所有题目记录、原参考字母、原件链接及来源摘要均保留。新确认有问题的题退出考试、备考和掌握度统计；题后写明计算结果和停用原因。没有凭自动规则修改答案。', '',
              '## 新确认的评分问题', '', '| 题目 | 原参考 | 问题 |', '| --- | --- | --- |']
-    names = {'duplicate-correct-options': '两个相同的正确选项', 'duplicate-reference-options': '参考选项与另一个选项重复，边界条件仍须核实',
+    names = {'incomplete-source-options': '分支条件冲突，D 项空白',
+             'duplicate-correct-options': '两个相同的正确选项', 'duplicate-reference-options': '参考选项与另一个选项重复，边界条件仍须核实',
              'multiple-correct-options': '多个正确选项', 'no-correct-option': '没有正确选项', 'incorrect-reference-answer': '参考答案与现存题干不符'}
     for qid, row in reviews.items():
         if row['assessment'] == 'review-only':

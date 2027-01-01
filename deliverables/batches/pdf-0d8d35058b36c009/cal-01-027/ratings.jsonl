@@ -1,0 +1,10 @@
+{"id": "s-f3c2285366b2-q0016", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "在零点需分别用夹逼和正弦重要极限，再用倒数代换把无穷远处的极限化到零点。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0017", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "用正弦和差化积公式把分子拆成两个因子，再认出 \\(\\sin t/t\\) 的基本极限。", "confidence": "high", "blindStar": 1, "reviewNote": "盲评按直接识别导数定义给 1 星。复审时按第一章的解法，先用和差化积，再用正弦重要极限，采用 2 星。"}
+{"id": "s-f3c2285366b2-q0018", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "套用常用等价无穷小 \\(1-\\cos x\\sim x^2/2\\)，配对系数和幂次。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0019", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "用 \\(\\sin(2x)/x\\to2\\) 一次代入同除以 \\(x\\) 后的分式，做短运算。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0020", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "将 \\(\\pi-x\\) 整体代换，利用补角的正弦相等直接得到标准极限。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0021", "sourceStar": 2, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "直接识别正弦重要极限的标准式，留意自变量趋近的点。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0022", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "先把幂式化为对数，再同时使用对数和正弦的基本极限，最后还原指数。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0023", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需区分无符号无穷与正无穷，处理根式中的绝对值，并比较指数式的单侧极限。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0024", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "直接用 \\(\\arcsin x\\sim x\\)，约去 \\(x\\) 后保留系数比。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0025", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "将余切改写成正弦和余弦的商，即可应用一次正弦重要极限。", "confidence": "high"}

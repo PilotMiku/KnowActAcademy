@@ -1,0 +1,10 @@
+{"id": "u-calculus-4b88d049f39e2602", "sourceStar": 2, "newStar": 3, "reason": "需先化解两个同阶三角函数相减，再匹配五阶量的系数。", "confidence": "high", "ratingStatus": "ADJUSTED"}
+{"id": "u-calculus-5ff1dce83d941db4", "sourceStar": 2, "newStar": 3, "reason": "取对数后还须确定正弦比与一的差是二阶量。", "confidence": "high", "ratingStatus": "ADJUSTED"}
+{"id": "u-calculus-7fc229bd80e20a14", "sourceStar": 4, "newStar": 3, "reason": "需把和差的连续性反推到原函数，并用反例检验乘积。", "confidence": "high", "secondReview": "另一次盲审建议 2 星。保留 3 星，因需先反证和差必不连续，再分别选取反例排除两个乘积命题，原卷同题采用相同标准。", "ratingStatus": "ADJUSTED"}
+{"id": "u-calculus-42587671074c612b", "sourceStar": 2, "newStar": 1, "reason": "分母在极限点非零，可直接按连续性代入。", "confidence": "high", "ratingStatus": "ADJUSTED"}
+{"id": "u-calculus-28157038d5b92c77", "sourceStar": 2, "newStar": 1, "reason": "底数在圆周率处为正，正割有定义，连续代入即得四分之一。", "confidence": "high", "blindStar": 2, "secondReview": "主校对复核。底数在圆周率处为正，正割有定义，连续代入即得四分之一。与同题干原卷的解法和难度一致。", "ratingStatus": "ADJUSTED"}
+{"id": "u-calculus-9dbf3bf9eb457cad", "sourceStar": 2, "newStar": 3, "reason": "需在底数减一后合并两个一阶增量。", "confidence": "high", "ratingStatus": "ADJUSTED"}
+{"id": "u-calculus-6d4d1f061e76d5db", "sourceStar": 2, "newStar": 3, "reason": "需要先确定底数为正并取对数，再把对数增量与正切的等价式配对。", "confidence": "high", "blindStar": 2, "secondReview": "主校对复核。需要先确定底数为正并取对数，再把对数增量与正切的等价式配对。与同题干原卷的解法和难度一致。", "ratingStatus": "ADJUSTED"}
+{"id": "u-calculus-683786d0d9a20335", "sourceStar": 2, "newStar": 3, "reason": "余弦商要先减一，再比较两个二阶项。", "confidence": "high", "ratingStatus": "ADJUSTED"}
+{"id": "u-calculus-4960a55de5ae1096", "sourceStar": 2, "newStar": 3, "reason": "先把正切移到零点附近，再化成标准幂极限。", "confidence": "high", "ratingStatus": "ADJUSTED"}
+{"id": "u-calculus-56d15fc12f9c98a5", "sourceStar": 2, "newStar": 4, "reason": "将余弦的二阶差、对数和指数差结合，须追踪三阶系数。", "confidence": "high", "blindStar": 3, "secondReview": "主校对复核。将余弦的二阶差、对数和指数差结合，须追踪三阶系数。与同题干原卷的解法和难度一致。", "ratingStatus": "ADJUSTED"}

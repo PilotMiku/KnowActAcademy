@@ -1,0 +1,10 @@
+{"id": "s-447e052c5a79-q0001", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "按零次幂确定首项，读出负倒数形式的公比后直接求和。", "confidence": "high", "secondReview": "主校对者复核同意评为 2 星。识别公比后只需一次等比级数求和。"}
+{"id": "s-447e052c5a79-q0002", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "裂项后两列分母相隔三位，要保留开头和末尾各三项。", "confidence": "high"}
+{"id": "s-447e052c5a79-q0003", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "校改稿已给出 \\(a\\ne0\\)、\\(q\\ne0\\)，只需将等比级数的公比条件化为关于 \\(q\\) 的不等式。", "confidence": "high"}
+{"id": "s-447e052c5a79-q0004", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "把下标平移一位，扣除少掉的首项。", "confidence": "high", "secondReview": "主校对者复核同意评为 2 星。删去首项后应用级数的线性性质即可。"}
+{"id": "s-447e052c5a79-q0005", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "相邻部分和直接相减，需检查首项也符合所得公式。", "confidence": "high", "secondReview": "主校对者复核同意评为 2 星。相邻部分和相减并核首项即可。"}
+{"id": "s-447e052c5a79-q0006", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "相邻部分和相减后提取公因子即可化简。", "confidence": "high"}
+{"id": "s-447e052c5a79-q0007", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "公比为负倒数，检验绝对值并排除两个边界。", "confidence": "high", "secondReview": "主校对者复核同意评为 2 星。收敛区间直接由公比的绝对值确定。"}
+{"id": "s-447e052c5a79-q0008", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "用有限部分和联系偶数项和与交错和，须同时证明奇、偶部分和趋于同一值。", "confidence": "high"}
+{"id": "s-447e052c5a79-q0009", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "提取与求和下标无关的因子即可套用等比级数公式。", "confidence": "high", "secondReview": "主校对者复核同意评为 2 星。提取公因子后可直接使用等比级数公式。"}
+{"id": "s-447e052c5a79-q0010", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "按两位循环节移动小数点并相减。", "confidence": "high"}

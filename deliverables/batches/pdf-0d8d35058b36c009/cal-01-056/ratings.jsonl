@@ -1,0 +1,10 @@
+{"id": "u-calculus-c163fddacb50096f", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先把幂化为对数之商，再匹配分子、分母的二阶量。", "confidence": "high"}
+{"id": "u-calculus-cb757edd0354c6a6", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "以 \\(x-1\\) 为增量，将正切与两个对数统一到同一阶。", "confidence": "high"}
+{"id": "u-calculus-7a8c95601080b4f2", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "利用对数在一点附近的等价式，并注意分母符号。", "confidence": "high"}
+{"id": "u-calculus-cc57d7e658ba4866", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先把正割平方化为一加正切平方，再用基本幂极限。", "confidence": "high"}
+{"id": "u-calculus-7305ae9a2dc823df", "sourceStar": 2, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "根号内在极限点为正，可直接代入。", "confidence": "high"}
+{"id": "u-calculus-67deadb8809b8d1b", "sourceStar": 2, "newStar": null, "ratingStatus": "needs_review", "reason": "分支条件冲突，零点未定义，且 D 为空图，修订前无法按完整题意评级。", "confidence": "low"}
+{"id": "u-calculus-5b11df9a2bc7ec06", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "两层幂取对数后首项抵消，必须保留对数的二阶项。", "confidence": "high"}
+{"id": "u-calculus-133ca4dfe6726d2c", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "用连续乘积反推商的性质，再以同一反例排除复合与平方。", "confidence": "high"}
+{"id": "u-calculus-b2987ef65a3048df", "sourceStar": 2, "newStar": null, "ratingStatus": "needs_review", "reason": "题干所印函数未定义，无法确认应使用的性质。", "confidence": "low"}
+{"id": "u-calculus-f39d01cafa75d6d9", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "要先分离底数与一的差，再比较正弦的一阶项和余弦差的二阶项。", "confidence": "high"}

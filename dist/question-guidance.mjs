@@ -1,4 +1,4 @@
-import { estimatedDifficulty } from './question-difficulty.mjs';
+import { estimatedDifficulty, reviewedStars } from './question-difficulty.mjs';
 import { esc } from './ui.mjs';
 // Editorial annotations are an overlay. They never replace source records or answers.
 // Difficulty is an editor's practice suggestion, not a calibrated exam rating.
@@ -34,6 +34,8 @@ export function questionGuidance(question, annotations = {}) {
   const personal = Object.hasOwn(annotations, question.id) ? annotations[question.id] : null;
   const editorial = Object.hasOwn(editorialGuidance, question.id) ? editorialGuidance[question.id] : null;
   if (personal) return { ...personal, stars:personal.stars ?? legacyStars[personal.difficulty] ?? null, origin:'个人标注' };
+  const stars = reviewedStars(question);
+  if (stars) return { concepts:question.concepts || [], method:'', ...editorial, stars, difficulty:difficultyCategory(stars), origin:'批次复评' };
   if (editorial) return { ...editorial, stars:legacyStars[editorial.difficulty], origin:'编辑标注' };
   const estimate = estimatedDifficulty(question);
   if (estimate) return { ...estimate, difficulty:difficultyCategory(estimate.stars), concepts:question.concepts || [], method:'' };

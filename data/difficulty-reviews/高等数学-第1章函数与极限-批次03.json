@@ -888,87 +888,150 @@
     },
     {
       "id": "s-eca93681b020-q0015",
-      "stars": 2,
-      "reason": "可由根式函数连续性直接代入，或用夹逼准则，属基础。",
+      "stars": 1,
+      "reason": "根号内的数列趋于正数，直接用连续性。",
       "concepts": [
         "夹逼准则",
         "根式极限"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "808b1118fbd89aae1d33d1b3b4a1b1ec85de11394785aeb9306ad2973b84a877",
+      "publish": true,
+      "previousReview": {
+        "stars": 2,
+        "reason": "可由根式函数连续性直接代入，或用夹逼准则，属基础。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-eca93681b020-q0016",
       "stars": 3,
-      "reason": "需先裂项求和化为简单分式，再用重要极限求值，步骤较多。",
+      "reason": "先化简等差和并裂项相消，再识别基本指数极限。",
       "concepts": [
         "裂项求和",
         "重要极限"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "808b1118fbd89aae1d33d1b3b4a1b1ec85de11394785aeb9306ad2973b84a877",
+      "publish": true,
+      "previousReview": {
+        "stars": 3,
+        "reason": "需先裂项求和化为简单分式，再用重要极限求值，步骤较多。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-eca93681b020-q0017",
-      "stars": 2,
-      "reason": "化为重要极限形式，指数差为常数，直接得结果。",
+      "stars": 3,
+      "reason": "将变底变指数的幂化为标准极限，并保留指数的比例因子。",
       "concepts": [
         "重要极限",
         "极限运算"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "808b1118fbd89aae1d33d1b3b4a1b1ec85de11394785aeb9306ad2973b84a877",
+      "publish": true,
+      "previousReview": {
+        "stars": 2,
+        "reason": "化为重要极限形式，指数差为常数，直接得结果。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-eca93681b020-q0018",
-      "stars": 2,
-      "reason": "用最大项与两倍最大项放缩，夹逼得极限，属基础题。",
+      "stars": 3,
+      "reason": "利用大小关系比较两项幂，构造同极限的上下界。",
       "concepts": [
         "夹逼准则",
         "n次根极限"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "808b1118fbd89aae1d33d1b3b4a1b1ec85de11394785aeb9306ad2973b84a877",
+      "publish": true,
+      "previousReview": {
+        "stars": 2,
+        "reason": "用最大项与两倍最大项放缩，夹逼得极限，属基础题。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-eca93681b020-q0019",
-      "stars": 2,
-      "reason": "化为重要极限的变形，指数多出一次项后求极限。",
+      "stars": 3,
+      "reason": "把底数写成倒数，再将变指数拆成标准极限与比例因子。",
       "concepts": [
         "重要极限",
         "极限运算"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "808b1118fbd89aae1d33d1b3b4a1b1ec85de11394785aeb9306ad2973b84a877",
+      "publish": true,
+      "previousReview": {
+        "stars": 2,
+        "reason": "化为重要极限的变形，指数多出一次项后求极限。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-eca93681b020-q0020",
-      "stars": 2,
-      "reason": "共n项，提公因子后放缩，两端极限相同，用夹逼准则。",
+      "stars": 3,
+      "reason": "找到每个加数的统一界，并同时计入项数和外面的因子。",
       "concepts": [
         "夹逼准则",
         "放缩法"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "808b1118fbd89aae1d33d1b3b4a1b1ec85de11394785aeb9306ad2973b84a877",
+      "publish": true,
+      "previousReview": {
+        "stars": 2,
+        "reason": "共n项，提公因子后放缩，两端极限相同，用夹逼准则。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-eca93681b020-q0021",
       "stars": 3,
-      "reason": "共n项，取最大最小项放缩后两端极限相同，用夹逼准则。",
+      "reason": "同时估计分子和分母，控制所有加数后再求和取极限。",
       "concepts": [
         "夹逼准则",
         "放缩法"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "808b1118fbd89aae1d33d1b3b4a1b1ec85de11394785aeb9306ad2973b84a877",
+      "publish": true,
+      "previousReview": {
+        "stars": 3,
+        "reason": "共n项，取最大最小项放缩后两端极限相同，用夹逼准则。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "u-calculus-ab40c7db5359fac8",

@@ -1,0 +1,52 @@
+﻿小节,补充序号,补充题号,补充批次,PDF题号,PDF批次,关系,补充到PDF的选项映射,补充原标,补充现答,PDF答案,查重后对应的主记录,补充到主记录的映射,核对说明
+1.1,3,u-calculus-c1f68b15f6e402ff,cal-01-050,s-6b82188494c1-q0003,cal-01-001,同题,ABCD,B,B,B,s-6b82188494c1-q0003,ABCD,题干和四项按原件相同，依次为无法判断、奇函数、偶函数、非奇非偶。PDF 对应的发布题干另加“在 \(\mathbb R\) 上”，两份原件均无此限定。
+1.1,4,u-calculus-bded578c4c5ba4a3,cal-01-050,s-6b82188494c1-q0036,cal-01-004,同题,ABCD,D,D,D,s-6b82188494c1-q0036,ABCD,题干和四对函数相同，按序检查恒等函数与根式、两种对数、常数与商、绝对值与根式。PDF 的 B 无重复片，解析用字为“对应法则”。第 49 题只有 C、D 与本题 A、B 相同，正确项是另一对函数。
+1.1,7,u-calculus-fa52dd0ce8da4bd4,cal-01-050,s-6b82188494c1-q0034,cal-01-004,同题,ABCD,B,B,B,s-6b82188494c1-q0034,ABCD,"题干和四项相同，区间长度依次为 \(\pi/2,\pi,\pi,\pi/2\)，前两项闭，后两项开。第 32 题虽同问，正确项为 A，C、D 的端点不同。第 8 题内函数为 \(\sin 2x\)。"
+1.1,8,u-calculus-fcd289f7be55e368,cal-01-050,s-6b82188494c1-q0044,cal-01-005,保留异文或变式,ABCD,B,B,B,,,题干与 A、B、D 相同。HTML 的 C 作“单点递增”，PDF 作“单调递增”，据此认定为对应位置上的异文。PDF 的差角为 \((x_2-x_1)/2\)，结论前用“故”。
+1.1,10,u-calculus-3dbbecf56e17683f,cal-01-050,s-6b82188494c1-q0007,cal-01-001,同题,ABCD,D,D,D,s-6b82188494c1-q0007,ABCD,"题干和四项相同，候选闭区间依次是 \([-1,1]\)、\([0,1]\)、\([0,4]\)、\([1,4]\)，最后一项取到两个零值端点。"
+1.1,11,u-calculus-6d7bf0cb99465fc4,cal-01-051,s-6b82188494c1-q0008,cal-01-001,同题,ABCD,B,B,B,s-6b82188494c1-q0008,ABCD,原卷和补充原图均用闭区间，两者解析也都用逗号。补充题发布文本把该处误录为 [0.1]。
+1.1,12,u-calculus-75b4ac94e2e19e04,cal-01-051,s-6b82188494c1-q0037,cal-01-004,同题,ABCD,A,A,A,s-6b82188494c1-q0037,ABCD,原卷解析取交集后写明正段从一开始。补充解析误从零开始，绿色标记仍为 A。
+1.1,13,u-calculus-aa817a8184209400,cal-01-051,s-6b82188494c1-q0009,cal-01-001,同题,ABCD,D,D,D,s-6b82188494c1-q0009,ABCD,两版四项及解答相同，B 的第二段均从负无穷到正一，含整个第一段。
+1.1,15,u-calculus-a1c70310b3971611,cal-01-051,s-6b82188494c1-q0011,cal-01-002,保留异文或变式,ABCD,A,A,A,,,补充题首句明给立方函数严格递增，原卷直接问哪一个不等式恒成立。选项与答案同序，有无提示分别保留。
+1.1,16,u-calculus-63bcfb8cf21c9355,cal-01-051,s-6b82188494c1-q0038,cal-01-004,同题,ABCD,A,A,A,s-6b82188494c1-q0038,ABCD,两份原件的 C 均为用“或”连接的一个集合。补充发布版在完整 C 项后多出截取的尾片。
+1.1,17,u-calculus-6c091b0485e12ca1,cal-01-051,s-6b82188494c1-q0035,cal-01-004,同题,ABCD,A,A,A,s-6b82188494c1-q0035,ABCD,原卷解析第一处取整不等式用小于等于，补充解析误用严格小于。两份末句均误作“定义域中”。
+1.1,18,u-calculus-b0316518ef2d20bf,cal-01-051,s-6b82188494c1-q0040,cal-01-004,同题,ABCD,C,C,C,s-6b82188494c1-q0040,ABCD,补充题多出作答方括号。两版分段式、端点及四项各分支逐一相同。
+1.1,19,u-calculus-c03f4e043d8bc913,cal-01-051,s-6b82188494c1-q0012,cal-01-002,同题,ABCD,A,A,A,s-6b82188494c1-q0012,ABCD,考查区间同为正半轴，四个文字选项和差值论证相同。
+1.1,20,u-calculus-439aca0424ada9e5,cal-01-051,s-6b82188494c1-q0013,cal-01-002,同题,ABCD,B,B,B,s-6b82188494c1-q0013,ABCD,两版的指数底数、分式、四选项和反函数输入范围均一致。
+1.1,21,u-calculus-d8e99ef2afb001af,cal-01-051,s-6b82188494c1-q0014,cal-01-002,同题,ABCD,A,A,A,s-6b82188494c1-q0014,ABCD,参数均严格为正，原定义域和四项的左右端点一致。
+1.10,1,u-calculus-91f1bbac35994451,cal-01-053,s-f76bc88ff42f-q0001,cal-01-047,同题,ABCD,C,C,C,s-f76bc88ff42f-q0001,ABCD,底数为 2x/(x+1)，指数为 4x/(x−1)。
+1.10,2,u-calculus-4b88d049f39e2602,cal-01-054,s-f76bc88ff42f-q0002,cal-01-047,同题,ABCD,C,C,C,s-f76bc88ff42f-q0002,ABCD,与 PDF 第 8 题、补充第 15 题同题同序。补充第 2 题和 PDF 第 2 题的解法均写成两个极限因子。
+1.10,3,u-calculus-5ff1dce83d941db4,cal-01-054,s-f76bc88ff42f-q0026,cal-01-049,同题,ABCD,D,D,D,s-f76bc88ff42f-q0026,ABCD,补充题面和原解均明确为零点右极限，佐证 PDF 题面误印的箭头。
+1.10,4,u-calculus-7fc229bd80e20a14,cal-01-054,s-f76bc88ff42f-q0028,cal-01-049,同题,BACD,B,A,B,s-f76bc88ff42f-q0028,BACD,补充原卷把 B 标绿，现有复核已更正为 A，意为连续函数与不连续函数的和、差必不连续。补充 A 对应 PDF 的 B。保留原标与更正记录。
+1.10,5,u-calculus-42587671074c612b,cal-01-054,s-f76bc88ff42f-q0003,cal-01-047,同题,ABCD,A,A,A,s-f76bc88ff42f-q0003,ABCD,分子为 ln(1+x²)，分母为 sin(1+x²)，同序。
+1.10,6,u-calculus-28157038d5b92c77,cal-01-054,s-f76bc88ff42f-q0034,cal-01-050,同题,ABCD,C,C,C,s-f76bc88ff42f-q0034,ABCD,极限点为 π，指数为两倍正割，选项同序。
+1.10,7,u-calculus-9dbf3bf9eb457cad,cal-01-054,s-f76bc88ff42f-q0020,cal-01-048,同题,ABCD,B,B,B,s-f76bc88ff42f-q0020,ABCD,底数 x+eˣ，指数为 1/x，选项同序。
+1.10,8,u-calculus-6d4d1f061e76d5db,cal-01-054,s-f76bc88ff42f-q0021,cal-01-049,同题,ABCD,B,B,B,s-f76bc88ff42f-q0021,ABCD,指数为 3/tan x，四个选项的指数依次为 1、6、2、3。
+1.10,9,u-calculus-683786d0d9a20335,cal-01-054,s-f76bc88ff42f-q0030,cal-01-049,同题,ABCD,A,A,A,s-f76bc88ff42f-q0030,ABCD,题面和选项相同。补充解析首行的末因子写成 1/cos x，恒等拆分应为 1/cos 2x。二者极限同为 1，PDF 原解分母正确。
+1.10,10,u-calculus-4960a55de5ae1096,cal-01-054,s-f76bc88ff42f-q0004,cal-01-047,同题,ABCD,B,B,B,s-f76bc88ff42f-q0004,ABCD,正切的 n 次方，角为 π/4+1/n。
+1.10,11,u-calculus-56d15fc12f9c98a5,cal-01-054,s-f76bc88ff42f-q0015,cal-01-048,保留异文或变式,DC--,A,A,D,,,同一极限，补充 A、B 对应 PDF 的 D、C，余两项无对应。补充为 −1/3、0，PDF 为 −2/3、2/3。1.7 第 26 题同干，余两项为 −6、6。三题均得 −1/6，须分别保留。
+1.10,12,u-calculus-c37bbaa3a4dbba72,cal-01-055,s-f76bc88ff42f-q0006,cal-01-047,同题,ABCD,D,D,D,s-f76bc88ff42f-q0006,ABCD,用 x 次根式表示的零点右极限。同组另有补充第 20 题，对应 PDF 第 12 题。
+1.10,13,u-calculus-d6818307906bef51,cal-01-055,s-f76bc88ff42f-q0005,cal-01-047,同题,ABCD,B,B,B,s-f76bc88ff42f-q0005,ABCD,指数为 x/2，同序。
+1.10,14,u-calculus-fe893950946419c7,cal-01-055,s-f76bc88ff42f-q0007,cal-01-047,同题,ABCD,D,D,D,s-f76bc88ff42f-q0007,ABCD,余弦自变量为 1/x，外指数为 x²。
+1.10,15,u-calculus-2f0f70caf907404b,cal-01-055,s-f76bc88ff42f-q0008,cal-01-047,同题,ABCD,C,C,C,s-f76bc88ff42f-q0002,ABCD,与 PDF 第 2 题、补充第 2 题同题同序。补充第 15 题和 PDF 第 8 题的解析均保留四个极限因子。
+1.10,16,u-calculus-09edd61dd28d2611,cal-01-055,s-f76bc88ff42f-q0009,cal-01-047,同题,ABCD,D,D,D,s-f76bc88ff42f-q0009,ABCD,根号差在余弦内。
+1.10,17,u-calculus-515440d0028e7e7b,cal-01-055,s-f76bc88ff42f-q0010,cal-01-047,同题,ABCD,B,B,B,s-f76bc88ff42f-q0010,ABCD,底数为 (x+3)/(x+5)，指数为 x。
+1.10,18,u-calculus-9a056479f26e8e25,cal-01-055,s-f76bc88ff42f-q0011,cal-01-048,保留异文或变式,AB-D,D,D,D,,,题干和 A、B、D 一致。补充 C 印为 cox²x，PDF C 为 cos²x。待审定校字，不能按原印直接合并。
+1.10,19,u-calculus-c0ccbba9536cd1e0,cal-01-055,s-f76bc88ff42f-q0033,cal-01-050,同题,ABCD,B,B,B,s-f76bc88ff42f-q0033,ABCD,底数为三个指数函数的平均值，指数为 3/x。
+1.10,20,u-calculus-6fe7f0c9c6992899,cal-01-055,s-f76bc88ff42f-q0012,cal-01-048,同题,ABCD,C,C,C,s-f76bc88ff42f-q0006,CADB,幂形式和四个选项同序。在实数定义域内只从右侧趋于零。若与 PDF 第 6 题对照，补充 A–D 依次对应 C、A、D、B。
+1.10,21,u-calculus-9e0a395fc927ab83,cal-01-055,s-f76bc88ff42f-q0013,cal-01-048,同题,ABCD,C,C,C,s-f76bc88ff42f-q0013,ABCD,根指数均为 n，两个被开方数为 5 和 6。
+1.10,22,u-calculus-c163fddacb50096f,cal-01-056,s-f76bc88ff42f-q0022,cal-01-049,同题,ABCD,A,A,A,s-f76bc88ff42f-q0022,ABCD,分母为 1−cos x，四项同序。1.7 第 38 题同干，C、D 不同。
+1.10,23,u-calculus-cb757edd0354c6a6,cal-01-056,s-f76bc88ff42f-q0027,cal-01-049,同题,ABCD,C,C,C,s-f76bc88ff42f-q0027,ABCD,补充解析两处极限均指向 1，印证 PDF 的箭头校字。
+1.10,24,u-calculus-7a8c95601080b4f2,cal-01-056,s-f76bc88ff42f-q0025,cal-01-049,同题,ABCD,A,A,A,s-f76bc88ff42f-q0025,ABCD,指数为 1/(1−x)，四项同序。
+1.10,25,u-calculus-cc57d7e658ba4866,cal-01-056,s-f76bc88ff42f-q0024,cal-01-049,同题,ABCD,B,B,B,s-f76bc88ff42f-q0024,ABCD,补充解析两处极限均指向零，印证 PDF 的箭头校字。
+1.10,26,sup-92a7b8ed3bb3-q0026,,s-f76bc88ff42f-q0029,cal-01-049,发布库已关联,ABCD,,,A,s-f76bc88ff42f-q0029,ABCD,补充题号已登记在 PDF 第 29 题的 provenance 中，不新增合并。与 1.6.2 第 8 题同干但选项不同。
+1.10,27,u-calculus-7305ae9a2dc823df,cal-01-056,s-f76bc88ff42f-q0023,cal-01-049,同题,ABCD,A,A,A,s-f76bc88ff42f-q0023,ABCD,二次多项式完整位于根号内，原解均为“略”。
+1.10,30,u-calculus-133ca4dfe6726d2c,cal-01-056,s-f76bc88ff42f-q0014,cal-01-048,同题,ABCD,B,B,B,s-f76bc88ff42f-q0014,ABCD,连续且处处非零的函数作为商的分母，四项同序。
+1.10,31,sup-92a7b8ed3bb3-q0031,,s-f76bc88ff42f-q0015,cal-01-048,发布库已关联,ABCD,,,D,s-f76bc88ff42f-q0015,ABCD,补充题号已登记在 PDF 第 15 题的 provenance 中，不新增合并。与补充第 11 题同干但选项不同。
+1.10,32,u-calculus-b2987ef65a3048df,cal-01-056,s-f76bc88ff42f-q0016,cal-01-048,保留异文或变式,ABCD,D,D,D,,,补充题面印为 2cox2x，原解与 PDF 题面均为 2cos2x，四项同序。待审定校字，不能按原印直接合并。
+1.10,33,u-calculus-f39d01cafa75d6d9,cal-01-056,s-f76bc88ff42f-q0032,cal-01-050,同题,ABCD,A,A,A,s-f76bc88ff42f-q0032,ABCD,底数为 sin(2/x)+cos(1/x)，指数为 x。
+1.10,34,u-calculus-d2cc88b4ad8b05f8,cal-01-057,s-f76bc88ff42f-q0017,cal-01-048,同题,ABCD,B,B,B,s-f76bc88ff42f-q0017,ABCD,底数为 (x+3)/(x+1)，指数为 2x+1。
+1.10,35,u-calculus-eccfba045eb3a516,cal-01-057,s-f76bc88ff42f-q0031,cal-01-050,同题,ABCD,A,A,A,s-f76bc88ff42f-q0031,ABCD,底数为 (2x+3)/(2x+1)，指数为 x+1。
+1.10,36,u-calculus-3674a8ec44cabaf8,cal-01-057,s-f76bc88ff42f-q0018,cal-01-048,同题,ABCD,B,B,B,s-f76bc88ff42f-q0018,ABCD,底数为 3−2x，指数为 1/(x−1)。
+1.10,37,u-calculus-3232a6864acd5362,cal-01-057,s-f76bc88ff42f-q0019,cal-01-048,同题,ABCD,C,C,C,s-f76bc88ff42f-q0019,ABCD,底数为 1+cos x，指数为 3/cos x。
+1.11,2,u-calculus-4a1229c2349df56e,cal-01-057,s-5510ec9ef5b5-q0008,cal-01-050,保留异文或变式,DAC-,D,D,D,,,同一方程，开区间内严格递减且两端异号，确有一根。PDF 仅 D 成立。补充 A“至少有一个根”和 D“只有一个根”同时成立，建议在第 057 批按待裁定处理。

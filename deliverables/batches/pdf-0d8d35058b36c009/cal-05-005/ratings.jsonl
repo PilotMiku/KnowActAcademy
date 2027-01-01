@@ -1,0 +1,10 @@
+{"id": "s-5c90c116e2c1-q0011", "sourceStar": 1, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "用部分和之差证明必要条件，并用调和级数排除逆命题。", "confidence": "high"}
+{"id": "s-5c90c116e2c1-q0012", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "辨清求和指标，识别与指标无关的非零常数项。", "confidence": "high"}
+{"id": "s-5c90c116e2c1-q0013", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "利用部分和线性性质，并在分母非零时反证逐项相除的结论。", "confidence": "high", "reviewNote": "第二位校对者按常规解法复核，确认由 4 星调为 2 星。"}
+{"id": "s-5c90c116e2c1-q0014", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "对倒数级数使用收敛必要条件，再由正性确定发散方向。", "confidence": "high", "reviewNote": "第二位校对者按常规解法复核，确认由 4 星调为 2 星。"}
+{"id": "s-5c90c116e2c1-q0015", "sourceStar": 3, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "外层通项是内层部分和，需分别处理正参数与非正参数，证明通项均不趋零。", "confidence": "high"}
+{"id": "s-5c90c116e2c1-q0016", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需辨认周期项、两个等比级数以及变次根式的极限，并检查首项定义。", "confidence": "high"}
+{"id": "s-5c90c116e2c1-q0017", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "分别检验通项极限、调和级数下界和删去有限项后的等比尾级数。", "confidence": "high"}
+{"id": "s-5c90c116e2c1-q0018", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "在部分和线性性质之外，需要构造两个条件收敛级数使逐项乘积发散。", "confidence": "high"}
+{"id": "s-5c90c116e2c1-q0019", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "需将阶乘商写成逐项乘积，并找到统一小于一的上界。", "confidence": "high"}
+{"id": "s-5c90c116e2c1-q0020", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "结合等比级数、调和级数和变指数极限，区分通项极限与级数的和。", "confidence": "high"}

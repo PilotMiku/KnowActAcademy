@@ -1,0 +1,10 @@
+{"id": "s-c7705bea6524-q0004", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "识别正弦有界，用一次绝对值估计即可夹逼。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0006", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先用递推式找下界，再由下界判单调性，收敛后解不动点方程。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0007", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "把复合正切的自变量压到二阶小量，再与分母的一阶量比较，需兼顾内层的零点。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0008", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "分子分母同除最高次幂后直接代入，只有一次标准化简。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0009", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "识别零比零型，选取共轭式有理化，消去公因子后再取极限。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0010", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需同时匹配对数和反正切的两个标准极限，保留内层倍数。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0011", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "初项可能超过临界值，需从第二项建立不变区间，再判单调并排除零不动点。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0012", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先有理化根式差，再约去根号下的共同尺度，避免无穷大相减。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0013", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "分子、分母都有抵消，需两次有理化，再用三角恒等式消去同阶因子。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0014", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "以递推保持的区间证明单调有界，再用取值范围筛选不动点。", "confidence": "high"}

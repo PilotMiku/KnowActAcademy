@@ -86,7 +86,7 @@ export function roundReport(p, bank, state) {
 
 // Use answer-specific prompts only for the verified source version.
 export function optionPrompt(q, response, bank) {
-  if (response.correct !== false || !bank.managedBundle || (bank.sourceRevision ?? bank.revision) !== 'pdf-210ba6a0e9f763a0') return '';
+  if (response.correct !== false || !bank.managedBundle || (bank.sourceRevision ?? bank.revision) !== 'pdf-3af8a2d75a7f72ca') return '';
   switch (q.id) {
     case 's-6b82188494c1-q0001':
       if (response.answer === 'A') return '核对一次项的符号。平方展开得到 $4x$，再加上 $-10x$，合并后是 $-6x$。';

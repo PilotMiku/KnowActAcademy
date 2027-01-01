@@ -1,0 +1,10 @@
+{"id": "s-f76bc88ff42f-q0001", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "先分离底数与一的差，再和奇异指数配对。", "confidence": "high"}
+{"id": "s-f76bc88ff42f-q0002", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需要先处理相减项的抵消，再比较五阶量。", "confidence": "high"}
+{"id": "s-f76bc88ff42f-q0003", "sourceStar": 4, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "分母极限非零，连续代入即可。", "confidence": "high", "secondReview": "校对组 49 独立核得 A，分母趋于正数，直接代入即可，同意 1 星。"}
+{"id": "s-f76bc88ff42f-q0004", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "把幂的对数识别成对数正切的差商。", "confidence": "high"}
+{"id": "s-f76bc88ff42f-q0005", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "标准指数极限直接取平方根。", "confidence": "high"}
+{"id": "s-f76bc88ff42f-q0006", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "把变根指数化为对数商，并处理内层平方根的阶数。", "confidence": "high"}
+{"id": "s-f76bc88ff42f-q0007", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "对数化后需让余弦差的二阶项与指数抵消。", "confidence": "high"}
+{"id": "s-f76bc88ff42f-q0008", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "三角差须先因式分解，再配成多个标准极限。", "confidence": "high"}
+{"id": "s-f76bc88ff42f-q0009", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先将根式差有理化，再利用余弦的连续性。", "confidence": "high"}
+{"id": "s-f76bc88ff42f-q0010", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "把分式改为一加小量，核对指数与平移分母的比例。", "confidence": "high"}

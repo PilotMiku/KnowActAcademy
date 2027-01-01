@@ -89,9 +89,9 @@ def markdown(report):
     c, source = report['counts'], report['sources']
     lines = ['# 题量重算', '', f"题库版本：`{report['revision']}`。", '',
              report['definition'], '',
-             f"全站 **{c['total']:,} 条题目记录**：原 PDF {source['originalPdf']:,} 条、补充新增 {source['supplementAdded']:,} 条。其中可评分 {c['scorable']:,} 条；待核实或缺损记录保留但不计评分。", '',
-             f"来源对账：PDF {source['originalPdf']:,} + 补充资料原始 {source['supplementEntries']:,} − 既有确认合并 {source['previouslyMerged']:,} = {c['total']:,}。此次仅重新统计，没有删除或合并任何记录。", '',
-             '这些数字是已保存记录数，不是已经完成数学等价核验的独立题目数。题号不同、来源不同不构成独立数学题的证明；相似文本也不构成重复题的证明。', '',
+             f"数学归档库有 **{c['total']:,} 条题目记录**，原 PDF {source['originalPdf']:,} 条，补充新增 {source['supplementAdded']:,} 条。其中可评分 {c['scorable']:,} 条，待核实或缺损记录保留供查阅。", '',
+             f"原 PDF {source['originalPdf']:,} 条，补充资料 {source['supplementEntries']:,} 条，扣除导入时已合并的 {source['previouslyMerged']:,} 条，共 {c['total']:,} 条。", '',
+             '下表保留数学归档库的全部题号。练习库还会[合并确认的重复题](CONFIRMED_DUPLICATES.md)并计入课程包。按章查看练习题量时请使用[发布清单](../deliverables/review/README.md)。', '',
              '运行 `python3 scripts/count_questions.py` 可重算；`--check` 检查登记结果与当前题库一致。', '',
              '| 科目 / 章节 | 全部记录 | PDF | 补充新增 | 可评分 |',
              '| --- | ---: | ---: | ---: | ---: |']

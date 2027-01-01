@@ -1,0 +1,10 @@
+{"id": "s-f3c2285366b2-q0026", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先把正弦与正切之差写成含余弦差的乘积，再用两种根式差的等价无穷小比较三阶项。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0027", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "在分子加减 1 后分别有理化、应用半角公式，须把两个二阶量的系数相加。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0001", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "把指数写成 \\((a/x)(b/a)\\) 后，直接应用一次第二重要极限。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0002", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "识别出 \\(\\ln t\\) 在 \\(a\\) 处的差商即可应用求导公式，或直接用 \\(\\ln(1+x/a)\\sim x/a\\)。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0003", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "将 \\(-2x\\) 整体代入第二重要极限，保留外层幂次的负号。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0004", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "先将底数写成 \\(1-2/(x+1)\\)，再求 \\(-2/(x+1)\\) 与 \\(x-4\\) 的乘积极限，辨清常数项的影响。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0005", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "从两个一次式的差提取无穷小，并把指数配成其倒数乘以趋于常数的因子。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0006", "sourceStar": 1, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "须区分趋零和趋于无穷的方向，前两项用对数增长速度判别，后两项用重要极限。", "confidence": "high", "secondReview": "主校对者复审同意 3 星。趋零的两项取对数后分别为 \\(\\pm\\ln(1+t)/t\\)，\\(t\\to+\\infty\\) 时均趋零。趋于无穷的两项均得 \\(e^{-1}\\)。需分辨这两类极限，只有 D 成立。"}
+{"id": "s-73cc3a94d49a-q0007", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "将 \\(-2x\\) 代入第二重要极限即可得到外层指数 \\(-2\\)。与第 3 题同式，选项顺序不影响解法。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0008", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "利用余切平方与正切平方互为倒数，一次整体换元即可套用第二重要极限。", "confidence": "high"}

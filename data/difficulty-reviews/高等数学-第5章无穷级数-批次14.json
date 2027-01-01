@@ -1,0 +1,659 @@
+{
+  "subject": "高等数学",
+  "chapter": "第5章 无穷级数",
+  "reviewer": "Codex 校对组",
+  "batch": "batch-14",
+  "scope": "pdf-0d8d35058b36c009 中cal-05-001 至 005的新增复评记录，共 50 题",
+  "ratings": [
+    {
+      "id": "s-447e052c5a79-q0001",
+      "stars": 2,
+      "reason": "按零次幂确定首项，读出负倒数形式的公比后直接求和。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0002",
+      "stars": 3,
+      "reason": "裂项后两列分母相隔三位，要保留开头和末尾各三项。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0003",
+      "stars": 2,
+      "reason": "识别公比为参数的倒数，再解绝对值不等式。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0004",
+      "stars": 2,
+      "reason": "把下标平移一位，扣除少掉的首项。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0005",
+      "stars": 2,
+      "reason": "相邻部分和直接相减，需检查首项也符合所得公式。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0006",
+      "stars": 2,
+      "reason": "相邻部分和相减后提取公因子即可化简。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0007",
+      "stars": 2,
+      "reason": "公比为负倒数，检验绝对值并排除两个边界。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0008",
+      "stars": 3,
+      "reason": "用有限部分和联系偶数项和与交错和，须同时证明奇、偶部分和趋于同一值。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0009",
+      "stars": 2,
+      "reason": "提取与求和下标无关的因子即可套用等比级数公式。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0010",
+      "stars": 2,
+      "reason": "按两位循环节移动小数点并相减。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0011",
+      "stars": 2,
+      "reason": "偶数项和是原和的四分之一，作一次减法即可得到奇数项和。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0012",
+      "stars": 2,
+      "reason": "将分子分母的同次幂合并，检验公比后直接求和。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0013",
+      "stars": 3,
+      "reason": "识别三项符号周期，按周期分组后再求等比级数的和。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0014",
+      "stars": 3,
+      "reason": "先构造相邻二因子分式的差，再用部分和消去中间项。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0015",
+      "stars": 3,
+      "reason": "先确定偶数项占总和的比例，再按首项为负组合奇偶两部分。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0016",
+      "stars": 3,
+      "reason": "将平方拆为两个能与阶乘约分的项，并分别确定起始下标。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0017",
+      "stars": 3,
+      "reason": "先用有限部分和表示交错和，再由奇数项和推出原级数的收敛性和总和。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0018",
+      "stars": 3,
+      "reason": "把三个根式改写成相邻差的差，再有理化末项求极限。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0019",
+      "stars": 2,
+      "reason": "用相邻部分和作差，通分后核对首项。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0020",
+      "stars": 2,
+      "reason": "从交替符号读出负公比后代入等比级数求和公式。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0021",
+      "stars": 2,
+      "reason": "分别使用通项趋零的必要条件、调和级数和几何级数的敛散性，再统计个数。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0022",
+      "stars": 2,
+      "reason": "用相邻项相消写出部分和，再由数列的极限求尾项极限。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0023",
+      "stars": 3,
+      "reason": "分别求几何部分和与裂项部分和，再合并取极限。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0024",
+      "stars": 3,
+      "reason": "将系数中的自然数与等比因子分开，用错位相减求和并处理末项。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0025",
+      "stars": 3,
+      "reason": "识别部分和中的等距分点与区间长度，化为定积分。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0026",
+      "stars": 2,
+      "reason": "确定首项为一、公比为参数的相反数，直接套用几何级数求和公式。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0027",
+      "stars": 2,
+      "reason": "把后两项看成相邻项之差，确定相消后留下的起始项。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0028",
+      "stars": 3,
+      "reason": "构造相邻两项的差，消去中间项后核对首尾。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0029",
+      "stars": 2,
+      "reason": "从首项的下标确定余项起点，再套用几何级数求和公式。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-447e052c5a79-q0030",
+      "stars": 3,
+      "reason": "利用错位相减将奇数系数化为常数，处理尾项再求极限。",
+      "concepts": [
+        "常数项级数的概念"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d13801e5bf5c0c87fa305fae92938b8cf373d2c4a6fbb9f13472266aaad3d4ad",
+      "publish": true
+    },
+    {
+      "id": "s-5c90c116e2c1-q0001",
+      "stars": 3,
+      "reason": "需区分和与通项的极限，用反例检验开方后的收敛性。",
+      "concepts": [
+        "收敛级数的基本性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "de33ec000ecc57474030f8fa0a3bc6b2e63b535b0abef018627ae68c5fa544ea",
+      "publish": true
+    },
+    {
+      "id": "s-5c90c116e2c1-q0002",
+      "stars": 3,
+      "reason": "需辨认分组部分和为原部分和的子列，并用条件收敛级数检验两种变换。",
+      "concepts": [
+        "收敛级数的基本性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "de33ec000ecc57474030f8fa0a3bc6b2e63b535b0abef018627ae68c5fa544ea",
+      "publish": true
+    },
+    {
+      "id": "s-5c90c116e2c1-q0003",
+      "stars": 3,
+      "reason": "将阶乘与变指数的增长比较化为相邻项比值，再建立几何上界。",
+      "concepts": [
+        "收敛级数的基本性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "de33ec000ecc57474030f8fa0a3bc6b2e63b535b0abef018627ae68c5fa544ea",
+      "publish": true
+    },
+    {
+      "id": "s-5c90c116e2c1-q0004",
+      "stars": 1,
+      "reason": "通项不趋零，直接应用级数收敛的必要条件。",
+      "concepts": [
+        "收敛级数的基本性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "de33ec000ecc57474030f8fa0a3bc6b2e63b535b0abef018627ae68c5fa544ea",
+      "publish": true
+    },
+    {
+      "id": "s-5c90c116e2c1-q0005",
+      "stars": 2,
+      "reason": "计算两个标准三角极限并检验通项是否趋零。",
+      "concepts": [
+        "收敛级数的基本性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "de33ec000ecc57474030f8fa0a3bc6b2e63b535b0abef018627ae68c5fa544ea",
+      "publish": true
+    },
+    {
+      "id": "s-5c90c116e2c1-q0006",
+      "stars": 2,
+      "reason": "用两个不同幂次的正项级数分别检验两种可能。",
+      "concepts": [
+        "收敛级数的基本性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "de33ec000ecc57474030f8fa0a3bc6b2e63b535b0abef018627ae68c5fa544ea",
+      "publish": true
+    },
+    {
+      "id": "s-5c90c116e2c1-q0007",
+      "stars": 3,
+      "reason": "需将差分求和与交错级数反例结合，排除三种看似保敛的操作。",
+      "concepts": [
+        "收敛级数的基本性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "de33ec000ecc57474030f8fa0a3bc6b2e63b535b0abef018627ae68c5fa544ea",
+      "publish": true
+    },
+    {
+      "id": "s-5c90c116e2c1-q0008",
+      "stars": 2,
+      "reason": "构造逐项抵消的例子，再用收敛例子检验必然性。",
+      "concepts": [
+        "收敛级数的基本性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "de33ec000ecc57474030f8fa0a3bc6b2e63b535b0abef018627ae68c5fa544ea",
+      "publish": true
+    },
+    {
+      "id": "s-5c90c116e2c1-q0009",
+      "stars": 3,
+      "reason": "从部分和的线性运算证明正向命题，再区分抵消与单边发散两种情形。",
+      "concepts": [
+        "收敛级数的基本性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "de33ec000ecc57474030f8fa0a3bc6b2e63b535b0abef018627ae68c5fa544ea",
+      "publish": true
+    },
+    {
+      "id": "s-5c90c116e2c1-q0010",
+      "stars": 4,
+      "reason": "任意项级数不能直接用正项比较法，需要构造相对误差趋零而累加发散的扰动。",
+      "concepts": [
+        "收敛级数的基本性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "de33ec000ecc57474030f8fa0a3bc6b2e63b535b0abef018627ae68c5fa544ea",
+      "publish": true
+    },
+    {
+      "id": "s-5c90c116e2c1-q0011",
+      "stars": 2,
+      "reason": "用部分和之差证明必要条件，并用调和级数排除逆命题。",
+      "concepts": [
+        "收敛级数的基本性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "de33ec000ecc57474030f8fa0a3bc6b2e63b535b0abef018627ae68c5fa544ea",
+      "publish": true
+    },
+    {
+      "id": "s-5c90c116e2c1-q0012",
+      "stars": 2,
+      "reason": "辨清求和指标，识别与指标无关的非零常数项。",
+      "concepts": [
+        "收敛级数的基本性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "de33ec000ecc57474030f8fa0a3bc6b2e63b535b0abef018627ae68c5fa544ea",
+      "publish": true
+    },
+    {
+      "id": "s-5c90c116e2c1-q0013",
+      "stars": 2,
+      "reason": "利用部分和线性性质，并在分母非零时反证逐项相除的结论。",
+      "concepts": [
+        "收敛级数的基本性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "de33ec000ecc57474030f8fa0a3bc6b2e63b535b0abef018627ae68c5fa544ea",
+      "publish": true
+    },
+    {
+      "id": "s-5c90c116e2c1-q0014",
+      "stars": 2,
+      "reason": "对倒数级数使用收敛必要条件，再由正性确定发散方向。",
+      "concepts": [
+        "收敛级数的基本性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "de33ec000ecc57474030f8fa0a3bc6b2e63b535b0abef018627ae68c5fa544ea",
+      "publish": true
+    },
+    {
+      "id": "s-5c90c116e2c1-q0015",
+      "stars": 4,
+      "reason": "外层通项是内层部分和，需分别处理正参数与非正参数，证明通项均不趋零。",
+      "concepts": [
+        "收敛级数的基本性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "de33ec000ecc57474030f8fa0a3bc6b2e63b535b0abef018627ae68c5fa544ea",
+      "publish": true
+    },
+    {
+      "id": "s-5c90c116e2c1-q0016",
+      "stars": 3,
+      "reason": "结合周期子列、等比级数与根式的极限，分别检查三组通项。",
+      "concepts": [
+        "收敛级数的基本性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "de33ec000ecc57474030f8fa0a3bc6b2e63b535b0abef018627ae68c5fa544ea",
+      "publish": true
+    },
+    {
+      "id": "s-5c90c116e2c1-q0017",
+      "stars": 3,
+      "reason": "分别检验通项极限、调和级数下界和删去有限项后的等比尾级数。",
+      "concepts": [
+        "收敛级数的基本性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "de33ec000ecc57474030f8fa0a3bc6b2e63b535b0abef018627ae68c5fa544ea",
+      "publish": true
+    },
+    {
+      "id": "s-5c90c116e2c1-q0018",
+      "stars": 3,
+      "reason": "在部分和线性性质之外，需要构造两个条件收敛级数使逐项乘积发散。",
+      "concepts": [
+        "收敛级数的基本性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "de33ec000ecc57474030f8fa0a3bc6b2e63b535b0abef018627ae68c5fa544ea",
+      "publish": true
+    },
+    {
+      "id": "s-5c90c116e2c1-q0019",
+      "stars": 3,
+      "reason": "需将阶乘商写成逐项乘积，并找到统一小于一的上界。",
+      "concepts": [
+        "收敛级数的基本性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "de33ec000ecc57474030f8fa0a3bc6b2e63b535b0abef018627ae68c5fa544ea",
+      "publish": true
+    },
+    {
+      "id": "s-5c90c116e2c1-q0020",
+      "stars": 3,
+      "reason": "结合等比级数、调和级数和变指数极限，区分通项极限与级数的和。",
+      "concepts": [
+        "收敛级数的基本性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "de33ec000ecc57474030f8fa0a3bc6b2e63b535b0abef018627ae68c5fa544ea",
+      "publish": true
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{"id": "s-09902fc40239-q0004", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "用正弦有界性作一次夹逼，再对照零点的函数值。", "confidence": "high"}
+{"id": "s-09902fc40239-q0005", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "分解分母，约分后检查分母在 2 两侧的符号。", "confidence": "high"}
+{"id": "s-09902fc40239-q0006", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "令左极限等于右支在分界点的取值，即可解出参数。", "confidence": "high"}
+{"id": "s-09902fc40239-q0007", "sourceStar": 1, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "要区分必然性与可能性，并构造内外函数都不连续而复合仍连续的例子。", "confidence": "high", "secondReview": "主校对者复核同意 A 和 4 星。只有（1）（4）成立。（4）还可令内函数在零点取 \\(1\\)，其余点取 \\(0\\)，外函数在 \\(0,1\\) 取 \\(0\\)，其余点取 \\(1\\)。内函数在 \\(0\\) 不连续，外函数在 \\(1\\) 不连续，复合恒为零。"}
+{"id": "s-09902fc40239-q0008", "sourceStar": 2, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "须找出分母为零和正切无定义的点，分左右计算零点处的指数极限，再检验其余奇点的类型。", "confidence": "high", "secondReview": "主校对者复核同意 A 和 4 星。零点的左右极限分别为 \\(-1,1\\)，须再排除 \\(1\\) 与 \\(\\pm\\pi/2\\) 三个极点。"}
+{"id": "s-09902fc40239-q0009", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需分别利用小数部分的取值范围和符号函数只取整数的性质，判断两种复合顺序。", "confidence": "high"}
+{"id": "s-09902fc40239-q0010", "sourceStar": 2, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "直接识别 \\(\\sin(1/x)\\) 在零点的典型振荡间断。", "confidence": "high"}
+{"id": "s-09902fc40239-q0011", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "用一次夹逼消去左支的振荡项，直接比较两个单侧极限和点值。", "confidence": "high", "secondReview": "主校对者复核同意 B 和 2 星。左支振荡项的绝对值不超过 \\(|x|\\)，一次夹逼即可判断两侧极限与点值均为 \\(1\\)。"}
+{"id": "s-09902fc40239-q0012", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "分清等号所属分支，再把两侧极限各与点值比较。", "confidence": "high"}
+{"id": "s-09902fc40239-q0013", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先按参数符号判断分子的增长量，提取主项得到分段函数，再查分界点的连续性。", "confidence": "high"}

@@ -1,0 +1,10 @@
+{"id": "s-00ec8d743d0b-q0003", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "清分母后用三个分界点的符号定位两根，并排除增根。", "confidence": "high"}
+{"id": "s-00ec8d743d0b-q0004", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "约去绝对值产生的符号，区分端点附近的真奇点和可控因子。", "confidence": "high"}
+{"id": "s-00ec8d743d0b-q0005", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "要求两段在公共点取值相同，解一个三角方程。", "confidence": "high", "secondReview": "校对组 37 复核同意 2 星。两段都含分界点，同值条件只需解一个三角方程。"}
+{"id": "s-00ec8d743d0b-q0006", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "在半区间上构造平移差，检验端点异号或为零。", "confidence": "high"}
+{"id": "s-00ec8d743d0b-q0007", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "把开区间端点值用于连续延拓，再用单调性排除多根。", "confidence": "high"}
+{"id": "s-00ec8d743d0b-q0008", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "把无穷远处的极限估计和有限闭区间的有界性合并。", "confidence": "high"}
+{"id": "s-00ec8d743d0b-q0009", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先查对数定义域，再分别控制端点极限和取整项。", "confidence": "high"}
+{"id": "s-09902fc40239-q0001", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "分正负和零求逐点极限，再比较两侧。", "confidence": "high"}
+{"id": "s-09902fc40239-q0002", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先保留原式三处禁点，再约分辨别可去点与极点。", "confidence": "high"}
+{"id": "s-09902fc40239-q0003", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "按趋近方向判断指数符号，比较两个有限单侧极限。", "confidence": "high"}

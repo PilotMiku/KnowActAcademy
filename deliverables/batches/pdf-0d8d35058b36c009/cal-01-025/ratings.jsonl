@@ -1,0 +1,10 @@
+{"id": "s-c7705bea6524-q0025", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "先用共轭式消除两个无穷大的差，再按最高次幂约分。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0026", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "要为部分和构造上界，还要用严格比较排除等比级数的极限。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0027", "sourceStar": 4, "newStar": 5, "ratingStatus": "ADJUSTED", "reason": "需证明收敛的充要条件，构造不变区间，分别排除两侧的初值并验证端点。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0028", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "归一化根式后还要控制振荡项，才能用商的极限法则。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0029", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需把变指数幂转成乘积，并比较两侧不同符号的因子与对数的阶。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0001", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "同除以自变量即可直接使用正弦重要极限。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0002", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "先凑出正弦重要极限，再把有理因子按最高次幂归一化。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0003", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "读清复合函数的自变量后，需比较三处无穷小的阶与首项系数。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0004", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "开方后要判断绝对值的符号，才能在右侧套用正弦重要极限。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0005", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "分子各项和分母同除以自变量，直接使用同一条正弦极限公式。", "confidence": "high"}

@@ -1,0 +1,10 @@
+{"id": "s-d2ffeeb943b1-q0003", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "需分别为四个全称命题设计反例，区分对称差、极限和点值。", "confidence": "high"}
+{"id": "s-d2ffeeb943b1-q0004", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "按自变量符号选取主导项，再核对拼接点。", "confidence": "high"}
+{"id": "s-d2ffeeb943b1-q0005", "sourceStar": 5, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先用有限性消去常数项，再有理化并匹配点值。", "confidence": "high", "secondReview": "校对组 37 复核同意 3 星。需要把有限极限迫使分子趋零与有理化后的点值条件衔接起来。"}
+{"id": "s-d2ffeeb943b1-q0006", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "逐层用正弦等价式，再处理嵌套根式的差。", "confidence": "high"}
+{"id": "s-d2ffeeb943b1-q0007", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "用绝对值分左右，再将极限与两个点值比较。", "confidence": "high", "secondReview": "校对组 37 复核同意 2 星。指数趋向和绝对值的左右符号直接确定两函数的连续性。"}
+{"id": "s-d2ffeeb943b1-q0008", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需区分两侧极限不等、单侧发散、振荡和端点连续。", "confidence": "high"}
+{"id": "s-d2ffeeb943b1-q0009", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "按绝对值分段并核实两个边界点的值和单侧极限，联立参数条件再代回。", "confidence": "high"}
+{"id": "s-d2ffeeb943b1-q0010", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "识别有界因子并用夹逼求点值。", "confidence": "high"}
+{"id": "s-00ec8d743d0b-q0001", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "结合零点定理与严格单调性，分别证存在和唯一。", "confidence": "high"}
+{"id": "s-00ec8d743d0b-q0002", "sourceStar": 2, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "直接使用开区间连续的定义。", "confidence": "high"}

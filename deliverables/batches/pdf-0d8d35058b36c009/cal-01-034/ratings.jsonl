@@ -1,0 +1,10 @@
+{"id": "s-cb71d4d9fbf8-q0031", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先有理化确定根式差的阶，再使用反正弦基本极限。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0032", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "一次等价替换后将幂指数相加。", "confidence": "high", "secondReview": "校对组 35 复核同意 2 星。用正弦等价式后只需把幂指数相加。"}
+{"id": "s-cb71d4d9fbf8-q0033", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "用立方差公式分离趋零因子，保留平方。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0034", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "用一次平方差分解直接得到所求系数。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0035", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "分别求出变指数幂差、正切乘积和两因子乘积的阶，再用严格不等式取整数。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0036", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先识别相消的两项，提取三次幂保留差式，再以倒数换元使用题给等价关系。", "confidence": "high", "blindStar": 2, "reviewNote": "盲评因题目已给出等价式拟为 2 星。校对组 35 提醒，分别替换会造成首项相消。复审按先提取三次幂，再整体换元的步骤定为 3 星。"}
+{"id": "s-cb71d4d9fbf8-q0037", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "比较两个二阶对数，并单独验证分子参数为零的情形。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0038", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "对变指数幂取对数，比较对数增量与余弦差的二次项。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0039", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先用有界性处理振荡项，区分同阶与等价，再核对高阶的方向。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0040", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "提取正切与正弦之差的三次项，再与其余各项的阶逐一比较。", "confidence": "high"}

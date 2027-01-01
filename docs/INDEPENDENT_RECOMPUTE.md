@@ -4,7 +4,7 @@
 
 > 这是复核队列，不改题库答案、评分资格、原题或原图。任何答案改动仍须人工确认后经 `question_reviews.py` 写入。
 
-候选来自历史筛查 `pdf-8b725f83ff6497f2`，在题库 `pdf-210ba6a0e9f763a0` 上复算。构建时使用 `data/recompute-candidates.json` 校验题干、选项摘要和参考字母。此结果不自动变更全站的编辑核对状态。
+候选来自历史筛查 `pdf-8b725f83ff6497f2`，在题库 `pdf-3af8a2d75a7f72ca` 上复算。构建时使用 `data/recompute-candidates.json` 校验题干、选项摘要和参考字母。此结果不自动变更全站的编辑核对状态。
 
 ## 结论
 

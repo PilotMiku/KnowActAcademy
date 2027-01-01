@@ -47,11 +47,11 @@ try{
  await page.goto(baseURL+'/#/quality');await page.locator('#quality-evidence').waitFor();
  await page.locator('#quality-evidence').selectOption('independently-reviewed-derivation');
  await page.waitForURL(url=>url.hash.includes('evidence=independently-reviewed-derivation'));
- assert.match(await page.locator('.question-pagination').innerText(),/共 135 题/);
+ assert.match(await page.locator('.question-pagination').innerText(),/共 488 题/);
  assert.match(await page.locator('.collection-meta').first().innerText(),/独立复算/);
  await page.locator('#quality-evidence').selectOption('not-independently-recomputed');
  await page.waitForURL(url=>url.hash.includes('evidence=not-independently-recomputed'));
- assert.match(await page.locator('.question-pagination').innerText(),/共 7578 题/);
+ assert.match(await page.locator('.question-pagination').innerText(),/共 7113 题/);
  await page.setViewportSize({width:320,height:568});
  await page.goto(baseURL+'/#/quality');await page.locator('.quality-notes').waitFor();
  if (!await page.locator('.quality-notes').evaluate(el=>el.open)) await page.locator('.quality-notes summary').click();

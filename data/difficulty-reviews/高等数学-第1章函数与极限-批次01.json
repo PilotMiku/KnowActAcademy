@@ -31,15 +31,24 @@
     },
     {
       "id": "s-6b82188494c1-q0003",
-      "stars": 2,
-      "reason": "需写出复合函数的反函数并比较对应关系，属常规两步推理。",
+      "stars": 3,
+      "reason": "先辨析先取负与求逆的顺序，再用反函数相等推出对称性及奇性。",
       "concepts": [
         "反函数",
         "奇偶性"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 2,
+        "reason": "需写出复合函数的反函数并比较对应关系，属常规两步推理。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0004",
@@ -78,39 +87,66 @@
     },
     {
       "id": "s-6b82188494c1-q0007",
-      "stars": 2,
-      "reason": "由根号与对数非负转化为二次不等式，属常规多步。",
+      "stars": 3,
+      "reason": "要同时满足根式与对数条件，再解二次不等式并检查两个端点。",
       "concepts": [
         "定义域",
         "对数不等式"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 2,
+        "reason": "由根号与对数非负转化为二次不等式，属常规多步。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0008",
-      "stars": 2,
-      "reason": "由内层值域列出三角不等式并除以系数，方法常规。",
+      "stars": 3,
+      "reason": "先取正弦非负的全部半周期，再把自变量由二倍角换回原变量，保留两端。",
       "concepts": [
         "定义域",
         "三角不等式"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 2,
+        "reason": "由内层值域列出三角不等式并除以系数，方法常规。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0009",
-      "stars": 1,
-      "reason": "只需同时满足真数为正与分母不为零，直接列不等式。",
+      "stars": 2,
+      "reason": "对分母中的对数同时检查真数为正和对数值非零。",
       "concepts": [
         "定义域",
         "对数函数"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 1,
+        "reason": "只需同时满足真数为正与分母不为零，直接列不等式。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0010",
@@ -138,49 +174,85 @@
     {
       "id": "s-6b82188494c1-q0012",
       "stars": 1,
-      "reason": "由二次函数在正半轴的图像或单调性定义直接判断。",
+      "reason": "识别平方函数在正半轴的单调性，减常数保持次序。",
       "concepts": [
         "单调性"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 1,
+        "reason": "由二次函数在正半轴的图像或单调性定义直接判断。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0013",
-      "stars": 2,
-      "reason": "由原式解出指数部分，再取对数表示，步骤常规。",
+      "stars": 3,
+      "reason": "先确定输出范围，再分离指数项、取以二为底的对数，检查反函数的输入区间。",
       "concepts": [
         "反函数",
         "指数对数"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 2,
+        "reason": "由原式解出指数部分，再取对数表示，步骤常规。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0014",
-      "stars": 1,
-      "reason": "直接令内层表达式落在已知区间内，解一次不等式。",
+      "stars": 2,
+      "reason": "将平移后的自变量限制在已知闭区间，整体减去参数即可。",
       "concepts": [
         "定义域",
         "复合函数"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 1,
+        "reason": "直接令内层表达式落在已知区间内，解一次不等式。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0015",
       "stars": 2,
-      "reason": "需分离常数或作差变形，再判断分式函数的单调性。",
+      "reason": "用一次差商的符号判断整个区间的单调性。",
       "concepts": [
         "单调性",
         "分式函数"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 2,
+        "reason": "需分离常数或作差变形，再判断分式函数的单调性。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0016",
@@ -197,14 +269,23 @@
     },
     {
       "id": "s-6b82188494c1-q0017",
-      "stars": 1,
-      "reason": "直接令平方项落在已知定义域内，解简单不等式。",
+      "stars": 2,
+      "reason": "解平方不等式时保留正负两侧及端点。",
       "concepts": [
         "定义域"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 1,
+        "reason": "直接令平方项落在已知定义域内，解简单不等式。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0018",
@@ -220,7 +301,7 @@
     {
       "id": "s-6b82188494c1-q0019",
       "stars": 3,
-      "reason": "需发现两根分别对应原函数与反函数的同一关系，并借单调性说明唯一。",
+      "reason": "用反函数关系构造另一个方程的根，再用严格单调性证明它就是指定的根。",
       "concepts": [
         "反函数",
         "单调性",
@@ -228,7 +309,16 @@
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 3,
+        "reason": "需发现两根分别对应原函数与反函数的同一关系，并借单调性说明唯一。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0020",
@@ -243,38 +333,65 @@
     },
     {
       "id": "s-6b82188494c1-q0021",
-      "stars": 1,
-      "reason": "直接令立方项落在已知定义域内，解简单不等式。",
+      "stars": 2,
+      "reason": "把复合条件写成立方不等式，再利用立方的单调性开立方。",
       "concepts": [
         "定义域"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 1,
+        "reason": "直接令立方项落在已知定义域内，解简单不等式。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0022",
-      "stars": 2,
-      "reason": "需分段求出反函数并核对各段范围，步骤常规但较繁。",
+      "stars": 4,
+      "reason": "要分三支确定互不相交的值域，逐支按原变量符号选根，再核实孤立值和缺口。",
       "concepts": [
         "反函数",
         "分段函数"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 2,
+        "reason": "需分段求出反函数并核对各段范围，步骤常规但较繁。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0023",
-      "stars": 2,
-      "reason": "需同时列出两个内层范围并求交集，注意参数范围。",
+      "stars": 3,
+      "reason": "分别平移定义域，再比较两组上下界，利用参数范围确认交集非空。",
       "concepts": [
         "定义域",
         "不等式组"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 2,
+        "reason": "需同时列出两个内层范围并求交集，注意参数范围。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0024",
@@ -311,15 +428,24 @@
     },
     {
       "id": "s-6b82188494c1-q0027",
-      "stars": 1,
-      "reason": "由正切函数定义域直接解出整体自变量的限制。",
+      "stars": 2,
+      "reason": "对正切自变量列出全部禁值，解出平移后的自变量。",
       "concepts": [
         "定义域",
         "正切函数"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 1,
+        "reason": "由正切函数定义域直接解出整体自变量的限制。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0028",
@@ -336,7 +462,7 @@
     {
       "id": "s-6b82188494c1-q0029",
       "stars": 3,
-      "reason": "需用倒数代换构造方程组解出函数表达式，再判断奇偶性。",
+      "reason": "把自变量换成倒数后联立消元，再用所得表达式判断奇偶性并核对零函数。",
       "concepts": [
         "函数方程",
         "奇偶性",
@@ -344,7 +470,16 @@
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 3,
+        "reason": "需用倒数代换构造方程组解出函数表达式，再判断奇偶性。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0030",
@@ -397,43 +532,70 @@
     {
       "id": "s-6b82188494c1-q0034",
       "stars": 2,
-      "reason": "由内层值域列三角不等式并写出通解，步骤常规。",
+      "reason": "把外函数定义域转成正弦不等式，按周期写全闭区间。",
       "concepts": [
         "定义域",
         "三角不等式"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 2,
+        "reason": "由内层值域列三角不等式并写出通解，步骤常规。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0035",
-      "stars": 2,
-      "reason": "需区分单调与严格单调两个概念，并用反例说明。",
+      "stars": 1,
+      "reason": "直接识别向下取整的阶梯性质，并按选项区分增与严格增。",
       "concepts": [
         "单调性",
         "取整函数"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 2,
+        "reason": "需区分单调与严格单调两个概念，并用反例说明。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0036",
       "stars": 2,
-      "reason": "需逐项比较定义域与对应法则，判断两函数是否相同。",
+      "reason": "逐对检查自然定义域与对应值，关键是对数和约分会限制定义域。",
       "concepts": [
         "函数相等",
         "定义域"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 2,
+        "reason": "需逐项比较定义域与对应法则，判断两函数是否相同。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0037",
       "stars": 3,
-      "reason": "需列出三个不等式并求交集，易在区间端点出错。",
+      "reason": "把反正弦的输入限制化成绝对值不等式，再和对数条件求交，两个边界的取舍不同。",
       "concepts": [
         "定义域",
         "不等式组",
@@ -441,34 +603,61 @@
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 3,
+        "reason": "需列出三个不等式并求交集，易在区间端点出错。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0038",
-      "stars": 1,
-      "reason": "直接列出根号内非负与分母不为零的限制条件。",
+      "stars": 2,
+      "reason": "把平方根和分式的两个直接限制取交，反正切本身接受所有实数。",
       "concepts": [
         "定义域"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 1,
+        "reason": "直接列出根号内非负与分母不为零的限制条件。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0039",
       "stars": 1,
-      "reason": "由两个增函数之和仍为增函数直接判断，无需变形。",
+      "reason": "直接运用两个严格递增函数之和仍严格递增的性质。",
       "concepts": [
         "单调性"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 1,
+        "reason": "由两个增函数之和仍为增函数直接判断，无需变形。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0040",
       "stars": 4,
-      "reason": "需按内层函数值域分段讨论复合结果，并单独处理分界点。",
+      "reason": "两次按分段条件选式，须单列内层恰等于一的零点，处理平方根带来的绝对值，并核对两个外端点。",
       "concepts": [
         "分段函数",
         "复合函数",
@@ -476,7 +665,16 @@
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 4,
+        "reason": "需按内层函数值域分段讨论复合结果，并单独处理分界点。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0041",
@@ -491,26 +689,44 @@
     },
     {
       "id": "s-6b82188494c1-q0042",
-      "stars": 2,
-      "reason": "需用配方法把右边写成整体自变量的表达式。",
+      "stars": 3,
+      "reason": "选择平方恒等式消去旧变量，并核实代换后能取哪些实数。",
       "concepts": [
         "函数解析式",
         "配方法"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 2,
+        "reason": "需用配方法把右边写成整体自变量的表达式。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0043",
-      "stars": 1,
-      "reason": "直接解根号内非负的一次不等式，一步得出。",
+      "stars": 2,
+      "reason": "只需解一次非负不等式，注意可取等号。",
       "concepts": [
         "定义域"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 1,
+        "reason": "直接解根号内非负的一次不等式，一步得出。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0044",
@@ -525,26 +741,44 @@
     },
     {
       "id": "s-6b82188494c1-q0045",
-      "stars": 2,
-      "reason": "需由反正弦的值域列出平方项的双向不等式再求解。",
+      "stars": 3,
+      "reason": "联立根式与反正弦的限制，再从平方不等式恢复正负两段及其端点。",
       "concepts": [
         "定义域",
         "反三角函数"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 2,
+        "reason": "需由反正弦的值域列出平方项的双向不等式再求解。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0046",
       "stars": 1,
-      "reason": "直接依据基本初等函数的定义逐项辨别即可。",
+      "reason": "按基本初等函数的类型识别复合函数。",
       "concepts": [
         "基本初等函数"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 1,
+        "reason": "直接依据基本初等函数的定义逐项辨别即可。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0047",
@@ -574,26 +808,44 @@
     },
     {
       "id": "s-6b82188494c1-q0049",
-      "stars": 2,
-      "reason": "需逐项比较定义域与对应法则，判断两函数是否相同。",
+      "stars": 3,
+      "reason": "需同时检查定义域与对应法则，尤其要区分分式开方与分别开方。",
       "concepts": [
         "函数相等",
         "定义域"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 2,
+        "reason": "需逐项比较定义域与对应法则，判断两函数是否相同。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0050",
-      "stars": 1,
-      "reason": "直接列出分母不为零与根号内非负的限制条件。",
+      "stars": 2,
+      "reason": "将分母非零与根式有定义两个基本条件取交集。",
       "concepts": [
         "定义域"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "c0dd0894bcd89f5d2ca436786cf58928a1c6f38620235b97e2732ba48a058521",
+      "publish": true,
+      "previousReview": {
+        "stars": 1,
+        "reason": "直接列出分母不为零与根号内非负的限制条件。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "s-6b82188494c1-q0051",
@@ -809,13 +1061,22 @@
     {
       "id": "u-calculus-fcd289f7be55e368",
       "stars": 1,
-      "reason": "由余弦函数在给定区间上的图像直接判断单调性。",
+      "reason": "直接识别余弦的标准单调区间。",
       "concepts": [
         "单调性"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "27af741b55805f5dcfba0c7e1eb31d40d10d15afd85c979a81555eb55bfe9d57",
+      "publish": true,
+      "previousReview": {
+        "stars": 1,
+        "reason": "由余弦函数在给定区间上的图像直接判断单调性。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "u-calculus-3dbbecf56e17683f",
@@ -868,14 +1129,23 @@
     {
       "id": "u-calculus-a1c70310b3971611",
       "stars": 1,
-      "reason": "直接利用立方函数的单调性比较大小，一步得出。",
+      "reason": "将已知的严格递增直接写成函数值不等式。",
       "concepts": [
         "单调性",
         "幂函数"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "27af741b55805f5dcfba0c7e1eb31d40d10d15afd85c979a81555eb55bfe9d57",
+      "publish": true,
+      "previousReview": {
+        "stars": 1,
+        "reason": "直接利用立方函数的单调性比较大小，一步得出。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "u-calculus-63bcfb8cf21c9355",
@@ -950,15 +1220,24 @@
     },
     {
       "id": "u-calculus-6c8a6ca8a75bb678",
-      "stars": 1,
-      "reason": "直接代入并注意内层值域限制即可，步骤很短。",
+      "stars": 2,
+      "reason": "按复合次序代入平方根，再核对根号内非负的范围。",
       "concepts": [
         "复合函数",
         "定义域"
       ],
-      "confidence": "medium",
+      "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "27af741b55805f5dcfba0c7e1eb31d40d10d15afd85c979a81555eb55bfe9d57",
+      "publish": true,
+      "previousReview": {
+        "stars": 1,
+        "reason": "直接代入并注意内层值域限制即可，步骤很短。",
+        "status": "reviewed",
+        "confidence": "medium",
+        "issues": []
+      }
     },
     {
       "id": "u-calculus-da379b37d694a340",
@@ -1079,25 +1358,43 @@
     {
       "id": "u-calculus-76505aa11c4ee75c",
       "stars": 1,
-      "reason": "逐个用奇偶性定义验证，判断量小且无需变形。",
+      "reason": "逐一辨认四个常见函数的奇偶性并计数。",
       "concepts": [
         "奇偶性"
       ],
-      "confidence": "medium",
+      "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "27af741b55805f5dcfba0c7e1eb31d40d10d15afd85c979a81555eb55bfe9d57",
+      "publish": true,
+      "previousReview": {
+        "stars": 1,
+        "reason": "逐个用奇偶性定义验证，判断量小且无需变形。",
+        "status": "reviewed",
+        "confidence": "medium",
+        "issues": []
+      }
     },
     {
       "id": "u-calculus-4e9da176494fa9e9",
       "stars": 2,
-      "reason": "代入后展开四次多项式，思路直接但计算较繁。",
+      "reason": "用同一多项式作自变量，展开平方并合并同次项。",
       "concepts": [
         "复合函数",
         "多项式展开"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "27af741b55805f5dcfba0c7e1eb31d40d10d15afd85c979a81555eb55bfe9d57",
+      "publish": true,
+      "previousReview": {
+        "stars": 2,
+        "reason": "代入后展开四次多项式，思路直接但计算较繁。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "u-calculus-14b42cea942f9746",
@@ -1152,14 +1449,23 @@
     },
     {
       "id": "u-calculus-2fc8c42566822f83",
-      "stars": 1,
-      "reason": "直接代入负自变量并按定义验证，计算量很小。",
+      "stars": 2,
+      "reason": "分别检验奇性与偶性，各用一个简单的代入反例排除。",
       "concepts": [
         "奇偶性"
       ],
       "confidence": "high",
       "status": "reviewed",
-      "issues": []
+      "issues": [],
+      "sourceSha256": "27af741b55805f5dcfba0c7e1eb31d40d10d15afd85c979a81555eb55bfe9d57",
+      "publish": true,
+      "previousReview": {
+        "stars": 1,
+        "reason": "直接代入负自变量并按定义验证，计算量很小。",
+        "status": "reviewed",
+        "confidence": "high",
+        "issues": []
+      }
     },
     {
       "id": "u-calculus-5ba51332175be576",

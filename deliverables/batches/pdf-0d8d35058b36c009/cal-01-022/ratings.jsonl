@@ -1,0 +1,10 @@
+{"id": "s-eca93681b020-q0015", "sourceStar": 4, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "根号内的数列趋于正数，直接用连续性。", "confidence": "high", "previousReviewStar": 2, "previousReviewReason": "可由根式函数连续性直接代入，或用夹逼准则，属基础。", "secondReview": "校对组 23 独立复核，按连续性直接代入即可，建议 1 星。旧评 2 星考虑了原解的夹逼法。"}
+{"id": "s-eca93681b020-q0016", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先化简等差和并裂项相消，再识别基本指数极限。", "confidence": "high", "previousReviewStar": 3, "previousReviewReason": "需先裂项求和化为简单分式，再用重要极限求值，步骤较多。"}
+{"id": "s-eca93681b020-q0017", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "将变底变指数的幂化为标准极限，并保留指数的比例因子。", "confidence": "high", "previousReviewStar": 2, "previousReviewReason": "化为重要极限形式，指数差为常数，直接得结果。"}
+{"id": "s-eca93681b020-q0018", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "利用大小关系比较两项幂，构造同极限的上下界。", "confidence": "high", "previousReviewStar": 2, "previousReviewReason": "用最大项与两倍最大项放缩，夹逼得极限，属基础题。"}
+{"id": "s-eca93681b020-q0019", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "把底数写成倒数，再将变指数拆成标准极限与比例因子。", "confidence": "high", "previousReviewStar": 2, "previousReviewReason": "化为重要极限的变形，指数多出一次项后求极限。"}
+{"id": "s-eca93681b020-q0020", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "找到每个加数的统一界，并同时计入项数和外面的因子。", "confidence": "high", "previousReviewStar": 2, "previousReviewReason": "共n项，提公因子后放缩，两端极限相同，用夹逼准则。"}
+{"id": "s-eca93681b020-q0021", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "同时估计分子和分母，控制所有加数后再求和取极限。", "confidence": "high", "previousReviewStar": 3, "previousReviewReason": "共n项，取最大最小项放缩后两端极限相同，用夹逼准则。"}
+{"id": "s-c7705bea6524-q0001", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "直接使用余弦的二阶等价无穷小并处理常数因子。", "confidence": "high", "secondReview": "校对组 23 独立复核，用一个余弦等价无穷小后处理分母常数即可，建议 2 星。"}
+{"id": "s-c7705bea6524-q0002", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "识别根式差的零比零型，有理化、约分后再代入。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0003", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "判断分母从正侧趋零并核对分子极限的符号。", "confidence": "high"}

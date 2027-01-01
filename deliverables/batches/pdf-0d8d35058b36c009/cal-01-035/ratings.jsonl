@@ -1,0 +1,10 @@
+{"id": "s-cb71d4d9fbf8-q0041", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "四个候选式需要分别确定首项，尤其要把两个一阶量的差改写为乘积，再与对数、指数式比较。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0042", "sourceStar": 1, "newStar": 1, "ratingStatus": "AGREE", "reason": "直接辨别无界与趋于无穷大这两个概念，并识别无穷小的基本运算法则。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0043", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "用一个三角恒等变形将差化为乘积，直接相加两个因子的阶数。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0044", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "要识别 \\(x\\) 与 \\(\\sin x\\) 两个变动端点构成的差商，用中值定理后还要由两端点的极限确定中间点的极限。", "confidence": "high", "blindStar": 2, "reviewNote": "主校对者复核后由盲评 2 星改为 3 星，与 1.5.2 第 18 题 s-c7705bea6524-q0018 的同一极限一致。按本章方法，先提取 \\(e^{\\sin x}\\)，再以 \\(x-\\sin x\\) 作增量套用指数基本极限。两题 A 均为 \\(1\\)，C 均为 \\(\\infty\\)。前题 B、D 分别为“极限不存在”“极限存在，但不能求出”，本题 B、D 分别为 \\(e\\)、\\(0\\)，均已另核。"}
+{"id": "s-cb71d4d9fbf8-q0045", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "先求三式的阶数，再把两次高阶比较同时化成严格不等式，用整数限制确定唯一值。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0046", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "变指数取对数后，需识别正切和正弦的一阶项相消，提取三次项再还原指数。", "confidence": "high", "blindStar": 3, "reviewNote": "主校对者复审。与 1.6.2 第 25 题相比，指数分母由自变量的三次幂变为正弦的三次幂，仍需组合对数极限和三角恒等式，盲评 3 星改为 4 星。"}
+{"id": "s-cb71d4d9fbf8-q0047", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先作根式有理化，再把余弦自变量的平方计入阶数，最后由分子、分母的阶数差判定。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0048", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "将正弦的基本等价式立方，直接相乘内外指数即可确定幂次。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0001", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先比较立方根差和余弦差的二次项，再利用等价关系解出参数。", "confidence": "high", "blindStar": 2, "reviewNote": "主校对者复审。与 1.7 第 24 题同式，干扰项有变化。需衔接两个极限与参数条件，从盲评 2 星改为 3 星。"}
+{"id": "s-d59696bc112d-q0002", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "由分段点处的连续性确定所求极限，再处理两个不同根次的差并求商。", "confidence": "high"}

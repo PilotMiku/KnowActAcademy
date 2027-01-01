@@ -1,0 +1,10 @@
+{"id": "s-c7705bea6524-q0015", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "两个倒数的主项相消，通分后要保留对数的二阶项。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0016", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "用等比数列求和公式，末项的指数决定总项数。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0017", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需识别零比零型，选择共轭式，约去非零公因子后才能用连续性代入。", "confidence": "high", "blindStar": 2, "reviewNote": "盲评按短计算拟为 2 星。经主校对者复审，依手册先有理化再求极限的范例，与同节第 2 题统一为 3 星。"}
+{"id": "s-c7705bea6524-q0018", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "要识别两个移动端点构成的差商，再控制中间点的极限。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0019", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需发现补数的平方递推，再由初值范围判断幂的极限。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0020", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "识别反正切的界后，只需一步绝对值估计。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0021", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "求不动点后还要证明数列收敛，关键是利用正下界得到统一收缩估计。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0022", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "先消去两个无穷大量之差，再按正无穷方向提取根式的主项。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0023", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "取对数化解幂的不定式，再衔接对数与正弦的两个基本极限。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0024", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需判断实指数的定义条件，取对数后识别零点导数，再还原为几何平均数。", "confidence": "high"}

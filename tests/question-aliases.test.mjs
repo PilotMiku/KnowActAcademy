@@ -22,7 +22,7 @@ const current = normalizeBank({ ...raw, revision:'pdf-abcde', previousRevisions:
 
 test('every retired question is graded, has a directly reachable equivalent and maps to the verified correct option', () => {
   const retired = new Set(reviewed.map(([id]) => id));
-  assert.equal(retired.size,646);
+  assert.equal(retired.size,760);
   for (const [id,[target,letters]] of reviewed) {
     const q = byId.get(id), canonical = byId.get(target);
     assert.ok(!retired.has(target));
@@ -35,7 +35,7 @@ test('every retired question is graded, has a directly reachable equivalent and 
   const evidence = evidenceMapForBank(raw);
   const remaining = raw.questions.filter(q=>!retired.has(q.id));
   const active = evidenceMapForBank({...raw,questions:remaining});
-  assert.equal(active.size,7779);
+  assert.equal(active.size,7665);
   for (const q of remaining) assert.equal(active.get(q.id),evidence.get(q.id));
 });
 

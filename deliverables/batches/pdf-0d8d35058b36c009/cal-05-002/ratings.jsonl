@@ -1,0 +1,10 @@
+{"id": "s-447e052c5a79-q0011", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "偶数项和是原和的四分之一，作一次减法即可得到奇数项和。", "confidence": "high", "secondReview": "主校对者复核同意评为 2 星。偶数项占总和的四分之一，一次相减即可求得。"}
+{"id": "s-447e052c5a79-q0012", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "将分子分母的同次幂合并，检验公比后直接求和。", "confidence": "high", "secondReview": "主校对者复核同意评为 2 星。读出公比后可直接求和。"}
+{"id": "s-447e052c5a79-q0013", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "识别三项符号周期，按周期分组后再求等比级数的和。", "confidence": "high"}
+{"id": "s-447e052c5a79-q0014", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先构造相邻二因子分式的差，再用部分和消去中间项。", "confidence": "high"}
+{"id": "s-447e052c5a79-q0015", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先确定偶数项占总和的比例，再按首项为负组合奇偶两部分。", "confidence": "high"}
+{"id": "s-447e052c5a79-q0016", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "将平方拆为两个能与阶乘约分的项，并分别确定起始下标。", "confidence": "high"}
+{"id": "s-447e052c5a79-q0017", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先用有限部分和表示交错和，再由奇数项和推出原级数的收敛性和总和。", "confidence": "high"}
+{"id": "s-447e052c5a79-q0018", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "把三个根式改写成相邻差的差，再有理化末项求极限。", "confidence": "high"}
+{"id": "s-447e052c5a79-q0019", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "用相邻部分和作差，通分后核对首项。", "confidence": "high", "secondReview": "主校对者复核同意评为 2 星。相邻部分和作差并核首项即可。"}
+{"id": "s-447e052c5a79-q0020", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "从交替符号读出负公比后代入等比级数求和公式。", "confidence": "high"}

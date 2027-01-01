@@ -1,0 +1,10 @@
+{"id": "s-cb71d4d9fbf8-q0021", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "余弦差嵌套两层，内层的二次项需要再平方。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0022", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "改看分母不为零的反向比值，并用不同趋向的数列检验振荡。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0023", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "加减常数后直接套用指数基本极限并判断比值是否为一。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0024", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先分别求立方根差和余弦差的二次项，再由比值为一解参数。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0025", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "分清极限与点值，再检验参数是否受限。", "confidence": "high", "secondReview": "校对组 36 独立复核同意 2 星。按基本指数极限求值并区分点值与极限即可。单选歧义另行处理，不以题面缺陷增加难度。"}
+{"id": "s-cb71d4d9fbf8-q0026", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "将幂差写成指数差，再逐层求出对数、余弦和指数差对三阶项的贡献。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0027", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "用分母趋零确定参数的必要值，再比较分子分母的阶以验证。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0028", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "连续两次使用正弦基本极限后比较二次项系数。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0029", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "同除以自变量，识别余弦差在一阶比较中消失。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0030", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "根式与余弦相减需消除常数项，再比较三个二阶项。", "confidence": "high"}

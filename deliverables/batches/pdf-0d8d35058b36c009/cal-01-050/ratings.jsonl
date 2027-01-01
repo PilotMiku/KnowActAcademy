@@ -1,0 +1,10 @@
+{"id": "s-f76bc88ff42f-q0031", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "要把分式还原成 1 加无穷小，再将变指数与增量配对使用重要极限。", "confidence": "high"}
+{"id": "s-f76bc88ff42f-q0032", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "取对数处理变指数幂后，还要辨别正弦一阶项和余弦减一的二阶项。", "confidence": "high"}
+{"id": "s-f76bc88ff42f-q0033", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "先化为对数函数的差商，再对三个指数项求导并合并对数。", "confidence": "high"}
+{"id": "s-f76bc88ff42f-q0034", "sourceStar": 2, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "识别底数为正且正割有定义，直接代入即可。", "confidence": "high"}
+{"id": "s-5510ec9ef5b5-q0008", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "端点异号只证存在。要逐项排除两个根与三个根，还要用导数证明严格单调。", "confidence": "high"}
+{"id": "u-calculus-c1f68b15f6e402ff", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先辨析先取负与求逆的顺序，再用反函数相等推出对称性及奇性。", "confidence": "high", "previousReviewStar": 2, "previousReviewReason": "需写出复合函数的反函数并比较，推理两步。", "secondReview": "主校对者复核同意 3 星。题设未给全实数定义域，需要把反函数等式转成定义域对称和函数值互反两项性质。"}
+{"id": "u-calculus-bded578c4c5ba4a3", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "逐对检查自然定义域与对应值，关键是对数和约分会限制定义域。", "confidence": "high", "previousReviewStar": 2, "previousReviewReason": "逐项比较定义域与对应法则，判断量适中但思路常规。"}
+{"id": "u-calculus-fa52dd0ce8da4bd4", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "把外函数定义域转成正弦不等式，按周期写全闭区间。", "confidence": "high", "previousReviewStar": 2, "previousReviewReason": "由内层值域列三角不等式并写出通解，步骤常规。"}
+{"id": "u-calculus-fcd289f7be55e368", "sourceStar": 2, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "直接识别余弦的标准单调区间。", "confidence": "high", "previousReviewStar": 1, "previousReviewReason": "由余弦函数在给定区间上的图像直接判断单调性。", "secondReview": "主校对者复核 B 和 1 星。识别余弦单调区间即可，解析的和差化积笔误不改变难度。"}
+{"id": "u-calculus-3dbbecf56e17683f", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "要同时满足根式与对数条件，再解二次不等式并检查两个端点。", "confidence": "high", "previousReviewStar": 2, "previousReviewReason": "需将对数非负条件转化为二次不等式再求解。", "secondReview": "主校对者复核同意 3 星。合并真数为正和对数非负后还需解二次不等式，保留对数为零的两个边界。"}

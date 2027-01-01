@@ -1,0 +1,10 @@
+{"id": "s-5c90c116e2c1-q0001", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需区分和与通项的极限，用反例检验开方后的收敛性。", "confidence": "high"}
+{"id": "s-5c90c116e2c1-q0002", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需辨认分组部分和为原部分和的子列，并用条件收敛级数检验两种变换。", "confidence": "high"}
+{"id": "s-5c90c116e2c1-q0003", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "将阶乘与变指数的增长比较化为相邻项比值，再建立几何上界。", "confidence": "high"}
+{"id": "s-5c90c116e2c1-q0004", "sourceStar": 4, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "通项不趋零，直接应用级数收敛的必要条件。", "confidence": "high", "reviewNote": "第二位校对者按常规解法复核，确认由 4 星调为 1 星。"}
+{"id": "s-5c90c116e2c1-q0005", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "计算两个标准三角极限并检验通项是否趋零。", "confidence": "high", "reviewNote": "第二位校对者按常规解法复核，确认由 4 星调为 2 星。"}
+{"id": "s-5c90c116e2c1-q0006", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "用两个不同幂次的正项级数分别检验两种可能。", "confidence": "high", "reviewNote": "第二位校对者按常规解法复核，确认由 4 星调为 2 星。"}
+{"id": "s-5c90c116e2c1-q0007", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需将差分求和与交错级数反例结合，排除三种看似保敛的操作。", "confidence": "high"}
+{"id": "s-5c90c116e2c1-q0008", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "构造逐项抵消的例子，再用收敛例子检验必然性。", "confidence": "high", "reviewNote": "第二位校对者按常规解法复核，确认由 4 星调为 2 星。"}
+{"id": "s-5c90c116e2c1-q0009", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "从部分和的线性运算证明正向命题，再区分抵消与单边发散两种情形。", "confidence": "high"}
+{"id": "s-5c90c116e2c1-q0010", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "任意项级数不能直接用正项比较法，需要构造相对误差趋零而累加发散的扰动。", "confidence": "high"}

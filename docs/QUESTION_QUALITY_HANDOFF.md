@@ -1,5 +1,9 @@
 # 题库质量复核交接
 
+2027 年 1 月 1 日更新见[函数与极限、无穷级数入库记录](../deliverables/batches/pdf-0d8d35058b36c009/release/summary.md)。原表中的 5.1.1 第 29 题已据同节补充第 26 题恢复选项 C，复核后按 A 判分。
+
+## 历史记录
+
 题库版本 `pdf-793e119a71f157ca`。SHA-256 为 `33d6e38e2106c6143dfed5cc3973f3c07cbc3c53d32afbf9b756f2daff560486`。
 
 在上一轮基础上更新 106 道题。全站保留 8,425 道题及原参考字母，其中 8,369 道可评分、56 道仅供查阅。修订依据保存在 [逐题编辑记录](../data/question-reviews.json)，全库结构及数学证据状态见 [逐题审计](../data/question-audit.json)。

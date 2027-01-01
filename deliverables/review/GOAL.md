@@ -11,20 +11,20 @@
 ```sh
 source .venv/bin/activate
 python scripts/review_queue.py --check
-python scripts/review_batch.py cal-01-022
+python scripts/review_batch.py cal-05-006
 ```
 
-这批有 10 道待复算题，其中 3 道待核图、3 道待复评。第一道三项都需要的是 `s-c7705bea6524-q0001`。先打开 `artifacts/review/<发布版本>/cal-01-022/blind/questions.json`，其中只有题号、题干、选项，图片在同目录。先独立写下推导、答案和初拟星级。再运行下面的命令，在相邻的 `reference/` 查看解析、参考答案和来源。
+本批从 5.1.2 原卷第 21 题 `s-5c90c116e2c1-q0021` 开始。10 题都需复算和复评，其中 5 题待核图。先打开 `artifacts/review/<发布版本>/cal-05-006/blind/questions.json`，其中只有题号、题干、选项，图片在同目录。先独立写下推导、答案和初拟星级。再运行下面的命令，在相邻的 `reference/` 查看解析、参考答案和来源。
 
 ```sh
-python scripts/review_batch.py cal-01-022 --reveal
+python scripts/review_batch.py cal-05-006 --reveal
 ```
 
 需要对照原件才能读清题时，先看原件的题面部分。若已见答案，记录这一点，安排另一次独立求解。文件分开不能遮掉原图自带的答案标识。
 
 ### 可直接交给执行者的任务
 
-> 读取本手册与 questions.csv，只处理批次 cal-01-022。固定本次版本和题号，先按盲稿写出常规解法和星级，再看对照稿，逐项核对原图、所有选项、解析和参考答案。按本手册输出三份 JSONL 和交接摘要。给出可重做的证据。条件不全时写明缺口并继续下一题。保留现有判分和星级，交付时报告分歧、待补原件、检查结果和下一题。
+> 读取本手册与 questions.csv，只处理批次 cal-05-006。固定本次版本和题号，先按盲稿写出常规解法和星级，再看对照稿，逐项核对原图、所有选项、解析和参考答案。按本手册输出三份 JSONL 和交接摘要。给出可重做的证据。条件不全时写明缺口并继续下一题。保留现有判分和星级，交付时报告分歧、待补原件、检查结果和下一题。
 
 把批次号换成清单中任意一批即可。批号按当前发布库的章节和顺序划分，每批至多 10 题。题库更新可能引起换批，续做时按**版本与题号**匹配。多人协作先在交接摘要登记负责人和题号，避免同题重复处理。
 
@@ -92,7 +92,7 @@ python scripts/review_batch.py cal-01-022 --reveal
 ### 通过复审后怎样入库
 
 1. 用 [question-reviews.json](../../data/question-reviews.json) 的现有格式记录数学题来源摘要、原参考、评估、理由、方法和 `parts.analysis`。修正答案时独立设置 `correctedAnswer`。仅在证据充分时改评分资格。无原件或推导时不把草稿改成已核实。
-2. 已核公式按图号写入公式覆盖表。复评按现有批次结构写入 `data/difficulty-reviews/`，每题只保留一份有效记录，字段使用 `id, stars, reason, concepts, confidence, status, issues`。先查是否有旧记录。复评归档不会自动改变网站展示。展示逻辑在 `dist/question-guidance.mjs`，需单独审定。
+2. 已核公式按图号写入公式覆盖表。复评按现有批次结构写入 `data/difficulty-reviews/`，每题只保留一份有效记录，字段使用 `id, stars, reason, concepts, confidence, status, issues`。先查是否有旧记录。单独审定展示星级后，在该条记录写入 `sourceSha256` 和 `publish: true`，再生成难度数据。练习与筛选由 `dist/question-guidance.mjs` 统一读取，个人标注仍然优先。
 3. 仅对批准的内容运行相应生成脚本。数学题内容变化按[复验流程](../../docs/NEXT_PHASE_QUESTION_REVIEW.md)重建审计与派生数据，保留来源摘要。化学包另按课程包格式维护。只交付草稿时不用改正式数据。
 4. 运行下列只读检查。上游记录已更新时，先执行 `python scripts/review_queue.py` 刷新两份 CSV 和统计页。新结果以正式登记为准，单独放入批次目录不会自动销项。网站内容变化时额外执行构建、站点校验和对应浏览器测试。
 

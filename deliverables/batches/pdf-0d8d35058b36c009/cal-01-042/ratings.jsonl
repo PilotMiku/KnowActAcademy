@@ -1,0 +1,10 @@
+{"id": "s-09902fc40239-q0024", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "令 \\(t=-x\\) 套用对数极限，保留负号并核对零点是否在定义域内。", "confidence": "high"}
+{"id": "s-09902fc40239-q0025", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "先估计根式中较大的项，用夹逼求出极限函数，再核对两段在分界点的值。", "confidence": "high"}
+{"id": "s-09902fc40239-q0026", "sourceStar": 2, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "直接识别 \\(\\sin(1/x)\\) 在零点振荡这一典型例子。", "confidence": "high"}
+{"id": "s-09902fc40239-q0027", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先从有限极限推出分子必须为零，再比较分子的一阶零点与分母可能出现的二重零点，并验证剩下的参数。", "confidence": "high", "blindStar": 4, "reviewNote": "盲评把分母可能有二重零点的讨论评为 4 星。复核后，先确定 \\(b=e\\)，再用一次指数基本极限即可排除 \\(a=1\\) 并验证其余情形，与第 56 题统一为 3 星。", "secondReview": "主校对者复核确认选 A。取 \\(a=1\\) 时分母有二重零点，\\(a=e\\) 仅是可行参数中的特例。第 56 题也只需消去一阶零点并检查分母剩余因子。"}
+{"id": "s-09902fc40239-q0028", "sourceStar": 2, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "先按余切的符号求逐点极限，再区分余切的零点与无定义点，并检查外因子能否消去跳跃。", "confidence": "high", "secondReview": "主校对者复核同意 D 和 4 星。需区分 \\(\\pi/2\\) 处的跳跃与 \\(0\\) 处因乘以 \\(x\\) 而相等的两个单侧极限。"}
+{"id": "s-09902fc40239-q0029", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "用正弦基本极限求右极限，与左支点值相等即可确定参数关系。", "confidence": "high", "reviewNote": "1.8.2 第 2 题在第 037 批建议 3 星，强调构造标准极限和另核零参数。本批复核按一个基本极限加点值比较评为 2 星，保留两批记录。", "secondReview": "主校对者复核同意 C 和 2 星。右极限可直接套用正弦基本极限，\\(b=0\\) 时右支恒为零，结果仍为 \\(b/2\\)。"}
+{"id": "s-09902fc40239-q0030", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先找出分母全部零点，再按分子是否也为零分别用基本极限和局部等价式判断。", "confidence": "high"}
+{"id": "s-09902fc40239-q0031", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "按 \\(|2x|\\) 与 \\(1\\) 的大小求出极限函数，再区分两个分界点的点值和两侧极限。", "confidence": "high"}
+{"id": "s-09902fc40239-q0032", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "约去公因式，按左右两侧的符号直接计算 \\(x/|x|\\)。", "confidence": "high"}
+{"id": "s-09902fc40239-q0033", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先由分母在零点为零确定 \\(a\\)，再检查分子是否抵消这一阶零点。", "confidence": "high"}

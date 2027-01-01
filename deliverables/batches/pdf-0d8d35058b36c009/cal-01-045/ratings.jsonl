@@ -1,0 +1,10 @@
+{"id": "s-09902fc40239-q0055", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先记录原分母的两个零点，约分后分别检验极限类型。", "confidence": "high"}
+{"id": "s-09902fc40239-q0056", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先用分子消零确定参数，再排除分母重零点，最后验充分性。", "confidence": "high"}
+{"id": "s-09902fc40239-q0057", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "对取整误差作双侧估计，避免乘负数时把不等号写反。", "confidence": "high"}
+{"id": "s-09902fc40239-q0058", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "按反余切主值区间分别计算左右极限。", "confidence": "high"}
+{"id": "s-09902fc40239-q0059", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "分别按分段条件求左右极限，单侧发散即可判断。", "confidence": "high"}
+{"id": "s-09902fc40239-q0060", "sourceStar": 3, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "先按底数绝对值分三类取逐点极限，再判断候选点附近是否跨过临界值。", "confidence": "high"}
+{"id": "s-09902fc40239-q0061", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "分清指数内外两层分母的零点，用两种不同的极限判断。", "confidence": "high"}
+{"id": "s-09902fc40239-q0062", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "读出分界点两侧的取整值再乘自变量。", "confidence": "high"}
+{"id": "s-09902fc40239-q0063", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "化简复分式并保留零点的定义限制。", "confidence": "high"}
+{"id": "s-09902fc40239-q0064", "sourceStar": 5, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "结合各段定义域筛选奇点，再对分界点和两个分母零点分别处理。", "confidence": "high"}

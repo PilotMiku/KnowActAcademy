@@ -1,14 +1,14 @@
 {
-  "revision": "pdf-210ba6a0e9f763a0",
-  "formulaOccurrences": 90478,
+  "revision": "pdf-3af8a2d75a7f72ca",
+  "formulaOccurrences": 91578,
   "truncatedFormulas": 105,
-  "sourceCheckedFormulas": 40871,
+  "sourceCheckedFormulas": 37853,
   "questions": 8425,
-  "questionsWithCompleteRenderableText": 7621,
-  "questionsSourceChecked": 2785,
-  "unrenderableFormulas": 864,
-  "missingParts": 73,
+  "questionsWithCompleteRenderableText": 7634,
+  "questionsSourceChecked": 2861,
   "alternativeAnalyses": 24,
+  "unrenderableFormulas": 849,
+  "missingParts": 71,
   "normalizedFormulas": 16,
   "chapters": [
     {
@@ -115,7 +115,7 @@
     }
   ],
   "syntaxErrorKinds": {
-    "Undefined control sequence": 471,
+    "Undefined control sequence": 469,
     "Unexpected character": 15,
     "Double superscript at position 44": 1,
     "Double superscript at position 25": 1,
@@ -252,9 +252,6 @@
     "Expected & or \\\\ or \\cr or \\end at position 62": 1,
     "Expected 'EOF', got '\\right' at position 41": 1,
     "Expected 'EOF', got '\\right' at position 37": 2,
-    "Expected 'EOF', got '\\right' at position 43": 1,
-    "Expected 'EOF', got '\\right' at position 44": 1,
-    "Expected 'EOF', got '\\right' at position 50": 1,
     "Expected & or \\\\ or \\cr or \\end at position 128": 1,
     "Unexpected end of input in a macro argument, expected ']' at position 100": 1,
     "Expected 'EOF', got '}' at position 209": 1,
@@ -287,7 +284,6 @@
     "Too many expansions": 1,
     "Expected 'EOF', got '\\right' at position 179": 1,
     "Expected '}', got '\\right' at position 367": 1,
-    "Expected '}', got '\\right' at position 223": 1,
     "Expected 'EOF', got '̸' at position 11": 1,
     "Expected '}', got '&' at position 45": 1,
     "Expected group as argument to '\\^' at position 13": 1,

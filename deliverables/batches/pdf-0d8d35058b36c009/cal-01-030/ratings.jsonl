@@ -1,0 +1,10 @@
+{"id": "s-73cc3a94d49a-q0019", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "识别复合无穷小并算出它与变指数相乘的极限。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0020", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "需同时处理对数等价无穷小和正弦基本极限。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0021", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需要先用对数性质消去一阶项，再对平方量使用基本极限。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0022", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "取对数求出参数系数，再解指数方程，需检查符号。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0023", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "先取对数，再判断余弦与一之差的阶，比较左右极限。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0024", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "先看指数本身是否收敛，再直接用连续性。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0025", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "需识别正切与正弦的一阶项相消，准确提取三阶项，再处理变指数。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0026", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "统一求出带系数及常数偏移的指数极限，再逐项核对。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0027", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "区分零点与无穷远处的换元，逐一核对底数增量和指数的符号。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0028", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "把分式写成一减去小量，再匹配偏移后的分母和指数。", "confidence": "high"}

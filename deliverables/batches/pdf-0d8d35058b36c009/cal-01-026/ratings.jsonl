@@ -1,0 +1,10 @@
+{"id": "s-f3c2285366b2-q0006", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "拆分后直接代入正切与正弦的基本极限。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0007", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "用倍角公式约去一个正弦因子，再套用基本极限。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0008", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "平移到零点，注意正弦平移半个周期后变号。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0009", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需要先对根式差有理化，再从正切与正弦之差提取公共因子。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0010", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "题目要求找出唯一错误等式，需分别换元并检查余弦平移的符号。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0011", "sourceStar": 3, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "直接识别正切在零点的基本极限。", "confidence": "high", "secondReview": "校对组 23 独立复核，直接识别正切基本极限，无须换元，建议 1 星。"}
+{"id": "s-f3c2285366b2-q0012", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "利用半角公式将余弦差化为基本极限的平方。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0013", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "固定非零参数，将数列改写成参数与基本极限的乘积。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0014", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "用一次线性换元匹配正切基本极限。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0015", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "开平方需保留绝对值，左右两侧必须分别求极限。", "confidence": "high"}

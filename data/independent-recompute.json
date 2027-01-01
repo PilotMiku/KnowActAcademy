@@ -1,7 +1,7 @@
 {
   "format": "zhixing.independent-recompute.v1",
   "screeningRevision": "pdf-8b725f83ff6497f2",
-  "bankRevision": "pdf-210ba6a0e9f763a0",
+  "bankRevision": "pdf-3af8a2d75a7f72ca",
   "method": "numeric limit/quadrature from each question expression; option LaTeX compiled independently; screening result used only for final cross-check",
   "scope": "Review-only. No bank / answer / eligibility / source change.",
   "summary": {

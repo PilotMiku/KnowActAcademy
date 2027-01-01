@@ -1,0 +1,3599 @@
+{
+  "subject": "高等数学",
+  "chapter": "第1章 函数与极限",
+  "reviewer": "Codex 校对组",
+  "batch": "batch-13",
+  "scope": "pdf-0d8d35058b36c009 中cal-01-022 至 056 和对应原卷的新增复评记录，共 276 题",
+  "ratings": [
+    {
+      "id": "s-c7705bea6524-q0001",
+      "stars": 2,
+      "reason": "直接使用余弦的二阶等价无穷小并处理常数因子。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-c7705bea6524-q0002",
+      "stars": 3,
+      "reason": "识别根式差的零比零型，有理化、约分后再代入。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-c7705bea6524-q0003",
+      "stars": 2,
+      "reason": "判断分母从正侧趋零并核对分子极限的符号。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-c7705bea6524-q0004",
+      "stars": 2,
+      "reason": "识别正弦有界，用一次绝对值估计即可夹逼。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-c7705bea6524-q0006",
+      "stars": 3,
+      "reason": "先用递推式找下界，再由下界判单调性，收敛后解不动点方程。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-c7705bea6524-q0007",
+      "stars": 3,
+      "reason": "把复合正切的自变量压到二阶小量，再与分母的一阶量比较，需兼顾内层的零点。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-c7705bea6524-q0008",
+      "stars": 2,
+      "reason": "分子分母同除最高次幂后直接代入，只有一次标准化简。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-c7705bea6524-q0009",
+      "stars": 3,
+      "reason": "识别零比零型，选取共轭式有理化，消去公因子后再取极限。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-c7705bea6524-q0010",
+      "stars": 3,
+      "reason": "需同时匹配对数和反正切的两个标准极限，保留内层倍数。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-c7705bea6524-q0011",
+      "stars": 4,
+      "reason": "初项可能超过临界值，需从第二项建立不变区间，再判单调并排除零不动点。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-c7705bea6524-q0012",
+      "stars": 3,
+      "reason": "先有理化根式差，再约去根号下的共同尺度，避免无穷大相减。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-c7705bea6524-q0013",
+      "stars": 4,
+      "reason": "分子、分母都有抵消，需两次有理化，再用三角恒等式消去同阶因子。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-c7705bea6524-q0014",
+      "stars": 3,
+      "reason": "以递推保持的区间证明单调有界，再用取值范围筛选不动点。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-c7705bea6524-q0015",
+      "stars": 3,
+      "reason": "两个倒数的主项相消，通分后要保留对数的二阶项。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-c7705bea6524-q0016",
+      "stars": 2,
+      "reason": "用等比数列求和公式，末项的指数决定总项数。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-c7705bea6524-q0017",
+      "stars": 3,
+      "reason": "需识别零比零型，选择共轭式，约去非零公因子后才能用连续性代入。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-c7705bea6524-q0018",
+      "stars": 3,
+      "reason": "要识别两个移动端点构成的差商，再控制中间点的极限。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-c7705bea6524-q0019",
+      "stars": 3,
+      "reason": "需发现补数的平方递推，再由初值范围判断幂的极限。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-c7705bea6524-q0020",
+      "stars": 2,
+      "reason": "识别反正切的界后，只需一步绝对值估计。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-c7705bea6524-q0021",
+      "stars": 4,
+      "reason": "求不动点后还要证明数列收敛，关键是利用正下界得到统一收缩估计。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-c7705bea6524-q0022",
+      "stars": 3,
+      "reason": "先消去两个无穷大量之差，再按正无穷方向提取根式的主项。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-c7705bea6524-q0023",
+      "stars": 3,
+      "reason": "取对数化解幂的不定式，再衔接对数与正弦的两个基本极限。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-c7705bea6524-q0024",
+      "stars": 3,
+      "reason": "需判断实指数的定义条件，取对数后识别零点导数，再还原为几何平均数。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-c7705bea6524-q0025",
+      "stars": 3,
+      "reason": "先用共轭式消除两个无穷大的差，再按最高次幂约分。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-c7705bea6524-q0026",
+      "stars": 3,
+      "reason": "要为部分和构造上界，还要用严格比较排除等比级数的极限。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-c7705bea6524-q0027",
+      "stars": 5,
+      "reason": "需证明收敛的充要条件，构造不变区间，分别排除两侧的初值并验证端点。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-c7705bea6524-q0028",
+      "stars": 3,
+      "reason": "归一化根式后还要控制振荡项，才能用商的极限法则。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-c7705bea6524-q0029",
+      "stars": 3,
+      "reason": "需把变指数幂转成乘积，并比较两侧不同符号的因子与对数的阶。",
+      "concepts": [
+        "单调有界准则"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "8831750bc29f570b3cc826f331cec1842e375cf85ee6307a373b29d9cb562461",
+      "publish": true
+    },
+    {
+      "id": "s-f3c2285366b2-q0001",
+      "stars": 2,
+      "reason": "同除以自变量即可直接使用正弦重要极限。",
+      "concepts": [
+        "重要极限Ⅰ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "59300e98a368f6d1b6282ad13fa29f1dc8f6af1376964908943d678e60329d08",
+      "publish": true
+    },
+    {
+      "id": "s-f3c2285366b2-q0002",
+      "stars": 3,
+      "reason": "先凑出正弦重要极限，再把有理因子按最高次幂归一化。",
+      "concepts": [
+        "重要极限Ⅰ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "59300e98a368f6d1b6282ad13fa29f1dc8f6af1376964908943d678e60329d08",
+      "publish": true
+    },
+    {
+      "id": "s-f3c2285366b2-q0003",
+      "stars": 3,
+      "reason": "读清复合函数的自变量后，需比较三处无穷小的阶与首项系数。",
+      "concepts": [
+        "重要极限Ⅰ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "59300e98a368f6d1b6282ad13fa29f1dc8f6af1376964908943d678e60329d08",
+      "publish": true
+    },
+    {
+      "id": "s-f3c2285366b2-q0004",
+      "stars": 3,
+      "reason": "开方后要判断绝对值的符号，才能在右侧套用正弦重要极限。",
+      "concepts": [
+        "重要极限Ⅰ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "59300e98a368f6d1b6282ad13fa29f1dc8f6af1376964908943d678e60329d08",
+      "publish": true
+    },
+    {
+      "id": "s-f3c2285366b2-q0005",
+      "stars": 2,
+      "reason": "分子各项和分母同除以自变量，直接使用同一条正弦极限公式。",
+      "concepts": [
+        "重要极限Ⅰ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "59300e98a368f6d1b6282ad13fa29f1dc8f6af1376964908943d678e60329d08",
+      "publish": true
+    },
+    {
+      "id": "s-f3c2285366b2-q0006",
+      "stars": 2,
+      "reason": "拆分后直接代入正切与正弦的基本极限。",
+      "concepts": [
+        "重要极限Ⅰ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "59300e98a368f6d1b6282ad13fa29f1dc8f6af1376964908943d678e60329d08",
+      "publish": true
+    },
+    {
+      "id": "s-f3c2285366b2-q0007",
+      "stars": 2,
+      "reason": "用倍角公式约去一个正弦因子，再套用基本极限。",
+      "concepts": [
+        "重要极限Ⅰ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "59300e98a368f6d1b6282ad13fa29f1dc8f6af1376964908943d678e60329d08",
+      "publish": true
+    },
+    {
+      "id": "s-f3c2285366b2-q0008",
+      "stars": 2,
+      "reason": "平移到零点，注意正弦平移半个周期后变号。",
+      "concepts": [
+        "重要极限Ⅰ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "59300e98a368f6d1b6282ad13fa29f1dc8f6af1376964908943d678e60329d08",
+      "publish": true
+    },
+    {
+      "id": "s-f3c2285366b2-q0009",
+      "stars": 3,
+      "reason": "需要先对根式差有理化，再从正切与正弦之差提取公共因子。",
+      "concepts": [
+        "重要极限Ⅰ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "59300e98a368f6d1b6282ad13fa29f1dc8f6af1376964908943d678e60329d08",
+      "publish": true
+    },
+    {
+      "id": "s-f3c2285366b2-q0010",
+      "stars": 3,
+      "reason": "题目要求找出唯一错误等式，需分别换元并检查余弦平移的符号。",
+      "concepts": [
+        "重要极限Ⅰ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "59300e98a368f6d1b6282ad13fa29f1dc8f6af1376964908943d678e60329d08",
+      "publish": true
+    },
+    {
+      "id": "s-f3c2285366b2-q0011",
+      "stars": 1,
+      "reason": "直接识别正切在零点的基本极限。",
+      "concepts": [
+        "重要极限Ⅰ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "59300e98a368f6d1b6282ad13fa29f1dc8f6af1376964908943d678e60329d08",
+      "publish": true
+    },
+    {
+      "id": "s-f3c2285366b2-q0012",
+      "stars": 2,
+      "reason": "利用半角公式将余弦差化为基本极限的平方。",
+      "concepts": [
+        "重要极限Ⅰ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "59300e98a368f6d1b6282ad13fa29f1dc8f6af1376964908943d678e60329d08",
+      "publish": true
+    },
+    {
+      "id": "s-f3c2285366b2-q0013",
+      "stars": 2,
+      "reason": "固定非零参数，将数列改写成参数与基本极限的乘积。",
+      "concepts": [
+        "重要极限Ⅰ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "59300e98a368f6d1b6282ad13fa29f1dc8f6af1376964908943d678e60329d08",
+      "publish": true
+    },
+    {
+      "id": "s-f3c2285366b2-q0014",
+      "stars": 2,
+      "reason": "用一次线性换元匹配正切基本极限。",
+      "concepts": [
+        "重要极限Ⅰ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "59300e98a368f6d1b6282ad13fa29f1dc8f6af1376964908943d678e60329d08",
+      "publish": true
+    },
+    {
+      "id": "s-f3c2285366b2-q0015",
+      "stars": 3,
+      "reason": "开平方需保留绝对值，左右两侧必须分别求极限。",
+      "concepts": [
+        "重要极限Ⅰ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "59300e98a368f6d1b6282ad13fa29f1dc8f6af1376964908943d678e60329d08",
+      "publish": true
+    },
+    {
+      "id": "s-f3c2285366b2-q0016",
+      "stars": 3,
+      "reason": "在零点需分别用夹逼和正弦重要极限，再用倒数代换把无穷远处的极限化到零点。",
+      "concepts": [
+        "重要极限Ⅰ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "59300e98a368f6d1b6282ad13fa29f1dc8f6af1376964908943d678e60329d08",
+      "publish": true
+    },
+    {
+      "id": "s-f3c2285366b2-q0017",
+      "stars": 2,
+      "reason": "用正弦和差化积公式把分子拆成两个因子，再认出 \\(\\sin t/t\\) 的基本极限。",
+      "concepts": [
+        "重要极限Ⅰ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "59300e98a368f6d1b6282ad13fa29f1dc8f6af1376964908943d678e60329d08",
+      "publish": true
+    },
+    {
+      "id": "s-f3c2285366b2-q0019",
+      "stars": 2,
+      "reason": "用 \\(\\sin(2x)/x\\to2\\) 一次代入同除以 \\(x\\) 后的分式，做短运算。",
+      "concepts": [
+        "重要极限Ⅰ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "59300e98a368f6d1b6282ad13fa29f1dc8f6af1376964908943d678e60329d08",
+      "publish": true
+    },
+    {
+      "id": "s-f3c2285366b2-q0020",
+      "stars": 2,
+      "reason": "将 \\(\\pi-x\\) 整体代换，利用补角的正弦相等直接得到标准极限。",
+      "concepts": [
+        "重要极限Ⅰ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "59300e98a368f6d1b6282ad13fa29f1dc8f6af1376964908943d678e60329d08",
+      "publish": true
+    },
+    {
+      "id": "s-f3c2285366b2-q0021",
+      "stars": 1,
+      "reason": "直接识别正弦重要极限的标准式，留意自变量趋近的点。",
+      "concepts": [
+        "重要极限Ⅰ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "59300e98a368f6d1b6282ad13fa29f1dc8f6af1376964908943d678e60329d08",
+      "publish": true
+    },
+    {
+      "id": "s-f3c2285366b2-q0022",
+      "stars": 3,
+      "reason": "先把幂式化为对数，再同时使用对数和正弦的基本极限，最后还原指数。",
+      "concepts": [
+        "重要极限Ⅰ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "59300e98a368f6d1b6282ad13fa29f1dc8f6af1376964908943d678e60329d08",
+      "publish": true
+    },
+    {
+      "id": "s-f3c2285366b2-q0023",
+      "stars": 3,
+      "reason": "需区分无符号无穷与正无穷，处理根式中的绝对值，并比较指数式的单侧极限。",
+      "concepts": [
+        "重要极限Ⅰ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "59300e98a368f6d1b6282ad13fa29f1dc8f6af1376964908943d678e60329d08",
+      "publish": true
+    },
+    {
+      "id": "s-f3c2285366b2-q0024",
+      "stars": 2,
+      "reason": "直接用 \\(\\arcsin x\\sim x\\)，约去 \\(x\\) 后保留系数比。",
+      "concepts": [
+        "重要极限Ⅰ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "59300e98a368f6d1b6282ad13fa29f1dc8f6af1376964908943d678e60329d08",
+      "publish": true
+    },
+    {
+      "id": "s-f3c2285366b2-q0025",
+      "stars": 2,
+      "reason": "将余切改写成正弦和余弦的商，即可应用一次正弦重要极限。",
+      "concepts": [
+        "重要极限Ⅰ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "59300e98a368f6d1b6282ad13fa29f1dc8f6af1376964908943d678e60329d08",
+      "publish": true
+    },
+    {
+      "id": "s-f3c2285366b2-q0026",
+      "stars": 3,
+      "reason": "先把正弦与正切之差写成含余弦差的乘积，再用两种根式差的等价无穷小比较三阶项。",
+      "concepts": [
+        "重要极限Ⅰ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "59300e98a368f6d1b6282ad13fa29f1dc8f6af1376964908943d678e60329d08",
+      "publish": true
+    },
+    {
+      "id": "s-f3c2285366b2-q0027",
+      "stars": 3,
+      "reason": "在分子加减 1 后分别有理化、应用半角公式，须把两个二阶量的系数相加。",
+      "concepts": [
+        "重要极限Ⅰ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "59300e98a368f6d1b6282ad13fa29f1dc8f6af1376964908943d678e60329d08",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0001",
+      "stars": 2,
+      "reason": "把指数写成 \\((a/x)(b/a)\\) 后，直接应用一次第二重要极限。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0002",
+      "stars": 2,
+      "reason": "识别出 \\(\\ln t\\) 在 \\(a\\) 处的差商即可应用求导公式，或直接用 \\(\\ln(1+x/a)\\sim x/a\\)。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0003",
+      "stars": 2,
+      "reason": "将 \\(-2x\\) 整体代入第二重要极限，保留外层幂次的负号。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0004",
+      "stars": 3,
+      "reason": "先将底数写成 \\(1-2/(x+1)\\)，再求 \\(-2/(x+1)\\) 与 \\(x-4\\) 的乘积极限，辨清常数项的影响。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0005",
+      "stars": 3,
+      "reason": "从两个一次式的差提取无穷小，并把指数配成其倒数乘以趋于常数的因子。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0006",
+      "stars": 3,
+      "reason": "须区分趋零和趋于无穷的方向，前两项用对数增长速度判别，后两项用重要极限。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0007",
+      "stars": 2,
+      "reason": "将 \\(-2x\\) 代入第二重要极限即可得到外层指数 \\(-2\\)。与第 3 题同式，选项顺序不影响解法。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0008",
+      "stars": 2,
+      "reason": "利用余切平方与正切平方互为倒数，一次整体换元即可套用第二重要极限。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0009",
+      "stars": 2,
+      "reason": "把多出的三次幂分离出来即可套用数列基本极限。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0010",
+      "stars": 2,
+      "reason": "先检验对数真数，再把正弦基本极限代入对数。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0011",
+      "stars": 2,
+      "reason": "由常用指数极限得到含参方程，只需比较指数。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0012",
+      "stars": 2,
+      "reason": "用对数商法则合并两项，注意负号。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0013",
+      "stars": 3,
+      "reason": "需从分式提取增量，求幂的极限后再解指数方程。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0014",
+      "stars": 2,
+      "reason": "套用一次基本指数极限，合并底数和指数的比例系数。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0015",
+      "stars": 3,
+      "reason": "将分式底数改成一加无穷小，再求随变量变化的指数比例。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0016",
+      "stars": 3,
+      "reason": "提取分子比分母多出的常数，再处理分母的首项系数和指数偏移。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0017",
+      "stars": 2,
+      "reason": "认出自然对数在指定点的差商，代入导数公式。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0018",
+      "stars": 3,
+      "reason": "先重写分式底数，再求增量和指数乘积的极限。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0019",
+      "stars": 3,
+      "reason": "识别复合无穷小并算出它与变指数相乘的极限。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0020",
+      "stars": 3,
+      "reason": "需同时处理对数等价无穷小和正弦基本极限。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0021",
+      "stars": 3,
+      "reason": "需要先用对数性质消去一阶项，再对平方量使用基本极限。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0022",
+      "stars": 3,
+      "reason": "取对数求出参数系数，再解指数方程，需检查符号。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0023",
+      "stars": 3,
+      "reason": "先取对数，再判断余弦与一之差的阶，比较左右极限。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0024",
+      "stars": 2,
+      "reason": "先看指数本身是否收敛，再直接用连续性。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0025",
+      "stars": 4,
+      "reason": "需识别正切与正弦的一阶项相消，准确提取三阶项，再处理变指数。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0026",
+      "stars": 3,
+      "reason": "统一求出带系数及常数偏移的指数极限，再逐项核对。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0027",
+      "stars": 3,
+      "reason": "区分零点与无穷远处的换元，逐一核对底数增量和指数的符号。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-73cc3a94d49a-q0028",
+      "stars": 3,
+      "reason": "把分式写成一减去小量，再匹配偏移后的分母和指数。",
+      "concepts": [
+        "重要极限Ⅱ"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "30fe4651c8ea86dd5a1b81cc5146d392129c042a4ec4b3056dd485413cc2341c",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0001",
+      "stars": 3,
+      "reason": "先把两个余弦的差化成正弦乘积，再用两个基本极限比较阶数，还要辨清负号对等价性的影响。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0002",
+      "stars": 2,
+      "reason": "逐项取比值，前三项直接用基本极限，最后一项有理化即可代入。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0003",
+      "stars": 2,
+      "reason": "在分子中加减常数后，两项都是同一个指数基本极限。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0004",
+      "stars": 3,
+      "reason": "乘除法用阶数定义即可，求和还要检查阶数相等时首项相消的情形，并构造反例。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0005",
+      "stars": 3,
+      "reason": "需要先从已知极限推出根式趋于一，再解出未知函数并组合两个基本极限。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0006",
+      "stars": 2,
+      "reason": "套用余弦的二阶展开，按次数匹配三个系数即可。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0007",
+      "stars": 2,
+      "reason": "根式差有理化后，分母趋于正数，可直接读出阶数。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0008",
+      "stars": 2,
+      "reason": "利用有限极限要求分子同时趋零，解一次方程后约分检验。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0009",
+      "stars": 3,
+      "reason": "先比较一次项求斜率，再用立方和恒等式计算相消后的余量，才能确定常数项。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0010",
+      "stars": 3,
+      "reason": "分子要提取指数常数并处理余弦差，分母要化简立方根差，再比较两边的二次项。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0011",
+      "stars": 3,
+      "reason": "先分解二次式，提取根号内的一阶因子，再结合对数的阶判断乘积的阶。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0012",
+      "stars": 3,
+      "reason": "需要把分母的幂拆给各个根式，再把各项差商的极限相乘得到阶乘。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0013",
+      "stars": 2,
+      "reason": "由分子常数项必须消去确定参数，再核对一次项系数即可。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0014",
+      "stars": 3,
+      "reason": "先有理化，再将两项一阶量的差改写成乘积，才能保留相消后出现的三阶项。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0015",
+      "stars": 2,
+      "reason": "应用 \\(\\sin x\\sim x\\) 后，只需约去一项根式。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0016",
+      "stars": 3,
+      "reason": "把复合函数的内层补入分母以使用已知极限，再求内层与平方之比。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0017",
+      "stars": 3,
+      "reason": "先利用有限极限确定参数，再将三次式分解并约去零因子，求第二个未知量。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0018",
+      "stars": 2,
+      "reason": "套用常用等价式，分别匹配幂次与系数。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0019",
+      "stars": 3,
+      "reason": "分别在无穷远和零点提取高次项与低次项信息，再合并两组系数条件。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0020",
+      "stars": 3,
+      "reason": "有理化后还要匹配正弦和指数的基本极限，并保留根式和产生的系数。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0021",
+      "stars": 3,
+      "reason": "余弦差嵌套两层，内层的二次项需要再平方。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0022",
+      "stars": 3,
+      "reason": "改看分母不为零的反向比值，并用不同趋向的数列检验振荡。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0023",
+      "stars": 2,
+      "reason": "加减常数后直接套用指数基本极限并判断比值是否为一。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0024",
+      "stars": 3,
+      "reason": "先分别求立方根差和余弦差的二次项，再由比值为一解参数。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0025",
+      "stars": 2,
+      "reason": "分清极限与点值，再检验参数是否受限。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0026",
+      "stars": 4,
+      "reason": "将幂差写成指数差，再逐层求出对数、余弦和指数差对三阶项的贡献。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0027",
+      "stars": 3,
+      "reason": "用分母趋零确定参数的必要值，再比较分子分母的阶以验证。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0028",
+      "stars": 2,
+      "reason": "连续两次使用正弦基本极限后比较二次项系数。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0029",
+      "stars": 2,
+      "reason": "同除以自变量，识别余弦差在一阶比较中消失。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0030",
+      "stars": 3,
+      "reason": "根式与余弦相减需消除常数项，再比较三个二阶项。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0031",
+      "stars": 3,
+      "reason": "先有理化确定根式差的阶，再使用反正弦基本极限。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0032",
+      "stars": 2,
+      "reason": "一次等价替换后将幂指数相加。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0033",
+      "stars": 2,
+      "reason": "用立方差公式分离趋零因子，保留平方。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0034",
+      "stars": 2,
+      "reason": "用一次平方差分解直接得到所求系数。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0035",
+      "stars": 4,
+      "reason": "分别求出变指数幂差、正切乘积和两因子乘积的阶，再用严格不等式取整数。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0036",
+      "stars": 3,
+      "reason": "先识别相消的两项，提取三次幂保留差式，再以倒数换元使用题给等价关系。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0037",
+      "stars": 3,
+      "reason": "比较两个二阶对数，并单独验证分子参数为零的情形。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0038",
+      "stars": 3,
+      "reason": "对变指数幂取对数，比较对数增量与余弦差的二次项。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0039",
+      "stars": 3,
+      "reason": "先用有界性处理振荡项，区分同阶与等价，再核对高阶的方向。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0040",
+      "stars": 3,
+      "reason": "提取正切与正弦之差的三次项，再与其余各项的阶逐一比较。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0041",
+      "stars": 3,
+      "reason": "四个候选式需要分别确定首项，尤其要把两个一阶量的差改写为乘积，再与对数、指数式比较。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0042",
+      "stars": 1,
+      "reason": "直接辨别无界与趋于无穷大这两个概念，并识别无穷小的基本运算法则。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0043",
+      "stars": 2,
+      "reason": "用一个三角恒等变形将差化为乘积，直接相加两个因子的阶数。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0044",
+      "stars": 3,
+      "reason": "要识别 \\(x\\) 与 \\(\\sin x\\) 两个变动端点构成的差商，用中值定理后还要由两端点的极限确定中间点的极限。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0045",
+      "stars": 3,
+      "reason": "先求三式的阶数，再把两次高阶比较同时化成严格不等式，用整数限制确定唯一值。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0046",
+      "stars": 4,
+      "reason": "变指数取对数后，需识别正切和正弦的一阶项相消，提取三次项再还原指数。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0047",
+      "stars": 3,
+      "reason": "先作根式有理化，再把余弦自变量的平方计入阶数，最后由分子、分母的阶数差判定。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-cb71d4d9fbf8-q0048",
+      "stars": 2,
+      "reason": "将正弦的基本等价式立方，直接相乘内外指数即可确定幂次。",
+      "concepts": [
+        "无穷小的比较"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "159f10316216d7c9fda16cff328c3a468234ceaac3261ede27fff479dfc09fae",
+      "publish": true
+    },
+    {
+      "id": "s-d59696bc112d-q0001",
+      "stars": 3,
+      "reason": "先比较立方根差和余弦差的二次项，再利用等价关系解出参数。",
+      "concepts": [
+        "函数在某一点的连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d8b689d2cdab5baeb31da548e2b1e4fdcbbce9159997f142a8be78068fc933eb",
+      "publish": true
+    },
+    {
+      "id": "s-d59696bc112d-q0002",
+      "stars": 3,
+      "reason": "由分段点处的连续性确定所求极限，再处理两个不同根次的差并求商。",
+      "concepts": [
+        "函数在某一点的连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d8b689d2cdab5baeb31da548e2b1e4fdcbbce9159997f142a8be78068fc933eb",
+      "publish": true
+    },
+    {
+      "id": "s-d59696bc112d-q0003",
+      "stars": 3,
+      "reason": "有理化后用极限确定 \\(b\\)，还须区分极限与点值才能判断 \\(a\\) 是否受限。",
+      "concepts": [
+        "函数在某一点的连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d8b689d2cdab5baeb31da548e2b1e4fdcbbce9159997f142a8be78068fc933eb",
+      "publish": true
+    },
+    {
+      "id": "s-d59696bc112d-q0004",
+      "stars": 1,
+      "reason": "直接识别连续函数在非零点的局部保号性。",
+      "concepts": [
+        "函数在某一点的连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d8b689d2cdab5baeb31da548e2b1e4fdcbbce9159997f142a8be78068fc933eb",
+      "publish": true
+    },
+    {
+      "id": "s-d59696bc112d-q0005",
+      "stars": 2,
+      "reason": "约去公共因子，再用有界量与无穷小的乘积求极限。",
+      "concepts": [
+        "函数在某一点的连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d8b689d2cdab5baeb31da548e2b1e4fdcbbce9159997f142a8be78068fc933eb",
+      "publish": true
+    },
+    {
+      "id": "s-d59696bc112d-q0006",
+      "stars": 2,
+      "reason": "同一不等式先用于确定零点的值，再用于夹逼极限。",
+      "concepts": [
+        "函数在某一点的连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d8b689d2cdab5baeb31da548e2b1e4fdcbbce9159997f142a8be78068fc933eb",
+      "publish": true
+    },
+    {
+      "id": "s-d59696bc112d-q0007",
+      "stars": 2,
+      "reason": "同时满足对数真数为正和分母非零，按断点拆成两个连续区间。",
+      "concepts": [
+        "函数在某一点的连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d8b689d2cdab5baeb31da548e2b1e4fdcbbce9159997f142a8be78068fc933eb",
+      "publish": true
+    },
+    {
+      "id": "s-d59696bc112d-q0008",
+      "stars": 3,
+      "reason": "须先合并对数使一次项消去，再匹配对数基本极限。",
+      "concepts": [
+        "函数在某一点的连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d8b689d2cdab5baeb31da548e2b1e4fdcbbce9159997f142a8be78068fc933eb",
+      "publish": true
+    },
+    {
+      "id": "s-d59696bc112d-q0009",
+      "stars": 1,
+      "reason": "对照连续的定义即可判断蕴含方向，改变单点值可说明逆向不成立。",
+      "concepts": [
+        "函数在某一点的连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d8b689d2cdab5baeb31da548e2b1e4fdcbbce9159997f142a8be78068fc933eb",
+      "publish": true
+    },
+    {
+      "id": "s-d59696bc112d-q0010",
+      "stars": 3,
+      "reason": "需识别两个根式之差构成零点的差商，再分别用链式法则并相减。",
+      "concepts": [
+        "函数在某一点的连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d8b689d2cdab5baeb31da548e2b1e4fdcbbce9159997f142a8be78068fc933eb",
+      "publish": true
+    },
+    {
+      "id": "s-d59696bc112d-q0011",
+      "stars": 3,
+      "reason": "分别计算两个单侧极限，并检查对数参数能否给出有限的右极限。",
+      "concepts": [
+        "函数在某一点的连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d8b689d2cdab5baeb31da548e2b1e4fdcbbce9159997f142a8be78068fc933eb",
+      "publish": true
+    },
+    {
+      "id": "s-d59696bc112d-q0012",
+      "stars": 3,
+      "reason": "需要利用单调性比较点值与两侧函数值，再用双侧极限存在推出点值等于极限。",
+      "concepts": [
+        "函数在某一点的连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d8b689d2cdab5baeb31da548e2b1e4fdcbbce9159997f142a8be78068fc933eb",
+      "publish": true
+    },
+    {
+      "id": "s-d59696bc112d-q0013",
+      "stars": 3,
+      "reason": "要把余弦的两个不同自变量分别代入等价式，并核实开方后的符号。",
+      "concepts": [
+        "函数在某一点的连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d8b689d2cdab5baeb31da548e2b1e4fdcbbce9159997f142a8be78068fc933eb",
+      "publish": true
+    },
+    {
+      "id": "s-d59696bc112d-q0014",
+      "stars": 3,
+      "reason": "先将根式差有理化，再把余弦和对数分别化为标准极限。",
+      "concepts": [
+        "函数在某一点的连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d8b689d2cdab5baeb31da548e2b1e4fdcbbce9159997f142a8be78068fc933eb",
+      "publish": true
+    },
+    {
+      "id": "s-d59696bc112d-q0015",
+      "stars": 1,
+      "reason": "直接识别连续函数在非零点附近的保号性。",
+      "concepts": [
+        "函数在某一点的连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d8b689d2cdab5baeb31da548e2b1e4fdcbbce9159997f142a8be78068fc933eb",
+      "publish": true
+    },
+    {
+      "id": "s-d59696bc112d-q0016",
+      "stars": 4,
+      "reason": "需分别用夹逼、取对数、三角极限和根式有理化求四个极限，逐一比对点值。",
+      "concepts": [
+        "函数在某一点的连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d8b689d2cdab5baeb31da548e2b1e4fdcbbce9159997f142a8be78068fc933eb",
+      "publish": true
+    },
+    {
+      "id": "s-d59696bc112d-q0017",
+      "stars": 1,
+      "reason": "由绝对值函数和连续函数的四则运算直接判断。",
+      "concepts": [
+        "函数在某一点的连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d8b689d2cdab5baeb31da548e2b1e4fdcbbce9159997f142a8be78068fc933eb",
+      "publish": true
+    },
+    {
+      "id": "s-d59696bc112d-q0018",
+      "stars": 2,
+      "reason": "分别排除对数真数为零和分母为零的点，再按大小划分区间。",
+      "concepts": [
+        "函数在某一点的连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d8b689d2cdab5baeb31da548e2b1e4fdcbbce9159997f142a8be78068fc933eb",
+      "publish": true
+    },
+    {
+      "id": "s-d59696bc112d-q0019",
+      "stars": 2,
+      "reason": "区分局部有界和整个开区间上有界，用常见反例检验。",
+      "concepts": [
+        "函数在某一点的连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d8b689d2cdab5baeb31da548e2b1e4fdcbbce9159997f142a8be78068fc933eb",
+      "publish": true
+    },
+    {
+      "id": "s-d59696bc112d-q0020",
+      "stars": 3,
+      "reason": "要看出对称增量缺少中心点值，并构造改动单点值的反例。",
+      "concepts": [
+        "函数在某一点的连续性"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "d8b689d2cdab5baeb31da548e2b1e4fdcbbce9159997f142a8be78068fc933eb",
+      "publish": true
+    },
+    {
+      "id": "s-d2ffeeb943b1-q0001",
+      "stars": 2,
+      "reason": "分别代入两个分支的基本极限，判断两侧是否相等。",
+      "concepts": [
+        "函数的左连续与右连续"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "4f29aa342e7d8860cc144b3d200e19a3215b416df1b93c989a2142a176c371f3",
+      "publish": true
+    },
+    {
+      "id": "s-d2ffeeb943b1-q0002",
+      "stars": 3,
+      "reason": "要将含参数的正弦化到标准极限，兼顾参数为零，再把右极限与左极限和点值相等的条件联立。",
+      "concepts": [
+        "函数的左连续与右连续"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "4f29aa342e7d8860cc144b3d200e19a3215b416df1b93c989a2142a176c371f3",
+      "publish": true
+    },
+    {
+      "id": "s-d2ffeeb943b1-q0003",
+      "stars": 4,
+      "reason": "需分别为四个全称命题设计反例，区分对称差、极限和点值。",
+      "concepts": [
+        "函数的左连续与右连续"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "4f29aa342e7d8860cc144b3d200e19a3215b416df1b93c989a2142a176c371f3",
+      "publish": true
+    },
+    {
+      "id": "s-d2ffeeb943b1-q0004",
+      "stars": 3,
+      "reason": "按自变量符号选取主导项，再核对拼接点。",
+      "concepts": [
+        "函数的左连续与右连续"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "4f29aa342e7d8860cc144b3d200e19a3215b416df1b93c989a2142a176c371f3",
+      "publish": true
+    },
+    {
+      "id": "s-d2ffeeb943b1-q0005",
+      "stars": 3,
+      "reason": "先用有限性消去常数项，再有理化并匹配点值。",
+      "concepts": [
+        "函数的左连续与右连续"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "4f29aa342e7d8860cc144b3d200e19a3215b416df1b93c989a2142a176c371f3",
+      "publish": true
+    },
+    {
+      "id": "s-d2ffeeb943b1-q0006",
+      "stars": 3,
+      "reason": "逐层用正弦等价式，再处理嵌套根式的差。",
+      "concepts": [
+        "函数的左连续与右连续"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "4f29aa342e7d8860cc144b3d200e19a3215b416df1b93c989a2142a176c371f3",
+      "publish": true
+    },
+    {
+      "id": "s-d2ffeeb943b1-q0007",
+      "stars": 2,
+      "reason": "用绝对值分左右，再将极限与两个点值比较。",
+      "concepts": [
+        "函数的左连续与右连续"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "4f29aa342e7d8860cc144b3d200e19a3215b416df1b93c989a2142a176c371f3",
+      "publish": true
+    },
+    {
+      "id": "s-d2ffeeb943b1-q0008",
+      "stars": 3,
+      "reason": "需区分两侧极限不等、单侧发散、振荡和端点连续。",
+      "concepts": [
+        "函数的左连续与右连续"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "4f29aa342e7d8860cc144b3d200e19a3215b416df1b93c989a2142a176c371f3",
+      "publish": true
+    },
+    {
+      "id": "s-d2ffeeb943b1-q0009",
+      "stars": 4,
+      "reason": "按绝对值分段并核实两个边界点的值和单侧极限，联立参数条件再代回。",
+      "concepts": [
+        "函数的左连续与右连续"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "4f29aa342e7d8860cc144b3d200e19a3215b416df1b93c989a2142a176c371f3",
+      "publish": true
+    },
+    {
+      "id": "s-d2ffeeb943b1-q0010",
+      "stars": 2,
+      "reason": "识别有界因子并用夹逼求点值。",
+      "concepts": [
+        "函数的左连续与右连续"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "4f29aa342e7d8860cc144b3d200e19a3215b416df1b93c989a2142a176c371f3",
+      "publish": true
+    },
+    {
+      "id": "s-00ec8d743d0b-q0001",
+      "stars": 3,
+      "reason": "结合零点定理与严格单调性，分别证存在和唯一。",
+      "concepts": [
+        "函数在区间上连续"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "750b005a3752e2be8e80865b8b41a519efb04da04455a8929ddd61f3fc194755",
+      "publish": true
+    },
+    {
+      "id": "s-00ec8d743d0b-q0002",
+      "stars": 1,
+      "reason": "直接使用开区间连续的定义。",
+      "concepts": [
+        "函数在区间上连续"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "750b005a3752e2be8e80865b8b41a519efb04da04455a8929ddd61f3fc194755",
+      "publish": true
+    },
+    {
+      "id": "s-00ec8d743d0b-q0003",
+      "stars": 3,
+      "reason": "清分母后用三个分界点的符号定位两根，并排除增根。",
+      "concepts": [
+        "函数在区间上连续"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "750b005a3752e2be8e80865b8b41a519efb04da04455a8929ddd61f3fc194755",
+      "publish": true
+    },
+    {
+      "id": "s-00ec8d743d0b-q0004",
+      "stars": 3,
+      "reason": "约去绝对值产生的符号，区分端点附近的真奇点和可控因子。",
+      "concepts": [
+        "函数在区间上连续"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "750b005a3752e2be8e80865b8b41a519efb04da04455a8929ddd61f3fc194755",
+      "publish": true
+    },
+    {
+      "id": "s-00ec8d743d0b-q0005",
+      "stars": 2,
+      "reason": "要求两段在公共点取值相同，解一个三角方程。",
+      "concepts": [
+        "函数在区间上连续"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "750b005a3752e2be8e80865b8b41a519efb04da04455a8929ddd61f3fc194755",
+      "publish": true
+    },
+    {
+      "id": "s-00ec8d743d0b-q0006",
+      "stars": 3,
+      "reason": "在半区间上构造平移差，检验端点异号或为零。",
+      "concepts": [
+        "函数在区间上连续"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "750b005a3752e2be8e80865b8b41a519efb04da04455a8929ddd61f3fc194755",
+      "publish": true
+    },
+    {
+      "id": "s-00ec8d743d0b-q0007",
+      "stars": 3,
+      "reason": "把开区间端点值用于连续延拓，再用单调性排除多根。",
+      "concepts": [
+        "函数在区间上连续"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "750b005a3752e2be8e80865b8b41a519efb04da04455a8929ddd61f3fc194755",
+      "publish": true
+    },
+    {
+      "id": "s-00ec8d743d0b-q0008",
+      "stars": 3,
+      "reason": "把无穷远处的极限估计和有限闭区间的有界性合并。",
+      "concepts": [
+        "函数在区间上连续"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "750b005a3752e2be8e80865b8b41a519efb04da04455a8929ddd61f3fc194755",
+      "publish": true
+    },
+    {
+      "id": "s-00ec8d743d0b-q0009",
+      "stars": 3,
+      "reason": "先查对数定义域，再分别控制端点极限和取整项。",
+      "concepts": [
+        "函数在区间上连续"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "750b005a3752e2be8e80865b8b41a519efb04da04455a8929ddd61f3fc194755",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0001",
+      "stars": 3,
+      "reason": "分正负和零求逐点极限，再比较两侧。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0002",
+      "stars": 3,
+      "reason": "先保留原式三处禁点，再约分辨别可去点与极点。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0003",
+      "stars": 2,
+      "reason": "按趋近方向判断指数符号，比较两个有限单侧极限。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0004",
+      "stars": 2,
+      "reason": "用正弦有界性作一次夹逼，再对照零点的函数值。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0005",
+      "stars": 2,
+      "reason": "分解分母，约分后检查分母在 2 两侧的符号。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0006",
+      "stars": 2,
+      "reason": "令左极限等于右支在分界点的取值，即可解出参数。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0007",
+      "stars": 4,
+      "reason": "要区分必然性与可能性，并构造内外函数都不连续而复合仍连续的例子。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0008",
+      "stars": 4,
+      "reason": "须找出分母为零和正切无定义的点，分左右计算零点处的指数极限，再检验其余奇点的类型。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0009",
+      "stars": 3,
+      "reason": "需分别利用小数部分的取值范围和符号函数只取整数的性质，判断两种复合顺序。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0010",
+      "stars": 1,
+      "reason": "直接识别 \\(\\sin(1/x)\\) 在零点的典型振荡间断。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0011",
+      "stars": 2,
+      "reason": "用一次夹逼消去左支的振荡项，直接比较两个单侧极限和点值。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0012",
+      "stars": 2,
+      "reason": "分清等号所属分支，再把两侧极限各与点值比较。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0013",
+      "stars": 3,
+      "reason": "先按参数符号判断分子的增长量，提取主项得到分段函数，再查分界点的连续性。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0014",
+      "stars": 2,
+      "reason": "用夹逼求出应补的点值，其余三项各做一次短计算即可排除。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0015",
+      "stars": 1,
+      "reason": "直接由连续性和极限的保序性辨认非负结论，注意取极限后允许等号。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0016",
+      "stars": 2,
+      "reason": "用一个绝对值上界同时控制两个稠密分支，夹逼后核对点值。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0017",
+      "stars": 3,
+      "reason": "先按自变量符号选取主导指数项，再对所得分段函数求单侧极限。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0018",
+      "stars": 3,
+      "reason": "需先定位分母零点，再检验分子同时为零的情形，并区分必要条件与充分特例。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0019",
+      "stars": 3,
+      "reason": "先取对数处理幂式的极限，再依次利用内层函数和对数的连续性。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0020",
+      "stars": 2,
+      "reason": "在负半轴去掉绝对值并约分，即可由剩余分母判断无穷间断。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0021",
+      "stars": 2,
+      "reason": "分解两个二次式并约去公共因子，核对原式在该点无定义。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0022",
+      "stars": 2,
+      "reason": "在正半轴处理绝对值并约分，计算有限极限后核对原定义域。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0023",
+      "stars": 3,
+      "reason": "需先识别偶次幂极限的全部例外点，再利用这些点彼此分离判断连续性。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0024",
+      "stars": 2,
+      "reason": "令 \\(t=-x\\) 套用对数极限，保留负号并核对零点是否在定义域内。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0025",
+      "stars": 3,
+      "reason": "先估计根式中较大的项，用夹逼求出极限函数，再核对两段在分界点的值。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0027",
+      "stars": 3,
+      "reason": "先从有限极限推出分子必须为零，再比较分子的一阶零点与分母可能出现的二重零点，并验证剩下的参数。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0028",
+      "stars": 4,
+      "reason": "先按余切的符号求逐点极限，再区分余切的零点与无定义点，并检查外因子能否消去跳跃。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0029",
+      "stars": 2,
+      "reason": "用正弦基本极限求右极限，与左支点值相等即可确定参数关系。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0030",
+      "stars": 3,
+      "reason": "先找出分母全部零点，再按分子是否也为零分别用基本极限和局部等价式判断。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0031",
+      "stars": 3,
+      "reason": "按 \\(|2x|\\) 与 \\(1\\) 的大小求出极限函数，再区分两个分界点的点值和两侧极限。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0032",
+      "stars": 2,
+      "reason": "约去公因式，按左右两侧的符号直接计算 \\(x/|x|\\)。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0033",
+      "stars": 3,
+      "reason": "先由分母在零点为零确定 \\(a\\)，再检查分子是否抵消这一阶零点。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0034",
+      "stars": 3,
+      "reason": "要选取两列趋于零的自变量，让符号函数分别为正、负，再判断取整后的振幅。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0036",
+      "stars": 3,
+      "reason": "先按幂的极限分段，再分别检查定义域左端点的右连续性和内点的左右极限。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0037",
+      "stars": 3,
+      "reason": "按绝对值大小求逐点极限，再检查两个使原分母为零的分界点。B00 的 unit01 评为 4 星。本题只问位置，分区计算只需比较固定幂的大小，无需讨论参数，故建议 3 星。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0038",
+      "stars": 3,
+      "reason": "需先用极限有限确定分子有零点，再约去公因式，用连续条件求出两个参数。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0039",
+      "stars": 3,
+      "reason": "约分后仍要保留三个原限制点，按绝对值分支分别辨认无穷、跳跃和可去间断。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0040",
+      "stars": 3,
+      "reason": "先判断零点的无穷间断，再把另一处的余弦化为正弦，用基本极限判别可去性。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0042",
+      "stars": 2,
+      "reason": "利用余弦的界作一次夹逼，再检查零点是否已定义。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0043",
+      "stars": 3,
+      "reason": "需先按幂的三种极限求出分段函数，再核对端点和分界点的连续性。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0044",
+      "stars": 3,
+      "reason": "需为根式找出主项并控制剩余因子，再核对正负两个分界点。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0045",
+      "stars": 3,
+      "reason": "先判断余弦在给定点两侧是否变号，再把变号转化为符号函数的跳跃。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0046",
+      "stars": 2,
+      "reason": "把正割平方改写为余弦平方的倒数，判断分母趋于正零即可。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0047",
+      "stars": 3,
+      "reason": "先按绝对值分三种情形求极限函数，再比较两个分界点处的单侧极限。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0048",
+      "stars": 4,
+      "reason": "要保留根式化简后的绝对值，在负根处结合对数等价式判定两侧符号，并区分其余两点的有限极限与无穷极限。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0049",
+      "stars": 3,
+      "reason": "要用连续函数作差反证必然性，并构造变号跳跃函数同时排除其余三项。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0050",
+      "stars": 2,
+      "reason": "令分子在分母零点处为零，再用指数函数的导数值核实可去性。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0051",
+      "stars": 3,
+      "reason": "在负根处利用反正切有界作夹逼，在正根处保留分母符号分别计算两个单侧极限。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0052",
+      "stars": 2,
+      "reason": "分别比较端点和内点的右极限与函数值。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0053",
+      "stars": 3,
+      "reason": "先把两项幂的比化成单个幂的有理式，再按指数符号求逐点极限和判断跳跃位置。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0054",
+      "stars": 2,
+      "reason": "通分判断内层分式的左右符号，再用反正切在正负无穷处的基本极限。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0055",
+      "stars": 3,
+      "reason": "先记录原分母的两个零点，约分后分别检验极限类型。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0056",
+      "stars": 3,
+      "reason": "先用分子消零确定参数，再排除分母重零点，最后验充分性。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0057",
+      "stars": 3,
+      "reason": "对取整误差作双侧估计，避免乘负数时把不等号写反。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0058",
+      "stars": 2,
+      "reason": "按反余切主值区间分别计算左右极限。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0059",
+      "stars": 2,
+      "reason": "分别按分段条件求左右极限，单侧发散即可判断。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0060",
+      "stars": 4,
+      "reason": "先按底数绝对值分三类取逐点极限，再判断候选点附近是否跨过临界值。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0061",
+      "stars": 3,
+      "reason": "分清指数内外两层分母的零点，用两种不同的极限判断。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0062",
+      "stars": 2,
+      "reason": "读出分界点两侧的取整值再乘自变量。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0063",
+      "stars": 2,
+      "reason": "化简复分式并保留零点的定义限制。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0064",
+      "stars": 4,
+      "reason": "结合各段定义域筛选奇点，再对分界点和两个分母零点分别处理。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0065",
+      "stars": 3,
+      "reason": "分两处接点核对左右极限，须正确判断平移后余弦差商的负号。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0066",
+      "stars": 4,
+      "reason": "左右两段都是变指数，需分别取对数、比较小量并核对给定点值。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0067",
+      "stars": 3,
+      "reason": "比较正负两个根附近平方的变化方向，再利用相邻整数奇偶性相反。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0068",
+      "stars": 2,
+      "reason": "分别代入两种复合次序并核对符号函数在零点的取值。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0069",
+      "stars": 2,
+      "reason": "先消去公共因子，再数不可消去的实极点。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0070",
+      "stars": 2,
+      "reason": "找出零点附近唯一发散项，再看反正切在两端的极限。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0071",
+      "stars": 2,
+      "reason": "在零点对指数差用一次等价无穷小。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0072",
+      "stars": 3,
+      "reason": "利用符号函数的值域化简一种复合，再用变号排除另一种。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0073",
+      "stars": 4,
+      "reason": "按幂指数的符号分情况，用不同数列验证振荡，再对照点值找出错误叙述。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-09902fc40239-q0074",
+      "stars": 3,
+      "reason": "按自变量的符号取逐点极限，并核实分界点处的连续性。",
+      "concepts": [
+        "函数间断点及其判断"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "1b1cc06a28439309fdb0b3bb06f5e7514d72aa662a2ef7be2fca1290c38ea70d",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0001",
+      "stars": 3,
+      "reason": "先分离底数与一的差，再和奇异指数配对。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0002",
+      "stars": 3,
+      "reason": "需要先处理相减项的抵消，再比较五阶量。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0003",
+      "stars": 1,
+      "reason": "分母极限非零，连续代入即可。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0004",
+      "stars": 3,
+      "reason": "把幂的对数识别成对数正切的差商。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0005",
+      "stars": 2,
+      "reason": "标准指数极限直接取平方根。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0006",
+      "stars": 3,
+      "reason": "把变根指数化为对数商，并处理内层平方根的阶数。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0007",
+      "stars": 3,
+      "reason": "对数化后需让余弦差的二阶项与指数抵消。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0009",
+      "stars": 3,
+      "reason": "先将根式差有理化，再利用余弦的连续性。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0010",
+      "stars": 3,
+      "reason": "把分式改为一加小量，核对指数与平移分母的比例。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0011",
+      "stars": 3,
+      "reason": "倒推对数极限，再逐项比较指数的增长阶。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0013",
+      "stars": 3,
+      "reason": "将两个不同的变指数根式化为同一个函数的差商。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0014",
+      "stars": 3,
+      "reason": "用连续性反证必然项，另构造反例同时排除三项。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0015",
+      "stars": 4,
+      "reason": "结合余弦二阶差、变指数对数化和指数差的等价替换，追踪三阶系数。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0016",
+      "stars": 1,
+      "reason": "真数在该点为正，直接代入。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0017",
+      "stars": 3,
+      "reason": "分离底数增量，再合并指数中的一次项和常数项。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0018",
+      "stars": 2,
+      "reason": "一次平移即可套用标准幂极限。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0019",
+      "stars": 1,
+      "reason": "底数为正且指数有有限极限，直接代入。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0020",
+      "stars": 3,
+      "reason": "拆出底数的两个一阶增量，并化为标准对数极限。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0021",
+      "stars": 3,
+      "reason": "把幂取对数，拆成对数和正切的两个基本极限，并保留两个常数因子。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0022",
+      "stars": 3,
+      "reason": "把幂的对数分解，用半角公式求 \\(1-\\cos x\\) 与 \\(x^2\\) 的比值。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0023",
+      "stars": 1,
+      "reason": "根号内在极限点为正，利用连续性直接代入。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0024",
+      "stars": 3,
+      "reason": "先用恒等式找出底数与 \\(1\\) 的差，再把对数极限化为正切比值的平方。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0025",
+      "stars": 2,
+      "reason": "用 \\(x-1\\) 换元，辨认基本极限的倒数。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0026",
+      "stars": 3,
+      "reason": "须判断 \\(\\sin x/x-1\\) 的阶，再检查与 \\(1/x\\) 相乘后的极限。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0027",
+      "stars": 3,
+      "reason": "把极限点平移到零，再将两个对数的比值拆成含正切的基本极限。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0028",
+      "stars": 3,
+      "reason": "用连续函数的加减封闭性反证，并构造反例检验和差抵消及乘积两类断言。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0029",
+      "stars": 2,
+      "reason": "利用正切与余切互为倒数，一次换元后直接套用基本极限。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0030",
+      "stars": 3,
+      "reason": "将底数减 \\(1\\)，用和差化积求出二阶项的系数，再计算对数极限。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0031",
+      "stars": 3,
+      "reason": "要把分式还原成 1 加无穷小，再将变指数与增量配对使用重要极限。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0032",
+      "stars": 3,
+      "reason": "取对数处理变指数幂后，还要辨别正弦一阶项和余弦减一的二阶项。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0033",
+      "stars": 3,
+      "reason": "先化为对数函数的差商，再对三个指数项求导并合并对数。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-f76bc88ff42f-q0034",
+      "stars": 1,
+      "reason": "识别底数为正且正割有定义，直接代入即可。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "a66d8f9f986c0b0b161c781e8ff393ba25e01743b81527265c3bcd56f9eee499",
+      "publish": true
+    },
+    {
+      "id": "s-5510ec9ef5b5-q0008",
+      "stars": 3,
+      "reason": "端点异号只证存在。要逐项排除两个根与三个根，还要用导数证明严格单调。",
+      "concepts": [
+        "闭区间上连续函数的性质"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "4de659a5cf22fbc4029392a9162352116452a4fa1737fe9fba83f6fe972502ea",
+      "publish": true
+    },
+    {
+      "id": "u-calculus-56d15fc12f9c98a5",
+      "stars": 4,
+      "reason": "将余弦的二阶差、对数和指数差结合，须追踪三阶系数。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "58c72ad02a8088c3323a62ce8555de917658c37bc99985f01cbe975ce79f7997",
+      "publish": true
+    },
+    {
+      "id": "u-calculus-67deadb8809b8d1b",
+      "stars": null,
+      "reason": "分支条件冲突，零点未定义，且 D 为空图，修订前无法按完整题意评级。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "low",
+      "status": "needs_review",
+      "issues": [
+        "两行分支条件相同且在零点无定义，原件 D 项空白。保留原件信息，仅供查阅。"
+      ],
+      "sourceSha256": "58c72ad02a8088c3323a62ce8555de917658c37bc99985f01cbe975ce79f7997",
+      "publish": false
+    },
+    {
+      "id": "u-calculus-5b11df9a2bc7ec06",
+      "stars": 3,
+      "reason": "两层幂取对数后首项抵消，必须保留对数的二阶项。",
+      "concepts": [
+        "连续的运算及应用"
+      ],
+      "confidence": "high",
+      "status": "reviewed",
+      "issues": [],
+      "sourceSha256": "58c72ad02a8088c3323a62ce8555de917658c37bc99985f01cbe975ce79f7997",
+      "publish": true
+    }
+  ]
+}

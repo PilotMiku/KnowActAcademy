@@ -1,0 +1,10 @@
+{"id": "s-d59696bc112d-q0003", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "有理化后用极限确定 \\(b\\)，还须区分极限与点值才能判断 \\(a\\) 是否受限。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0004", "sourceStar": 1, "newStar": 1, "ratingStatus": "AGREE", "reason": "直接识别连续函数在非零点的局部保号性。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0005", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "约去公共因子，再用有界量与无穷小的乘积求极限。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0006", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "同一不等式先用于确定零点的值，再用于夹逼极限。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0007", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "同时满足对数真数为正和分母非零，按断点拆成两个连续区间。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0008", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "须先合并对数使一次项消去，再匹配对数基本极限。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0009", "sourceStar": 2, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "对照连续的定义即可判断蕴含方向，改变单点值可说明逆向不成立。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0010", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需识别两个根式之差构成零点的差商，再分别用链式法则并相减。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0011", "sourceStar": 5, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "分别计算两个单侧极限，并检查对数参数能否给出有限的右极限。", "confidence": "high", "secondReview": "主校对者复核同意 3 星。左右极限要同时与点值相等，还须保证对数真数为正。左侧得 \\(a=1\\)，右侧取指数得 \\(b=\\lim_{x\\to0^+}(b+x+x^2)=e\\)。"}
+{"id": "s-d59696bc112d-q0012", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需要利用单调性比较点值与两侧函数值，再用双侧极限存在推出点值等于极限。", "confidence": "high"}

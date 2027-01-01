@@ -1,0 +1,10 @@
+{"id": "s-f76bc88ff42f-q0011", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "倒推对数极限，再逐项比较指数的增长阶。", "confidence": "high"}
+{"id": "s-f76bc88ff42f-q0012", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "识别实际趋近方向，并对幂取对数处理二阶余弦差。", "confidence": "high"}
+{"id": "s-f76bc88ff42f-q0013", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "将两个不同的变指数根式化为同一个函数的差商。", "confidence": "high"}
+{"id": "s-f76bc88ff42f-q0014", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "用连续性反证必然项，另构造反例同时排除三项。", "confidence": "high"}
+{"id": "s-f76bc88ff42f-q0015", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "结合余弦二阶差、变指数对数化和指数差的等价替换，追踪三阶系数。", "confidence": "high"}
+{"id": "s-f76bc88ff42f-q0016", "sourceStar": 4, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "真数在该点为正，直接代入。", "confidence": "high", "secondReview": "校对组 49 独立核得 D，真数在该点为一，直接代入，同意 1 星。"}
+{"id": "s-f76bc88ff42f-q0017", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "分离底数增量，再合并指数中的一次项和常数项。", "confidence": "high"}
+{"id": "s-f76bc88ff42f-q0018", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "一次平移即可套用标准幂极限。", "confidence": "high"}
+{"id": "s-f76bc88ff42f-q0019", "sourceStar": 4, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "底数为正且指数有有限极限，直接代入。", "confidence": "high", "secondReview": "校对组 49 独立核得 C，底数和指数在零点可直接代入，同意 1 星。"}
+{"id": "s-f76bc88ff42f-q0020", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "拆出底数的两个一阶增量，并化为标准对数极限。", "confidence": "high"}

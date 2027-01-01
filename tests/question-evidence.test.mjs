@@ -19,8 +19,14 @@ test('evidence index covers every bundled question and stays aligned with the ba
     assert.ok(evidenceStatuses.includes(status), question.id);
     assert.equal(map.get(question.id), status);
   }
-  assert.equal(evidenceSummary.counts['independently-reviewed-derivation'], 146);
-  assert.equal(evidenceSummary.counts['not-independently-recomputed'], 8177);
+  assert.equal(evidenceSummary.counts['independently-reviewed-derivation'], 502);
+  assert.equal(evidenceSummary.counts['not-independently-recomputed'], 7822);
+  const audit = JSON.parse(readFileSync('data/question-audit.json','utf8'));
+  for (const row of audit.questions) {
+    const expected = row.mathematics === 'symbolic-result-matches-draft'
+      ? 'not-independently-recomputed' : row.mathematics;
+    assert.equal(map.get(row.questionId), expected, row.questionId);
+  }
 });
 
 test('evidence index is unavailable for a bank with a different revision', () => {

@@ -16,7 +16,7 @@ Calculus · Linear algebra · General chemistry · CET-4 and CET-6
 
 </div>
 
-Practice **8,081 questions**, explore **42 past finals**, generate new linear algebra problems or train your listening skills. Open the site in a browser without installing an app or creating an account. Progress stays in that browser, so [back up or sync your work](#data-and-backups) before switching devices.
+Practice **7,967 questions**, explore **42 past finals**, generate new linear algebra problems or train your listening skills. Open the site in a browser without installing an app or creating an account. Progress stays in that browser, so [back up or sync your work](#data-and-backups) before switching devices.
 
 [![Study dashboard with daily goals, courses and materials](docs/images/preview.png)](https://pilotmiku.github.io/KnowActAcademy/#/)
 
@@ -36,7 +36,7 @@ On your first visit to the dashboard, the **新手教程** shows you where to st
 | [Study materials](https://pilotmiku.github.io/KnowActAcademy/#/knowledge) | Find section summaries, formulas and examples, or resume reading course notes. |
 | [GPA calculator](https://pilotmiku.github.io/KnowActAcademy/#/gpa) | Enter grades and credits to calculate a weighted GPA. |
 
-The fixed bank covers 6,529 calculus, 1,250 linear algebra and 302 general chemistry questions. Of these, **8,036 are gradable** and 45 are for reference. The [duplicate review](docs/CONFIRMED_DUPLICATES.md) removed 646 extra copies and preserved access from each original section. Generated exercises and past exam papers are counted separately.
+The fixed bank covers 6,415 calculus, 1,250 linear algebra and 302 general chemistry questions. Of these, **7,922 are gradable** and 45 are for reference. The [duplicate review](docs/CONFIRMED_DUPLICATES.md) removed 760 extra copies and preserved access from each original section. Generated exercises and past exam papers are counted separately.
 
 ## Review calendar
 

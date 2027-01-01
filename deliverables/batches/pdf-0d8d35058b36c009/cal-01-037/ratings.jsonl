@@ -1,0 +1,10 @@
+{"id": "s-d59696bc112d-q0013", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "要把余弦的两个不同自变量分别代入等价式，并核实开方后的符号。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0014", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先将根式差有理化，再把余弦和对数分别化为标准极限。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0015", "sourceStar": 1, "newStar": 1, "ratingStatus": "AGREE", "reason": "直接识别连续函数在非零点附近的保号性。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0016", "sourceStar": 2, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "需分别用夹逼、取对数、三角极限和根式有理化求四个极限，逐一比对点值。", "confidence": "high", "secondReview": "主校对者复核 A、C、D 三张选项图，确认 D、4 星。B 取对数后极限为 \\(-1/2\\)，C 的极限是 \\(1/2\\)，D 的极限为 \\(1/2\\ne2\\)。区别这四项要运用多种求极限的方法。"}
+{"id": "s-d59696bc112d-q0017", "sourceStar": 4, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "由绝对值函数和连续函数的四则运算直接判断。", "confidence": "high", "secondReview": "主校对者复核同意 C、1 星。绝对值函数连续，和与积仍连续，可直接识别。"}
+{"id": "s-d59696bc112d-q0018", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "分别排除对数真数为零和分母为零的点，再按大小划分区间。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0019", "sourceStar": 1, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "区分局部有界和整个开区间上有界，用常见反例检验。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0020", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "要看出对称增量缺少中心点值，并构造改动单点值的反例。", "confidence": "high"}
+{"id": "s-d2ffeeb943b1-q0001", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "分别代入两个分支的基本极限，判断两侧是否相等。", "confidence": "high", "secondReview": "主校对者复核同意 A、2 星。左右两支的极限都是 \\(1\\)，点值 \\(2\\) 不影响极限。"}
+{"id": "s-d2ffeeb943b1-q0002", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "要将含参数的正弦化到标准极限，兼顾参数为零，再把右极限与左极限和点值相等的条件联立。", "confidence": "high"}

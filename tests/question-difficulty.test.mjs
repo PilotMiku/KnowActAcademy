@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, readdirSync} from 'node:fs';
 import vm from 'node:vm';
 import {normalizeBank, emptyState, validateBackup, BACKUP_FORMAT} from '../dist/core.mjs';
 import {questionGuidance, normalizeQuestionAnnotations, difficultyBadge, difficultyDetails, editorialGuidance} from '../dist/question-guidance.mjs';
@@ -9,6 +9,30 @@ import {practicePool, collectionQueue} from '../dist/study-planning.mjs';
 import {readableFormulas, readableFormula} from '../dist/readable-formulas.mjs';
 import {favoriteButton} from '../dist/favorite-button.mjs';
 const raw=JSON.parse(readFileSync('dist/data/bank.json','utf8'));
+
+test('approved reviews follow the source through hydration without exposing solution notes',()=>{
+  const questions = new Map(raw.questions.map(q=>[q.id,q]));
+  const dir = 'data/difficulty-reviews';
+  const published = new Set();
+  for (const name of readdirSync(dir).filter(s=>s.endsWith('.json'))) {
+    for (const row of JSON.parse(readFileSync(dir+'/'+name,'utf8')).ratings) {
+      if (!row.publish) continue;
+      const q = questions.get(row.id);
+      assert.ok(!published.has(q.id) && row.status==='reviewed');
+      published.add(q.id);
+      assert.equal(row.sourceSha256,q.source.sha256);
+      for (const record of [q, {...q,source:{format:q.source.format},contentChunk:'1234567890abcdef'}]) {
+        const guide = questionGuidance(record);
+        assert.equal(guide.stars,row.stars,q.id);
+        assert.equal(guide.origin,'批次复评');
+        assert.ok(!difficultyDetails(record).includes(row.reason));
+        assert.equal(questionGuidance(record,{[q.id]:{stars:5,difficulty:'hard'}}).origin,'个人标注');
+      }
+      assert.notEqual(questionGuidance({...q,source:{...q.source,sha256:'stale'}}).origin,'批次复评');
+    }
+  }
+  assert.equal(published.size,366);
+});
 
 test('compact difficulty indexes reject aliases for numbered and fixed-width question IDs',()=>{
   const numbered = raw.questions.find(q => q.id.endsWith('-q0001'));

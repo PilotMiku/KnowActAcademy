@@ -36,6 +36,7 @@ def main():
     review=read(ROOT/'artifacts/pdf-transcription/unified-review.json')['questions']
     apply_draft_reviews(bank, review)
     site=read(ROOT/'dist/data/bank.json');sources={q['id']:q['source']['url'] for q in site['questions']}
+    reference_only={q['id'] for q in site['questions'] if q.get('answerVerified') is False or q.get('sourceIncomplete')}
     assert {q['id'] for q in bank['questions']}==set(sources)
     expressions=set()
     for record in review.values():
@@ -80,11 +81,14 @@ def main():
                 status='已通过当前来源检查' if record['status']=='source-checked' else '含待对照原件核验的转写'
                 if record.get('editorialRevision'):
                     status='已修订并验算。'+record['editorialRevision']
+                if q['id'] in reference_only:
+                    status='仅供查阅，不计分。'+status
                 content=['# '+q['sourceLabel'],'',f'题目 ID：`{q["id"]}`','',f'转写状态：{status}','',
                          f'[查看原始资料]({sources[q["id"]]})','', '## 题干','',text_part(parts['stem'],stats),'','## 选项','']
                 for option in q['options']:
                     content += ['**'+option['id']+'.**', '',text_part(parts['option-'+option['id']],stats),'']
-                content += ['## 答案','',str(q['answer']),'','## 解析','',text_part(parts.get('analysis',{}),stats),'']
+                heading='## 原资料标注（待核实）' if q['id'] in reference_only else '## 答案'
+                content += [heading,'',str(q['answer']),'','## 解析','',text_part(parts.get('analysis',{}),stats),'']
                 primary=parts.get('analysis',{});included=0
                 if not primary.get('manualReview',{}).get('editorial'):
                     chinese=''.join(re.findall(r'[\u3400-\u9fff]',primary.get('text','')))

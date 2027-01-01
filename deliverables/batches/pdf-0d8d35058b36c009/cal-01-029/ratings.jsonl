@@ -1,0 +1,10 @@
+{"id": "s-73cc3a94d49a-q0009", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "把多出的三次幂分离出来即可套用数列基本极限。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0010", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "先检验对数真数，再把正弦基本极限代入对数。", "confidence": "high", "secondReview": "校对组 27 复核，正弦基本极限与对数连续性直接给出结果，维持盲评 2 星。"}
+{"id": "s-73cc3a94d49a-q0011", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "由常用指数极限得到含参方程，只需比较指数。", "confidence": "high", "secondReview": "校对组 27 复核，使用一个常见指数极限后比较指数，保留 2 星。"}
+{"id": "s-73cc3a94d49a-q0012", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "用对数商法则合并两项，注意负号。", "confidence": "high", "secondReview": "校对组 27 复核，合并对数后只需一次标准对数极限，维持 2 星。"}
+{"id": "s-73cc3a94d49a-q0013", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需从分式提取增量，求幂的极限后再解指数方程。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0014", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "套用一次基本指数极限，合并底数和指数的比例系数。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0015", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "将分式底数改成一加无穷小，再求随变量变化的指数比例。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0016", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "提取分子比分母多出的常数，再处理分母的首项系数和指数偏移。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0017", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "认出自然对数在指定点的差商，代入导数公式。", "confidence": "high", "secondReview": "校对组 27 复核，令 \\(t=(x-e)/e\\) 可直接化为 \\(\\ln(1+t)/(et)\\)，按本章知识也只需一次换元，维持 2 星。"}
+{"id": "s-73cc3a94d49a-q0018", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先重写分式底数，再求增量和指数乘积的极限。", "confidence": "high"}

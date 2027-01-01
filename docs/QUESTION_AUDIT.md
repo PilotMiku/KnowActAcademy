@@ -1,12 +1,10 @@
 # 题库逐题扫描报告
 
-审计记录更新于 2026-11-21。题库版本 `pdf-210ba6a0e9f763a0`。
+审计记录更新于 2027-01-01。题库版本 `pdf-3af8a2d75a7f72ca`。
 
 已扫描全部 **8,425 道题**，逐题结果保存在 `data/question-audit.json`。
 
 **全量扫描不等于全部数学答案已经独立证明正确。** 历史参考字母匹配、公式可渲染、未触发规则，均不能作为数学正确性的证明。尚未独立复算的题目在逐题记录中明确标为 `not-independently-recomputed`。
-
-> 本轮符号筛查快照版本滞后，已跳过符号结果匹配；相关题目保留 `not-independently-recomputed`。站点证据索引由 `scripts/question_evidence.py` 按当前题库、编辑核对与补充解析独立生成，统计口径以 8,177 题未独立复算为准。
 
 | 检查 / 处理 | 数量 |
 | --- | ---: |
@@ -16,7 +14,7 @@
 | 恢复缺失区间 / 所求内容的题干（含最初的 3.5 第 23 题） | 8 |
 | 按当前选项重新推导并纠正解析字母 | 20 |
 | 补写简略解析或替换解析中的公式错误信息 | 80 |
-| 本轮新确认有评分问题，改为仅供查阅 | 30 |
+| 编辑复核后仅供查阅 | 30 |
 | 全站仅供查阅（含此前已标记） | 45 |
 | 当前可评分 | 8380 |
 | 已逐项查看原图的重复选项候选 | 87 |
@@ -57,16 +55,17 @@
 | 8.2.1 三重积分的概念及性质 · 补充第 48 题（`u-calculus-c70ea16f37e1ab9e`） | A | 参考答案与现存题干不符 |
 | 8.2.1 三重积分的概念及性质 · 补充第 59 题（`u-calculus-19f4abbf711c98d1`） | A | unclear-source-notation |
 | 1.4 极限的运算法则 · 第 51 题（`s-3b18eecdd531-q0051`） | C | damaged-source-formula |
-| 5.1.1 常数项系数的概念 · 第 29 题（`s-447e052c5a79-q0029`） | A | damaged-source-formula |
+| 1.10 连续的运算及应用 · 补充第 28 题（`u-calculus-67deadb8809b8d1b`） | A | 分支条件冲突，D 项空白 |
 
 ## 独立数学证据的覆盖
 
 | 证据状态 | 题量 |
 | --- | ---: |
-| `independently-reviewed-derivation` | 146 |
-| `not-independently-recomputed` | 8177 |
+| `independently-reviewed-derivation` | 502 |
+| `not-independently-recomputed` | 7781 |
 | `confirmed-source-defect` | 30 |
-| `previous-authored-derivation` | 57 |
+| `symbolic-result-matches-draft` | 41 |
+| `previous-authored-derivation` | 56 |
 | `prior-review-only` | 15 |
 
 其中 `symbolic-result-matches-draft` 只表示受限符号计算与文字候选一致，仍可能需要核对原图。`previous-authored-derivation` 指此前保存的补充推导，和本轮重新求解分开统计。

@@ -1,6 +1,6 @@
 {
   "format": "zhixing.question-counts.v1",
-  "revision": "pdf-210ba6a0e9f763a0",
+  "revision": "pdf-3af8a2d75a7f72ca",
   "definition": "每个题号计一条记录；父章包含全部后代，不与小节重复累加；未确认等价的相似题分别保留。",
   "counts": {
     "total": 8425,
@@ -23,7 +23,7 @@
             "pdf": 504,
             "supplement": 479,
             "other": 0,
-            "scorable": 974
+            "scorable": 973
           },
           "directCount": 0
         },
@@ -244,7 +244,7 @@
             "pdf": 34,
             "supplement": 35,
             "other": 0,
-            "scorable": 69
+            "scorable": 68
           },
           "directCount": 69
         },
@@ -1102,7 +1102,7 @@
             "pdf": 511,
             "supplement": 509,
             "other": 0,
-            "scorable": 1019
+            "scorable": 1020
           },
           "directCount": 0
         },
@@ -1115,7 +1115,7 @@
             "pdf": 30,
             "supplement": 29,
             "other": 0,
-            "scorable": 58
+            "scorable": 59
           },
           "directCount": 59
         },
@@ -2624,7 +2624,7 @@
       }
     }
   ],
-  "bankSha256": "d2083895ac613471e119ef9ad3ec433a8bf6c4ad010faf6997671f3a08cf0dfc",
+  "bankSha256": "84579c73cf093246cd472d2b0c9036de6d2366c05a09cb9a857ecf04755295e8",
   "sources": {
     "originalPdf": 3716,
     "supplementEntries": 5346,

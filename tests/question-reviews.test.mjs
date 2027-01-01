@@ -21,9 +21,26 @@ test('source-bound reviews apply corrected keys and honor grading eligibility',(
       assert.equal(exams.has(id),false,id);
       for(const option of q.options) assert.equal(judge(q,option.id),null,id);
       assert.equal(recordAttempt(state,q,q.answer,true),false,id);
+    } else if (row.assessment==='verified') {
+      assert.equal(isScorable(q),true,id);
+      for (const option of q.options) assert.equal(judge(q,option.id),option.id===q.answer,id);
     }
   }
   assert.equal(state.attempts.length,0);
+});
+
+test('restored and qualified questions retain their evidence and a unique graded answer',()=>{
+  const id='s-447e052c5a79-q0029', q=byId.get(id);
+  const source=reviews[id].corroboratingSource;
+  assert.equal(source.id,'u-calculus-8d784cdcc2aae889');
+  assert.equal(source.sourceSha256,byId.get(source.id).source.sha256);
+  assert.ok(byId.get(source.id).options[2].text.includes(source.fid));
+  assert.ok(q.options[2].text.includes('a(1-q^n)'));
+  assert.equal(judge(q,'A'),true);
+  assert.ok(byId.get('s-447e052c5a79-q0003').stem.includes('a\\ne0'));
+  assert.ok(byId.get('s-5c90c116e2c1-q0016').stem.includes('\\sum_{n=2}'));
+  assert.equal(judge(byId.get('s-cb71d4d9fbf8-q0025'),'A'),true);
+  assert.equal(judge(byId.get('u-calculus-67deadb8809b8d1b'),'A'),null);
 });
 
 test('restored stems retain their source intervals and requested quantities',()=>{

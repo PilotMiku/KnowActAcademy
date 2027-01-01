@@ -1,0 +1,10 @@
+{"id": "s-cb71d4d9fbf8-q0011", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先分解二次式，提取根号内的一阶因子，再结合对数的阶判断乘积的阶。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0012", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需要把分母的幂拆给各个根式，再把各项差商的极限相乘得到阶乘。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0013", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "由分子常数项必须消去确定参数，再核对一次项系数即可。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0014", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先有理化，再将两项一阶量的差改写成乘积，才能保留相消后出现的三阶项。", "confidence": "high", "note": "B00 的 unit02 校准稿另评 3 星，理由是先有理化再使用等价无穷小，与本次独立复评一致。"}
+{"id": "s-cb71d4d9fbf8-q0015", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "应用 \\(\\sin x\\sim x\\) 后，只需约去一项根式。", "confidence": "high", "secondReview": "主校对者复核同意 2 星。右侧与 D 项之比直接化为 \\(\\sin x/x\\to1\\)。"}
+{"id": "s-cb71d4d9fbf8-q0016", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "把复合函数的内层补入分母以使用已知极限，再求内层与平方之比。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0017", "sourceStar": 5, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先利用有限极限确定参数，再将三次式分解并约去零因子，求第二个未知量。", "confidence": "high", "secondReview": "主校对者复核同意 3 星。利用有限性得 \\(a=4\\)，因式分解后极限为 \\(-6\\)，选 B。"}
+{"id": "s-cb71d4d9fbf8-q0018", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "套用常用等价式，分别匹配幂次与系数。", "confidence": "high", "blindStar": 1, "reviewNote": "主校对者复审。与 1.6.1 第 18 题的选项次序不同，两题均需匹配两个参数，按使用一个公式的标准从盲评 1 星改为 2 星。"}
+{"id": "s-cb71d4d9fbf8-q0019", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "分别在无穷远和零点提取高次项与低次项信息，再合并两组系数条件。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0020", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "有理化后还要匹配正弦和指数的基本极限，并保留根式和产生的系数。", "confidence": "high"}

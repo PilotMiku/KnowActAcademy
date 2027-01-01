@@ -1,0 +1,247 @@
+{"id": "s-eca93681b020-q0015", "sourceStar": 4, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "根号内的数列趋于正数，直接用连续性。", "confidence": "high", "previousReviewStar": 2, "previousReviewReason": "可由根式函数连续性直接代入，或用夹逼准则，属基础。", "secondReview": "校对组 23 独立复核，按连续性直接代入即可，建议 1 星。旧评 2 星考虑了原解的夹逼法。"}
+{"id": "s-eca93681b020-q0016", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先化简等差和并裂项相消，再识别基本指数极限。", "confidence": "high", "previousReviewStar": 3, "previousReviewReason": "需先裂项求和化为简单分式，再用重要极限求值，步骤较多。"}
+{"id": "s-eca93681b020-q0017", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "将变底变指数的幂化为标准极限，并保留指数的比例因子。", "confidence": "high", "previousReviewStar": 2, "previousReviewReason": "化为重要极限形式，指数差为常数，直接得结果。"}
+{"id": "s-eca93681b020-q0018", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "利用大小关系比较两项幂，构造同极限的上下界。", "confidence": "high", "previousReviewStar": 2, "previousReviewReason": "用最大项与两倍最大项放缩，夹逼得极限，属基础题。"}
+{"id": "s-eca93681b020-q0019", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "把底数写成倒数，再将变指数拆成标准极限与比例因子。", "confidence": "high", "previousReviewStar": 2, "previousReviewReason": "化为重要极限的变形，指数多出一次项后求极限。"}
+{"id": "s-eca93681b020-q0020", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "找到每个加数的统一界，并同时计入项数和外面的因子。", "confidence": "high", "previousReviewStar": 2, "previousReviewReason": "共n项，提公因子后放缩，两端极限相同，用夹逼准则。"}
+{"id": "s-eca93681b020-q0021", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "同时估计分子和分母，控制所有加数后再求和取极限。", "confidence": "high", "previousReviewStar": 3, "previousReviewReason": "共n项，取最大最小项放缩后两端极限相同，用夹逼准则。"}
+{"id": "s-c7705bea6524-q0001", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "直接使用余弦的二阶等价无穷小并处理常数因子。", "confidence": "high", "secondReview": "校对组 23 独立复核，用一个余弦等价无穷小后处理分母常数即可，建议 2 星。"}
+{"id": "s-c7705bea6524-q0002", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "识别根式差的零比零型，有理化、约分后再代入。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0003", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "判断分母从正侧趋零并核对分子极限的符号。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0004", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "识别正弦有界，用一次绝对值估计即可夹逼。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0006", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先用递推式找下界，再由下界判单调性，收敛后解不动点方程。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0007", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "把复合正切的自变量压到二阶小量，再与分母的一阶量比较，需兼顾内层的零点。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0008", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "分子分母同除最高次幂后直接代入，只有一次标准化简。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0009", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "识别零比零型，选取共轭式有理化，消去公因子后再取极限。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0010", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需同时匹配对数和反正切的两个标准极限，保留内层倍数。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0011", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "初项可能超过临界值，需从第二项建立不变区间，再判单调并排除零不动点。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0012", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先有理化根式差，再约去根号下的共同尺度，避免无穷大相减。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0013", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "分子、分母都有抵消，需两次有理化，再用三角恒等式消去同阶因子。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0014", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "以递推保持的区间证明单调有界，再用取值范围筛选不动点。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0015", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "两个倒数的主项相消，通分后要保留对数的二阶项。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0016", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "用等比数列求和公式，末项的指数决定总项数。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0017", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需识别零比零型，选择共轭式，约去非零公因子后才能用连续性代入。", "confidence": "high", "blindStar": 2, "reviewNote": "盲评按短计算拟为 2 星。经主校对者复审，依手册先有理化再求极限的范例，与同节第 2 题统一为 3 星。"}
+{"id": "s-c7705bea6524-q0018", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "要识别两个移动端点构成的差商，再控制中间点的极限。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0019", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需发现补数的平方递推，再由初值范围判断幂的极限。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0020", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "识别反正切的界后，只需一步绝对值估计。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0021", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "求不动点后还要证明数列收敛，关键是利用正下界得到统一收缩估计。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0022", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "先消去两个无穷大量之差，再按正无穷方向提取根式的主项。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0023", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "取对数化解幂的不定式，再衔接对数与正弦的两个基本极限。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0024", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需判断实指数的定义条件，取对数后识别零点导数，再还原为几何平均数。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0025", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "先用共轭式消除两个无穷大的差，再按最高次幂约分。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0026", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "要为部分和构造上界，还要用严格比较排除等比级数的极限。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0027", "sourceStar": 4, "newStar": 5, "ratingStatus": "ADJUSTED", "reason": "需证明收敛的充要条件，构造不变区间，分别排除两侧的初值并验证端点。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0028", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "归一化根式后还要控制振荡项，才能用商的极限法则。", "confidence": "high"}
+{"id": "s-c7705bea6524-q0029", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需把变指数幂转成乘积，并比较两侧不同符号的因子与对数的阶。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0001", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "同除以自变量即可直接使用正弦重要极限。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0002", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "先凑出正弦重要极限，再把有理因子按最高次幂归一化。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0003", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "读清复合函数的自变量后，需比较三处无穷小的阶与首项系数。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0004", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "开方后要判断绝对值的符号，才能在右侧套用正弦重要极限。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0005", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "分子各项和分母同除以自变量，直接使用同一条正弦极限公式。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0006", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "拆分后直接代入正切与正弦的基本极限。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0007", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "用倍角公式约去一个正弦因子，再套用基本极限。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0008", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "平移到零点，注意正弦平移半个周期后变号。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0009", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需要先对根式差有理化，再从正切与正弦之差提取公共因子。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0010", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "题目要求找出唯一错误等式，需分别换元并检查余弦平移的符号。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0011", "sourceStar": 3, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "直接识别正切在零点的基本极限。", "confidence": "high", "secondReview": "校对组 23 独立复核，直接识别正切基本极限，无须换元，建议 1 星。"}
+{"id": "s-f3c2285366b2-q0012", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "利用半角公式将余弦差化为基本极限的平方。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0013", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "固定非零参数，将数列改写成参数与基本极限的乘积。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0014", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "用一次线性换元匹配正切基本极限。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0015", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "开平方需保留绝对值，左右两侧必须分别求极限。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0016", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "在零点需分别用夹逼和正弦重要极限，再用倒数代换把无穷远处的极限化到零点。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0017", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "用正弦和差化积公式把分子拆成两个因子，再认出 \\(\\sin t/t\\) 的基本极限。", "confidence": "high", "blindStar": 1, "reviewNote": "盲评按直接识别导数定义给 1 星。复审时按第一章的解法，先用和差化积，再用正弦重要极限，采用 2 星。"}
+{"id": "s-f3c2285366b2-q0019", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "用 \\(\\sin(2x)/x\\to2\\) 一次代入同除以 \\(x\\) 后的分式，做短运算。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0020", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "将 \\(\\pi-x\\) 整体代换，利用补角的正弦相等直接得到标准极限。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0021", "sourceStar": 2, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "直接识别正弦重要极限的标准式，留意自变量趋近的点。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0022", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "先把幂式化为对数，再同时使用对数和正弦的基本极限，最后还原指数。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0023", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需区分无符号无穷与正无穷，处理根式中的绝对值，并比较指数式的单侧极限。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0024", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "直接用 \\(\\arcsin x\\sim x\\)，约去 \\(x\\) 后保留系数比。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0025", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "将余切改写成正弦和余弦的商，即可应用一次正弦重要极限。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0026", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先把正弦与正切之差写成含余弦差的乘积，再用两种根式差的等价无穷小比较三阶项。", "confidence": "high"}
+{"id": "s-f3c2285366b2-q0027", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "在分子加减 1 后分别有理化、应用半角公式，须把两个二阶量的系数相加。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0001", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "把指数写成 \\((a/x)(b/a)\\) 后，直接应用一次第二重要极限。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0002", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "识别出 \\(\\ln t\\) 在 \\(a\\) 处的差商即可应用求导公式，或直接用 \\(\\ln(1+x/a)\\sim x/a\\)。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0003", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "将 \\(-2x\\) 整体代入第二重要极限，保留外层幂次的负号。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0004", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "先将底数写成 \\(1-2/(x+1)\\)，再求 \\(-2/(x+1)\\) 与 \\(x-4\\) 的乘积极限，辨清常数项的影响。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0005", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "从两个一次式的差提取无穷小，并把指数配成其倒数乘以趋于常数的因子。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0006", "sourceStar": 1, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "须区分趋零和趋于无穷的方向，前两项用对数增长速度判别，后两项用重要极限。", "confidence": "high", "secondReview": "主校对者复审同意 3 星。趋零的两项取对数后分别为 \\(\\pm\\ln(1+t)/t\\)，\\(t\\to+\\infty\\) 时均趋零。趋于无穷的两项均得 \\(e^{-1}\\)。需分辨这两类极限，只有 D 成立。"}
+{"id": "s-73cc3a94d49a-q0007", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "将 \\(-2x\\) 代入第二重要极限即可得到外层指数 \\(-2\\)。与第 3 题同式，选项顺序不影响解法。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0008", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "利用余切平方与正切平方互为倒数，一次整体换元即可套用第二重要极限。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0009", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "把多出的三次幂分离出来即可套用数列基本极限。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0010", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "先检验对数真数，再把正弦基本极限代入对数。", "confidence": "high", "secondReview": "校对组 27 复核，正弦基本极限与对数连续性直接给出结果，维持盲评 2 星。"}
+{"id": "s-73cc3a94d49a-q0011", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "由常用指数极限得到含参方程，只需比较指数。", "confidence": "high", "secondReview": "校对组 27 复核，使用一个常见指数极限后比较指数，保留 2 星。"}
+{"id": "s-73cc3a94d49a-q0012", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "用对数商法则合并两项，注意负号。", "confidence": "high", "secondReview": "校对组 27 复核，合并对数后只需一次标准对数极限，维持 2 星。"}
+{"id": "s-73cc3a94d49a-q0013", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需从分式提取增量，求幂的极限后再解指数方程。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0014", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "套用一次基本指数极限，合并底数和指数的比例系数。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0015", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "将分式底数改成一加无穷小，再求随变量变化的指数比例。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0016", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "提取分子比分母多出的常数，再处理分母的首项系数和指数偏移。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0017", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "认出自然对数在指定点的差商，代入导数公式。", "confidence": "high", "secondReview": "校对组 27 复核，令 \\(t=(x-e)/e\\) 可直接化为 \\(\\ln(1+t)/(et)\\)，按本章知识也只需一次换元，维持 2 星。"}
+{"id": "s-73cc3a94d49a-q0018", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先重写分式底数，再求增量和指数乘积的极限。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0019", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "识别复合无穷小并算出它与变指数相乘的极限。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0020", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "需同时处理对数等价无穷小和正弦基本极限。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0021", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需要先用对数性质消去一阶项，再对平方量使用基本极限。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0022", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "取对数求出参数系数，再解指数方程，需检查符号。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0023", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "先取对数，再判断余弦与一之差的阶，比较左右极限。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0024", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "先看指数本身是否收敛，再直接用连续性。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0025", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "需识别正切与正弦的一阶项相消，准确提取三阶项，再处理变指数。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0026", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "统一求出带系数及常数偏移的指数极限，再逐项核对。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0027", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "区分零点与无穷远处的换元，逐一核对底数增量和指数的符号。", "confidence": "high"}
+{"id": "s-73cc3a94d49a-q0028", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "把分式写成一减去小量，再匹配偏移后的分母和指数。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0001", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先把两个余弦的差化成正弦乘积，再用两个基本极限比较阶数，还要辨清负号对等价性的影响。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0002", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "逐项取比值，前三项直接用基本极限，最后一项有理化即可代入。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0003", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "在分子中加减常数后，两项都是同一个指数基本极限。", "confidence": "high", "secondReview": "主校对者复核同意 2 星。改写为 \\(\\frac{e^{-x}(e^{2x}-1)}{x}\\cdot\\frac{1}{1-x^2}\\) 后，只需一次等价无穷小替换。"}
+{"id": "s-cb71d4d9fbf8-q0004", "sourceStar": 1, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "乘除法用阶数定义即可，求和还要检查阶数相等时首项相消的情形，并构造反例。", "confidence": "high", "secondReview": "主校对者复核同意 3 星。除了验证乘积和商，还要识别 \\(n=m\\) 时主项相消的可能并构造反例。"}
+{"id": "s-cb71d4d9fbf8-q0005", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需要先从已知极限推出根式趋于一，再解出未知函数并组合两个基本极限。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0006", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "套用余弦的二阶展开，按次数匹配三个系数即可。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0007", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "根式差有理化后，分母趋于正数，可直接读出阶数。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0008", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "利用有限极限要求分子同时趋零，解一次方程后约分检验。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0009", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先比较一次项求斜率，再用立方和恒等式计算相消后的余量，才能确定常数项。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0010", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "分子要提取指数常数并处理余弦差，分母要化简立方根差，再比较两边的二次项。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0011", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先分解二次式，提取根号内的一阶因子，再结合对数的阶判断乘积的阶。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0012", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需要把分母的幂拆给各个根式，再把各项差商的极限相乘得到阶乘。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0013", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "由分子常数项必须消去确定参数，再核对一次项系数即可。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0014", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先有理化，再将两项一阶量的差改写成乘积，才能保留相消后出现的三阶项。", "confidence": "high", "note": "B00 的 unit02 校准稿另评 3 星，理由是先有理化再使用等价无穷小，与本次独立复评一致。"}
+{"id": "s-cb71d4d9fbf8-q0015", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "应用 \\(\\sin x\\sim x\\) 后，只需约去一项根式。", "confidence": "high", "secondReview": "主校对者复核同意 2 星。右侧与 D 项之比直接化为 \\(\\sin x/x\\to1\\)。"}
+{"id": "s-cb71d4d9fbf8-q0016", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "把复合函数的内层补入分母以使用已知极限，再求内层与平方之比。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0017", "sourceStar": 5, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先利用有限极限确定参数，再将三次式分解并约去零因子，求第二个未知量。", "confidence": "high", "secondReview": "主校对者复核同意 3 星。利用有限性得 \\(a=4\\)，因式分解后极限为 \\(-6\\)，选 B。"}
+{"id": "s-cb71d4d9fbf8-q0018", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "套用常用等价式，分别匹配幂次与系数。", "confidence": "high", "blindStar": 1, "reviewNote": "主校对者复审。与 1.6.1 第 18 题的选项次序不同，两题均需匹配两个参数，按使用一个公式的标准从盲评 1 星改为 2 星。"}
+{"id": "s-cb71d4d9fbf8-q0019", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "分别在无穷远和零点提取高次项与低次项信息，再合并两组系数条件。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0020", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "有理化后还要匹配正弦和指数的基本极限，并保留根式和产生的系数。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0021", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "余弦差嵌套两层，内层的二次项需要再平方。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0022", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "改看分母不为零的反向比值，并用不同趋向的数列检验振荡。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0023", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "加减常数后直接套用指数基本极限并判断比值是否为一。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0024", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先分别求立方根差和余弦差的二次项，再由比值为一解参数。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0025", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "分清极限与点值，再检验参数是否受限。", "confidence": "high", "secondReview": "校对组 36 独立复核同意 2 星。按基本指数极限求值并区分点值与极限即可。单选歧义另行处理，不以题面缺陷增加难度。"}
+{"id": "s-cb71d4d9fbf8-q0026", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "将幂差写成指数差，再逐层求出对数、余弦和指数差对三阶项的贡献。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0027", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "用分母趋零确定参数的必要值，再比较分子分母的阶以验证。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0028", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "连续两次使用正弦基本极限后比较二次项系数。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0029", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "同除以自变量，识别余弦差在一阶比较中消失。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0030", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "根式与余弦相减需消除常数项，再比较三个二阶项。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0031", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先有理化确定根式差的阶，再使用反正弦基本极限。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0032", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "一次等价替换后将幂指数相加。", "confidence": "high", "secondReview": "校对组 35 复核同意 2 星。用正弦等价式后只需把幂指数相加。"}
+{"id": "s-cb71d4d9fbf8-q0033", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "用立方差公式分离趋零因子，保留平方。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0034", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "用一次平方差分解直接得到所求系数。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0035", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "分别求出变指数幂差、正切乘积和两因子乘积的阶，再用严格不等式取整数。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0036", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先识别相消的两项，提取三次幂保留差式，再以倒数换元使用题给等价关系。", "confidence": "high", "blindStar": 2, "reviewNote": "盲评因题目已给出等价式拟为 2 星。校对组 35 提醒，分别替换会造成首项相消。复审按先提取三次幂，再整体换元的步骤定为 3 星。"}
+{"id": "s-cb71d4d9fbf8-q0037", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "比较两个二阶对数，并单独验证分子参数为零的情形。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0038", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "对变指数幂取对数，比较对数增量与余弦差的二次项。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0039", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先用有界性处理振荡项，区分同阶与等价，再核对高阶的方向。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0040", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "提取正切与正弦之差的三次项，再与其余各项的阶逐一比较。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0041", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "四个候选式需要分别确定首项，尤其要把两个一阶量的差改写为乘积，再与对数、指数式比较。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0042", "sourceStar": 1, "newStar": 1, "ratingStatus": "AGREE", "reason": "直接辨别无界与趋于无穷大这两个概念，并识别无穷小的基本运算法则。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0043", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "用一个三角恒等变形将差化为乘积，直接相加两个因子的阶数。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0044", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "要识别 \\(x\\) 与 \\(\\sin x\\) 两个变动端点构成的差商，用中值定理后还要由两端点的极限确定中间点的极限。", "confidence": "high", "blindStar": 2, "reviewNote": "主校对者复核后由盲评 2 星改为 3 星，与 1.5.2 第 18 题 s-c7705bea6524-q0018 的同一极限一致。按本章方法，先提取 \\(e^{\\sin x}\\)，再以 \\(x-\\sin x\\) 作增量套用指数基本极限。两题 A 均为 \\(1\\)，C 均为 \\(\\infty\\)。前题 B、D 分别为“极限不存在”“极限存在，但不能求出”，本题 B、D 分别为 \\(e\\)、\\(0\\)，均已另核。"}
+{"id": "s-cb71d4d9fbf8-q0045", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "先求三式的阶数，再把两次高阶比较同时化成严格不等式，用整数限制确定唯一值。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0046", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "变指数取对数后，需识别正切和正弦的一阶项相消，提取三次项再还原指数。", "confidence": "high", "blindStar": 3, "reviewNote": "主校对者复审。与 1.6.2 第 25 题相比，指数分母由自变量的三次幂变为正弦的三次幂，仍需组合对数极限和三角恒等式，盲评 3 星改为 4 星。"}
+{"id": "s-cb71d4d9fbf8-q0047", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先作根式有理化，再把余弦自变量的平方计入阶数，最后由分子、分母的阶数差判定。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0048", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "将正弦的基本等价式立方，直接相乘内外指数即可确定幂次。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0001", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先比较立方根差和余弦差的二次项，再利用等价关系解出参数。", "confidence": "high", "blindStar": 2, "reviewNote": "主校对者复审。与 1.7 第 24 题同式，干扰项有变化。需衔接两个极限与参数条件，从盲评 2 星改为 3 星。"}
+{"id": "s-d59696bc112d-q0002", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "由分段点处的连续性确定所求极限，再处理两个不同根次的差并求商。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0003", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "有理化后用极限确定 \\(b\\)，还须区分极限与点值才能判断 \\(a\\) 是否受限。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0004", "sourceStar": 1, "newStar": 1, "ratingStatus": "AGREE", "reason": "直接识别连续函数在非零点的局部保号性。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0005", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "约去公共因子，再用有界量与无穷小的乘积求极限。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0006", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "同一不等式先用于确定零点的值，再用于夹逼极限。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0007", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "同时满足对数真数为正和分母非零，按断点拆成两个连续区间。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0008", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "须先合并对数使一次项消去，再匹配对数基本极限。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0009", "sourceStar": 2, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "对照连续的定义即可判断蕴含方向，改变单点值可说明逆向不成立。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0010", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需识别两个根式之差构成零点的差商，再分别用链式法则并相减。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0011", "sourceStar": 5, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "分别计算两个单侧极限，并检查对数参数能否给出有限的右极限。", "confidence": "high", "secondReview": "主校对者复核同意 3 星。左右极限要同时与点值相等，还须保证对数真数为正。左侧得 \\(a=1\\)，右侧取指数得 \\(b=\\lim_{x\\to0^+}(b+x+x^2)=e\\)。"}
+{"id": "s-d59696bc112d-q0012", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需要利用单调性比较点值与两侧函数值，再用双侧极限存在推出点值等于极限。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0013", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "要把余弦的两个不同自变量分别代入等价式，并核实开方后的符号。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0014", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先将根式差有理化，再把余弦和对数分别化为标准极限。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0015", "sourceStar": 1, "newStar": 1, "ratingStatus": "AGREE", "reason": "直接识别连续函数在非零点附近的保号性。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0016", "sourceStar": 2, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "需分别用夹逼、取对数、三角极限和根式有理化求四个极限，逐一比对点值。", "confidence": "high", "secondReview": "主校对者复核 A、C、D 三张选项图，确认 D、4 星。B 取对数后极限为 \\(-1/2\\)，C 的极限是 \\(1/2\\)，D 的极限为 \\(1/2\\ne2\\)。区别这四项要运用多种求极限的方法。"}
+{"id": "s-d59696bc112d-q0017", "sourceStar": 4, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "由绝对值函数和连续函数的四则运算直接判断。", "confidence": "high", "secondReview": "主校对者复核同意 C、1 星。绝对值函数连续，和与积仍连续，可直接识别。"}
+{"id": "s-d59696bc112d-q0018", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "分别排除对数真数为零和分母为零的点，再按大小划分区间。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0019", "sourceStar": 1, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "区分局部有界和整个开区间上有界，用常见反例检验。", "confidence": "high"}
+{"id": "s-d59696bc112d-q0020", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "要看出对称增量缺少中心点值，并构造改动单点值的反例。", "confidence": "high"}
+{"id": "s-d2ffeeb943b1-q0001", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "分别代入两个分支的基本极限，判断两侧是否相等。", "confidence": "high", "secondReview": "主校对者复核同意 A、2 星。左右两支的极限都是 \\(1\\)，点值 \\(2\\) 不影响极限。"}
+{"id": "s-d2ffeeb943b1-q0002", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "要将含参数的正弦化到标准极限，兼顾参数为零，再把右极限与左极限和点值相等的条件联立。", "confidence": "high"}
+{"id": "s-d2ffeeb943b1-q0003", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "需分别为四个全称命题设计反例，区分对称差、极限和点值。", "confidence": "high"}
+{"id": "s-d2ffeeb943b1-q0004", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "按自变量符号选取主导项，再核对拼接点。", "confidence": "high"}
+{"id": "s-d2ffeeb943b1-q0005", "sourceStar": 5, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先用有限性消去常数项，再有理化并匹配点值。", "confidence": "high", "secondReview": "校对组 37 复核同意 3 星。需要把有限极限迫使分子趋零与有理化后的点值条件衔接起来。"}
+{"id": "s-d2ffeeb943b1-q0006", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "逐层用正弦等价式，再处理嵌套根式的差。", "confidence": "high"}
+{"id": "s-d2ffeeb943b1-q0007", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "用绝对值分左右，再将极限与两个点值比较。", "confidence": "high", "secondReview": "校对组 37 复核同意 2 星。指数趋向和绝对值的左右符号直接确定两函数的连续性。"}
+{"id": "s-d2ffeeb943b1-q0008", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需区分两侧极限不等、单侧发散、振荡和端点连续。", "confidence": "high"}
+{"id": "s-d2ffeeb943b1-q0009", "sourceStar": 4, "newStar": 4, "ratingStatus": "AGREE", "reason": "按绝对值分段并核实两个边界点的值和单侧极限，联立参数条件再代回。", "confidence": "high"}
+{"id": "s-d2ffeeb943b1-q0010", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "识别有界因子并用夹逼求点值。", "confidence": "high"}
+{"id": "s-00ec8d743d0b-q0001", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "结合零点定理与严格单调性，分别证存在和唯一。", "confidence": "high"}
+{"id": "s-00ec8d743d0b-q0002", "sourceStar": 2, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "直接使用开区间连续的定义。", "confidence": "high"}
+{"id": "s-00ec8d743d0b-q0003", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "清分母后用三个分界点的符号定位两根，并排除增根。", "confidence": "high"}
+{"id": "s-00ec8d743d0b-q0004", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "约去绝对值产生的符号，区分端点附近的真奇点和可控因子。", "confidence": "high"}
+{"id": "s-00ec8d743d0b-q0005", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "要求两段在公共点取值相同，解一个三角方程。", "confidence": "high", "secondReview": "校对组 37 复核同意 2 星。两段都含分界点，同值条件只需解一个三角方程。"}
+{"id": "s-00ec8d743d0b-q0006", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "在半区间上构造平移差，检验端点异号或为零。", "confidence": "high"}
+{"id": "s-00ec8d743d0b-q0007", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "把开区间端点值用于连续延拓，再用单调性排除多根。", "confidence": "high"}
+{"id": "s-00ec8d743d0b-q0008", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "把无穷远处的极限估计和有限闭区间的有界性合并。", "confidence": "high"}
+{"id": "s-00ec8d743d0b-q0009", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先查对数定义域，再分别控制端点极限和取整项。", "confidence": "high"}
+{"id": "s-09902fc40239-q0001", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "分正负和零求逐点极限，再比较两侧。", "confidence": "high"}
+{"id": "s-09902fc40239-q0002", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先保留原式三处禁点，再约分辨别可去点与极点。", "confidence": "high"}
+{"id": "s-09902fc40239-q0003", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "按趋近方向判断指数符号，比较两个有限单侧极限。", "confidence": "high"}
+{"id": "s-09902fc40239-q0004", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "用正弦有界性作一次夹逼，再对照零点的函数值。", "confidence": "high"}
+{"id": "s-09902fc40239-q0005", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "分解分母，约分后检查分母在 2 两侧的符号。", "confidence": "high"}
+{"id": "s-09902fc40239-q0006", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "令左极限等于右支在分界点的取值，即可解出参数。", "confidence": "high"}
+{"id": "s-09902fc40239-q0007", "sourceStar": 1, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "要区分必然性与可能性，并构造内外函数都不连续而复合仍连续的例子。", "confidence": "high", "secondReview": "主校对者复核同意 A 和 4 星。只有（1）（4）成立。（4）还可令内函数在零点取 \\(1\\)，其余点取 \\(0\\)，外函数在 \\(0,1\\) 取 \\(0\\)，其余点取 \\(1\\)。内函数在 \\(0\\) 不连续，外函数在 \\(1\\) 不连续，复合恒为零。"}
+{"id": "s-09902fc40239-q0008", "sourceStar": 2, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "须找出分母为零和正切无定义的点，分左右计算零点处的指数极限，再检验其余奇点的类型。", "confidence": "high", "secondReview": "主校对者复核同意 A 和 4 星。零点的左右极限分别为 \\(-1,1\\)，须再排除 \\(1\\) 与 \\(\\pm\\pi/2\\) 三个极点。"}
+{"id": "s-09902fc40239-q0009", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需分别利用小数部分的取值范围和符号函数只取整数的性质，判断两种复合顺序。", "confidence": "high"}
+{"id": "s-09902fc40239-q0010", "sourceStar": 2, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "直接识别 \\(\\sin(1/x)\\) 在零点的典型振荡间断。", "confidence": "high"}
+{"id": "s-09902fc40239-q0011", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "用一次夹逼消去左支的振荡项，直接比较两个单侧极限和点值。", "confidence": "high", "secondReview": "主校对者复核同意 B 和 2 星。左支振荡项的绝对值不超过 \\(|x|\\)，一次夹逼即可判断两侧极限与点值均为 \\(1\\)。"}
+{"id": "s-09902fc40239-q0012", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "分清等号所属分支，再把两侧极限各与点值比较。", "confidence": "high"}
+{"id": "s-09902fc40239-q0013", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先按参数符号判断分子的增长量，提取主项得到分段函数，再查分界点的连续性。", "confidence": "high"}
+{"id": "s-09902fc40239-q0014", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "用夹逼求出应补的点值，其余三项各做一次短计算即可排除。", "confidence": "high", "secondReview": "37 组独立复核选 A、评 2 星。初拟 3 星计入了四种判断，但各式可分别处理，用夹逼即可确定应补的点值，采纳 2 星。"}
+{"id": "s-09902fc40239-q0015", "sourceStar": 2, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "直接由连续性和极限的保序性辨认非负结论，注意取极限后允许等号。", "confidence": "high", "secondReview": "37 组独立复核选 C、评 1 星。初拟 2 星考虑了构造反例的步骤。直接用极限的非负性就能确定必然结论，平方函数只用于验证等号可取，采纳 1 星。"}
+{"id": "s-09902fc40239-q0016", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "用一个绝对值上界同时控制两个稠密分支，夹逼后核对点值。", "confidence": "high", "secondReview": "37 组独立复核选 A、评 2 星，两个分支都受 \\(|x|\\) 控制。主校对者核过原图上下行与图外条件，确认 A。估计 \\(|f(x)|\\le|x|\\) 后即可夹逼得出连续，赞同 2 星。"}
+{"id": "s-09902fc40239-q0017", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "先按自变量符号选取主导指数项，再对所得分段函数求单侧极限。", "confidence": "high", "secondReview": "37 组独立复核选 B、评 3 星。按 \\(x\\) 的符号求指数比的极限，所得函数在零点两侧分别趋于 \\(-1,1\\)。"}
+{"id": "s-09902fc40239-q0018", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需先定位分母零点，再检验分子同时为零的情形，并区分必要条件与充分特例。", "confidence": "high", "secondReview": "37 组独立复核选 C、评 3 星。取 \\(b=1\\) 时极限为 \\(-1\\)，排除可去间断后即可确定条件。主校对者确认 \\(a=0,b\\ne1\\) 必要且充分。还需排除 \\(b=1\\) 时的可去情形，并识别 A 仅给出充分条件，赞同 3 星。"}
+{"id": "s-09902fc40239-q0019", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先取对数处理幂式的极限，再依次利用内层函数和对数的连续性。", "confidence": "high", "secondReview": "37 组独立复核选 D、评 3 星。先由 \\((\\ln x)/x\\to0\\) 得 \\(x^{1/x}\\to1\\)，再利用连续性求得 \\(\\ln3\\)。"}
+{"id": "s-09902fc40239-q0020", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "在负半轴去掉绝对值并约分，即可由剩余分母判断无穷间断。", "confidence": "high", "secondReview": "37 组独立复核选 D、评 2 星。负半轴上约分后得到 \\(-1/(x+1)\\)。"}
+{"id": "s-09902fc40239-q0021", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "分解两个二次式并约去公共因子，核对原式在该点无定义。", "confidence": "high", "secondReview": "37 组独立复核选 B、评 2 星。约去公共因子 \\(x-1\\) 即得极限 \\(-2\\)。"}
+{"id": "s-09902fc40239-q0022", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "在正半轴处理绝对值并约分，计算有限极限后核对原定义域。", "confidence": "high", "secondReview": "37 组独立复核选 A、评 2 星。在正半轴上约得 \\(1/(x+1)\\)，极限为 \\(1/2\\)。"}
+{"id": "s-09902fc40239-q0023", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需先识别偶次幂极限的全部例外点，再利用这些点彼此分离判断连续性。", "confidence": "high", "secondReview": "37 组独立复核选 D、评 3 星。按 \\(|\\cos x|\\) 是否等于 \\(1\\) 求极限函数，再比较 \\(\\pi\\) 处点值和邻近值。"}
+{"id": "s-09902fc40239-q0024", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "令 \\(t=-x\\) 套用对数极限，保留负号并核对零点是否在定义域内。", "confidence": "high"}
+{"id": "s-09902fc40239-q0025", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "先估计根式中较大的项，用夹逼求出极限函数，再核对两段在分界点的值。", "confidence": "high"}
+{"id": "s-09902fc40239-q0027", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先从有限极限推出分子必须为零，再比较分子的一阶零点与分母可能出现的二重零点，并验证剩下的参数。", "confidence": "high", "blindStar": 4, "reviewNote": "盲评把分母可能有二重零点的讨论评为 4 星。复核后，先确定 \\(b=e\\)，再用一次指数基本极限即可排除 \\(a=1\\) 并验证其余情形，与第 56 题统一为 3 星。", "secondReview": "主校对者复核确认选 A。取 \\(a=1\\) 时分母有二重零点，\\(a=e\\) 仅是可行参数中的特例。第 56 题也只需消去一阶零点并检查分母剩余因子。"}
+{"id": "s-09902fc40239-q0028", "sourceStar": 2, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "先按余切的符号求逐点极限，再区分余切的零点与无定义点，并检查外因子能否消去跳跃。", "confidence": "high", "secondReview": "主校对者复核同意 D 和 4 星。需区分 \\(\\pi/2\\) 处的跳跃与 \\(0\\) 处因乘以 \\(x\\) 而相等的两个单侧极限。"}
+{"id": "s-09902fc40239-q0029", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "用正弦基本极限求右极限，与左支点值相等即可确定参数关系。", "confidence": "high", "reviewNote": "1.8.2 第 2 题在第 037 批建议 3 星，强调构造标准极限和另核零参数。本批复核按一个基本极限加点值比较评为 2 星，保留两批记录。", "secondReview": "主校对者复核同意 C 和 2 星。右极限可直接套用正弦基本极限，\\(b=0\\) 时右支恒为零，结果仍为 \\(b/2\\)。"}
+{"id": "s-09902fc40239-q0030", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先找出分母全部零点，再按分子是否也为零分别用基本极限和局部等价式判断。", "confidence": "high"}
+{"id": "s-09902fc40239-q0031", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "按 \\(|2x|\\) 与 \\(1\\) 的大小求出极限函数，再区分两个分界点的点值和两侧极限。", "confidence": "high"}
+{"id": "s-09902fc40239-q0032", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "约去公因式，按左右两侧的符号直接计算 \\(x/|x|\\)。", "confidence": "high"}
+{"id": "s-09902fc40239-q0033", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先由分母在零点为零确定 \\(a\\)，再检查分子是否抵消这一阶零点。", "confidence": "high"}
+{"id": "s-09902fc40239-q0034", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "要选取两列趋于零的自变量，让符号函数分别为正、负，再判断取整后的振幅。", "confidence": "high"}
+{"id": "s-09902fc40239-q0036", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "先按幂的极限分段，再分别检查定义域左端点的右连续性和内点的左右极限。", "confidence": "high"}
+{"id": "s-09902fc40239-q0037", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "按绝对值大小求逐点极限，再检查两个使原分母为零的分界点。B00 的 unit01 评为 4 星。本题只问位置，分区计算只需比较固定幂的大小，无需讨论参数，故建议 3 星。", "confidence": "high"}
+{"id": "s-09902fc40239-q0038", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需先用极限有限确定分子有零点，再约去公因式，用连续条件求出两个参数。", "confidence": "high"}
+{"id": "s-09902fc40239-q0039", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "约分后仍要保留三个原限制点，按绝对值分支分别辨认无穷、跳跃和可去间断。", "confidence": "high"}
+{"id": "s-09902fc40239-q0040", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先判断零点的无穷间断，再把另一处的余弦化为正弦，用基本极限判别可去性。", "confidence": "high"}
+{"id": "s-09902fc40239-q0042", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "利用余弦的界作一次夹逼，再检查零点是否已定义。", "confidence": "high"}
+{"id": "s-09902fc40239-q0043", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需先按幂的三种极限求出分段函数，再核对端点和分界点的连续性。", "confidence": "high"}
+{"id": "s-09902fc40239-q0044", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需为根式找出主项并控制剩余因子，再核对正负两个分界点。", "confidence": "high"}
+{"id": "s-09902fc40239-q0045", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "先判断余弦在给定点两侧是否变号，再把变号转化为符号函数的跳跃。", "confidence": "high"}
+{"id": "s-09902fc40239-q0046", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "把正割平方改写为余弦平方的倒数，判断分母趋于正零即可。", "confidence": "high"}
+{"id": "s-09902fc40239-q0047", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先按绝对值分三种情形求极限函数，再比较两个分界点处的单侧极限。", "confidence": "high"}
+{"id": "s-09902fc40239-q0048", "sourceStar": 3, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "要保留根式化简后的绝对值，在负根处结合对数等价式判定两侧符号，并区分其余两点的有限极限与无穷极限。", "confidence": "high"}
+{"id": "s-09902fc40239-q0049", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "要用连续函数作差反证必然性，并构造变号跳跃函数同时排除其余三项。", "confidence": "high"}
+{"id": "s-09902fc40239-q0050", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "令分子在分母零点处为零，再用指数函数的导数值核实可去性。", "confidence": "high"}
+{"id": "s-09902fc40239-q0051", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "在负根处利用反正切有界作夹逼，在正根处保留分母符号分别计算两个单侧极限。", "confidence": "high"}
+{"id": "s-09902fc40239-q0052", "sourceStar": 5, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "检查端点右极限和内点右极限即可判定两个陈述，选项重叠不增加运算难度。", "confidence": "high", "secondReview": "主校对者复核同意 2 星。分别检查 \\(0\\) 和 \\(1\\) 处的右极限与点值即可，两项同时成立的问题另按单选争议处理。"}
+{"id": "s-09902fc40239-q0053", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先把两项幂的比化成单个幂的有理式，再按指数符号求逐点极限和判断跳跃位置。", "confidence": "high"}
+{"id": "s-09902fc40239-q0054", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "通分判断内层分式的左右符号，再用反正切在正负无穷处的基本极限。", "confidence": "high"}
+{"id": "s-09902fc40239-q0055", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先记录原分母的两个零点，约分后分别检验极限类型。", "confidence": "high"}
+{"id": "s-09902fc40239-q0056", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先用分子消零确定参数，再排除分母重零点，最后验充分性。", "confidence": "high"}
+{"id": "s-09902fc40239-q0057", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "对取整误差作双侧估计，避免乘负数时把不等号写反。", "confidence": "high"}
+{"id": "s-09902fc40239-q0058", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "按反余切主值区间分别计算左右极限。", "confidence": "high"}
+{"id": "s-09902fc40239-q0059", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "分别按分段条件求左右极限，单侧发散即可判断。", "confidence": "high"}
+{"id": "s-09902fc40239-q0060", "sourceStar": 3, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "先按底数绝对值分三类取逐点极限，再判断候选点附近是否跨过临界值。", "confidence": "high"}
+{"id": "s-09902fc40239-q0061", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "分清指数内外两层分母的零点，用两种不同的极限判断。", "confidence": "high"}
+{"id": "s-09902fc40239-q0062", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "读出分界点两侧的取整值再乘自变量。", "confidence": "high"}
+{"id": "s-09902fc40239-q0063", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "化简复分式并保留零点的定义限制。", "confidence": "high"}
+{"id": "s-09902fc40239-q0064", "sourceStar": 5, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "结合各段定义域筛选奇点，再对分界点和两个分母零点分别处理。", "confidence": "high"}
+{"id": "s-09902fc40239-q0065", "sourceStar": 5, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "分两处接点核对左右极限，须正确判断平移后余弦差商的负号。", "confidence": "high", "secondReview": "校对组 43 独立求得 C，同意 3 星。两处分界点分别计算，关键是把右支平移为带负号的正弦基本极限。"}
+{"id": "s-09902fc40239-q0066", "sourceStar": 5, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "左右两段都是变指数，需分别取对数、比较小量并核对给定点值。", "confidence": "high"}
+{"id": "s-09902fc40239-q0067", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "比较正负两个根附近平方的变化方向，再利用相邻整数奇偶性相反。", "confidence": "high", "secondReview": "校对组 43 独立复核同意 3 星。按正整数的预期条件比较正负根处相反的跳变方向。参数范围另列待裁定。"}
+{"id": "s-09902fc40239-q0068", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "分别代入两种复合次序并核对符号函数在零点的取值。", "confidence": "high"}
+{"id": "s-09902fc40239-q0069", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "先消去公共因子，再数不可消去的实极点。", "confidence": "high"}
+{"id": "s-09902fc40239-q0070", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "找出零点附近唯一发散项，再看反正切在两端的极限。", "confidence": "high"}
+{"id": "s-09902fc40239-q0071", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "在零点对指数差用一次等价无穷小。", "confidence": "high"}
+{"id": "s-09902fc40239-q0072", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "利用符号函数的值域化简一种复合，再用变号排除另一种。", "confidence": "high"}
+{"id": "s-09902fc40239-q0073", "sourceStar": 5, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "按幂指数的符号分情况，用不同数列验证振荡，再对照点值找出错误叙述。", "confidence": "high"}
+{"id": "s-09902fc40239-q0074", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "按自变量的符号取逐点极限，并核实分界点处的连续性。", "confidence": "high"}

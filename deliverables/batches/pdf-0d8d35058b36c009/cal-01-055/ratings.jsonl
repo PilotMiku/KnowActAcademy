@@ -1,0 +1,10 @@
+{"id": "u-calculus-c37bbaa3a4dbba72", "sourceStar": 2, "newStar": 3, "reason": "需把变次根式转成幂，再利用余弦差的二阶等价式。", "confidence": "high", "ratingStatus": "ADJUSTED"}
+{"id": "u-calculus-d6818307906bef51", "sourceStar": 2, "newStar": 2, "reason": "把标准幂极限再开平方即可。", "confidence": "high", "ratingStatus": "AGREE"}
+{"id": "u-calculus-fe893950946419c7", "sourceStar": 2, "newStar": 3, "reason": "先取对数，再把余弦差对应到二阶无穷小。", "confidence": "high", "ratingStatus": "ADJUSTED"}
+{"id": "u-calculus-2f0f70caf907404b", "sourceStar": 2, "newStar": 3, "reason": "需先消除三角函数相减的抵消，再核对各因子的次数和系数。", "confidence": "high", "ratingStatus": "ADJUSTED"}
+{"id": "u-calculus-09edd61dd28d2611", "sourceStar": 2, "newStar": 3, "reason": "先用共轭式化简根式差，再用余弦的连续性。", "confidence": "high", "ratingStatus": "ADJUSTED"}
+{"id": "u-calculus-515440d0028e7e7b", "sourceStar": 2, "newStar": 3, "reason": "需把线性分式改写成一加无穷小，再与指数配对。", "confidence": "high", "ratingStatus": "ADJUSTED"}
+{"id": "u-calculus-9a056479f26e8e25", "sourceStar": 2, "newStar": 3, "reason": "要由指定极限反推指数的增长阶，再逐项验证。", "confidence": "high", "reviewNote": "另一次盲审建议 2 星。将极限要求转成指数增长阶后还要在四个候选中检验，维持盲评 3 星。本题暂按 C 校作余弦平方后的预期解法评星，原件待裁定。", "ratingStatus": "ADJUSTED"}
+{"id": "u-calculus-c0ccbba9536cd1e0", "sourceStar": 2, "newStar": 3, "reason": "三个指数项分别减一取首项，再将对数之和合并。", "confidence": "high", "ratingStatus": "ADJUSTED"}
+{"id": "u-calculus-6fe7f0c9c6992899", "sourceStar": 2, "newStar": 3, "reason": "需识别实定义域仅允许从右侧趋零，再把根号与余弦差的阶数配对。", "confidence": "high", "ratingStatus": "ADJUSTED"}
+{"id": "u-calculus-9e0a395fc927ab83", "sourceStar": 2, "newStar": 3, "reason": "要把两个变次根式展开到一阶，再求其均值的幂极限。", "confidence": "high", "ratingStatus": "ADJUSTED"}

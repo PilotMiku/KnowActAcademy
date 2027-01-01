@@ -1,0 +1,10 @@
+{"id": "s-09902fc40239-q0034", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "要选取两列趋于零的自变量，让符号函数分别为正、负，再判断取整后的振幅。", "confidence": "high"}
+{"id": "s-09902fc40239-q0036", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "先按幂的极限分段，再分别检查定义域左端点的右连续性和内点的左右极限。", "confidence": "high"}
+{"id": "s-09902fc40239-q0037", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "按绝对值大小求逐点极限，再检查两个使原分母为零的分界点。B00 的 unit01 评为 4 星。本题只问位置，分区计算只需比较固定幂的大小，无需讨论参数，故建议 3 星。", "confidence": "high"}
+{"id": "s-09902fc40239-q0038", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需先用极限有限确定分子有零点，再约去公因式，用连续条件求出两个参数。", "confidence": "high"}
+{"id": "s-09902fc40239-q0039", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "约分后仍要保留三个原限制点，按绝对值分支分别辨认无穷、跳跃和可去间断。", "confidence": "high"}
+{"id": "s-09902fc40239-q0040", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先判断零点的无穷间断，再把另一处的余弦化为正弦，用基本极限判别可去性。", "confidence": "high"}
+{"id": "s-09902fc40239-q0041", "sourceStar": 2, "newStar": 1, "ratingStatus": "ADJUSTED", "reason": "直接识别 \\(\\sin(1/x)\\) 在零点的典型振荡间断。", "confidence": "high"}
+{"id": "s-09902fc40239-q0042", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "利用余弦的界作一次夹逼，再检查零点是否已定义。", "confidence": "high"}
+{"id": "s-09902fc40239-q0043", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需先按幂的三种极限求出分段函数，再核对端点和分界点的连续性。", "confidence": "high"}
+{"id": "s-09902fc40239-q0044", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需为根式找出主项并控制剩余因子，再核对正负两个分界点。", "confidence": "high"}

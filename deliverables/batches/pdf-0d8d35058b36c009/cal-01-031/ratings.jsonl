@@ -1,0 +1,10 @@
+{"id": "s-cb71d4d9fbf8-q0001", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先把两个余弦的差化成正弦乘积，再用两个基本极限比较阶数，还要辨清负号对等价性的影响。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0002", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "逐项取比值，前三项直接用基本极限，最后一项有理化即可代入。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0003", "sourceStar": 4, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "在分子中加减常数后，两项都是同一个指数基本极限。", "confidence": "high", "secondReview": "主校对者复核同意 2 星。改写为 \\(\\frac{e^{-x}(e^{2x}-1)}{x}\\cdot\\frac{1}{1-x^2}\\) 后，只需一次等价无穷小替换。"}
+{"id": "s-cb71d4d9fbf8-q0004", "sourceStar": 1, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "乘除法用阶数定义即可，求和还要检查阶数相等时首项相消的情形，并构造反例。", "confidence": "high", "secondReview": "主校对者复核同意 3 星。除了验证乘积和商，还要识别 \\(n=m\\) 时主项相消的可能并构造反例。"}
+{"id": "s-cb71d4d9fbf8-q0005", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "需要先从已知极限推出根式趋于一，再解出未知函数并组合两个基本极限。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0006", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "套用余弦的二阶展开，按次数匹配三个系数即可。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0007", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "根式差有理化后，分母趋于正数，可直接读出阶数。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0008", "sourceStar": 3, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "利用有限极限要求分子同时趋零，解一次方程后约分检验。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0009", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先比较一次项求斜率，再用立方和恒等式计算相消后的余量，才能确定常数项。", "confidence": "high"}
+{"id": "s-cb71d4d9fbf8-q0010", "sourceStar": 2, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "分子要提取指数常数并处理余弦差，分母要化简立方根差，再比较两边的二次项。", "confidence": "high"}

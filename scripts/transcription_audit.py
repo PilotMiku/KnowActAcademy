@@ -94,7 +94,8 @@ def audit(root=ROOT):
     if audit_data['revision'] != bank['revision'] or audit_data['bankSha256'] != hashlib.sha256(bank_raw).hexdigest():
         raise ValueError('审计快照与当前题库不一致，请先运行 scripts/audit_questions.py')
     statuses = {row['questionId']: row['mathematics'] for row in audit_data['questions']}
-    unverified_ids = {qid for qid, status in statuses.items() if status == 'not-independently-recomputed'}
+    unverified_ids = {qid for qid, status in statuses.items()
+                      if status in ('not-independently-recomputed', 'symbolic-result-matches-draft')}
     option_reviews = review_data.get('duplicateOptionScreening', {})
     formula_index = {key: row['version'] for key, row in formulas.items() if row['review'] == 'visually-checked-original'}
 
@@ -154,7 +155,7 @@ def audit(root=ROOT):
             group['comparison'] = kind
             comparisons[kind] += 1
 
-    unverified = [q for q in bank['questions'] if statuses.get(q['id']) == 'not-independently-recomputed']
+    unverified = [q for q in bank['questions'] if q['id'] in unverified_ids]
     def is_readable(version_fid):
         version, fid = version_fid
         return formula_index.get(fid) == version

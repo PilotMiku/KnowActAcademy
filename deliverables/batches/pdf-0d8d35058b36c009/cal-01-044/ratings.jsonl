@@ -1,0 +1,10 @@
+{"id": "s-09902fc40239-q0045", "sourceStar": 3, "newStar": 3, "ratingStatus": "AGREE", "reason": "先判断余弦在给定点两侧是否变号，再把变号转化为符号函数的跳跃。", "confidence": "high"}
+{"id": "s-09902fc40239-q0046", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "把正割平方改写为余弦平方的倒数，判断分母趋于正零即可。", "confidence": "high"}
+{"id": "s-09902fc40239-q0047", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先按绝对值分三种情形求极限函数，再比较两个分界点处的单侧极限。", "confidence": "high"}
+{"id": "s-09902fc40239-q0048", "sourceStar": 3, "newStar": 4, "ratingStatus": "ADJUSTED", "reason": "要保留根式化简后的绝对值，在负根处结合对数等价式判定两侧符号，并区分其余两点的有限极限与无穷极限。", "confidence": "high"}
+{"id": "s-09902fc40239-q0049", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "要用连续函数作差反证必然性，并构造变号跳跃函数同时排除其余三项。", "confidence": "high"}
+{"id": "s-09902fc40239-q0050", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "令分子在分母零点处为零，再用指数函数的导数值核实可去性。", "confidence": "high"}
+{"id": "s-09902fc40239-q0051", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "在负根处利用反正切有界作夹逼，在正根处保留分母符号分别计算两个单侧极限。", "confidence": "high"}
+{"id": "s-09902fc40239-q0052", "sourceStar": 5, "newStar": 2, "ratingStatus": "ADJUSTED", "reason": "检查端点右极限和内点右极限即可判定两个陈述，选项重叠不增加运算难度。", "confidence": "high", "secondReview": "主校对者复核同意 2 星。分别检查 \\(0\\) 和 \\(1\\) 处的右极限与点值即可，两项同时成立的问题另按单选争议处理。"}
+{"id": "s-09902fc40239-q0053", "sourceStar": 4, "newStar": 3, "ratingStatus": "ADJUSTED", "reason": "先把两项幂的比化成单个幂的有理式，再按指数符号求逐点极限和判断跳跃位置。", "confidence": "high"}
+{"id": "s-09902fc40239-q0054", "sourceStar": 2, "newStar": 2, "ratingStatus": "AGREE", "reason": "通分判断内层分式的左右符号，再用反正切在正负无穷处的基本极限。", "confidence": "high"}

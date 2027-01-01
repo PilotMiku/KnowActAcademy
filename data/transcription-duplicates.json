@@ -1,8 +1,8 @@
 {
   "format": "zhixing.transcription-audit.v1",
-  "revision": "pdf-210ba6a0e9f763a0",
-  "bankSha256": "d2083895ac613471e119ef9ad3ec433a8bf6c4ad010faf6997671f3a08cf0dfc",
-  "sourceUpdated": "2026-11-21",
+  "revision": "pdf-3af8a2d75a7f72ca",
+  "bankSha256": "84579c73cf093246cd472d2b0c9036de6d2366c05a09cb9a857ecf04755295e8",
+  "sourceUpdated": "2027-01-01",
   "scope": "Review-only queue: no answer, grading eligibility, original image or source record is changed.",
   "verifiedBaseline": {
     "unverified": 8177,
@@ -25,28 +25,28 @@
       "numericOnly": 1
     },
     "questions": 8425,
-    "unverified": 8177,
-    "unverifiedWithFigures": 5494,
-    "unverifiedWithoutFigures": 2683,
-    "unverifiedWithReadableFormula": 676,
-    "unverifiedFullyReadable": 1,
-    "unverifiedPartiallyReadable": 675,
-    "unverifiedWithoutReadableFormula": 4818,
-    "readableFormulaRecords": 369,
+    "unverified": 7822,
+    "unverifiedWithFigures": 5420,
+    "unverifiedWithoutFigures": 2402,
+    "unverifiedWithReadableFormula": 726,
+    "unverifiedFullyReadable": 27,
+    "unverifiedPartiallyReadable": 699,
+    "unverifiedWithoutReadableFormula": 4694,
+    "readableFormulaRecords": 842,
     "optionComparisons": {
       "different-options": 29,
-      "same-choice": 29
+      "same-choice": 25
     },
-    "autoStemGroups": 58,
-    "autoStemQuestions": 118,
-    "answerConflictCandidates": 43,
-    "answerConflictCandidateQuestions": 88,
+    "autoStemGroups": 54,
+    "autoStemQuestions": 110,
+    "answerConflictCandidates": 39,
+    "answerConflictCandidateQuestions": 80,
     "sameAnswerGroups": 16,
     "optionScreeningTotal": 87,
     "optionScreeningInScope": 41,
-    "repeatedClauseQuestions": 323,
+    "repeatedClauseQuestions": 314,
     "dualAnalysisQuestions": 24,
-    "flaggedQuestions": 1107
+    "flaggedQuestions": 1123
   },
   "groups": [
     {
@@ -124,19 +124,6 @@
         "s-a6e01a165c34-q0026"
       ],
       "stem": "\\(\\int _ { 0 } ^ { 1 } x \\cdot \\operatorname{arctan} x \\space d x = [ \\; \\; \\; \\; ]\\).",
-      "answerLetters": [
-        "A",
-        "D"
-      ]
-    },
-    {
-      "kind": "answer-conflict",
-      "count": 2,
-      "questionIds": [
-        "s-00ec8d743d0b-q0007",
-        "s-5510ec9ef5b5-q0005"
-      ],
-      "stem": "\\(\\mathrm{s} \\mathrm{i} \\mathrm{n} x + x + 1 = 0\\) 在 \\(\\left( - \\frac { \\pi } { 2 } , \\frac { \\pi } { 2 } \\right)\\) 内有 [] 根。",
       "answerLetters": [
         "A",
         "D"
@@ -250,19 +237,6 @@
       "kind": "answer-conflict",
       "count": 2,
       "questionIds": [
-        "s-00ec8d743d0b-q0004",
-        "s-5510ec9ef5b5-q0002"
-      ],
-      "stem": "函数 \\(f ( x ) = \\frac{| x | \\mathrm{s} \\mathrm{i} \\mathrm{n} ( x − 2 )}{x ( x − 1 ) ( x − 2 ) ^{2}}\\) 的有界区间是[ ].",
-      "answerLetters": [
-        "A",
-        "B"
-      ]
-    },
-    {
-      "kind": "answer-conflict",
-      "count": 2,
-      "questionIds": [
         "u-calculus-cd8f14a7f1449f8c",
         "u-calculus-ddbc7a4c3866ff56"
       ],
@@ -296,19 +270,6 @@
       "answerLetters": [
         "A",
         "D"
-      ]
-    },
-    {
-      "kind": "answer-conflict",
-      "count": 2,
-      "questionIds": [
-        "s-00ec8d743d0b-q0001",
-        "s-5510ec9ef5b5-q0001"
-      ],
-      "stem": "方程 \\(x ^{5} + x − 1 = 0\\) 有 [ ] 个根.",
-      "answerLetters": [
-        "A",
-        "B"
       ]
     },
     {
@@ -370,7 +331,7 @@
         "s-73cc3a94d49a-q0020",
         "s-f3c2285366b2-q0022"
       ],
-      "stem": "极限 \\(\\mathrm{l} \\mathrm{i} \\mathrm{m} _{x → 0} ( 1 + 3 x ) ^{\\frac{2}{\\mathrm{s} \\mathrm{i} \\mathrm{n} x}} = [ \\quad ]\\)",
+      "stem": "极限 \\(\\lim_{x\\to0}(1+3x)^{\\frac2{\\sin x}}=[\\quad]\\)。",
       "answerLetters": [
         "C",
         "D"
@@ -383,7 +344,7 @@
         "s-73cc3a94d49a-q0003",
         "s-73cc3a94d49a-q0007"
       ],
-      "stem": "极限 \\(\\mathrm{l} \\mathrm{i} \\mathrm{m} _{x → 0} ( 1 − 2 x ) ^{\\frac{1}{x}} = [ \\quad ]\\)",
+      "stem": "极限 \\(\\lim_{x\\to0}(1-2x)^{\\frac1x}=[\\quad]\\)",
       "answerLetters": [
         "A",
         "B"
@@ -601,19 +562,6 @@
       "kind": "answer-conflict",
       "count": 2,
       "questionIds": [
-        "s-00ec8d743d0b-q0002",
-        "s-5510ec9ef5b5-q0003"
-      ],
-      "stem": "设 \\(y = f ( x )\\) 在 \\(( a , b )\\) 内连续, 则 [ ].",
-      "answerLetters": [
-        "C",
-        "D"
-      ]
-    },
-    {
-      "kind": "answer-conflict",
-      "count": 2,
-      "questionIds": [
         "u-calculus-60f7715f6ba2b52b",
         "u-calculus-be3e2070c9c6c632"
       ],
@@ -773,7 +721,7 @@
         "s-cb71d4d9fbf8-q0024",
         "s-d59696bc112d-q0001"
       ],
-      "stem": "若当 \\(x → 0\\) 时, \\(\\alpha ( x ) = \\left( 1 + a x ^ { 2 } \\right) ^ { \\frac { 1 } { 3 } } - 1\\) 与 \\(β ( x ) = \\mathrm{c} \\mathrm{o} \\mathrm{s} x − 1\\) 是等价无穷小, 则 \\(a = ( )\\)"
+      "stem": "若当 \\(x\\to0\\) 时，\\(\\alpha(x)=(1+ax^2)^{\\frac13}-1\\) 与 \\(\\beta(x)=\\cos x-1\\) 是等价无穷小，则 \\(a=(\\quad)\\)。"
     },
     {
       "kind": "stem-and-answer",
@@ -801,16 +749,6 @@
         "s-a6e01a165c34-q0026"
       ],
       "stem": "\\(\\int _ { 0 } ^ { 1 } x \\cdot \\operatorname{arctan} x \\space d x = [ \\; \\; \\; \\; ]\\).",
-      "comparison": "same-choice"
-    },
-    {
-      "kind": "stem-only",
-      "count": 2,
-      "questionIds": [
-        "s-00ec8d743d0b-q0007",
-        "s-5510ec9ef5b5-q0005"
-      ],
-      "stem": "\\(\\mathrm{s} \\mathrm{i} \\mathrm{n} x + x + 1 = 0\\) 在 \\(\\left( - \\frac { \\pi } { 2 } , \\frac { \\pi } { 2 } \\right)\\) 内有 [] 根。",
       "comparison": "same-choice"
     },
     {
@@ -1020,16 +958,6 @@
       "kind": "stem-only",
       "count": 2,
       "questionIds": [
-        "s-00ec8d743d0b-q0004",
-        "s-5510ec9ef5b5-q0002"
-      ],
-      "stem": "函数 \\(f ( x ) = \\frac{| x | \\mathrm{s} \\mathrm{i} \\mathrm{n} ( x − 2 )}{x ( x − 1 ) ( x − 2 ) ^{2}}\\) 的有界区间是[ ].",
-      "comparison": "same-choice"
-    },
-    {
-      "kind": "stem-only",
-      "count": 2,
-      "questionIds": [
         "u-calculus-7914ebc9ec256731",
         "u-calculus-b27f9a9b4b6bf51d"
       ],
@@ -1110,16 +1038,6 @@
         ],
         "reason": "左端在 $(1,2)$ 和 $(2,3)$ 上均严格递减，各自从正无穷降至负无穷，各有一根。区间外三项同号。"
       }
-    },
-    {
-      "kind": "stem-only",
-      "count": 2,
-      "questionIds": [
-        "s-00ec8d743d0b-q0001",
-        "s-5510ec9ef5b5-q0001"
-      ],
-      "stem": "方程 \\(x ^{5} + x − 1 = 0\\) 有 [ ] 个根.",
-      "comparison": "same-choice"
     },
     {
       "kind": "stem-only",
@@ -1228,7 +1146,7 @@
         "s-73cc3a94d49a-q0020",
         "s-f3c2285366b2-q0022"
       ],
-      "stem": "极限 \\(\\mathrm{l} \\mathrm{i} \\mathrm{m} _{x → 0} ( 1 + 3 x ) ^{\\frac{2}{\\mathrm{s} \\mathrm{i} \\mathrm{n} x}} = [ \\quad ]\\)",
+      "stem": "极限 \\(\\lim_{x\\to0}(1+3x)^{\\frac2{\\sin x}}=[\\quad]\\)。",
       "comparison": "different-options",
       "review": {
         "answers": [
@@ -1245,7 +1163,7 @@
         "s-73cc3a94d49a-q0003",
         "s-73cc3a94d49a-q0007"
       ],
-      "stem": "极限 \\(\\mathrm{l} \\mathrm{i} \\mathrm{m} _{x → 0} ( 1 − 2 x ) ^{\\frac{1}{x}} = [ \\quad ]\\)",
+      "stem": "极限 \\(\\lim_{x\\to0}(1-2x)^{\\frac1x}=[\\quad]\\)",
       "comparison": "different-options",
       "review": {
         "answers": [
@@ -1360,7 +1278,7 @@
         "s-cb71d4d9fbf8-q0024",
         "s-d59696bc112d-q0001"
       ],
-      "stem": "若当 \\(x → 0\\) 时, \\(\\alpha ( x ) = \\left( 1 + a x ^ { 2 } \\right) ^ { \\frac { 1 } { 3 } } - 1\\) 与 \\(β ( x ) = \\mathrm{c} \\mathrm{o} \\mathrm{s} x − 1\\) 是等价无穷小, 则 \\(a = ( )\\)",
+      "stem": "若当 \\(x\\to0\\) 时，\\(\\alpha(x)=(1+ax^2)^{\\frac13}-1\\) 与 \\(\\beta(x)=\\cos x-1\\) 是等价无穷小，则 \\(a=(\\quad)\\)。",
       "comparison": "different-options",
       "review": {
         "answers": [
@@ -1511,16 +1429,6 @@
       "kind": "stem-only",
       "count": 2,
       "questionIds": [
-        "s-00ec8d743d0b-q0002",
-        "s-5510ec9ef5b5-q0003"
-      ],
-      "stem": "设 \\(y = f ( x )\\) 在 \\(( a , b )\\) 内连续, 则 [ ].",
-      "comparison": "same-choice"
-    },
-    {
-      "kind": "stem-only",
-      "count": 2,
-      "questionIds": [
         "u-calculus-60f7715f6ba2b52b",
         "u-calculus-be3e2070c9c6c632"
       ],
@@ -1560,21 +1468,6 @@
     }
   ],
   "questions": [
-    {
-      "id": "s-00ec8d743d0b-q0002",
-      "label": "1.8.3 函数在区间上连续 · 第 2 题",
-      "subjectId": "calculus",
-      "mathStatus": "not-independently-recomputed",
-      "flags": [
-        "repeated-clause"
-      ],
-      "figureCount": 0,
-      "readableCount": 0,
-      "uncoveredFigures": [],
-      "repeatedClauses": [
-        "\\(y = f ( x )\\) 在 \\(( a"
-      ]
-    },
     {
       "id": "s-0364a819e85d-q0001",
       "label": "矩阵合同，化二次型为标准形 · 第 1 题",
@@ -1890,7 +1783,7 @@
       "id": "s-09902fc40239-q0007",
       "label": "1.9 函数间断点及其判断 · 第 7 题",
       "subjectId": "calculus",
-      "mathStatus": "not-independently-recomputed",
+      "mathStatus": "independently-reviewed-derivation",
       "flags": [
         "repeated-clause"
       ],
@@ -1898,24 +1791,9 @@
       "readableCount": 0,
       "uncoveredFigures": [],
       "repeatedClauses": [
-        "\\(f ( u )\\) 在 \\(u = u _{0} = φ ( x _{0} )\\) 连续",
-        "\\(f ( u )\\) 在 \\(u = u _{0} = φ ( x _{0} )\\) 不连续",
-        "则 \\(f ( φ ( x ) )\\) 在 \\(x = x _{0}\\) 不连续"
-      ]
-    },
-    {
-      "id": "s-09902fc40239-q0031",
-      "label": "1.9 函数间断点及其判断 · 第 31 题",
-      "subjectId": "calculus",
-      "mathStatus": "not-independently-recomputed",
-      "flags": [
-        "repeated-clause"
-      ],
-      "figureCount": 0,
-      "readableCount": 0,
-      "uncoveredFigures": [],
-      "repeatedClauses": [
-        "\\frac 1 2"
+        "\\(f(u)\\) 在 \\(u=u_0=\\varphi(x_0)\\) 连续",
+        "\\(f(u)\\) 在 \\(u=u_0=\\varphi(x_0)\\) 不连续",
+        "则 \\(f(\\varphi(x))\\) 在 \\(x=x_0\\) 不连续"
       ]
     },
     {
@@ -2915,6 +2793,21 @@
       ]
     },
     {
+      "id": "s-447e052c5a79-q0021",
+      "label": "5.1.1 常数项系数的概念 · 第 21 题",
+      "subjectId": "calculus",
+      "mathStatus": "independently-reviewed-derivation",
+      "flags": [
+        "repeated-clause"
+      ],
+      "figureCount": 0,
+      "readableCount": 0,
+      "uncoveredFigures": [],
+      "repeatedClauses": [
+        "其中 \\(a\\ne0"
+      ]
+    },
+    {
       "id": "s-4633fad6d3f4-q0015",
       "label": "4.1.5 有理函数的积分 · 第 15 题",
       "subjectId": "calculus",
@@ -3085,21 +2978,6 @@
       "uncoveredFigures": [],
       "repeatedClauses": [
         "当 \\(x → 0\\) 时"
-      ]
-    },
-    {
-      "id": "s-5c90c116e2c1-q0006",
-      "label": "5.1.2 收敛级数的基本性质 · 第 6 题",
-      "subjectId": "calculus",
-      "mathStatus": "not-independently-recomputed",
-      "flags": [
-        "repeated-clause"
-      ],
-      "figureCount": 0,
-      "readableCount": 0,
-      "uncoveredFigures": [],
-      "repeatedClauses": [
-        "则 \\(∑ ^{∞} _{n = 1} a ^{2} _{n} = ∑ ^{∞} _{n = 1} \\frac{1}{n ^{2}}\\) 收敛"
       ]
     },
     {
@@ -3338,21 +3216,6 @@
       "duplicateOptionStatus": "reviewed-no-key-ambiguity-from-detected-duplicates"
     },
     {
-      "id": "s-6b82188494c1-q0022",
-      "label": "1.1 函数 · 第 22 题",
-      "subjectId": "calculus",
-      "mathStatus": "not-independently-recomputed",
-      "flags": [
-        "repeated-clause"
-      ],
-      "figureCount": 0,
-      "readableCount": 0,
-      "uncoveredFigures": [],
-      "repeatedClauses": [
-        "1 } \\\\[0.2em] { 0"
-      ]
-    },
-    {
       "id": "s-6b82188494c1-q0031",
       "label": "1.1 函数 · 第 31 题",
       "subjectId": "calculus",
@@ -3500,21 +3363,6 @@
       "readableCount": 0,
       "uncoveredFigures": [],
       "duplicateOptionStatus": "reviewed-no-key-ambiguity-from-detected-duplicates"
-    },
-    {
-      "id": "s-73cc3a94d49a-q0026",
-      "label": "1.6.2 重要极限Ⅱ · 第 26 题",
-      "subjectId": "calculus",
-      "mathStatus": "not-independently-recomputed",
-      "flags": [
-        "repeated-clause"
-      ],
-      "figureCount": 0,
-      "readableCount": 0,
-      "uncoveredFigures": [],
-      "repeatedClauses": [
-        "} \\\\ { } &"
-      ]
     },
     {
       "id": "s-748a0b9cef9b-q0007",
@@ -5905,7 +5753,7 @@
       "id": "s-a6e01a165c34-q0016",
       "label": "4.4.3 分部积分法 · 第 16 题",
       "subjectId": "calculus",
-      "mathStatus": "not-independently-recomputed",
+      "mathStatus": "symbolic-result-matches-draft",
       "flags": [
         "dual-analysis"
       ],
@@ -6570,66 +6418,6 @@
       ]
     },
     {
-      "id": "s-cb71d4d9fbf8-q0039",
-      "label": "1.7 无穷小的比较 · 第 39 题",
-      "subjectId": "calculus",
-      "mathStatus": "not-independently-recomputed",
-      "flags": [
-        "repeated-clause"
-      ],
-      "figureCount": 0,
-      "readableCount": 0,
-      "uncoveredFigures": [],
-      "repeatedClauses": [
-        "当 \\(x → 0\\) 时"
-      ]
-    },
-    {
-      "id": "s-d2ffeeb943b1-q0008",
-      "label": "1.8.2 函数的左连续与右连续 · 第 8 题",
-      "subjectId": "calculus",
-      "mathStatus": "not-independently-recomputed",
-      "flags": [
-        "repeated-clause"
-      ],
-      "figureCount": 0,
-      "readableCount": 0,
-      "uncoveredFigures": [],
-      "repeatedClauses": [
-        "x = 0 } \\\\ \\end{cases}\\)"
-      ]
-    },
-    {
-      "id": "s-d59696bc112d-q0004",
-      "label": "1.8.1 函数在某一点的连续性 · 第 4 题",
-      "subjectId": "calculus",
-      "mathStatus": "not-independently-recomputed",
-      "flags": [
-        "repeated-clause"
-      ],
-      "figureCount": 0,
-      "readableCount": 0,
-      "uncoveredFigures": [],
-      "repeatedClauses": [
-        "f ( x ) <"
-      ]
-    },
-    {
-      "id": "s-d59696bc112d-q0018",
-      "label": "1.8.1 函数在某一点的连续性 · 第 18 题",
-      "subjectId": "calculus",
-      "mathStatus": "not-independently-recomputed",
-      "flags": [
-        "repeated-clause"
-      ],
-      "figureCount": 0,
-      "readableCount": 0,
-      "uncoveredFigures": [],
-      "repeatedClauses": [
-        "+ \\infty )\\)"
-      ]
-    },
-    {
       "id": "s-d78d50219c82-q0011",
       "label": "3.3.3 其它未定式 · 第 11 题",
       "subjectId": "calculus",
@@ -7031,21 +6819,6 @@
       "readableCount": 0,
       "uncoveredFigures": [],
       "duplicateOptionStatus": "reviewed-no-key-ambiguity-from-detected-duplicates"
-    },
-    {
-      "id": "s-f76bc88ff42f-q0028",
-      "label": "1.10 连续的运算及应用 · 第 28 题",
-      "subjectId": "calculus",
-      "mathStatus": "not-independently-recomputed",
-      "flags": [
-        "repeated-clause"
-      ],
-      "figureCount": 0,
-      "readableCount": 0,
-      "uncoveredFigures": [],
-      "repeatedClauses": [
-        "则 \\(f ( x ) g ( x )\\) 在点 \\(x _{0}\\) 处连续"
-      ]
     },
     {
       "id": "s-fab784464155-q0004",
@@ -8197,6 +7970,20 @@
         "054becac48bc7136a4bb167c",
         "2d7d2a8c02592c58ba7c9dff",
         "a3148ad821763344023aaab9"
+      ]
+    },
+    {
+      "id": "u-calculus-133ca4dfe6726d2c",
+      "label": "1.10 连续的运算及应用 · 补充第 30 题",
+      "subjectId": "calculus",
+      "mathStatus": "independently-reviewed-derivation",
+      "flags": [
+        "partial-readable"
+      ],
+      "figureCount": 5,
+      "readableCount": 4,
+      "uncoveredFigures": [
+        "f915c492b103599027f5382a"
       ]
     },
     {
@@ -9851,6 +9638,20 @@
       ]
     },
     {
+      "id": "u-calculus-3a1784e4dc5129ad",
+      "label": "1.1 函数 · 补充第 38 题",
+      "subjectId": "calculus",
+      "mathStatus": "not-independently-recomputed",
+      "flags": [
+        "partial-readable"
+      ],
+      "figureCount": 8,
+      "readableCount": 7,
+      "uncoveredFigures": [
+        "e0482649d1f9a2f38c675dde"
+      ]
+    },
+    {
       "id": "u-calculus-3ab8ac652c429b50",
       "label": "1.7 无穷小的比较 · 补充第 33 题",
       "subjectId": "calculus",
@@ -9865,6 +9666,23 @@
         "b965ad7c3ca8cedf9d0c5333",
         "c06d7ab924734960613ca645",
         "ab3c01e18d84e7e506251918"
+      ]
+    },
+    {
+      "id": "u-calculus-3b1d46f1a57a2d6e",
+      "label": "1.1 函数 · 补充第 32 题",
+      "subjectId": "calculus",
+      "mathStatus": "not-independently-recomputed",
+      "flags": [
+        "partial-readable"
+      ],
+      "figureCount": 10,
+      "readableCount": 6,
+      "uncoveredFigures": [
+        "41f788b22db850854daa14a1",
+        "d3f4c9d69a4c50d81d29f96f",
+        "05d231cf17a3bc5b92d53bbe",
+        "0cf0167056722f0dece9c738"
       ]
     },
     {
@@ -9932,6 +9750,20 @@
         "f3fd37de1ecaf6881d5721f0",
         "9e44d0d01bbdf1caf089ab65",
         "92a41dc88ac07f691b4067c1"
+      ]
+    },
+    {
+      "id": "u-calculus-3dbbecf56e17683f",
+      "label": "1.1 函数 · 补充第 10 题",
+      "subjectId": "calculus",
+      "mathStatus": "not-independently-recomputed",
+      "flags": [
+        "partial-readable"
+      ],
+      "figureCount": 6,
+      "readableCount": 5,
+      "uncoveredFigures": [
+        "dd53fea041e921ea39864ede"
       ]
     },
     {
@@ -10101,6 +9933,20 @@
       ]
     },
     {
+      "id": "u-calculus-4204ef26ff58ff39",
+      "label": "1.1 函数 · 补充第 25 题",
+      "subjectId": "calculus",
+      "mathStatus": "not-independently-recomputed",
+      "flags": [
+        "partial-readable"
+      ],
+      "figureCount": 9,
+      "readableCount": 8,
+      "uncoveredFigures": [
+        "421e90ab3a7039f9ef8138eb"
+      ]
+    },
+    {
       "id": "u-calculus-42ef21611812d9ec",
       "label": "6.4.2 直线与直线，直线与平面的位置关系 · 补充第 32 题",
       "subjectId": "calculus",
@@ -10181,6 +10027,20 @@
         "01a4711d89f636e5351835ca"
       ],
       "duplicateOptionStatus": "reviewed-no-key-ambiguity-from-detected-duplicates"
+    },
+    {
+      "id": "u-calculus-439aca0424ada9e5",
+      "label": "1.1 函数 · 补充第 20 题",
+      "subjectId": "calculus",
+      "mathStatus": "not-independently-recomputed",
+      "flags": [
+        "partial-readable"
+      ],
+      "figureCount": 8,
+      "readableCount": 7,
+      "uncoveredFigures": [
+        "99f3b9d90bb45538900aedba"
+      ]
     },
     {
       "id": "u-calculus-439b4aa3a1e9a504",
@@ -10842,6 +10702,36 @@
       ]
     },
     {
+      "id": "u-calculus-5268cee6a921e491",
+      "label": "1.1 函数 · 补充第 45 题",
+      "subjectId": "calculus",
+      "mathStatus": "not-independently-recomputed",
+      "flags": [
+        "partial-readable"
+      ],
+      "figureCount": 10,
+      "readableCount": 9,
+      "uncoveredFigures": [
+        "9e5d95c5a75513d182f7d9ef"
+      ]
+    },
+    {
+      "id": "u-calculus-52a3d9c7253b3dcb",
+      "label": "1.1 函数 · 补充第 48 题",
+      "subjectId": "calculus",
+      "mathStatus": "not-independently-recomputed",
+      "flags": [
+        "partial-readable"
+      ],
+      "figureCount": 6,
+      "readableCount": 3,
+      "uncoveredFigures": [
+        "183e54097a395b538f06b9de",
+        "b4cb1dc896d7bc1f20d20873",
+        "4ef2e4e4c298a6d671ae4644"
+      ]
+    },
+    {
       "id": "u-calculus-530d35f0c7418688",
       "label": "4.2.3 定积分的性质 · 补充第 38 题",
       "subjectId": "calculus",
@@ -11224,6 +11114,21 @@
       ]
     },
     {
+      "id": "u-calculus-5ba51332175be576",
+      "label": "1.1 函数 · 补充第 51 题",
+      "subjectId": "calculus",
+      "mathStatus": "not-independently-recomputed",
+      "flags": [
+        "partial-readable"
+      ],
+      "figureCount": 9,
+      "readableCount": 7,
+      "uncoveredFigures": [
+        "9cbde4854839d70e7ccf1d41",
+        "301d0ec6529a44c39b13d296"
+      ]
+    },
+    {
       "id": "u-calculus-5bdaad9bdbd48250",
       "label": "5.2.3 根植判别法 · 补充第 33 题",
       "subjectId": "calculus",
@@ -11526,6 +11431,23 @@
       ]
     },
     {
+      "id": "u-calculus-63bcfb8cf21c9355",
+      "label": "1.1 函数 · 补充第 16 题",
+      "subjectId": "calculus",
+      "mathStatus": "not-independently-recomputed",
+      "flags": [
+        "partial-readable"
+      ],
+      "figureCount": 10,
+      "readableCount": 6,
+      "uncoveredFigures": [
+        "2ceac74337130a23ae218fcb",
+        "65db0a25eeff2ee2234364a3",
+        "db7f068ea538ad7f92c7c28d",
+        "5fcafa30058ef4e5e1ba034a"
+      ]
+    },
+    {
       "id": "u-calculus-6403db7ae10a24aa",
       "label": "9.4.3 两类曲面积分之间的关系 · 补充第 21 题",
       "subjectId": "calculus",
@@ -11768,19 +11690,18 @@
       ]
     },
     {
-      "id": "u-calculus-67deadb8809b8d1b",
-      "label": "1.10 连续的运算及应用 · 补充第 28 题",
+      "id": "u-calculus-683786d0d9a20335",
+      "label": "1.10 连续的运算及应用 · 补充第 9 题",
       "subjectId": "calculus",
       "mathStatus": "not-independently-recomputed",
       "flags": [
         "partial-readable"
       ],
-      "figureCount": 4,
-      "readableCount": 1,
+      "figureCount": 7,
+      "readableCount": 5,
       "uncoveredFigures": [
-        "46ffd3d464b15ef3ff10fd61",
-        "151e90f4a4e27ed7bfba838c",
-        "bd2c4e8415448872b60cee40"
+        "20befd7c0aa016139e84985b",
+        "582b6bc7af4b946921d6ed0a"
       ]
     },
     {
@@ -11904,6 +11825,20 @@
         "3f991484420aa49c036abef2",
         "eb0df85bdbfdc58001f423ea",
         "7f12acf7f746dc3fc4e3c674"
+      ]
+    },
+    {
+      "id": "u-calculus-6c091b0485e12ca1",
+      "label": "1.1 函数 · 补充第 17 题",
+      "subjectId": "calculus",
+      "mathStatus": "not-independently-recomputed",
+      "flags": [
+        "partial-readable"
+      ],
+      "figureCount": 7,
+      "readableCount": 6,
+      "uncoveredFigures": [
+        "e65f189bfcdc6ae7471cda6e"
       ]
     },
     {
@@ -12056,6 +11991,20 @@
       ]
     },
     {
+      "id": "u-calculus-6d7bf0cb99465fc4",
+      "label": "1.1 函数 · 补充第 11 题",
+      "subjectId": "calculus",
+      "mathStatus": "not-independently-recomputed",
+      "flags": [
+        "partial-readable"
+      ],
+      "figureCount": 8,
+      "readableCount": 7,
+      "uncoveredFigures": [
+        "3cd79ebab2c946b4a3ec97e6"
+      ]
+    },
+    {
       "id": "u-calculus-6ddc2bea0b5d6c17",
       "label": "2.1.2 左右导数 · 补充第 14 题",
       "subjectId": "calculus",
@@ -12125,6 +12074,20 @@
         "af2e671ad1628ddd46a4450e",
         "86b856d906d1a628578f74fc",
         "b67bedca77be7a81d6b68b81"
+      ]
+    },
+    {
+      "id": "u-calculus-6eb7f62226fa0a67",
+      "label": "1.1 函数 · 补充第 27 题",
+      "subjectId": "calculus",
+      "mathStatus": "not-independently-recomputed",
+      "flags": [
+        "partial-readable"
+      ],
+      "figureCount": 7,
+      "readableCount": 6,
+      "uncoveredFigures": [
+        "61f095a1de4212d53b09870a"
       ]
     },
     {
@@ -12312,6 +12275,25 @@
       ]
     },
     {
+      "id": "u-calculus-73427ba943eab59e",
+      "label": "3.1.2 Lagrange定理 · 补充第 34 题",
+      "subjectId": "calculus",
+      "mathStatus": "not-independently-recomputed",
+      "flags": [
+        "partial-readable"
+      ],
+      "figureCount": 7,
+      "readableCount": 1,
+      "uncoveredFigures": [
+        "187c16b14c31b52a6669c176",
+        "b8d9b62e96d12d6d81ca4836",
+        "64e06e8831517eb2946c5965",
+        "92d183ad758985f05de5d05d",
+        "930951670c24b07a8bc90d11",
+        "e2a63525daacda8fe6465292"
+      ]
+    },
+    {
       "id": "u-calculus-73596f0f263e2c7d",
       "label": "1.9 函数间断点及其判断 · 补充第 38 题",
       "subjectId": "calculus",
@@ -12429,6 +12411,21 @@
         "65e5c5472284f1dbd98b10cb",
         "fec02586bb8ac3fa36c614dc",
         "7b405b62e140d6fa492b5b8a"
+      ]
+    },
+    {
+      "id": "u-calculus-75b4ac94e2e19e04",
+      "label": "1.1 函数 · 补充第 12 题",
+      "subjectId": "calculus",
+      "mathStatus": "not-independently-recomputed",
+      "flags": [
+        "partial-readable"
+      ],
+      "figureCount": 13,
+      "readableCount": 11,
+      "uncoveredFigures": [
+        "8e45e17907e262ecb9cef13f",
+        "f3b944a229178dcc5ab84699"
       ]
     },
     {
@@ -12708,15 +12705,10 @@
         "partial-readable"
       ],
       "figureCount": 8,
-      "readableCount": 1,
+      "readableCount": 6,
       "uncoveredFigures": [
         "5ba140bc11032e73aa5a9ebb",
-        "32bc00ae8335cddb28f3f5b3",
-        "cbae3b7bbd95807254d968ef",
-        "f5ab814b0f9adfd416361373",
-        "f0b28969715fd4da0a4af849",
-        "a08e6913658299fea76f27d3",
-        "f2f0dd343e80414c83142d18"
+        "32bc00ae8335cddb28f3f5b3"
       ],
       "repeatedClauses": [
         "此时 \\(fg=0\\)"
@@ -13287,6 +13279,25 @@
       ]
     },
     {
+      "id": "u-calculus-8d784cdcc2aae889",
+      "label": "5.1.1 常数项系数的概念 · 补充第 26 题",
+      "subjectId": "calculus",
+      "mathStatus": "not-independently-recomputed",
+      "flags": [
+        "partial-readable"
+      ],
+      "figureCount": 7,
+      "readableCount": 1,
+      "uncoveredFigures": [
+        "a79224e66f82618a75b33494",
+        "92aabdbbb61df0c6964824af",
+        "621a2458eac592ce88216761",
+        "03ed653c59f53926943a61b3",
+        "e0b4dcaddf021c4fb874b54f",
+        "45651ae1a6546072bfb43ccb"
+      ]
+    },
+    {
       "id": "u-calculus-8df580da7d1f2057",
       "label": "5.6.3 正弦级数与余弦级数 · 补充第 4 题",
       "subjectId": "calculus",
@@ -13738,6 +13749,20 @@
       ]
     },
     {
+      "id": "u-calculus-9a056479f26e8e25",
+      "label": "1.10 连续的运算及应用 · 补充第 18 题",
+      "subjectId": "calculus",
+      "mathStatus": "not-independently-recomputed",
+      "flags": [
+        "partial-readable"
+      ],
+      "figureCount": 6,
+      "readableCount": 5,
+      "uncoveredFigures": [
+        "375fd5415f8c4d46d4ae9eae"
+      ]
+    },
+    {
       "id": "u-calculus-9aa60811a9b23cca",
       "label": "10.6.2 二阶常系数齐次线性微分方程 · 补充第 24 题",
       "subjectId": "calculus",
@@ -13777,6 +13802,20 @@
         "b45087d4b512b18343fcea2b"
       ],
       "duplicateOptionStatus": "confirmed-source-defect"
+    },
+    {
+      "id": "u-calculus-9b5b7d50f4e0e160",
+      "label": "1.1 函数 · 补充第 30 题",
+      "subjectId": "calculus",
+      "mathStatus": "not-independently-recomputed",
+      "flags": [
+        "partial-readable"
+      ],
+      "figureCount": 13,
+      "readableCount": 12,
+      "uncoveredFigures": [
+        "31427166ae84ab16c35e5bba"
+      ]
     },
     {
       "id": "u-calculus-9bc4cff8f2250ee8",
@@ -13855,6 +13894,21 @@
         "971beb544150f1b84e9c3a21",
         "457248e087694750675ebd9d",
         "556de276c696d20be1175d19"
+      ]
+    },
+    {
+      "id": "u-calculus-a131d1d9d3ac6f79",
+      "label": "1.1 函数 · 补充第 46 题",
+      "subjectId": "calculus",
+      "mathStatus": "not-independently-recomputed",
+      "flags": [
+        "partial-readable"
+      ],
+      "figureCount": 11,
+      "readableCount": 9,
+      "uncoveredFigures": [
+        "a8aa67b900d75583457979b7",
+        "5e6804476e9c52e679466dd5"
       ]
     },
     {
@@ -14298,6 +14352,21 @@
       ]
     },
     {
+      "id": "u-calculus-aa817a8184209400",
+      "label": "1.1 函数 · 补充第 13 题",
+      "subjectId": "calculus",
+      "mathStatus": "not-independently-recomputed",
+      "flags": [
+        "partial-readable"
+      ],
+      "figureCount": 6,
+      "readableCount": 4,
+      "uncoveredFigures": [
+        "17506cc6a5c0a18eadfaffd6",
+        "593c1c558642f049ada08e8c"
+      ]
+    },
+    {
       "id": "u-calculus-aac7ae40aa708f03",
       "label": "9.6.2 平面曲线积分与路径无关 · 补充第 36 题",
       "subjectId": "calculus",
@@ -14531,6 +14600,20 @@
       ]
     },
     {
+      "id": "u-calculus-b0316518ef2d20bf",
+      "label": "1.1 函数 · 补充第 18 题",
+      "subjectId": "calculus",
+      "mathStatus": "not-independently-recomputed",
+      "flags": [
+        "partial-readable"
+      ],
+      "figureCount": 15,
+      "readableCount": 14,
+      "uncoveredFigures": [
+        "84a586a2675498a8ccfe0f60"
+      ]
+    },
+    {
       "id": "u-calculus-b0405e0f7abff018",
       "label": "8.2.5 三重积分的应用 · 补充第 14 题",
       "subjectId": "calculus",
@@ -14637,6 +14720,20 @@
         "20e0745ed59e67a2106d1f6a",
         "6010a55d4f48d3d397f319ee",
         "b9d1f63b0343060be9dcc567"
+      ]
+    },
+    {
+      "id": "u-calculus-b2987ef65a3048df",
+      "label": "1.10 连续的运算及应用 · 补充第 32 题",
+      "subjectId": "calculus",
+      "mathStatus": "not-independently-recomputed",
+      "flags": [
+        "partial-readable"
+      ],
+      "figureCount": 6,
+      "readableCount": 5,
+      "uncoveredFigures": [
+        "56b23f2d5f496ad2e34efaa7"
       ]
     },
     {
@@ -15237,6 +15334,20 @@
       ]
     },
     {
+      "id": "u-calculus-c1f68b15f6e402ff",
+      "label": "1.1 函数 · 补充第 3 题",
+      "subjectId": "calculus",
+      "mathStatus": "not-independently-recomputed",
+      "flags": [
+        "partial-readable"
+      ],
+      "figureCount": 7,
+      "readableCount": 6,
+      "uncoveredFigures": [
+        "5ccfe185641eb5bf7036abb1"
+      ]
+    },
+    {
       "id": "u-calculus-c2430e6a3787ab91",
       "label": "5.5.2 函数展开成幂级数 · 补充第 39 题",
       "subjectId": "calculus",
@@ -15576,6 +15687,20 @@
         "25efd001f69d7e97020217c1",
         "bff7085ce51d91eddd7e6175",
         "3d2e2f73bbb77a2225d31d57"
+      ]
+    },
+    {
+      "id": "u-calculus-c9751563ddc521ef",
+      "label": "1.1 函数 · 补充第 31 题",
+      "subjectId": "calculus",
+      "mathStatus": "not-independently-recomputed",
+      "flags": [
+        "partial-readable"
+      ],
+      "figureCount": 9,
+      "readableCount": 8,
+      "uncoveredFigures": [
+        "e989dd1a8a6e273750e9b6ff"
       ]
     },
     {
@@ -18142,6 +18267,20 @@
         "721f36cdba4ae50ac42f843d"
       ],
       "duplicateOptionStatus": "reviewed-no-key-ambiguity-from-detected-duplicates"
+    },
+    {
+      "id": "u-calculus-fa52dd0ce8da4bd4",
+      "label": "1.1 函数 · 补充第 7 题",
+      "subjectId": "calculus",
+      "mathStatus": "not-independently-recomputed",
+      "flags": [
+        "partial-readable"
+      ],
+      "figureCount": 10,
+      "readableCount": 9,
+      "uncoveredFigures": [
+        "44ccc2300ec10ded3cd949bb"
+      ]
     },
     {
       "id": "u-calculus-fa78046f13e0a745",

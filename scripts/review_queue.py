@@ -51,7 +51,9 @@ def inventory():
     base = load('dist/data/bank.json')
     bank, _ = compose_bank(base)
     audit = load('data/question-audit.json')
-    evidence = {a['questionId']: a['mathematics'] for a in audit['questions']}
+    # An OCR-based symbolic match does not establish the options or a unique answer.
+    evidence = {a['questionId']: PENDING if a['mathematics'] == 'symbolic-result-matches-draft'
+                else a['mathematics'] for a in audit['questions']}
     if (audit['bankSha256'] != sha256((ROOT / 'dist/data/bank.json').read_bytes()).hexdigest()
             or evidence.keys() != {q['id'] for q in base['questions']}):
         raise ValueError('题库与审计不一致，请先更新逐题审计')
@@ -59,6 +61,9 @@ def inventory():
     if numeric['bankRevision'] != base['revision']:
         raise ValueError('独立复算报告过期')
     auxiliary = defaultdict(list)
+    for row in audit['questions']:
+        if row['mathematics'] == 'symbolic-result-matches-draft':
+            auxiliary[row['questionId']].append('符号筛查与草稿相符')
     for row in numeric['rows']:
         auxiliary[row['id']].append('数值-' + row['verdict'])
     for review in load('data/variant-reviews.json'):
@@ -159,7 +164,7 @@ def summary(rows, aliases, revision, images, pending):
         '[逐题 CSV](questions.csv) · [重复题映射](aliases.csv) · [执行手册](GOAL.md) · [B00 校准](../batches/B00/summary.md)', '',
         f'发布版本 `{revision}`，共 {n:,} 题。另列 {len(aliases)} 个已合并题号。批次按章分组，每组最多 10 题。', '',
         '## 按科目查工作量', '', *table('科目'), '',
-        f"共 {len(set(r['批次'] for r in rows))} 批。先看「查疑点」与「找原件」，常规校对可从 `cal-01-022` 开始。", '',
+        f"共 {len(set(r['批次'] for r in rows))} 批。按章筛选「工作」含「复算」的题号续做。单独的符号筛查结果保留在辅助记录中。", '',
         '只查网站还没有星级的题，筛选「展示来源」为「待标注」。要找还没做过有效批次复评的题，筛选「工作」包含「复评」。', '',
         '各列可以重叠。筛选 CSV 的「工作」列领取任务，同一题的多项工作可一起处理。', '',
         '## 证据与缺口', '',
