@@ -177,6 +177,13 @@ def verify():
         payload = (site / name).read_bytes()
         assert len(payload) == record['bytes'] and hashlib.sha256(payload).hexdigest() == record['sha256'], name
     assert all(path in offline['files'] for path in offline['shell'])
+    assert {'manifest.webmanifest', 'app-install.mjs'} <= set(offline['shell'])
+    app = json.loads((site / 'manifest.webmanifest').read_text())
+    for icon in app['icons']:
+        path = Path(icon['src'])
+        assert path.as_posix() in offline['shell']
+        with Image.open(site / path) as image:
+            assert icon['sizes'] == f'{image.width}x{image.height}'
     assert all(path in offline['files'] for chapter in offline['chapters'] for path in chapter['assets'])
     pdf_location = '随站点发布' if report.get('sourcePDFsIncluded', True) else '通过固定的历史来源链接查看'
     print(f"静态校验通过：{len(merged_bank['questions'])} 道题（主库 {len(bank['questions'])} − 重复 {len(retired)} + 课程包 {sum(p['questions'] for p in packs_summary)}，{pack_asset_count} 张课程包插图），{len(chunk_figures) + len(figures)} 张共享插图，"

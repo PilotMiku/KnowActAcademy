@@ -24,14 +24,13 @@ def make_source(root):
 
 
 class CoursePackTests(unittest.TestCase):
-    def test_chemistry_pack_loads_and_composes_without_mutating_base(self):
+    def test_math_bank_keeps_revision_history_without_packs(self):
         base_bank = json.loads((ROOT / 'dist/data/bank.json').read_text(encoding='utf-8'))
         base_len = len(base_bank['questions'])
         base_rev = base_bank['revision']
         base_subjects = len(base_bank['subjects'])
 
-        packs = load_packs(ROOT)
-        self.assertTrue(any(p['id'] == 'chemistry' for p, _ in packs))
+        self.assertEqual(load_packs(ROOT), [])
 
         merged, summary = compose_bank(base_bank, ROOT)
         self.assertEqual(len(base_bank['questions']), base_len)
@@ -40,7 +39,7 @@ class CoursePackTests(unittest.TestCase):
 
         self.assertEqual(merged['sourceRevision'], base_rev)
         self.assertEqual(len(merged['questionAliases']), 760)
-        self.assertEqual(len(merged['questions']), base_len + 302 - 760)
+        self.assertEqual(len(merged['questions']), base_len - 760)
         self.assertIn(base_rev, merged['previousRevisions'])
         self.assertIn('pdf-0d8d35058b36c009', merged['previousRevisions'])
         self.assertEqual(sum(bool(q.get('alsoInChapters')) for q in merged['questions']), 16)
@@ -48,13 +47,8 @@ class CoursePackTests(unittest.TestCase):
         self.assertNotEqual(merged['revision'], base_rev)
         self.assertEqual(merged['revision'], compose_bank(base_bank, ROOT)[0]['revision'])
         self.assertEqual(len(merged['subjects']), base_subjects + len(summary))
-        chem = next(s for s in merged['subjects'] if s['id'] == 'chemistry')
-        self.assertEqual(chem['symbol'], 'C')
-        chem_questions = [q for q in merged['questions'] if q['subjectId'] == 'chemistry']
-        self.assertEqual(len(chem_questions), 302)
-        self.assertTrue(all(q['type'] == 'solution' for q in chem_questions))
-        self.assertTrue(all(q['answerOrigin'] == 'ai' for q in chem_questions))
-        self.assertTrue(all(q['source']['format'] == 'pack' for q in chem_questions))
+        self.assertIn('pdf-ec14562e87420e87', merged['previousRevisions'])
+        self.assertEqual(summary, [])
 
     def test_duplicate_removal_rejects_changed_content_and_invalid_targets(self):
         bank = json.loads((ROOT / 'dist/data/bank.json').read_text(encoding='utf-8'))
@@ -77,11 +71,21 @@ class CoursePackTests(unittest.TestCase):
             remove_confirmed_duplicates(bank, {**pair, target: reviewed[old]})
 
     def test_copy_and_verify_pack_assets(self):
+        from PIL import Image
+        from course_packs import sha256_file
         with tempfile.TemporaryDirectory() as tmp:
-            copied = copy_pack_assets(ROOT, tmp)
-            self.assertEqual(copied, 9)
-            verified = verify_pack_assets(ROOT, tmp)
-            self.assertEqual(verified, 9)
+            root = Path(tmp)
+            pack = root / 'data/packs/demo'
+            (pack / 'assets').mkdir(parents=True)
+            image = pack / 'assets/demo.png'
+            Image.new('RGB', (2, 2)).save(image)
+            (pack / 'pack.json').write_text(json.dumps({
+                'format': 'zhixing.course-pack.v1', 'id': 'demo',
+                'subject': {'id': 'demo', 'name': 'Demo'}, 'questions': [],
+                'assets': {'demo.png': {'sha256': sha256_file(image)}},
+            }))
+            self.assertEqual(copy_pack_assets(root, root / 'site'), 1)
+            self.assertEqual(verify_pack_assets(root, root / 'site'), 1)
 
     def test_import_replaces_only_a_validated_pack(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(import_course_pack, 'ROOT', Path(tmp)):

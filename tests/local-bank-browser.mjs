@@ -240,19 +240,12 @@ try {
   await page.locator('.local-nav a[href="#/library"]').click();
   await page.locator("#drop-zone").waitFor();
   scenarios.push("390px mobile layout, navigation and dark appearance");
-  // Course packs can contain self-graded solutions with separate stem and analysis images.
-  const chemistry = bank.questions.find(q => q.id === '019165-ex-12.11');
-  assert.equal(chemistry.subjectId, 'chemistry');
-  await page.goto(origin + '/#/practice?subject=chemistry&q=' + encodeURIComponent(chemistry.sourceLabel));
-  await page.locator(`[data-action="practice-one"][data-id="${chemistry.id}"]`).click();
-  await page.locator('.question-title img').waitFor();
-  await page.locator('[data-action="submit-answer"]').click();
-  await page.locator('.analysis img').waitFor();
-  await waitImages();
-  assert.match(await page.locator('.analysis > b').innerText(), /AI 参考推导.*非原书签发/);
-  await page.locator('[data-action="self-grade"][data-correct="true"]').click();
-  await page.locator('.result-box.correct').waitFor();
-  scenarios.push("chemistry exercise with both images, reference derivation and self-grading");
+  assert.deepEqual(bank.subjects.map(s => s.id), ['calculus', 'linear']);
+  await page.goto(origin + '/#/account');
+  await page.locator('.account-group a[href="#/about"]').click();
+  await page.getByRole('heading', { name: '关于' }).waitFor();
+  await page.locator('main a[href="https://study.forgottensword.top/"]').waitFor();
+  scenarios.push("mobile about page and classmate's fork");
   assert.deepEqual(errors, []);
   assert.deepEqual(external, []);
   // Simulate an existing installation before the linear algebra bundle was added.

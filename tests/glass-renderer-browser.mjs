@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { webkit } from 'playwright';
 import { afterWelcome, chromium, browserOptions, baseURL, configureGlassPage, softwareWebGL } from './browser-helpers.mjs';
+import { optionImageQuestion } from './figure-questions.mjs';
 
 const engines = [[chromium, browserOptions]];
 if (existsSync(webkit.executablePath())) engines.push([webkit, { headless:true }]);
@@ -247,9 +248,9 @@ for (const [engine, options] of engines) {
       await picker.dispose();
       await page.evaluate(()=>{window.watch=null; backgroundMotion.cancel()});
       // The image viewer shares the settings lens, but its range is 50–300.
-      await page.goto(baseURL + '/#/practice?subject=calculus&chapter=s-6b82188494c1');
-      await page.locator('[data-mode=sequential]').first().click();
-      await page.locator('.index-btn[data-index="26"]').click();
+      const sample = optionImageQuestion();
+      await page.goto(baseURL + '/#/practice?q=' + encodeURIComponent(sample.sourceLabel));
+      await page.locator(`[data-action="practice-one"][data-id="${sample.id}"]`).click();
       await page.locator('[data-action=view-question-images]').first().click();
       const zoom = page.locator('#image-zoom');
       const track = page.locator('.image-zoom-controls .glass-range[data-glass-ready=slider]');

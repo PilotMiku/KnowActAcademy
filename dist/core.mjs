@@ -8,7 +8,7 @@ import { normalizeQuestionFeedback, normalizeQuestionAnnotations, questionGuidan
 import { normalizeExamTemplates } from './exam-design.mjs';
 import { normalizeRevisionPlan } from './revision-planner.mjs';
 import { analysisReview } from './supplemental-analysis.mjs';
-import { migrateQuestionIds, supportsRevision } from './question-aliases.mjs';
+import { chemistryId, migrateQuestionIds, retiredChemistryPack, supportsRevision } from './question-aliases.mjs';
 export const VERSION = 1;
 export const BANK_FORMAT = "local-neumathe.bank.v1";
 export const BACKUP_FORMAT = "local-neumathe.backup.v1";
@@ -330,7 +330,7 @@ export function normalizeBank(input, { allowEmpty = false, allowCatalog = false 
   };
 }
 // Upgrading an installed PDF bundle never replaces an explicitly imported custom bank,
-// and only accepts removals with an explicit, reviewed replacement.
+// and requires reviewed replacements except for the archived course pack.
 export function upgradeBundledBank(previous, candidate) {
   if (
     previous.questions.length &&
@@ -341,7 +341,9 @@ export function upgradeBundledBank(previous, candidate) {
     return previous;
   const next = normalizeBank(candidate, { allowCatalog: !!candidate.contentCatalog });
   const ids = new Set(next.questions.map((q) => q.id));
-  if (previous.questions.some((q) => !ids.has(q.id) && !Object.hasOwn(next.questionAliases ?? {}, q.id)))
+  const retireChemistry = retiredChemistryPack(next) && supportsRevision(next, previous.revision);
+  if (previous.questions.some((q) => !ids.has(q.id) && !Object.hasOwn(next.questionAliases ?? {}, q.id) &&
+      !(retireChemistry && q.subjectId === 'chemistry' && chemistryId(q.id))))
     throw new Error(
       "新版题库移除了已有题目，已保留旧题库和学习记录，请先导出备份",
     );

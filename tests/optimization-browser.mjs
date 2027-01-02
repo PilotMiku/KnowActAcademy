@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
-import { readFile, stat, writeFile } from 'node:fs/promises';
+import { stat, writeFile } from 'node:fs/promises';
 import { afterWelcome, chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { imageQuestions } from './figure-questions.mjs';
 
-const rawBank = JSON.parse(await readFile('_site/data/bank.json', 'utf8'));
 const browser = await chromium.launch(browserOptions);
 const report = {}, errors = [];
 try {
@@ -62,7 +62,10 @@ try {
   await page.goto(baseURL + '/#/');
   await page.locator('.local-hero').waitFor();
 
-  const ids = Array.from({ length: 25 }, (_, i) => rawBank.questions[(i * 319 + 77) % rawBank.questions.length].id);
+  // Spread the exam across the bank so the last question needs a different image pack.
+  const count = 25;
+  assert.ok(imageQuestions.length >= count);
+  const ids = Array.from({ length: count }, (_, i) => imageQuestions[Math.floor(i * imageQuestions.length / count)].id);
   const metrics = await page.evaluate(async ({ ids, api, key }) => {
     const storage = await import('./storage.mjs');
     const { bank, state } = await storage.readSavedData();

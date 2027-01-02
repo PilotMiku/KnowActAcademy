@@ -6,7 +6,7 @@ import { guidePracticeHref } from './learning-guide.mjs';
 import { knowledgeGroups } from './knowledge.mjs';
 import { icon, esc, button } from './ui.mjs';
 
-const SUBJECT_SYMBOLS = { calculus: '∫', linear: 'A', chemistry: 'C', probability: 'P' };
+const SUBJECT_SYMBOLS = { calculus: '∫', linear: 'A', probability: 'P' };
 function subjectSymbol(subject) {
   return subject.symbol || SUBJECT_SYMBOLS[subject.id] || subject.name?.slice(0, 1) || '•';
 }

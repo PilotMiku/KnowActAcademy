@@ -100,3 +100,25 @@ test('old file merges and local snapshot restoration use the same migration', as
   const restored = await restorePoint(local,{bank:previous.revision,previous:await encode({state,cet:{}})});
   assert.deepEqual(restored.state.favorites,[kept]);
 });
+
+test('retiring the bundled chemistry pack archives its records and keeps math progress', () => {
+  const revision = 'pdf-ec14562e87420e87';
+  const id = '019165-ex-12.11';
+  const prior = { ...previous, revision, questions: [...previous.questions, { id, subjectId:'chemistry' }] };
+  const candidate = { ...current, previousRevisions:[revision] };
+  const next = upgradeBundledBank(prior, candidate);
+  const data = legacyState();
+  data.favorites.push(id);
+  data.attempts.push({questionId:id, at:3, correct:true});
+  data.questionNotes[id] = {text:'旧笔记', reasons:[], updatedAt:3};
+  data.revisionPlan = {subjectId:'chemistry'};
+  const { state } = validateBackup(createBackup(prior, data, true), next);
+  assert.deepEqual(state.favorites, [kept]);
+  assert.deepEqual(state.attempts.map(a => a.questionId), [kept, kept]);
+  assert.equal(state.revisionPlan, null);
+  assert.equal(state.archivedChemistry.questionNotes[id].text, '旧笔记');
+  assert.deepEqual(state.archivedChemistry.favorites, [id]);
+  assert.equal(state.archivedChemistry.attempts.length, 1);
+  assert.equal(data.favorites.length, 3);
+  assert.throws(() => upgradeBundledBank({...prior,revision:'pdf-ffff'}, candidate), /移除/);
+});

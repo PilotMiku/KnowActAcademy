@@ -8,7 +8,7 @@
 
 **Doing is the beginning of knowing. Knowing completes doing.**
 
-Calculus · Linear algebra · General chemistry · CET-4 and CET-6
+Calculus · Linear algebra · CET-4 and CET-6
 
 [Start studying](https://pilotmiku.github.io/KnowActAcademy/#/) · [Practice questions](https://pilotmiku.github.io/KnowActAcademy/#/practice) · [Past finals](https://pilotmiku.github.io/KnowActAcademy/#/final-exams)
 
@@ -16,18 +16,19 @@ Calculus · Linear algebra · General chemistry · CET-4 and CET-6
 
 </div>
 
-Practice **7,967 questions**, explore **42 past finals**, generate new linear algebra problems or train your listening skills. Open the site in a browser without installing an app or creating an account. Progress stays in that browser, so [back up or sync your work](#data-and-backups) before switching devices.
+Practice **7,665 questions**, explore **42 past finals**, generate new linear algebra problems or train your listening skills. Open the site in a browser without installing an app or creating an account. Progress stays in that browser, so [back up or sync your work](#data-and-backups) before switching devices.
 
 [![Study dashboard with daily goals, courses and materials](docs/images/preview.png)](https://pilotmiku.github.io/KnowActAcademy/#/)
 
 ## Choose a study activity
 
+**Install as an app** — Open [关于](https://pilotmiku.github.io/KnowActAcademy/#/about) in the sidebar or under **我的** on a phone. Choose **通过浏览器安装** and follow the browser prompt or the steps shown for your device. Launch KnowAct Academy from your desktop or home screen. For offline practice, download chapters inside the app.
+
 On your first visit to the dashboard, the **新手教程** shows you where to start, lets you try a sample question, and explains how to review mistakes and back up your progress. The sample stays out of your scores, mistake list and daily goal. You can skip the tutorial and replay it from **学习指南**.
 
 | Activity | What you can do |
 | --- | --- |
-| [Question bank](https://pilotmiku.github.io/KnowActAcademy/#/practice) | Practice calculus and linear algebra across 17 chapters and 182 sections, or explore 13 chapters of general chemistry. Filter by topic or difficulty and resume unfinished sets. |
-| [General chemistry](https://pilotmiku.github.io/KnowActAcademy/#/practice?subject=chemistry) | Work through a problem, compare your solution with the reference answer and grade your work. |
+| [Question bank](https://pilotmiku.github.io/KnowActAcademy/#/practice) | Practice calculus and linear algebra across 17 chapters and 182 sections. Filter by topic or difficulty and resume unfinished sets. |
 | [Linear algebra fill-in questions](https://pilotmiku.github.io/KnowActAcademy/#/linear-practice) | Generate questions from 70 templates across seven chapters, get per-blank feedback and view worked solutions. |
 | [Past finals](https://pilotmiku.github.io/KnowActAcademy/#/final-exams) | Browse 42 Northeastern University papers by subject and year. Compare typeset formulas with scans and reference answers. |
 | [Exam prep](https://pilotmiku.github.io/KnowActAcademy/#/prepare) | Choose chapters, diagnose weak areas and revisit earlier mistakes. |
@@ -36,7 +37,7 @@ On your first visit to the dashboard, the **新手教程** shows you where to st
 | [Study materials](https://pilotmiku.github.io/KnowActAcademy/#/knowledge) | Find section summaries, formulas and examples, or resume reading course notes. |
 | [GPA calculator](https://pilotmiku.github.io/KnowActAcademy/#/gpa) | Enter grades and credits to calculate a weighted GPA. |
 
-The fixed bank covers 6,415 calculus, 1,250 linear algebra and 302 general chemistry questions. Of these, **7,922 are gradable** and 45 are for reference. The [duplicate review](docs/CONFIRMED_DUPLICATES.md) removed 760 extra copies and preserved access from each original section. Generated exercises and past exam papers are counted separately.
+The fixed bank covers 6,415 calculus and 1,250 linear algebra questions. Of these, **7,620 are gradable** and 45 are for reference. The [duplicate review](docs/CONFIRMED_DUPLICATES.md) removed 760 extra copies and preserved access from each original section. Generated exercises and past exam papers are counted separately.
 
 ## Review calendar
 
@@ -46,15 +47,9 @@ If your schedule changes, expand **调整考试日期与复习范围**, edit the
 
 ## Display and performance
 
-- **Search** — Select the magnifying glass in the top bar or press `Ctrl + K` (`⌘ + K` on Mac). Enter a keyword to find questions and study materials.
-- **Reading** — Open **学习显示设置** with the gear icon. Adjust font size, spacing, color scheme and glass tint. Higher tint makes the background more opaque. Settings save automatically. Open **更多操作** for shortcuts, the study guide or a confirmation to restore display defaults.
-- **Loading** — The welcome screen is interactive while the app loads. Slow downloads show progress. The site loads a compact catalog, fetches questions and figures on demand, and typesets list previews as they approach the viewport. Devices with less available memory cache fewer previously viewed questions. You can [download sections](https://pilotmiku.github.io/KnowActAcademy/#/offline) before going offline.
-- **Getting started** — The welcome page uses the [Action Button](https://liquidglass.onemorethink.dev/docs/action-button) interaction. Select **进入学习** to prepare your dashboard. It opens once the data is ready and the success animation finishes.
-- **Phone navigation** — Drag across the bottom bar or down the study links in the top-right menu, then release. The selected tab changes first, and you can switch again while the content loads. Open **复习与记录** for mistakes, favorites and the review calendar, or **管理** for the question bank, backups and offline downloads. Tap a chapter picker to browse, then tap its search field to type.
-- **Glass effects** — The top bar, sidebar and mobile tab bar use [Card’s frosted glass](https://liquidglass.onemorethink.dev/docs/card). The tint strengthens as content passes under the navigation bars to keep labels legible. Slow scrolling reuses the background. Fast scrolling uses the browser’s blur until you stop or tap a control. Lower-powered devices and data saver mode use a lighter blur. Reduced transparency and increased contrast use solid surfaces. Opening display settings pauses background scrolling and glass rendering. Drag the tint slider to preview it in settings and release to apply it across the page.
-- **Reduced motion** — If scrolling or dragging feels slow, go to **学习显示设置 → 动态效果** and select **减少动态效果**. The site uses CSS and SVG when reduced motion is enabled or WebGL2 is unavailable.
+The navigation bars, sidebar, search field, menus and answer toolbar use Liquid Glass. As content scrolls underneath, the edges refract the background and the tint deepens to keep text legible. Fast scrolling temporarily switches to a lighter blur.
 
-Navigation, menus, search and the answer toolbar share the [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs) WebGL2 engine. The engine and date wheels are bundled for offline use. See the [MIT notices](dist/vendor/liquid-glass/LICENSE).
+Open **学习显示设置** and drag **玻璃浓度** to preview the tint. Release to apply it across the page. Choose **减少动态效果** to reduce motion. The site uses CSS and SVG when WebGL2 is unavailable and solid surfaces when the system requests reduced transparency or higher contrast.
 
 ## Linear algebra practice
 
@@ -123,6 +118,7 @@ For focused checks, append one or more suite names to `npm run test:browser --`.
 | --- | --- |
 | Mobile gestures and viewport changes | `mobile-navigation-browser` |
 | Saving a review plan, confirming removal and restoring a backup | `calendar-motion-browser` |
+| App installation, icons and manual instructions | `app-install-browser` |
 | Offline updates and peer sync | `offline-browser peer-browser` |
 | Navigation canvas reuse, Liquid Glass, menus and answer toolbar | `glass-renderer-browser glass-controls-browser liquid-glass-browser` |
 
@@ -130,7 +126,7 @@ For focused checks, append one or more suite names to `npm run test:browser --`.
 
 ## Data and backups
 
-**Data Backup** supports full backups, lightweight progress backups, and optional synchronization with a self-hosted server. It records when you last started an export. Lightweight backups require a compatible built-in question bank. The two versions listed in the [duplicate review](docs/CONFIRMED_DUPLICATES.md) migrate automatically. Export a backup before switching devices or clearing browser data.
+**Data Backup** supports full backups, lightweight progress backups, and optional synchronization with a self-hosted server. It records when you last started an export. Lightweight backups require a compatible built-in question bank. Math progress from [compatible releases](docs/CONFIRMED_DUPLICATES.md) migrates automatically. Records for the retired course remain archived in the backup. Export a backup before switching devices or clearing browser data.
 
 Backups include review plans, corrections, notes, exam templates, reading history, CET listening progress, paper answers and writing drafts. Store these plaintext files privately. Use **合并备份文件** to merge, or **恢复学习数据** to replace the current workspace. The separate self-hosted service still uses manual upload and replacement and excludes CET data.
 
@@ -146,7 +142,7 @@ Both modes send study records over a direct WebRTC data channel. Allow local net
 - **Grading eligibility** depends on the source material. The audit covered every record. The 45 entries with missing content or unverified answers remain available for reference and are excluded from grading, mastery and review plans. [Audit and independent checks](docs/QUESTION_AUDIT.md)
 - **Difficulty** uses a five-star scale. Your rating takes priority over editorial and automatic estimates. Regenerate estimates with `python3 scripts/question_difficulty.py`. [Rating rules](docs/QUESTION_DIFFICULTY.md)
 - **Formula transcription** covers 369 verified formulas and symbols used 1,255 times across 685 questions. After editing `data/readable-formulas.json`, run `python3 scripts/readable_formulas.py`.
-- **Question formats** include automatically graded math questions and self-graded written chemistry problems. Imported banks can also contain multiple-choice, true/false and fill-in questions.
+- **Question formats** include automatically graded math questions. Imported banks can also contain multiple-choice, true/false and fill-in questions.
 
 </details>
 
@@ -158,3 +154,11 @@ KnowAct Academy was inspired by neumath. Most questions come from the neu 小站
 - [Deploying the sync backend](backend/README.md)
 - [Question transcription and source recovery](docs/题库转写说明.md) · [Source archive registry](data/archived-math-sources.json)
 - [Markdown question bank](question-bank-markdown/) · [Download individual questions in Markdown](question-bank-markdown/逐题Markdown.zip)
+
+## Acknowledgments
+
+The Liquid Glass design draws on iOS 26 and macOS 27. Only selected portions of the [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs) code served as references. Bundled components retain their [MIT notices](dist/vendor/liquid-glass/LICENSE).
+
+## A classmate’s fork
+
+My classmate forked this project and gave it a different visual style. [Try their version of KnowAct Academy](https://study.forgottensword.top/).

@@ -209,7 +209,8 @@ for (const [name, engine, options] of engines) {
         window.visualViewport?.addEventListener('resize', record);
       });
       page.on('pageerror', error => errors.push(`${name}: ${error.message}`));
-      await page.goto(baseURL + '/#/practice?subject=calculus&chapter=s-6b82188494c1');
+      // Request two full navigation pages and a partial one, regardless of subsection edits.
+      await page.goto(baseURL + '/#/practice?subject=calculus&chapter=chapter-1&batch=85');
       progress('start session');
       await page.locator('[data-action="start-practice"][data-mode="sequential"]').tap();
       await ready(page, 0);
@@ -286,7 +287,8 @@ for (const [name, engine, options] of engines) {
       await swipe(page, name, '.option', -150);
       await ready(page, 1);
       const saved = await page.evaluate(async () => (await import('./storage.mjs')).readSavedState());
-      assert.ok(!saved.practice.responses['s-6b82188494c1-q0001']?.answer, 'swiping over an option must not also select it');
+      assert.equal(saved.practice.questionIds.length, 85);
+      assert.ok(!saved.practice.responses[saved.practice.questionIds[0]]?.answer, 'swiping over an option must not also select it');
       assert.equal(await page.locator('#dialog').evaluate(el => el.open), false);
       await page.locator('.option').first().tap();
       await page.locator('.option.selected').waitFor();

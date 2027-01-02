@@ -133,8 +133,6 @@ def compose_bank(base_bank, root=ROOT):
     packs = load_packs(root)
     path = Path(root) / 'data/confirmed-duplicates.json'
     reviewed = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
-    if not packs:
-        return remove_confirmed_duplicates(base_bank, reviewed), []
     subjects = list(base_bank['subjects'])
     subject_ids = {s['id'] for s in subjects}
     questions = list(base_bank['questions'])
@@ -169,7 +167,7 @@ def compose_bank(base_bank, root=ROOT):
         'subjects': subjects,
         'questions': questions,
         'coursePacks': summary,
-    }
+    } if packs else {**base_bank, 'sourceRevision': base_bank['revision']}
     result = remove_confirmed_duplicates(merged, reviewed)
     history = Path(root) / 'data/compatible-bank-revisions.json'
     if reviewed and history.is_file():

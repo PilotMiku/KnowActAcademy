@@ -28,7 +28,7 @@ def write_offline_manifest(site, bank, catalog):
             continue
         relative = path.relative_to(site).as_posix()
         if (relative.startswith(('vendor/', 'assets/'))
-                or '/' not in relative and path.suffix in {'.html', '.mjs', '.js', '.css', '.png', '.ico'}
+                or '/' not in relative and path.suffix in {'.html', '.mjs', '.js', '.css', '.png', '.ico', '.webmanifest'}
                 or relative in {'config.json', 'data/manifest.json', 'data/knowledge.json', catalog['path']}):
             shell.append(relative)
     chapters = []

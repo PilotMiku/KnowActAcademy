@@ -1,3 +1,4 @@
+import { installCard } from './app-install.mjs';
 import { button, esc, icon } from './ui.mjs';
 
 const groups = [
@@ -21,6 +22,7 @@ const groups = [
     ['ai', 'spark', 'AI 学习助手'],
     ['data', 'download', '备份与离线'],
     ['quality', 'info', '题目质量与纠错'],
+    ['about', 'book', '关于'],
   ]],
 ];
 
@@ -100,6 +102,26 @@ export function rememberTool(page) {
   if (!tools.has(key) || recent[0] === key) return;
   recent = [key, ...recent.filter(id => id !== key)].slice(0,2);
   try { localStorage.setItem(recentKey, JSON.stringify(recent)); } catch { /* In memory only. */ }
+}
+
+export function aboutPage() {
+  return `<header class="page-head"><h1>关于</h1></header>
+    <div class="project-about">
+      ${installCard()}
+      <section class="card">
+        <h2>知行学习</h2>
+        <p>行是知之始，知是行之成。</p>
+        <p>我做知行学习，是想把平时做的题和考前要复习的内容放在一起。今天卡在一道高数题上，记下没想通的那一步，过几天再从错题本里找出来，看看自己能不能独立做完。</p>
+        <p>这里也有线代随机练习、东北大学历年期末真题和英语四六级听力。学习记录默认保存在本机。</p>
+        <div class="flex"><a class="btn" href="https://github.com/PilotMiku/KnowActAcademy" target="_blank" rel="noopener noreferrer">在 GitHub 查看项目 ${icon('arrow',16)}</a>
+        <a class="btn" href="#/quality">题目质量与纠错</a></div>
+      </section>
+      <section class="card">
+        <h2>另一种风格的知行学习</h2>
+        <p>我的同学从这个项目 fork 出了自己的版本，给知行学习换了一种风格。欢迎去串个门，看看你更喜欢哪一版。</p>
+        <a class="btn primary" href="https://study.forgottensword.top/" target="_blank" rel="noopener noreferrer">去看看同学的版本 ${icon('arrow',16)}</a>
+      </section>
+    </div>`;
 }
 
 export function accountPage(wrongCount, state, bank) {

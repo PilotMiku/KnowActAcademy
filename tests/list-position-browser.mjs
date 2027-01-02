@@ -83,7 +83,7 @@ for (const [engine, options] of [[chromium,browserOptions],[webkit,{headless:tru
       }
       check();
     });
-    for (const subject of ['linear','chemistry','calculus']) {
+    for (const subject of ['linear','calculus']) {
       const link = page.locator(`.course-tab[href="#/?subject=${subject}"]`);
       await link.evaluate(el => el.focus({preventScroll:true}));
       await page.keyboard.press('Enter');
@@ -92,7 +92,7 @@ for (const [engine, options] of [[chromium,browserOptions],[webkit,{headless:tru
       assert.ok(await page.locator('.chapter-title').first().evaluate((el,id) => el.hash.includes('subject='+id), subject));
     }
     await page.goBack();
-    await page.locator('.course-tab.active[href*="chemistry"]').waitFor();
+    await page.locator('.course-tab.active[href*="linear"]').waitFor();
     await page.locator('.course-tabs .navigation-capsule').waitFor({state:'detached'});
     assert.deepEqual(await page.evaluate(() => {
       cancelAnimationFrame(window.subjectFrame);

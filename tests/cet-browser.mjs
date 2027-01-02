@@ -9,9 +9,10 @@ try {
   const controls = await page.locator('.cet-controls').elementHandle();
   const startY = await page.evaluate(async () => {
     await Promise.all(document.querySelector('main').getAnimations().map(a=>a.finished.catch(()=>{})));
-    // Both tabs must remain clear of the sticky app header for a physical click.
-    const top = document.querySelector('.cet-level').getBoundingClientRect().top -
-      document.querySelector('.local-header').getBoundingClientRect().bottom - 4;
+    // Keep the click target inside the scroll padding. Otherwise Playwright can
+    // scroll by a pixel before pointerdown as the entrance transform settles.
+    const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+    const top = Math.floor(document.querySelector('.cet-level a:last-of-type').getBoundingClientRect().top - inset - 4);
     scrollTo({top,behavior:'instant'});
     await new Promise(requestAnimationFrame);
     window.cetScrollPositions = [scrollY];

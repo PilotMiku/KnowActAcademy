@@ -1,8 +1,10 @@
+import { watchInstallation } from './app-install.mjs';
 import { installVisualEffects } from './interface-motion.mjs';
 import { beginVisit, leaveWelcome, dailyWelcome, enterStudy, cancelWelcomeExit } from './welcome.mjs';
 
 // The first tap is live even while the rest of the application is downloading.
 const root = document.querySelector('#app');
+watchInstallation();
 const workspace = import('./app.mjs');
 installVisualEffects(root);
 beginVisit(root);

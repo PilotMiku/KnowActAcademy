@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { afterWelcome, chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { optionImageQuestion } from './figure-questions.mjs';
 
 const browser = await chromium.launch(browserOptions);
 try {
@@ -24,12 +25,13 @@ try {
   };
   await page.goto(baseURL+'/#/practice');
   await find('.practice-start').waitFor();
-  await page.evaluate(async ()=>{
+  const imageId = optionImageQuestion().id;
+  await page.evaluate(async imageId=>{
     const storage = await import('./storage.mjs'), {createPractice} = await import('./core.mjs');
     const {bank,state}=await storage.readSavedData();
-    state.practice=createPractice(['s-6b82188494c1-q0001','s-6b82188494c1-q0040'],'sequential');
+    state.practice=createPractice(['s-6b82188494c1-q0001',imageId],'sequential');
     await storage.saveStorage(bank,state);
-  });
+  },imageId);
   await page.goto(baseURL+'/#/practice?session=1');
   await page.reload();
   const open = find('.practice-question [data-action=open-tutor]');
@@ -174,7 +176,7 @@ try {
   await find('.ai-compose button').click();
   await page.waitForFunction(()=>!!window.pendingTutor);
   await find('.question-actions [data-action=next-question]').click();
-  await find('#practice-tutor[data-question-id="s-6b82188494c1-q0040"] #ai-images').waitFor();
+  await find(`#practice-tutor[data-question-id="${imageId}"] #ai-images`).waitFor();
   assert.equal(await page.evaluate(()=>window.pendingTutor.aborted),true);
   assert.equal(await find('#ai-images').isChecked(),false);
   assert.equal(await find('.ai-compose textarea').inputValue(),'');
@@ -288,7 +290,7 @@ try {
   await page.reload();
   await find('.account-group a[href="#/ai"]').waitFor();
   assert.deepEqual(await find('.account-group').last().locator('a > span').allTextContents(),
-    ['题库管理','AI 学习助手','备份与离线','题目质量与纠错']);
+    ['题库管理','AI 学习助手','备份与离线','题目质量与纠错','关于']);
   await find('.account-group a[href="#/ai"]').click();
   await find('main #ai-tutor').waitFor();
   assert.equal(await find('dialog[open]').count(),0);

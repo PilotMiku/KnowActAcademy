@@ -6,6 +6,9 @@ try {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(baseURL + '/');
+  const manifestURL = await page.locator('link[rel=manifest]').evaluate(link => link.href);
+  const manifest = await (await page.request.get(manifestURL)).json();
+  assert.equal(new URL(manifest.start_url, manifestURL).href, baseURL + '/');
   await page.getByRole('heading', { name: '行是知之始 知是行之成' }).waitFor();
   await page.getByRole('link', { name: '开始学习', exact: true }).click();
   await page.locator('.local-hero').waitFor();

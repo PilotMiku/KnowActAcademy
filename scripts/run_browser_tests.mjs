@@ -25,7 +25,7 @@ suites.push('neu-clarity-browser');
 suites.push('learning-followup-browser', 'final-exams-browser', 'linear-practice-browser');
 suites.push('practice-round-browser', 'revision-focus-browser');
 suites.push('gpa-browser', 'cet6-audio-browser', 'interface-motion-browser');
-suites.push('tutor-browser');
+suites.push('tutor-browser', 'app-install-browser');
 const requested = process.argv.slice(2);
 // Derive the CI matrix from the local suite list so new tests cannot be omitted.
 if (requested.length === 1 && requested[0] === '--ci-matrix') {

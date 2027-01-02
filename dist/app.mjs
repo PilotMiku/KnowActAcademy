@@ -1,3 +1,4 @@
+import { installApp } from './app-install.mjs';
 import { changeTheme, showCompletion, afterPaint } from './interface-motion.mjs';
 import { skeleton } from './feedback.mjs';
 import { createPageResources } from './page-resources.mjs';
@@ -8,7 +9,7 @@ const studyAidPages = new Set(['practice', 'prepare', 'exam', 'reference']);
 import { createFinalExamsPage } from './final-exams.mjs';
 import { createLinearPractice } from './linear-practice.mjs';
 import { createStudyFullscreen } from './study-fullscreen.mjs';
-import { accountPage, rememberTool, backupTabs, practiceToolbar, selectStudyPage, studySidebar, studyTabs } from './study-navigation.mjs';
+import { aboutPage, accountPage, rememberTool, backupTabs, practiceToolbar, selectStudyPage, studySidebar, studyTabs } from './study-navigation.mjs';
 import { createNavigationGlass, installNavigationFeedback } from './navigation-glass.mjs';
 import { favoriteButton, updateFavoriteButton } from './favorite-button.mjs';
 import { createPagePositions } from './list-position.mjs';
@@ -202,6 +203,7 @@ const routes = {
   gpa: "GPA 计算器",
   library: "题库管理",
   knowledge: "学习资料",
+  about: '关于',
   quality: '题目质量与纠错',
   ai: 'AI 学习助手',
   data: '备份与离线',
@@ -1000,6 +1002,7 @@ function pageContent(r, countWrong) {
   switch (r.page) {
     case 'cet': return pages.cet.cetPage(r.query);
     case 'dashboard': return dashboard();
+    case 'about': return aboutPage();
     case 'account': return accountPage(countWrong, state, bank);
     case 'practice':
       if (r.query.has('session') && state.practice) return practiceSession();
@@ -1058,7 +1061,7 @@ function renderRoute(r, oldHash) {
 }
 
 function pageNeedsMath(page) {
-  return !mathReady && !['welcome','dashboard','cet','account','data','offline','stats','gpa','calendar'].includes(page);
+  return !mathReady && !['welcome','dashboard','cet','account','about','data','offline','stats','gpa','calendar'].includes(page);
 }
 
 function render() {
@@ -1132,7 +1135,7 @@ function draw() {
     return;
   }
   if (page === 'knowledge') ensureKnowledge();
-  if (bankError && !['knowledge','cet','gpa','ai','final-exams','linear-practice'].includes(page)) {
+  if (bankError && !['about','knowledge','cet','gpa','ai','final-exams','linear-practice'].includes(page)) {
     app.innerHTML = `<main id="main" class="boot"><span class="boot-mark">∑</span><h1>题库加载失败</h1>
       <p>请检查网络连接后重试。仍可先阅读资料或练习英语。</p>
       <div class="flex"><button class="btn primary" onclick="location.reload()">重新加载题库</button>
@@ -1599,6 +1602,7 @@ function invokeAction(action, el) {
   }).finally(() => { if (transition) sessionTransitionPending = false; });
 }
 async function handleAction(action, el) {
+  if (action === 'install-app') return installApp(openDialog, toast);
   if (action === 'toggle-study-fullscreen') {
     if (el?.closest('dialog')) dialog.close();
     closeMenu();

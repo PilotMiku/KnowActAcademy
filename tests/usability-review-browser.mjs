@@ -53,7 +53,9 @@ try {
     assert.equal(await page.locator('[data-question-jump]').evaluate(el => el.checkValidity()), false);
     assert.equal(await page.locator('.index-btn.current').getAttribute('data-index'), '40');
   }
-  await jump(page, 85);
+  const lastNumber = Number(await page.locator('[name="questionNumber"]').getAttribute('max'));
+  assert.ok(lastNumber > 41);
+  await jump(page, lastNumber);
   await page.locator('[data-action="next-pending-question"]').click();
   await current(page, 0);
   const beforeGrading = Number((await page.locator('[data-pending-count]').innerText()).match(/\d+/)[0]);

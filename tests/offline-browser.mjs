@@ -62,6 +62,8 @@ try {
     return urls;
   });
   assert.equal(beforeCaches.some(url=>url.endsWith('/data/bank.json')),false);
+  assert.ok(beforeCaches.includes(baseURL + '/manifest.webmanifest'));
+  assert.ok(beforeCaches.includes(baseURL + '/app-install.mjs'));
   await context.setOffline(true);
   await page.reload();
   await page.locator('.offline-package').waitFor();

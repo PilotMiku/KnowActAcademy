@@ -319,8 +319,6 @@ try {
   const topics = await topic.locator('option').evaluateAll(options => options.map(o => o.value));
   const mixes = chapterMethodMixes(saved.bank, saved.bank.questions, saved.state.questionAnnotations);
   assert.deepEqual(topics, ['integrals', ...mixes.map(mix => mix.id)]);
-  assert.ok(topics.includes(JSON.stringify(['chemistry', 'gnc.gas_liquid'])));
-  assert.ok(!topics.includes(JSON.stringify(['chemistry', 'gnc.crystal'])), 'a single topic cannot form a mix');
   await topic.selectOption(JSON.stringify(['linear', 'linear-chapter-1']));
   await mixEntry.getByRole('button', { name: '开始混练' }).click();
   await question.waitFor();

@@ -24,8 +24,51 @@ function mergeRecord(name, a, b) {
   return { ...latest, text, reasons: unique([...a.reasons, ...b.reasons]) };
 }
 
+// Only the retired 019165 course pack may disappear without equivalent questions.
+export function retiredChemistryPack(bank) {
+  return bank.managedBundle && bank.previousRevisions?.includes('pdf-ec14562e87420e87') &&
+    !bank.subjects.some(subject => subject.id === 'chemistry');
+}
+
+export const chemistryId = id => typeof id === 'string' && id.startsWith('019165-');
+
+function archiveChemistry(data) {
+  const state = { ...data };
+  const archive = {};
+  const chemistry = row => row?.subjectId === 'chemistry';
+  const usesPack = row => chemistry(row) || row?.chapters?.some(chemistry) ||
+    row?.questionIds?.some(chemistryId) || row?.batch?.rest?.some(chemistryId);
+  function partition(key, matches) {
+    const rows = data[key];
+    if (!Array.isArray(rows) || !rows.some(matches)) return;
+    archive[key] = rows.filter(matches);
+    state[key] = rows.filter(row => !matches(row));
+  }
+  partition('attempts', row => chemistryId(row?.questionId));
+  partition('favorites', chemistryId);
+  partition('preparationHistory', chemistry);
+  partition('examTemplates', usesPack);
+  partition('exams', usesPack);
+  for (const key of ['mistakes', 'questionNotes', 'questionFeedback', 'questionAnnotations', 'sectionSelfChecks']) {
+    const entries = Object.entries(data[key] ?? {});
+    const retired = ([id]) => chemistryId(id) || id.startsWith('chemistry:');
+    if (!entries.some(retired)) continue;
+    archive[key] = Object.fromEntries(entries.filter(retired));
+    state[key] = Object.fromEntries(entries.filter(row => !retired(row)));
+  }
+  // Keep a mixed session intact in the archive, including any unfinished answers.
+  for (const key of ['practice', 'suspendedPractice', 'preparation', 'revisionPlan']) {
+    if (!usesPack(data[key])) continue;
+    archive[key] = data[key];
+    state[key] = null;
+  }
+  if (Object.keys(archive).length) state.archivedChemistry = archive;
+  return state;
+}
+
 export function migrateQuestionIds(data, bank) {
   if (!data || !bank.questionAliases || bank.managedBundle === false) return data;
+  if (retiredChemistryPack(bank)) data = archiveChemistry(data);
   const aliases = new Map(Object.entries(bank.questionAliases));
   const target = id => aliases.get(id)?.id ?? id;
   const mapIds = ids => unique(ids.map(target));

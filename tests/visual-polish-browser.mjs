@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
 import { afterWelcome, chromium, browserOptions, baseURL } from './browser-helpers.mjs';
+import { optionImageQuestion } from './figure-questions.mjs';
 
 const browser = await chromium.launch(browserOptions), errors = [], report = [];
-const ids = ['s-6b82188494c1-q0027', 's-866d4371e8c0-q0005', 's-8df004948022-q0077'];
+const ids = [optionImageQuestion().id, 's-866d4371e8c0-q0005', 's-8df004948022-q0077'];
 async function ready(page, id) {
   await page.waitForFunction(id => document.querySelector('.question-main')?.dataset.questionId === id &&
     [...document.querySelectorAll('.question-main img')].every(image => !image.dataset.figureLoading && image.complete && image.naturalWidth > 0), id);

@@ -2,8 +2,11 @@ import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import {afterWelcome, chromium,browserOptions,baseURL} from './browser-helpers.mjs';
 import {isScorable} from '../dist/core.mjs';
+import {supplementalAnalyses} from '../dist/supplemental-analysis.mjs';
 const raw = JSON.parse(await readFile('_site/data/bank.json','utf8'));
 const questions = raw.questions.filter(q => q.analysisMissing);
+const published = Object.keys(supplementalAnalyses).filter(id => !Object.hasOwn(raw.questionAliases, id));
+assert.deepEqual(questions.map(q => q.id).sort(), published.sort());
 const browser = await chromium.launch(browserOptions), errors = [];
 try {
   const page = await browser.newPage({ ...afterWelcome, viewport:{width:1440,height:1000},reducedMotion:'reduce'});
@@ -32,7 +35,6 @@ try {
     }
   }
   const attempts = await page.evaluate(async () => (await (await import('./storage.mjs')).readSavedState()).attempts);
-  assert.equal(questions.length,21);
   assert.equal(attempts.length,questions.filter(isScorable).length);
   for (const q of questions.filter(q => !isScorable(q))) assert.ok(!attempts.some(a=>a.questionId===q.id));
   await page.goto(baseURL + '/#/quality?issue=analysis');
@@ -42,7 +44,7 @@ try {
   await page.locator('#quality-issue').selectOption('supplemented');
   await page.locator('.collection-item').first().waitFor();
   await page.locator('.quality-notes summary').click();
-  assert.match(await page.locator('.quality-help').innerText(),/21 题已有完整/);
+  assert.ok((await page.locator('.quality-help').innerText()).includes(`，${published.length} 题已有完整`));
   await page.screenshot({path:'artifacts/supplemental-quality-desktop.png',fullPage:true,animations:'disabled'});
   const printable = await page.evaluate(async id => {
     const {bank,state} = await (await import('./storage.mjs')).readSavedData();
@@ -58,6 +60,6 @@ try {
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   await page.screenshot({path:'artifacts/supplemental-analysis-mobile-dark.png',fullPage:true,animations:'disabled'});
   assert.deepEqual(errors,[]);
-  await writeFile('artifacts/supplemental-analysis-report.json',JSON.stringify({rendered:questions.length,scored:attempts.length,reviewOnly:questions.length-attempts.length,completeExplanations:21,printIncludesSupplement:true,pageErrors:errors},null,2));
-  console.log('All 21 published supplemental explanations render, quality filters and printable export passed.');
+  await writeFile('artifacts/supplemental-analysis-report.json',JSON.stringify({rendered:questions.length,scored:attempts.length,reviewOnly:questions.length-attempts.length,completeExplanations:published.length,printIncludesSupplement:true,pageErrors:errors},null,2));
+  console.log(`All ${published.length} published supplemental explanations render, quality filters and printable export passed.`);
 } finally {await browser.close();}
