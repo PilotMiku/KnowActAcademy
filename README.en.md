@@ -28,7 +28,8 @@ On your first visit to the dashboard, the **新手教程** shows you where to st
 
 | Activity | What you can do |
 | --- | --- |
-| [Question bank](https://pilotmiku.github.io/KnowActAcademy/#/practice) | Practice calculus and linear algebra across 17 chapters and 182 sections. Filter by topic or difficulty and resume unfinished sets. |
+| [Math practice](https://pilotmiku.github.io/KnowActAcademy/#/practice) | Practice calculus and linear algebra across 17 chapters and 182 sections. Filter by topic or difficulty and resume unfinished sets. |
+| [习概 by chapter](https://pilotmiku.github.io/KnowActAcademy/#/practice?subject=xigai&view=chapters) | Study the introduction and chapters 1–17 with 754 single-answer and 491 multiple-answer questions. For multiple answers, select exactly the correct options. |
 | [Linear algebra fill-in questions](https://pilotmiku.github.io/KnowActAcademy/#/linear-practice) | Generate questions from 70 templates across seven chapters, get per-blank feedback and view worked solutions. |
 | [Past finals](https://pilotmiku.github.io/KnowActAcademy/#/final-exams) | Browse 42 Northeastern University papers by subject and year. Compare typeset formulas with scans and reference answers. |
 | [Exam prep](https://pilotmiku.github.io/KnowActAcademy/#/prepare) | Choose chapters, diagnose weak areas and revisit earlier mistakes. |
@@ -37,7 +38,9 @@ On your first visit to the dashboard, the **新手教程** shows you where to st
 | [Study materials](https://pilotmiku.github.io/KnowActAcademy/#/knowledge) | Find section summaries, formulas and examples, or resume reading course notes. |
 | [GPA calculator](https://pilotmiku.github.io/KnowActAcademy/#/gpa) | Enter grades and credits to calculate a weighted GPA. |
 
-The fixed bank covers 6,415 calculus questions, 1,250 linear algebra questions and 1,245 [习概 questions](https://pilotmiku.github.io/KnowActAcademy/#/practice?subject=xigai) across 18 chapters. Of these, **8,865 are gradable** and 45 are for reference. The [duplicate review](docs/CONFIRMED_DUPLICATES.md) removed 760 extra copies and preserved access from each original section. Generated exercises and past exam papers are counted separately.
+In the [chapter directory](https://pilotmiku.github.io/KnowActAcademy/#/practice?view=chapters), select a chapter to see its sections on the right on desktop or below the chapter on mobile. Select the question count to practice the whole chapter. Shortcuts below the directory open past finals and random linear algebra exercises.
+
+The fixed bank covers 6,415 calculus questions, 1,250 linear algebra questions and 1,245 [习概 questions](https://pilotmiku.github.io/KnowActAcademy/#/practice?subject=xigai). Of these, **8,865 are gradable** and 45 are for reference. The [duplicate review](docs/CONFIRMED_DUPLICATES.md) removed 760 extra copies and preserved access from each original section. Generated exercises and past exam papers are counted separately.
 
 ## Review calendar
 
@@ -48,6 +51,8 @@ If your schedule changes, expand **调整考试日期与复习范围**, edit the
 ## Display and performance
 
 The navigation bars, sidebar, search field, menus and answer toolbar use Liquid Glass. As content scrolls underneath, the edges refract the background and the tint deepens to keep text legible. Fast scrolling temporarily switches to a lighter blur.
+
+Switching between **同步与备份** and **离线题库** preserves your scroll position. The CET filters stay in place when you switch between past papers and listening practice.
 
 Open **学习显示设置** and drag **玻璃浓度** to preview the tint. Release to apply it across the page. Choose **减少动态效果** to reduce motion. The site uses CSS and SVG when WebGL2 is unavailable and solid surfaces when the system requests reduced transparency or higher contrast.
 
@@ -117,6 +122,8 @@ For focused checks, append one or more suite names to `npm run test:browser --`.
 | Coverage | Suite names |
 | --- | --- |
 | Mobile gestures and viewport changes | `mobile-navigation-browser` |
+| 习概 questions and explanations, chapter navigation and counts | `xigai-browser practice-layout-browser catalog-history-browser` |
+| Page alignment and CET listening tabs | `usability-review-browser cet-browser` |
 | Saving a review plan, confirming removal and restoring a backup | `calendar-motion-browser` |
 | App installation, icons and manual instructions | `app-install-browser` |
 | Offline updates and peer sync | `offline-browser peer-browser` |
@@ -161,6 +168,6 @@ The Liquid Glass design draws on iOS 26 and macOS 27. Only selected portions of 
 
 ## Friend links
 
-My classmate forked this project and gave it a different visual style. [Try their version of KnowAct Academy](https://study.forgottensword.top/).
+[知行Hub · 刷题与复习](https://study.forgottensword.top/) pairs practice questions with study materials for calculus, linear algebra and general chemistry.
 
-[词页 · Re-Words](https://a1q177.github.io/re-words/) turns your vocabulary book into a daily study plan.
+[词页 · 我的词汇书](https://a1q177.github.io/re-words/) uses your vocabulary book and daily goal to plan which words to learn and which to review.

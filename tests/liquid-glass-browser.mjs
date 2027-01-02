@@ -194,7 +194,7 @@ for (const [engine, options] of engines) {
     const courses = page.locator('.course-tabs .course-tab');
     const courseColor = () => page.locator('.course-tabs').evaluate(el => getComputedStyle(el).backgroundColor);
     assert.deepEqual(await courses.evaluateAll(links => links.map(link => link.hash)),
-      ['#/?subject=calculus', '#/?subject=linear', '#/cet', '#/knowledge']);
+      ['#/?subject=calculus', '#/?subject=linear', '#/?subject=xigai', '#/cet', '#/knowledge']);
     assert.equal(await courses.evaluateAll(links => new Set(links.map(link => link.offsetTop)).size), 1);
     assert.match(await page.evaluate(() => getComputedStyle(document.body,'::before').backgroundImage), /glass-sky/);
     await assertDropAction(page, daily.locator('.drop-action'));
@@ -402,14 +402,22 @@ for (const [engine, options] of engines) {
     for (const width of [1401,1321,1101,1024,768,390,320]) {
       await page.setViewportSize({ width,height:width === 320 ? 568 : 900 });
       assert.equal(await root.evaluate(el => el.scrollWidth), width);
-      const grid = await courses.evaluateAll(links => ({
-        rows: new Set(links.map(link => link.offsetTop)).size,
-        columns: new Set(links.map(link => link.offsetLeft)).size,
-        widths: links.map(link => link.offsetWidth),
-      }));
-      assert.equal(grid.rows, width > 900 ? 1 : 2);
-      assert.equal(grid.columns, width > 900 ? 4 : 2);
-      assert.ok(Math.max(...grid.widths) - Math.min(...grid.widths) <= 1, 'Equal-width course tabs');
+      const rows = await courses.evaluateAll(links => {
+        const byTop = new Map();
+        for (const link of links) {
+          const {top, left, right, width} = link.getBoundingClientRect();
+          if (!byTop.has(top)) byTop.set(top, []);
+          byTop.get(top).push({left, right, width});
+        }
+        return [...byTop.values()];
+      });
+      assert.deepEqual(rows.map(row => row.length), width >= 1200 ? [5] : width > 900 ? [3,2] : [2,2,1], `Course grid at ${width}px`);
+      for (const row of rows) {
+        const widths = row.map(link => link.width);
+        assert.ok(Math.max(...widths) - Math.min(...widths) <= 1, 'Equal-width course tabs within each row');
+        assert.ok(Math.abs(row[0].left - rows[0][0].left) <= 1);
+        assert.ok(Math.abs(row.at(-1).right - rows[0].at(-1).right) <= 1);
+      }
       const header = await toolbar.boundingBox();
       assert.ok(header.x >= 8 && header.y >= 8 && header.x + header.width <= width - 8);
       if (engine === chromium && width === 390) await assertCurvedRefraction(page, toolbar);

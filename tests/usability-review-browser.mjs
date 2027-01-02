@@ -81,7 +81,7 @@ try {
   });
   await page.screenshot({path:'artifacts/navigation-tools-mobile.png',animations:'disabled'});
 
-  // Check page boundaries after each lazy route has replaced the previous title.
+  // The backup tabs share a persistent heading. Other routes replace it.
   report.pageLayouts = [];
   await page.emulateMedia({reducedMotion:'reduce'});
   for (const width of [1440,320]) {
@@ -91,7 +91,13 @@ try {
       'stats','gpa','calendar','spaced','library','ai','data','offline','quality','about','final-exams','linear-practice','account']) {
       const previous = await page.locator('#app h1').first().elementHandle();
       await page.goto(baseURL + '/#/' + route);
-      await page.waitForFunction(title => !title.isConnected, previous);
+      if (route === 'offline') {
+        await page.locator('.backup-tabs a[href="#/offline"][aria-current="page"]').waitFor();
+        await page.locator('.offline-layout').waitFor();
+        assert.ok(await previous.evaluate(title => title.isConnected), 'Switching backup tabs preserves the heading');
+      } else {
+        await page.waitForFunction(title => !title.isConnected, previous);
+      }
       await previous.dispose();
       const heading = page.locator('#app h1').first();
       await heading.waitFor();

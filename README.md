@@ -27,6 +27,7 @@
 | 我想做什么 | 入口与用法 |
 | --- | --- |
 | 跟上今天的课 | 在[题库练习](https://pilotmiku.github.io/KnowActAcademy/#/practice)选择科目和小节，按顺序练习，或按题型、难度筛选。 |
+| 按章复习习概 | 打开[习概章节目录](https://pilotmiku.github.io/KnowActAcademy/#/practice?subject=xigai&view=chapters)，从导论到第 17 章，点章名旁的题数即可练习整章。 |
 | 换一组数字再练线代 | 打开[线代随机练习](https://pilotmiku.github.io/KnowActAcademy/#/linear-practice)，可按章练习，逐空查看判分和解析，共覆盖 7 章、70 种题型。 |
 | 找出考试前最需要补的内容 | 在[备考模式](https://pilotmiku.github.io/KnowActAcademy/#/prepare)选章测评，再到[复习日历](https://pilotmiku.github.io/KnowActAcademy/#/calendar)设置考试日期和每天可用的时间。 |
 | 重练做错的题 | 到[错题本](https://pilotmiku.github.io/KnowActAcademy/#/review)按章节或错因筛选，也可以打开[间隔复习](https://pilotmiku.github.io/KnowActAcademy/#/spaced)查看到期题目。 |
@@ -41,7 +42,7 @@
 
 打开[高等数学「1.1 函数」](https://pilotmiku.github.io/KnowActAcademy/#/practice?subject=calculus&chapter=s-6b82188494c1)，点击「顺序练习」即可开始。也可以先在学习概览点选科目，再点「开始学习」，章节练习会带上所选科目。
 
-打开「章节目录」后，点大章名称展开小节，点题数可进入整章练习。点顶部的范围摘要可以更改筛选和题量。返回目录时会恢复上次展开的大章与浏览位置。
+在[章节目录](https://pilotmiku.github.io/KnowActAcademy/#/practice?view=chapters)点章名，电脑会在右侧列出小节，手机会在当前章下方展开。点题数可直接练习整章。点顶部的范围摘要可以更改筛选和题量。返回目录时会恢复上次展开的大章与浏览位置。目录下方还有「历年期末真题」和「线代随机练习」两个入口。
 
 - **常用练习**　在「选择范围」中设好科目、章节、题型、难度和每组题量，点「常用练习」保存。下次点「套用」，再选择顺序或随机练习。这里仅保存筛选设置，保存在当前浏览器，不随备份或同步迁移。
 - **接着练**　「随机刷题」后的「继续上次练习」打开最近一组。临时练一道题或切换练习后，可在答题页点「返回原练习」，回到之前暂停的位置。
@@ -116,6 +117,7 @@
 - **调节透明度**　点齿轮打开「学习显示设置」，拖动「玻璃浓度」预览，松手后应用到整页。浓度越高，背景越不透光。这里还可以调整字号、行距和深浅色。
 - **保持滚动流畅**　慢速滚动时复用背景，快速滑动时暂时切换为轻量模糊，停下后恢复折射。低配置设备和省流模式使用轻量磨砂。
 - **减少动效**　开启「减少动态效果」或浏览器无法使用 WebGL2 时，页面改用 CSS 和 SVG。系统开启减少透明度或增强对比度后，玻璃区域会改用实色。
+- **切换栏目**　在「备份与离线」切换「同步与备份」和「离线题库」时，页面会保留滚动位置。在英语四六级的真题和听力之间切换时，顶部筛选栏也会留在原位。
 
 ## 离线使用与备份
 
@@ -206,6 +208,8 @@ npm run test:browser
 | 检查内容 | 测试名 |
 | --- | --- |
 | 手机滑动切题与视口变化 | `mobile-navigation-browser` |
+| 习概单选、多选与解析，章节目录与题数 | `xigai-browser practice-layout-browser catalog-history-browser` |
+| 各级页面对齐、四六级听力切换 | `usability-review-browser cet-browser` |
 | 复习计划的保存、移除确认与备份恢复 | `calendar-motion-browser` |
 | 浏览器安装、图标与手动安装指引 | `app-install-browser` |
 | 离线更新与扫码同步 | `offline-browser peer-browser` |
@@ -239,8 +243,8 @@ npm run test:browser -- linear-practice-browser
 
 液态玻璃的视觉设计参考了 **iOS 26** 和 **macOS 27**。实现时仅参考了 [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs) 的部分代码，涉及[磨砂卡片](https://liquidglass.onemorethink.dev/docs/card)和[欢迎页按钮](https://liquidglass.onemorethink.dev/docs/action-button)等交互。随站点提供的组件保留[原 MIT 许可](dist/vendor/liquid-glass/LICENSE)。
 
-## 友情推荐
+## 友情链接
 
-[另一种风格的知行学习](https://study.forgottensword.top/) 是同学重新设计的版本，想换个界面刷题可以去试试。
+[知行Hub · 刷题与复习](https://study.forgottensword.top/) 提供高等数学、线性代数和普通化学等课程的习题与配套学习资料。
 
-[词页 · Re-Words](https://a1q177.github.io/re-words/) 把一本词汇书分成每天的学习任务，打开就能看到今天要背的词。
+[词页 · 我的词汇书](https://a1q177.github.io/re-words/) 根据你选的词汇书和每日目标，安排今天要学的新词和该复习的旧词。
