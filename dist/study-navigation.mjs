@@ -1,5 +1,5 @@
 import { installCard } from './app-install.mjs';
-import { button, esc, icon } from './ui.mjs';
+import { brandIcon, button, esc, icon } from './ui.mjs';
 
 const groups = [
   ['学习', [
@@ -107,19 +107,25 @@ export function rememberTool(page) {
 export function aboutPage() {
   return `<header class="page-head"><h1>关于</h1></header>
     <div class="project-about">
-      ${installCard()}
-      <section class="card">
-        <h2>知行学习</h2>
-        <p>行是知之始，知是行之成。</p>
-        <p>我做知行学习，是想把平时做的题和考前要复习的内容放在一起。今天卡在一道高数题上，记下没想通的那一步，过几天再从错题本里找出来，看看自己能不能独立做完。</p>
-        <p>这里也有线代随机练习、东北大学历年期末真题和英语四六级听力。学习记录默认保存在本机。</p>
-        <div class="flex"><a class="btn" href="https://github.com/PilotMiku/KnowActAcademy" target="_blank" rel="noopener noreferrer">在 GitHub 查看项目 ${icon('arrow',16)}</a>
-        <a class="btn" href="#/quality">题目质量与纠错</a></div>
+      <section class="card about-intro">
+        <div class="about-brand">
+          ${brandIcon(document.documentElement.dataset.theme)}
+          <div><h2>知行学习</h2><p>行是知之始，知是行之成。</p></div>
+        </div>
+        <div class="about-copy">
+          <p>我做知行学习，是想把平时卡住的题和当时的思路记在一起，过几天再试着独立做一遍。</p>
+          <p>这里有高数、线代、东北大学期末真题和英语四六级练习。进度默认保存在本机。</p>
+        </div>
+        <nav class="about-links" aria-label="项目链接">
+          <a href="https://github.com/PilotMiku/KnowActAcademy" target="_blank" rel="noopener noreferrer">${icon('code')}GitHub 源码</a>
+          <a href="#/quality">${icon('chat')}题目质量与纠错</a>
+        </nav>
       </section>
-      <section class="card">
-        <h2>另一种风格的知行学习</h2>
-        <p>我的同学从这个项目 fork 出了自己的版本，给知行学习换了一种风格。欢迎去串个门，看看你更喜欢哪一版。</p>
-        <a class="btn primary" href="https://study.forgottensword.top/" target="_blank" rel="noopener noreferrer">去看看同学的版本 ${icon('arrow',16)}</a>
+      ${installCard()}
+      <section class="card about-action about-fork">
+        <h2>${icon('fork',22)}另一种风格的知行学习</h2>
+        <p>我的同学 fork 了这个项目，给知行学习换了一套界面。欢迎去逛逛！</p>
+        <a class="btn" href="https://study.forgottensword.top/" target="_blank" rel="noopener noreferrer">去看看同学的版本 ${icon('external',16)}</a>
       </section>
     </div>`;
 }

@@ -126,7 +126,7 @@ export function renderStudyLayout(root, html, scene = null) {
   }
   // The links have a fixed order across pages. Keep the navigation glass,
   // its scroll position and its moving selection through a route change.
-  for (const selector of ['.local-nav', '.local-tabs', '.backup-tabs']) {
+  for (const selector of ['.local-nav', '.local-tabs', '.backup-tabs', '.quality-tabs']) {
     const nav = root.querySelector(selector);
     const freshNav = template.content.querySelector(selector);
     if (!nav || !freshNav) continue;

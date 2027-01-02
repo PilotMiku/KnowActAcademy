@@ -382,10 +382,16 @@
   }
   #app .local-nav .navigation-capsule {border-radius:999px}
 }
-@media (min-width:1101px) and (max-height:895px) {
+@media (min-width:1101px) and (max-height:940px) {
   #app .local-nav-content {gap:10px;padding-block:10px}
   #app .local-nav-group {gap:2px}
-  #app .local-nav a {min-height:clamp(34px,calc(6dvh - 12px),40px);padding-block:5px}
+  #app .local-nav a {min-height:clamp(34px,calc(6.25dvh - 15.5px),40px);padding-block:5px}
+}
+@media (min-width:1101px) and (max-height:795px) and (pointer:fine) {
+  #app .local-nav-content {gap:8px;padding-block:8px}
+  #app .local-nav-group {gap:1px}
+  #app .local-nav-label {margin-bottom:1px}
+  #app .local-nav a {min-height:clamp(31px,calc(6.25dvh - 13.75px),35px);padding-block:4px}
 }
 :is(#app,#dialog) :is(.cet-level,.cet-views,.reference-view-tabs,.practice-view-switch,.tool-tabs) {
   position:relative;isolation:isolate;display:inline-flex;align-items:center;flex-wrap:nowrap;
@@ -402,7 +408,7 @@
 :is(#app,#dialog) :is(.cet-level,.cet-views,.course-tabs,.tool-tabs) > a {
   transition:none;-webkit-user-select:none;user-select:none;
 }
-#app .backup-tabs {margin-bottom:20px;min-width:min(100%,300px)}
+#app .backup-tabs {margin-bottom:var(--page-gap);min-width:min(100%,300px)}
 #app .backup-tabs > a {flex:1}
 :is(#app,#dialog) :is(.cet-controls nav,.tool-tabs) > .navigation-capsule {z-index:-1;border-radius:999px;background:var(--segment-fill)}
 :is(#app,#dialog) :is(.cet-controls nav,.tool-tabs):has(> .navigation-capsule) a[aria-current] {background:transparent}

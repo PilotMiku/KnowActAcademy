@@ -3,7 +3,7 @@ import { createTabBarMotion } from './vendor/liquid-glass/tab-bar-motion.mjs';
 import { bindTabLens } from './vendor/liquid-glass/tab-lens.mjs';
 import { mountTabsLens } from './vendor/liquid-glass/tabs-lens.mjs';
 
-const segments = ['.local-nav','.course-tabs','.practice-view-switch','.reference-view-tabs','.cet-level','.cet-views','.ai-tabs','.backup-tabs'];
+const segments = ['.local-nav','.course-tabs','.practice-view-switch','.reference-view-tabs','.cet-level','.cet-views','.ai-tabs','.backup-tabs','.quality-tabs'];
 
 function decoration(tag) {
   const el = document.createElement(tag);

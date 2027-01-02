@@ -1,4 +1,4 @@
-import { brandIcon, button, icon } from './ui.mjs';
+import { button, icon } from './ui.mjs';
 
 let invitation;
 let installed = false;
@@ -39,9 +39,9 @@ export function installCard() {
   const action = ready
     ? '<a href="#/offline" class="btn">查看离线题库</a>'
     : button(icon('download', 18) + '通过浏览器安装', 'install-app', prompting ? 'disabled' : '', 'btn primary');
-  return `<section class="card app-install" aria-live="polite">
-    ${brandIcon(document.documentElement.dataset.theme)}
-    <div><h2>${title}</h2><p>${ready ? '提前下载章节，断网也能练习。' : '从桌面或主屏幕直接打开知行学习。'}</p></div>
+  return `<section class="card about-action app-install" aria-live="polite">
+    <h2>${icon(ready ? 'check' : 'devices',22)}${title}</h2>
+    <p>${ready ? '联网时先下载要练习的章节，断网后也能继续做题。' : '从电脑桌面或手机主屏幕直接打开知行学习。'}</p>
     ${action}
   </section>`;
 }

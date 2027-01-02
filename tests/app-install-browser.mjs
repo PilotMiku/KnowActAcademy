@@ -47,6 +47,13 @@ try {
   await offer('dismissed');
   await page.locator('.local-nav').getByRole('link', {name:'关于',exact:true}).click();
   await page.getByRole('heading', {level:1, name:'关于',exact:true}).waitFor();
+  const intro = await page.locator('.about-intro').boundingBox();
+  const installPanel = await page.locator('.app-install').boundingBox();
+  const forkPanel = await page.locator('.about-fork').boundingBox();
+  assert.equal(installPanel.x, intro.x);
+  assert.equal(installPanel.y, forkPanel.y);
+  assert.equal(installPanel.height, forkPanel.height);
+  assert.ok(Math.abs(forkPanel.x + forkPanel.width - intro.x - intro.width) < 1);
   assert.equal(await page.evaluate(() => window.calls), undefined);
   await page.screenshot({ path:'artifacts/install-desktop.png', animations:'disabled' });
   await install.click();
@@ -82,6 +89,11 @@ try {
     const action = mobile.getByRole('button', {name:'通过浏览器安装'});
     await action.waitFor();
     assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    const installBox = await action.boundingBox();
+    const forkBox = await mobile.locator('.about-fork a').boundingBox();
+    assert.ok(installBox.y + installBox.height < forkBox.y);
+    assert.equal(forkBox.x, installBox.x);
+    assert.equal(forkBox.width, installBox.width);
     if (device === 'iPhone') await mobile.screenshot({path:'artifacts/install-phone.png',animations:'disabled'});
     await action.click();
     await mobile.locator('dialog .install-steps').filter({hasText:instruction}).waitFor();

@@ -1,6 +1,6 @@
 import { feedbackKinds, questionGuidance, difficultyLabels, editorialGuidance, starLabels } from './question-guidance.mjs';
 import { questionPreviewHTML, questionPage } from './question-discovery.mjs';
-import { esc, attr, button, head } from './ui.mjs';
+import { esc, attr, button, icon } from './ui.mjs';
 import { supplementalAnalysis, analysisReview } from './supplemental-analysis.mjs';
 import { estimatedDifficulty } from './question-difficulty.mjs';
 import { evidenceLabels, evidenceMeta, evidenceMapForBank } from './question-evidence.mjs';
@@ -99,7 +99,7 @@ export function createQualityPages({ getBank, getState, route }) {
       return evidenceAvailable && query.has('evidence') ? evidence.has(q.id) : flagged(q);
     });
     const { rows, pagination } = questionPage(questions, query, 'quality');
-    const counts = [['答案待核实 / 原件缺损', bank.questions.filter(needsReview).length],
+    const counts = [['答案待核或原件缺损', bank.questions.filter(needsReview).length],
       ['解析待补全', bank.questions.filter(needsAnalysis).length], ['个人待核对', Object.values(feedback).filter(f => f.status === 'open').length]];
     if (evidenceAvailable) counts.push(['未独立复算', evidenceSummary.counts['not-independently-recomputed'] ?? 0]);
     const partial = bank.questions.filter(q => supplementalAnalysis(q)?.status === 'partial').length;
@@ -117,16 +117,17 @@ export function createQualityPages({ getBank, getState, route }) {
     ].filter(Boolean).join(' · ');
     const links = ['issue=answer','issue=analysis','view=mine&issue=open','evidence=not-independently-recomputed'];
     const summary = counts.map(([label,count],i) => `<a class="card big-stat" href="#/quality?${links[i]}"><p>${label}</p><b>${count}</b></a>`).join('');
-    return `${head('题目质量与纠错')}
-      <nav class="tool-tabs quality-tabs" aria-label="核对范围">
-        <a href="#/quality?view=mine" ${mine?'class="active" aria-current="page"':''}>个人待核对 ${counts[2][1]}</a>
-        <a href="#/quality?view=bank" ${mine?'':'class="active" aria-current="page"'}>题库覆盖</a>
-      </nav>
+    return `<header class="page-head quality-heading"><h1>题目质量与纠错</h1>
+        <nav class="tool-tabs quality-tabs" aria-label="核对范围">
+          <a href="#/quality?view=mine" ${mine?'class="active" aria-current="page"':''}>个人待核对 <small>${counts[2][1]}</small></a>
+          <a href="#/quality?view=bank" ${mine?'':'class="active" aria-current="page"'}>题库覆盖</a>
+        </nav>
+      </header>
       ${mine ? '<p class="format-note">个人核对仅保存在学习记录中，不改变评分资格和题库复算状态。</p>' : `<div class="stat-cards quality-totals">${summary}</div>`}
       <div class="quality-filters">
-        <div class="field quality-filter"><label for="quality-issue">查看问题</label><select id="quality-issue" data-filter="issue">${(mine ? [['open','个人待核对'],['reviewed','个人已核对'],['all','我的全部记录']] : [['all', query.has('evidence')?'全部题目':'全部问题记录'], ['answer', '答案待核实 / 原件缺损'], ['analysis', '解析待补全'], ['supplemented', '已有本站补充解析'], ['open', '个人待核对'], ['reviewed', '个人已核对']]).map(([id, label]) => `<option value="${id}" ${issue === id ? 'selected' : ''}>${label}</option>`).join('')}</select></div>
-        ${!mine && evidenceAvailable ? `<div class="field quality-filter"><label for="quality-evidence">数学证据</label><select id="quality-evidence" data-filter="evidence">${[['all', '全部证据'], ...Object.entries(evidenceLabels)].map(([id, label]) => `<option value="${id}" ${evidenceFilter === id ? 'selected' : ''}>${label}</option>`).join('')}</select></div>` : ''}
-        ${button('导出纠错清单', 'export-feedback', '', 'btn glass-action')}
+        <div class="field quality-filter"><label for="quality-issue">查看问题</label><select data-glass-picker id="quality-issue" data-filter="issue">${(mine ? [['open','个人待核对'],['reviewed','个人已核对'],['all','我的全部记录']] : [['all', query.has('evidence')?'全部题目':'全部问题记录'], ['answer', '答案待核实 / 原件缺损'], ['analysis', '解析待补全'], ['supplemented', '已有本站补充解析'], ['open', '个人待核对'], ['reviewed', '个人已核对']]).map(([id, label]) => `<option value="${id}" ${issue === id ? 'selected' : ''}>${label}</option>`).join('')}</select></div>
+        ${!mine && evidenceAvailable ? `<div class="field quality-filter"><label for="quality-evidence">数学证据</label><select data-glass-picker id="quality-evidence" data-filter="evidence">${[['all', '全部证据'], ...Object.entries(evidenceLabels)].map(([id, label]) => `<option value="${id}" ${evidenceFilter === id ? 'selected' : ''}>${label}</option>`).join('')}</select></div>` : ''}
+        ${button(icon('download', 17) + '导出纠错清单', 'export-feedback', '', 'btn glass-action')}
       </div>
       ${mine ? '' : `<details class="quality-notes"><summary>复算证据、评级与校准说明</summary>
       <section class="card quality-help">${supplemented || partial || unresolved ? `<p>原资料缺少主解析的题目中，${supplemented} 题已有完整的本站补充推导；另有 ${partial} 题只补充了现存题干，${unresolved} 题因原题缺损无法可靠补全。补充解析与原文分开保存，题目疑点仍保留核对标记。</p>` : ''}<p>发现问题时，可从题目页或下面的列表记录公式、答案、解析和图片疑问。所有记录保存在你的学习数据中，可随备份导出。</p><p class="format-note">编辑学习标注已覆盖 ${bank.questions.filter(q => editorialGuidance[q.id]).length} 题；内置题库已覆盖五星难度初评，可添加个人难度、知识点和方法标注。自动初评根据知识点与可识别的解题要点估计，尚未经实测校准，仅为练习建议。数学证据状态与难度校准观察都不改变评分资格、练习排序或备考权重。</p></section>
@@ -138,11 +139,11 @@ export function createQualityPages({ getBank, getState, route }) {
   }
   function feedbackForm(q) {
     const row = getState().questionFeedback[q.id];
-    return `<p>${esc(q.sourceLabel || q.id)}</p><p class="format-note">记录个人疑问和核对证据，原题与原答案保留。标为“个人已核对”不会让待核实题进入评分。</p><input id="feedback-question" type="hidden" value="${attr(q.id)}"><div class="field"><label for="feedback-kind">问题类型</label><select id="feedback-kind">${Object.entries(feedbackKinds).map(([id, label]) => `<option value="${id}" ${row?.kind === id ? 'selected' : ''}>${label}</option>`).join('')}</select></div><div class="field"><label for="feedback-text">问题描述与核对依据</label><textarea class="input" id="feedback-text" maxlength="5000" rows="6" placeholder="例如：哪一个公式有疑问、原件页码、你的计算或更正建议">${esc(row?.text || '')}</textarea></div><div class="field"><label for="feedback-status">个人核对状态</label><select id="feedback-status"><option value="open">待核对</option><option value="reviewed" ${row?.status === 'reviewed' ? 'selected' : ''}>个人已核对</option></select></div><p id="feedback-error" role="alert"></p>`;
+    return `<p>${esc(q.sourceLabel || q.id)}</p><p class="format-note">记录个人疑问和核对证据，原题与原答案保留。标为“个人已核对”不会让待核实题进入评分。</p><input id="feedback-question" type="hidden" value="${attr(q.id)}"><div class="field"><label for="feedback-kind">问题类型</label><select data-glass-picker id="feedback-kind">${Object.entries(feedbackKinds).map(([id, label]) => `<option value="${id}" ${row?.kind === id ? 'selected' : ''}>${label}</option>`).join('')}</select></div><div class="field"><label for="feedback-text">问题描述与核对依据</label><textarea class="input" id="feedback-text" maxlength="5000" rows="6" placeholder="例如：哪一个公式有疑问、原件页码、你的计算或更正建议">${esc(row?.text || '')}</textarea></div><div class="field"><label for="feedback-status">个人核对状态</label><select data-glass-picker id="feedback-status"><option value="open">待核对</option><option value="reviewed" ${row?.status === 'reviewed' ? 'selected' : ''}>个人已核对</option></select></div><p id="feedback-error" role="alert"></p>`;
   }
   function annotationForm(q) {
     const guidance = questionGuidance(q, getState().questionAnnotations);
-    return `<p>${esc(q.sourceLabel || q.id)} · ${esc(guidance.origin)}</p><p class="format-note">个人标注与原题分开保存，可用于筛选和知识点关联。留空知识点可取消个人知识点关联。</p><input id="annotation-question" type="hidden" value="${attr(q.id)}"><div class="field"><label for="annotation-difficulty">建议难度</label><select id="annotation-difficulty">${Object.entries(starLabels).map(([id, label]) => `<option value="${id}" ${guidance.stars === Number(id) ? 'selected' : ''}>${'★'.repeat(Number(id))}${'☆'.repeat(5 - Number(id))} · ${label}</option>`).join('')}<option value="unrated" ${!guidance.stars ? 'selected' : ''}>待标注</option><optgroup label="旧版标注（兼容）">${Object.entries(difficultyLabels).filter(([id]) => id !== 'unrated').map(([id, label]) => `<option value="${id}">${label}</option>`).join('')}</optgroup></select></div><div class="field"><label for="annotation-concepts">知识点（逗号分隔，最多 12 个）</label><input class="input" id="annotation-concepts" maxlength="720" value="${attr(guidance.concepts.join('，'))}"></div><div class="field"><label for="annotation-method">解题方法与注意事项</label><textarea class="input" id="annotation-method" rows="4" maxlength="1000">${esc(guidance.method)}</textarea></div><p id="annotation-error" role="alert"></p>`;
+    return `<p>${esc(q.sourceLabel || q.id)} · ${esc(guidance.origin)}</p><p class="format-note">个人标注与原题分开保存，可用于筛选和知识点关联。留空知识点可取消个人知识点关联。</p><input id="annotation-question" type="hidden" value="${attr(q.id)}"><div class="field"><label for="annotation-difficulty">建议难度</label><select data-glass-picker id="annotation-difficulty">${Object.entries(starLabels).map(([id, label]) => `<option value="${id}" ${guidance.stars === Number(id) ? 'selected' : ''}>${'★'.repeat(Number(id))}${'☆'.repeat(5 - Number(id))} · ${label}</option>`).join('')}<option value="unrated" ${!guidance.stars ? 'selected' : ''}>待标注</option><optgroup label="旧版标注（兼容）">${Object.entries(difficultyLabels).filter(([id]) => id !== 'unrated').map(([id, label]) => `<option value="${id}">${label}</option>`).join('')}</optgroup></select></div><div class="field"><label for="annotation-concepts">知识点（逗号分隔，最多 12 个）</label><input class="input" id="annotation-concepts" maxlength="720" value="${attr(guidance.concepts.join('，'))}"></div><div class="field"><label for="annotation-method">解题方法与注意事项</label><textarea class="input" id="annotation-method" rows="4" maxlength="1000">${esc(guidance.method)}</textarea></div><p id="annotation-error" role="alert"></p>`;
   }
   return { qualityPage, feedbackForm, annotationForm };
 }

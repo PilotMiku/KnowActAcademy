@@ -50,7 +50,7 @@ export function installCapsule(root, motion, selection) {
   // Keep the anchor semantics (including modifier clicks and link menus).
   // After a route redraw put keyboard focus back on the chosen link.
   const tracks = ['.local-nav', '.local-tabs', '.course-tabs', '.practice-view-switch',
-    '.reference-view-tabs', '.cet-level', '.cet-views', '.ai-tabs', '.backup-tabs'];
+    '.reference-view-tabs', '.cet-level', '.cet-views', '.ai-tabs', '.backup-tabs', '.quality-tabs'];
   const phone = matchMedia('(max-width:600px)');
   const plain = matchMedia('(prefers-reduced-transparency:reduce), (prefers-contrast:more)');
   root.addEventListener('keydown', event => {
@@ -207,7 +207,7 @@ export function installCapsule(root, motion, selection) {
       target?.focus({preventScroll:true});
       focusAfterNavigation = null;
     }
-    for (const selector of ['.local-nav-content', '.local-tabs', '.course-tabs', '.knowledge-categories', '.ai-tabs', '.backup-tabs']) {
+    for (const selector of ['.local-nav-content', '.local-tabs', '.course-tabs', '.knowledge-categories', '.ai-tabs', '.backup-tabs', '.quality-tabs']) {
       const track = root.querySelector(selector);
       const selected = track?.querySelector('a.active');
       const href = selected?.getAttribute('href');

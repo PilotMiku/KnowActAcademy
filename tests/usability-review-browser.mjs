@@ -81,14 +81,31 @@ try {
   });
   await page.screenshot({path:'artifacts/navigation-tools-mobile.png',animations:'disabled'});
 
-  // Audit the principal entry pages at desktop and small phone widths.
+  // Check page boundaries after each lazy route has replaced the previous title.
   report.pageLayouts = [];
+  await page.emulateMedia({reducedMotion:'reduce'});
   for (const width of [1440,320]) {
     await page.setViewportSize({width,height:1000});
-    for (const route of ['welcome','', 'practice','prepare','calendar','knowledge','stats','data','offline']) {
+    let titleSize;
+    for (const route of ['welcome','','practice','cet','prepare','exams','knowledge','reference','review','favorites',
+      'stats','gpa','calendar','spaced','library','ai','data','offline','quality','about','final-exams','linear-practice','account']) {
+      const previous = await page.locator('#app h1').first().elementHandle();
       await page.goto(baseURL + '/#/' + route);
-      await page.locator('#app h1').first().waitFor();
+      await page.waitForFunction(title => !title.isConnected, previous);
+      await previous.dispose();
+      const heading = page.locator('#app h1').first();
+      await heading.waitFor();
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${route} overflows at ${width}`);
+      if (route !== 'welcome') {
+        const {size, offset} = await heading.evaluate(h1 => {
+          const main = h1.closest('main');
+          return {size:getComputedStyle(h1).fontSize,
+            offset:h1.getBoundingClientRect().left - main.getBoundingClientRect().left - parseFloat(getComputedStyle(main).paddingLeft)};
+        });
+        titleSize ??= size;
+        assert.equal(size, titleSize, `${route} title size at ${width}`);
+        assert.ok(Math.abs(offset) < 1, `${route} title offset by ${offset}px at ${width}`);
+      }
       report.pageLayouts.push({route:route || 'dashboard',width});
     }
   }

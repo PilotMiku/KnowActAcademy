@@ -89,9 +89,10 @@ export function mountPicker(node) {
   host.dataset.glassSkip = host.dataset.glassHost = '';
   control.setAttribute('aria-expanded','false');
   control.setAttribute('aria-haspopup', select ? 'listbox' : 'menu');
-  // An inline select keeps its native value on an opaque field. Only its
-  // open menu needs a glass anchor, even on a sheet with dozens of answers.
-  const inline = control === select;
+  // Keep dense answer sheets cheap. Prominent filters opt into the same
+  // persistent lens as the settings picker without replacing the native field.
+  const onDemand = control === select && !select.hasAttribute('data-glass-picker');
+  if (onDemand) host.classList.add('glass-select-plain');
   let morph, unmount, anchor, open, enabled;
   function releaseTrigger() {
     unmount?.();
@@ -114,7 +115,7 @@ export function mountPicker(node) {
     enabled = kit;
     if (morph || !kit) open?.destroy();
     releaseTrigger();
-    if (kit && !inline) mountTrigger(kit);
+    if (kit && !onDemand) mountTrigger(kit);
   }
 
   function expand(last=false, focusSearch=true) {
@@ -214,7 +215,8 @@ export function mountPicker(node) {
       const minX = (viewport?.offsetLeft || 0)+8, minY = (viewport?.offsetTop || 0)+8;
       const maxX = minX + (viewport?.width || innerWidth)-16;
       const maxY = minY + (viewport?.height || innerHeight)-16;
-      const w = Math.min(maxX-minX,select ? Math.max(a.width,search ? 248 : 124) : branch ? 232 : details ? 306 : 188);
+      const minListWidth = search ? 248 : select?.hasAttribute('data-glass-picker') ? 220 : 124;
+      const w = Math.min(maxX-minX,select ? Math.max(a.width,minListWidth) : branch ? 232 : details ? 306 : 188);
       panel.style.width = w+'px';
       const gap = branch ? 8 : 12;
       const below = maxY-a.bottom-gap, above = a.top-minY-gap;
@@ -236,8 +238,8 @@ export function mountPicker(node) {
     place({reveal:picker && initial});
     // A newly mounted anchor registers synchronously, before the first
     // canvas paint. If the engine is unavailable, use the CSS popup.
-    if (inline && enabled) mountTrigger(enabled);
-    const ready = morph && host.hasAttribute(inline ? 'data-glass-anchor' : 'data-glass-ready');
+    if (onDemand && enabled) mountTrigger(enabled);
+    const ready = morph && host.hasAttribute(onDemand ? 'data-glass-anchor' : 'data-glass-ready');
     if (!ready) panel.dataset.glassOff = '';
     const dispose = ready ? morph.setPanel(panel.firstElementChild,hold,hold.nextElementSibling) : null;
     function highlight(item,focus=true) {
@@ -259,7 +261,7 @@ export function mountPicker(node) {
       events.abort();
       clearTimeout(timeout);
       dispose?.();
-      if (inline) releaseTrigger();
+      if (onDemand) releaseTrigger();
       if (details) {
         details.open = false;
         details.append(...list.children);

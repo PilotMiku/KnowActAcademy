@@ -1,4 +1,4 @@
-.cet-section{max-width:68rem;margin-inline:auto}
+.cet-section{min-width:0}
 .cet-section .card{margin-block:1rem;padding:clamp(1rem,3vw,2rem)}
 .cet-section summary{cursor:pointer;overflow-wrap:anywhere;font-weight:600;padding:.65rem 0}
 .cet-section details+details{border-top:1px solid var(--line, #80808040)}
@@ -24,7 +24,7 @@
 .cet-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin:0 0 1rem}
 .cet-heading {flex-wrap:wrap}
 .cet-feature {justify-content:space-between}
-.cet-heading h1{margin:0;font-size:clamp(1.6rem,3vw,2.35rem);letter-spacing:-.035em}
+.cet-heading h1{margin:0;font-size:var(--page-title-size,1.75rem)}
 .cet-controls .cet-level{display:inline-flex;flex-wrap:nowrap;background:var(--side);border:1px solid var(--line);border-radius:1rem;padding:.22rem;gap:.15rem}
 .cet-level .btn,.cet-views .btn{background:transparent;border:0;color:var(--muted);box-shadow:none}
 .cet-level .btn{border-radius:.75rem;padding:.45rem .9rem;white-space:nowrap}
@@ -83,7 +83,6 @@
   .cet-language{display:none}
   .cet-controls{gap:.6rem;margin-bottom:.75rem}
   .cet-heading {justify-content:space-between;gap:8px}
-  .cet-heading h1{font-size:clamp(1.15rem,6.3vw,1.6rem)}
   #app .cet-controls .cet-level {width:110px}
   #app .cet-controls .cet-views {width:100%}
   #app .cet-controls nav>a{flex:1;min-height:44px;padding-inline:2px;font-size:clamp(12px,3.2vw,14px)}
