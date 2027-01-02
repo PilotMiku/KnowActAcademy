@@ -38,6 +38,12 @@ async function checkDirectory() {
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(baseURL + '/#/practice?view=chapters');
   const folders = page.locator('.practice-directory [data-directory-key]');
+  async function checkEntrySpacing(minGap) {
+    const directory = await page.locator('.practice-directory').boundingBox();
+    const links = await page.locator('.practice-directory + .final-exam-entry').boundingBox();
+    assert.equal(links.x, directory.x);
+    assert.ok(links.y - directory.y - directory.height >= minGap);
+  }
   await folders.first().waitFor();
   assert.ok((await folders.first().boundingBox()).y < 420);
   assert.equal(await page.locator('.practice-wizard').isVisible(),false);
@@ -46,6 +52,7 @@ async function checkDirectory() {
   await folder.click();
   const list = page.locator('.practice-directory .section-list');
   await list.waitFor();
+  await checkEntrySpacing(20);
   const selected = await folder.getAttribute('data-directory-key');
   const first = list.locator('a').first();
   await first.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
@@ -60,6 +67,11 @@ async function checkDirectory() {
   await page.locator('.directory-detail .section-list').waitFor();
   assert.equal(await page.locator('.practice-directory').getAttribute('data-selected'),selected);
   await folders.first().click();
+  await checkEntrySpacing(24);
+  const leftHeading = await page.locator('.directory-index .subject-label').first().boundingBox();
+  const rightHeading = await list.locator('h3').boundingBox();
+  assert.equal(leftHeading.y, rightHeading.y);
+  assert.equal(leftHeading.height, rightHeading.height);
   assert.equal(await list.count(),1);
   assert.equal(await folder.getAttribute('aria-expanded'),'false');
   await page.locator('.directory-start').click();

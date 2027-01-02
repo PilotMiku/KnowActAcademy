@@ -105,16 +105,17 @@ export function rememberTool(page) {
 }
 
 export function aboutPage() {
+  const theme = document.documentElement.dataset.theme;
   return `<header class="page-head"><h1>关于</h1></header>
     <div class="project-about">
       <section class="card about-intro">
         <div class="about-brand">
-          ${brandIcon(document.documentElement.dataset.theme)}
+          ${brandIcon(theme)}
           <div><h2>知行学习</h2><p>行是知之始，知是行之成。</p></div>
         </div>
         <div class="about-copy">
           <p>我做知行学习，是想把平时卡住的题和当时的思路记在一起，过几天再试着独立做一遍。</p>
-          <p>这里有高数、线代、东北大学期末真题和英语四六级练习。进度默认保存在本机。</p>
+          <p>这里有高数、线代、习概、东北大学期末真题和英语四六级练习。进度默认保存在本机。</p>
         </div>
         <nav class="about-links" aria-label="项目链接">
           <a href="https://github.com/PilotMiku/KnowActAcademy" target="_blank" rel="noopener noreferrer">${icon('code')}GitHub 源码</a>
@@ -122,10 +123,16 @@ export function aboutPage() {
         </nav>
       </section>
       ${installCard()}
+      <h2 class="about-friends">友情链接</h2>
       <section class="card about-action about-fork">
-        <h2>${icon('fork',22)}另一种风格的知行学习</h2>
-        <p>我的同学 fork 了这个项目，给知行学习换了一套界面。欢迎去逛逛！</p>
-        <a class="btn" href="https://study.forgottensword.top/" target="_blank" rel="noopener noreferrer">去看看同学的版本 ${icon('external',16)}</a>
+        <h2>${brandIcon(theme, './assets/friends/zhixing-hub.ico', './assets/friends/zhixing-hub-dark.ico')}知行Hub · 刷题与复习</h2>
+        <p>从高等数学、线性代数到普通化学，按课程找题练手，遇到难点就翻翻配套的学习资料。</p>
+        <a class="btn" href="https://study.forgottensword.top/" target="_blank" rel="noopener noreferrer">打开知行Hub ${icon('external',16)}</a>
+      </section>
+      <section class="card about-action about-words">
+        <h2><img src="./assets/friends/re-words.ico" width="48" height="48" alt="">词页 · 我的词汇书</h2>
+        <p>选一本词汇书，定好每天想学几个新词。词页会把新词和该复习的旧词排进每日计划。</p>
+        <a class="btn" href="https://a1q177.github.io/re-words/" target="_blank" rel="noopener noreferrer">打开词页 ${icon('external',16)}</a>
       </section>
     </div>`;
 }

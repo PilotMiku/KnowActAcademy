@@ -9,9 +9,17 @@ try {
   await page.locator('#offline-chapter').waitFor();
   await page.locator('.local-nav a.active[href="#/data"]').waitFor({state:'attached'});
   assert.equal(await page.locator('.local-nav a[href="#/offline"]').count(),0);
+  await page.evaluate(() => window.scrollTo({ top:36, behavior:'instant' }));
+  const tabs = await page.locator('.backup-tabs').elementHandle();
+  const top = (await tabs.boundingBox()).y;
   await page.locator('.backup-tabs a[href="#/data"]').click();
   await page.locator('.backup-overview').first().waitFor();
+  assert.equal((await tabs.boundingBox()).y, top);
+  assert.equal(await page.evaluate(() => scrollY), 36);
   await page.locator('.backup-tabs a[href="#/offline"]').click();
+  await page.locator('#offline-chapter').waitFor();
+  assert.equal((await tabs.boundingBox()).y, top);
+  assert.equal(await page.evaluate(() => scrollY), 36);
   await page.locator('#offline-chapter').press('Enter');
   const list = page.locator('#offline-chapter-list');
   await list.waitFor();

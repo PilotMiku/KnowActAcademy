@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 
 from PIL import Image
+from xigai import xigai_pack
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKS_DIR = Path('data/packs')
@@ -18,9 +19,12 @@ def sha256_file(path):
 def load_packs(root=ROOT):
     root = Path(root)
     packs_root = root / PACKS_DIR
-    if not packs_root.is_dir():
-        return []
     packs = []
+    export = root / '习概题库/习概题库_原始数据.json'
+    if export.is_file():
+        pack = xigai_pack(export)
+        validate_pack(pack, export.parent)
+        packs.append((pack, export.parent))
     for pack_file in sorted(packs_root.glob('*/pack.json')):
         pack = json.loads(pack_file.read_text(encoding='utf-8'))
         if pack.get('format') != 'zhixing.course-pack.v1':

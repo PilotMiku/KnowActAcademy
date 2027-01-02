@@ -54,8 +54,7 @@ const paths = {
 function icon(name, size = 18) {
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name] ?? paths.book}"/></svg>`;
 }
-function brandIcon(theme = "light") {
-  const light = "./apple-touch-icon.png", dark = "./apple-touch-icon-dark.png";
+function brandIcon(theme = "light", light = "./apple-touch-icon.png", dark = "./apple-touch-icon-dark.png") {
   return `<img src="${theme === "dark" ? dark : light}" data-theme-asset data-light-src="${light}" data-dark-src="${dark}" width="48" height="48" alt="">`;
 }
 function esc(s) {

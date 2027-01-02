@@ -3,6 +3,21 @@ import { afterWelcome, chromium, browserOptions, baseURL } from './browser-helpe
 
 const browser = await chromium.launch(browserOptions);
 try {
+  const laptop = await browser.newPage({ ...afterWelcome, viewport: {width:1280, height:768} });
+  await laptop.goto(baseURL + '/#/cet');
+  await laptop.locator('.cet-sessions').waitFor();
+  await laptop.evaluate(() => Promise.all(document.querySelector('main').getAnimations({subtree:true})
+    .filter(a => a.animationName === 'panel-in').map(a => a.finished)));
+  const views = laptop.locator('.cet-views');
+  const viewsTop = (await views.boundingBox()).y;
+  const bodyTop = (await laptop.locator('.cet-body').boundingBox()).y;
+  for (const [view, content] of [['listening','.cet-listening'], ['papers','.cet-sessions']]) {
+    await views.locator('[href*="view=' + view + '"]').click();
+    await laptop.locator(content).waitFor();
+    assert.equal((await views.boundingBox()).y, viewsTop);
+    assert.equal((await laptop.locator('.cet-body').boundingBox()).y, bodyTop);
+  }
+  await laptop.close();
   const page = await browser.newPage({ ...afterWelcome, viewport: {width:390, height:844} });
   await page.goto(baseURL + '/#/cet');
   await page.locator('.cet-sessions').waitFor();

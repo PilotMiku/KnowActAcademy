@@ -49,7 +49,10 @@ try {
   assert.equal(migrated.state.questionNotes[kept].text, '迁移前的笔记');
   assert.deepEqual(migrated.state.exams[0].questionIds, [kept]);
   assert.equal(migrated.state.exams[0].score, 100);
-  assert.equal(migrated.bank.questions.length, source.questions.length - Object.keys(reviewed).length);
+  const recount = JSON.parse(await readFile('_site/data/bank.json', 'utf8'));
+  const packCount = recount.questions.filter(q => q.source.format === 'pack').length;
+  assert.equal(migrated.bank.questions.length, source.questions.length - Object.keys(reviewed).length + packCount);
+  assert.deepEqual(new Set(migrated.bank.questions.map(q => q.id)), new Set(recount.questions.map(q => q.id)));
   assert.ok(migrated.bank.contentCatalog);
   report.v2Migration = true;
   await migration.close();
@@ -65,7 +68,6 @@ try {
   const data = await page.evaluate(async () => (await import('./storage.mjs')).readSavedData());
   assert.ok(data.bank.contentCatalog);
   await revealPracticeOptions(page);
-  const recount = JSON.parse(await readFile('_site/data/bank.json', 'utf8'));
   const countSource = format => recount.questions.filter(q => q.source.format === format).length.toLocaleString('en-US');
   const note = await page.locator('.practice-start .question-count-note').innerText();
   assert.ok(note.includes(`PDF ${countSource('pdf')} 题、补充 ${countSource('html')} 题`), note);

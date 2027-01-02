@@ -8,7 +8,7 @@
 
 **Doing is the beginning of knowing. Knowing completes doing.**
 
-Calculus · Linear algebra · CET-4 and CET-6
+Calculus · Linear algebra · 习概 · CET-4 and CET-6
 
 [Start studying](https://pilotmiku.github.io/KnowActAcademy/#/) · [Practice questions](https://pilotmiku.github.io/KnowActAcademy/#/practice) · [Past finals](https://pilotmiku.github.io/KnowActAcademy/#/final-exams)
 
@@ -16,7 +16,7 @@ Calculus · Linear algebra · CET-4 and CET-6
 
 </div>
 
-Practice **7,665 questions**, explore **42 past finals**, generate new linear algebra problems or train your listening skills. Open the site in a browser without installing an app or creating an account. Progress stays in that browser, so [back up or sync your work](#data-and-backups) before switching devices.
+Practice **8,910 questions**, explore **42 past finals**, generate new linear algebra problems or train your listening skills. Open the site in a browser without installing an app or creating an account. Progress stays in that browser, so [back up or sync your work](#data-and-backups) before switching devices.
 
 [![Study dashboard with daily goals, courses and materials](docs/images/preview.png)](https://pilotmiku.github.io/KnowActAcademy/#/)
 
@@ -37,7 +37,7 @@ On your first visit to the dashboard, the **新手教程** shows you where to st
 | [Study materials](https://pilotmiku.github.io/KnowActAcademy/#/knowledge) | Find section summaries, formulas and examples, or resume reading course notes. |
 | [GPA calculator](https://pilotmiku.github.io/KnowActAcademy/#/gpa) | Enter grades and credits to calculate a weighted GPA. |
 
-The fixed bank covers 6,415 calculus and 1,250 linear algebra questions. Of these, **7,620 are gradable** and 45 are for reference. The [duplicate review](docs/CONFIRMED_DUPLICATES.md) removed 760 extra copies and preserved access from each original section. Generated exercises and past exam papers are counted separately.
+The fixed bank covers 6,415 calculus questions, 1,250 linear algebra questions and 1,245 [习概 questions](https://pilotmiku.github.io/KnowActAcademy/#/practice?subject=xigai) across 18 chapters. Of these, **8,865 are gradable** and 45 are for reference. The [duplicate review](docs/CONFIRMED_DUPLICATES.md) removed 760 extra copies and preserved access from each original section. Generated exercises and past exam papers are counted separately.
 
 ## Review calendar
 
@@ -159,6 +159,8 @@ KnowAct Academy was inspired by neumath. Most questions come from the neu 小站
 
 The Liquid Glass design draws on iOS 26 and macOS 27. Only selected portions of the [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs) code served as references. Bundled components retain their [MIT notices](dist/vendor/liquid-glass/LICENSE).
 
-## A classmate’s fork
+## Friend links
 
 My classmate forked this project and gave it a different visual style. [Try their version of KnowAct Academy](https://study.forgottensword.top/).
+
+[词页 · Re-Words](https://a1q177.github.io/re-words/) turns your vocabulary book into a daily study plan.

@@ -1031,15 +1031,18 @@ function pageContent(r, countWrong) {
   }
 }
 
-// Give mobile navigation a paint of its own. The placeholder also keeps
-// the bars usable while the math, reading or English modules arrive.
+function hasBackupTabs(page) {
+  return ['data', 'offline'].includes(page) && !!app.querySelector('.backup-tabs');
+}
+
+// Keep the mobile bars usable while the math, reading or English modules arrive.
 function renderRoute(r, oldHash) {
   if (preparedPage?.hash === location.hash) return render();
   const {page,query} = r;
   const tabs = app.querySelector('.local-tabs');
   if (!tabs || !matchMedia('(max-width:1100px)').matches || !routes[page] ||
       ['welcome','exam','linear-practice'].includes(page) || query.has('session') || query.has('summary') ||
-      (['data','offline'].includes(page) && app.querySelector('.backup-tabs')) ||
+      hasBackupTabs(page) ||
       oldHash.split('?')[0] === location.hash.split('?')[0]) return render();
   pagePositions.leave();
   const main = app.querySelector('.local-main');
@@ -1081,7 +1084,7 @@ function render() {
     const pageRequest = storageReady && loadPage(page);
     if (storageReady && (pageRequest || needsAids || needsMath)) {
       const stillCurrent = () => (!switching || switching.isConnected) && route().page === page;
-      if (!switching) app.innerHTML = `<main class="boot" role="status"><div>正在准备学习内容…${skeleton(3)}</div></main>`;
+      if (!switching && !hasBackupTabs(page)) app.innerHTML = `<main class="boot" role="status"><div>正在准备学习内容…${skeleton(3)}</div></main>`;
       Promise.all([pageRequest, needsAids && loadStudyAids(), needsMath && prepareMath()]).then(() => {
         if (stillCurrent()) render();
       }, () => {
@@ -1149,7 +1152,8 @@ function draw() {
   if (contentNotice && activeSession) contentNotice = `<div class="question-layout">${contentNotice}${questionNavigation(activeSession, !!exam)}</div>`;
   if (contentNotice) { pausePracticeQuestion(displayedPractice); pauseExamQuestion(displayedExam); }
   const view = `${location.hash}:${state.practice?.id}:${state.practice?.index}:${exam?.id}:${exam?.index}:${exam?.status}`;
-  const entering = view !== lastView;
+  const backupSwitch = hasBackupTabs(page) && !app.querySelector('.backup-tabs a.active[href="#/' + page + '"]');
+  const entering = view !== lastView && !backupSwitch;
   const navOrder = [...app.querySelectorAll('.local-nav a')].map(link => link.hash);
   const navFrom = navOrder.indexOf(app.querySelector('.local-nav a.active')?.hash);
   const navTo = navOrder.indexOf(location.hash.split('?')[0]);
@@ -1231,7 +1235,8 @@ function draw() {
     syncPreparationTree(app, subject(selection.subjectId).chapters, selection.chapterIds);
   }
   if (page !== 'cet' && !(page === 'knowledge' && knowledge.loading)) {
-    pagePositions.restore(r, pendingPracticeScroll?.hash === location.hash ? pendingPracticeScroll : null);
+    pagePositions.restore(r, backupSwitch ? { keepScroll:true } :
+      pendingPracticeScroll?.hash === location.hash ? pendingPracticeScroll : null);
   }
   pendingPracticeScroll = null;
   watchActiveExams();

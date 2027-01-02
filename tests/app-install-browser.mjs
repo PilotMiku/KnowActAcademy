@@ -51,9 +51,17 @@ try {
   const installPanel = await page.locator('.app-install').boundingBox();
   const forkPanel = await page.locator('.about-fork').boundingBox();
   assert.equal(installPanel.x, intro.x);
-  assert.equal(installPanel.y, forkPanel.y);
-  assert.equal(installPanel.height, forkPanel.height);
-  assert.ok(Math.abs(forkPanel.x + forkPanel.width - intro.x - intro.width) < 1);
+  const wordsPanel = await page.locator('.about-words').boundingBox();
+  assert.equal(installPanel.width, intro.width);
+  assert.equal(forkPanel.x, intro.x);
+  assert.equal(wordsPanel.y, forkPanel.y);
+  assert.equal(wordsPanel.height, forkPanel.height);
+  assert.ok(Math.abs(wordsPanel.x + wordsPanel.width - intro.x - intro.width) < 1);
+  for (const name of ['知行Hub · 刷题与复习', '词页 · 我的词汇书']) {
+    const image = page.getByRole('heading', {name, exact:true}).locator('img');
+    await image.evaluate(img => img.decode());
+    assert.match(await image.getAttribute('src'), /^\.\/assets\/friends\/.+\.ico$/);
+  }
   assert.equal(await page.evaluate(() => window.calls), undefined);
   await page.screenshot({ path:'artifacts/install-desktop.png', animations:'disabled' });
   await install.click();
@@ -94,6 +102,10 @@ try {
     assert.ok(installBox.y + installBox.height < forkBox.y);
     assert.equal(forkBox.x, installBox.x);
     assert.equal(forkBox.width, installBox.width);
+    const wordsBox = await mobile.locator('.about-words a').boundingBox();
+    assert.equal(wordsBox.x, forkBox.x);
+    assert.equal(wordsBox.width, forkBox.width);
+    assert.ok(wordsBox.y > forkBox.y + forkBox.height);
     if (device === 'iPhone') await mobile.screenshot({path:'artifacts/install-phone.png',animations:'disabled'});
     await action.click();
     await mobile.locator('dialog .install-steps').filter({hasText:instruction}).waitFor();

@@ -120,6 +120,7 @@
 .exam-builder :is(input:not([type=checkbox]),select) {width:100%;min-width:0}
 .exam-builder .field {min-width:0;margin-bottom:10px}
 .exam-builder #exam-availability {font-size:14px;color:var(--ink);margin:6px 0}
+.exam-chapter-group label {min-height:44px;line-height:1.55;text-wrap:pretty}
 .exam-builder #exam-chapter-options {max-height:clamp(180px,36dvh,395px)}
 .exam-builder .exam-templates:not(:has(#exam-template option:nth-child(2))) {display:none}
 .exam-builder .exam-template-controls {margin:0;gap:8px;padding:0;border:0}
@@ -164,8 +165,9 @@
   .exam-overview .score-hero {padding:16px;gap:4px}
   .exam-overview .score {font-size:48px}
   .exam-overview .score-meta {gap:18px;margin-top:8px}
-  .exam-filters {gap:6px}
-  .exam-filters .btn {padding-inline:10px}
+  .exam-filters {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+  .exam-filters .btn {grid-column:span 2;padding-inline:4px}
+  .exam-filters .btn:nth-last-child(-n+2) {grid-column:span 3}
   .exam-status > span:first-child {display:none}
   .exam-status {gap:5px;font-size:12px}
   .exam-status .timer {font-size:15px}
@@ -176,6 +178,9 @@
   .exam-status {display:grid;gap:0;text-align:center}
   .exam-status .timer {font-size:14px}
   .exam-status [data-exam-pending] {font-size:11px}
+}
+@media(max-width:360px) {
+  .question-toolbar:has(> .btn:nth-child(4):last-child) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:350px) {
   .local-session-context:has(.exam-status) .practice-question-position svg {display:none}

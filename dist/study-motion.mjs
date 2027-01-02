@@ -102,7 +102,9 @@ export function renderStudyLayout(root, html, scene = null) {
   const existingMain = root.querySelector('.local-main');
   // A mobile switch already has the right shell on screen. Moving its
   // canvases into a template would interrupt a drag and lose link focus.
-  const keepShell = existingMain?.getAttribute('aria-busy') === 'true' &&
+  const backupTabs = existingMain?.querySelector('.backup-tabs');
+  const nextTabs = backupTabs && template.content.querySelector('.backup-tabs');
+  const keepShell = !!nextTabs || existingMain?.getAttribute('aria-busy') === 'true' &&
     !scene && !!template.content.querySelector('.local-tabs') && !!root.querySelector('.local-tabs');
   if (advancing || questionChanged) existingMain?.style.removeProperty('margin-top');
   const position = sameSession && existingMain && !advancing ? { x:scrollX, y:scrollY,
@@ -207,7 +209,16 @@ export function renderStudyLayout(root, html, scene = null) {
     if (main && fresh) main.replaceChildren(...fresh.childNodes);
   }
   // Updating the connected main avoids detaching the focused/sticky page shell.
-  if (keepShell) {
+  if (nextTabs) {
+    // Keep the focused tab, header and selection animation connected.
+    // The offline catalog may briefly be shorter than the viewport.
+    existingMain.style.minHeight = scrollY ? Math.max(0, innerHeight - existingMain.getBoundingClientRect().top) + 'px' : '';
+    const range = document.createRange();
+    range.setStartAfter(backupTabs);
+    range.setEnd(existingMain, existingMain.childNodes.length);
+    range.deleteContents();
+    while (nextTabs.nextSibling) existingMain.append(nextTabs.nextSibling);
+  } else if (keepShell) {
     const content = template.content.querySelector('.local-main');
     content.setAttribute('data-switched','');
     existingMain.replaceWith(content);

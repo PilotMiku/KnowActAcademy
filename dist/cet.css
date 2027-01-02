@@ -591,7 +591,7 @@
 .cet6-stream + p { margin-top:.8rem }
 
 /* Keep the filters at the same height, even when the latest session changes. */
-.cet-section .cet-catalog {margin-top:0}
+.cet-section .cet-catalog,.cet-section .cet-body > :is(.cet-note-book,.cet6-drills):first-child {margin-top:0}
 .cet-shortcut {margin:0 0 1rem}
 .cet-shortcut .cet-feature,.cet-section .cet-shortcut .cet-latest {
   padding:.6rem 1rem;
@@ -657,7 +657,7 @@
   .cet-listening-main .cet-player a {font-size:.8rem}
 }
 @media(min-width:901px) and (max-height:815px){
-  .cet-section[data-view=listening] .cet-controls {gap:8px;margin-bottom:10px}
+  .cet-section .cet-controls {gap:8px;margin-bottom:10px}
   .cet-listening .cet-listening-main {padding:10px 20px}
   .cet-listening-main .cet-player {margin-top:0;padding:7px 12px}
   .cet-listening-main .cet-question fieldset {margin:8px 0}

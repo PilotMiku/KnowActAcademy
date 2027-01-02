@@ -1,3 +1,5 @@
+import { knowledgeGroupURL } from './knowledge.mjs';
+import { xigaiIcon } from './xigai-icons.mjs';
 import { getBankIndex } from './core.mjs';
 import { button, esc, attr, icon, head, empty } from './ui.mjs';
 import { practicePool } from './study-planning.mjs';
@@ -96,7 +98,8 @@ export function practiceSetupHTML({ bank, state, filters, query, studyAids, filt
     ?? bank.subjects.flatMap(s => s.chapters).find(c => c.id === filters.chapterId)?.name;
   const scopeSubject = filters.subjectId || bank.subjects.find(s => s.chapters.some(c => c.id === filters.chapterId))?.id || '';
   const card = studyAids.sectionKnowledgeCard(scopeSubject, filters.chapterId);
-  const knowledgeURL = card ? `#/reference?subject=${encodeURIComponent(scopeSubject)}&section=${encodeURIComponent(card.sectionId)}`
+  const knowledgeURL = scopeSubject === 'xigai' ? knowledgeGroupURL('xigai')
+    : card ? `#/reference?subject=${encodeURIComponent(scopeSubject)}&section=${encodeURIComponent(card.sectionId)}`
     : '#/reference?' + new URLSearchParams([...(scopeSubject ? [['subject',scopeSubject]] : []),...(filters.chapterId ? [['chapter',filters.chapterId]] : [])]);
   const resumeAction = state.practice ? 'resume-practice' : state.suspendedPractice ? 'resume-suspended-practice' : '';
   const resume = resumeAction ? button(`继续上次练习 ${icon("arrow", 14)}`, resumeAction, "", "btn glass-action practice-resume") : "";
@@ -118,7 +121,7 @@ export function practiceSetupHTML({ bank, state, filters, query, studyAids, filt
           <p class="practice-next-hint">向下选择每组题量，再开始练习 ↓</p>
         </section>
         <section class="practice-wizard-step"><div class="practice-step-head"><h3><span class="practice-step-no">2</span> 确认并开始</h3>
-          <a class="text-btn practice-knowledge-link" href="${attr(knowledgeURL)}">${icon("book",15)} ${card ? "本小节知识卡" : "查看知识卡"}</a></div>
+          <a class="text-btn practice-knowledge-link" href="${attr(knowledgeURL)}">${icon("book",15)} ${scopeSubject === "xigai" ? "习概资料" : card ? "本小节知识卡" : "查看知识卡"}</a></div>
           <div class="practice-scope-summary"><strong>${esc(chapterName ?? getBankIndex(bank).subjects.get(filters.subjectId)?.name ?? "全部题目")}</strong><span>当前可练 ${questions.length.toLocaleString()} 题 · 可评分 ${questionCounts(questions).scorable.toLocaleString()} 题</span></div>
           ${roundPicker(questions.length, hasChapter, query)}
           <div class="practice-primary-actions">${button(`${icon("book", 17)} 顺序练习`, "start-practice", `data-mode="sequential" ${questions.length ? "" : "disabled"}`, "btn primary glass-action")}${button(`${icon("refresh", 17)} 随机刷题`, "start-practice", `data-mode="random" ${questions.length && hasChapter ? "" : "disabled"}`, "btn glass-action")}${resume}</div>
@@ -150,7 +153,7 @@ function directoryHTML(bank, filters, query) {
         const count = questionCounts(index.chapterQuestions.get(s.id).get(c.id)).total;
         return `<section class="chapter-card">
           <button type="button" data-directory-key="${attr(key)}" aria-expanded="false">
-            <span>${esc(c.name)}</span>${icon('chevron',14)}
+            ${s.id === 'xigai' ? xigaiIcon(c.id, 19) : ''}<span>${esc(c.name)}</span>${icon('chevron',14)}
           </button>
           <a class="chapter-title" href="${attr(directoryHref(query,s.id,c.id))}" aria-label="练习${attr(c.name)}"><span class="pill">${count} 题</span></a>
         </section>`;

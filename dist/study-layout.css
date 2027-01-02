@@ -61,6 +61,11 @@
 .reading-sources summary { cursor:pointer; color:var(--accent); }
 .reading-sources .source-links { margin-top:4px; }
 .reading-sources .btn { white-space:normal; }
+@media(max-width:700px) {
+  .reading-sources[open] { flex-basis:100%; }
+  .reading-sources[open] .source-links { gap:8px; }
+  .reading-sources[open] .btn { flex:1 1 120px; padding-inline:8px; }
+}
 .reading-toc summary { align-items:center; gap:8px; }
 .reading-toc summary small { font-size:12px; }
 .reading-toc button { font-size:13px; }

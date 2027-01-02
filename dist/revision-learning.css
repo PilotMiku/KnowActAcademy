@@ -46,8 +46,8 @@
 #revision-scope { display:block; max-height:420px; overflow:auto; }
 #revision-scope .preparation-scope-group { padding:10px 0; }
 #revision-scope .preparation-root { font-weight:600; }
-#revision-scope label { display:flex; align-items:flex-start; gap:8px; font-size:13px; line-height:1.7; }
-#revision-scope input { margin-top:5px; flex-shrink:0; accent-color:var(--blue); }
+#revision-scope label { font-size:13px; line-height:1.7; }
+#revision-scope input { margin:0; width:17px; height:17px; accent-color:var(--blue); }
 #revision-form-error { color:var(--accent); }
 #revision-scope-summary { line-height:1.8; color:var(--blue); font-size:13px; }
 .daily-complete { color:var(--green); line-height:1.8; }
@@ -121,10 +121,10 @@ details { overflow-anchor:none; }
 .section-card-body .section-card-warning { background:var(--side); padding:12px 14px; border-radius:10px; border-left:3px solid var(--blue); }
 .section-card-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
 .section-card-actions .btn { white-space:normal; }
-.section-card-detail { padding:26px; max-width:900px; margin:0 auto; }
+.section-card-detail { padding:var(--panel-inset); margin:0; }
 .section-card-detail h2 { font-size:24px; }
 .section-card-detail .section-card-body { padding:0; font-size:var(--question-font-size); line-height:var(--study-line-height); }
-.section-card-location { display:flex; justify-content:space-between; gap:12px; margin:0 auto 18px; max-width:900px; color:var(--muted); font-size:13px; }
+.section-card-location { display:flex; justify-content:space-between; gap:12px; margin:0 0 var(--panel-gap); color:var(--muted); font-size:13px; }
 .section-card-location > a { display:inline-flex; align-items:center; gap:6px; color:var(--blue); }
 .section-card-pagination { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:14px; margin:24px 0; font-size:13px; color:var(--muted); }
 .practice-primary-actions { flex-wrap:wrap; }
@@ -142,7 +142,6 @@ details { overflow-anchor:none; }
   .section-reference-count .muted { margin-left:0; flex-basis:100%; }
   .section-knowledge-card > summary { padding:18px; }
   .section-card-body { padding:0 18px 18px; }
-  .section-card-detail { padding:18px; }
   .section-card-detail h2 { font-size:20px; }
   .section-card-actions > a { flex:1; text-align:center; }
   .reference-view-tabs a { padding:12px 10px; font-size:13px; }

@@ -240,12 +240,13 @@ try {
   await page.locator('.local-nav a[href="#/library"]').click();
   await page.locator("#drop-zone").waitFor();
   scenarios.push("390px mobile layout, navigation and dark appearance");
-  assert.deepEqual(bank.subjects.map(s => s.id), ['calculus', 'linear']);
+  assert.deepEqual(bank.subjects.map(s => s.id), ['calculus', 'linear', 'xigai']);
   await page.goto(origin + '/#/account');
   await page.locator('.account-group a[href="#/about"]').click();
   await page.getByRole('heading', { name: '关于' }).waitFor();
   await page.locator('main a[href="https://study.forgottensword.top/"]').waitFor();
-  scenarios.push("mobile about page and classmate's fork");
+  await page.locator('main a[href="https://a1q177.github.io/re-words/"]').waitFor();
+  scenarios.push("mobile about page and both friend links");
   assert.deepEqual(errors, []);
   assert.deepEqual(external, []);
   // Simulate an existing installation before the linear algebra bundle was added.

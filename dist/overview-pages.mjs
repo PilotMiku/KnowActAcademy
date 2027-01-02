@@ -1,3 +1,4 @@
+import { xigaiIcon } from './xigai-icons.mjs';
 import { insightsHTML } from './study-insights.mjs';
 import { getAttemptIndex } from "./attempt-index.mjs";
 import { stats, dayKey, getBankIndex, isScorable } from "./core.mjs";
@@ -61,12 +62,18 @@ export function createOverviewPages({ getBank, getState, getKnowledge, getFilter
           .slice(0,limit)
           .map((c) => {
             const i = c.displayIndex;
+            const xigai = s.id === 'xigai';
+            const glyph = xigai ? xigaiIcon(c.id) : (s.id === "linear" ? ["|A|", "A", "r", "λ", "Q"] : ["ƒ", "∂", "f′", "∫", "∑", "→", "∇"])[i % (s.id === "linear" ? 5 : 7)];
+            const number = xigai ? i : i + 1;
+            const label = number ? 'CHAPTER ' + String(number).padStart(2, '0') : 'INTRODUCTION';
             const questions = index.chapterQuestions.get(s.id).get(c.id);
             const eligible = questions.filter(isScorable);
             const done = eligible.filter((q) => practiced.has(q.id)).length;
             const children = s.chapters.filter((ch) => ch.parentId === c.id);
+            const progress = xigai ? `已练 ${done} 题 · 未练 ${eligible.length - done} 题`
+              : `${children.length} 个小节 · 已练 ${done} 题`;
             const href = `#/practice?subject=${encodeURIComponent(s.id)}&chapter=${encodeURIComponent(c.id)}`;
-            return `<section class="card chapter-card chapter-color-${i % 4}"><div class="chapter-card-head"><span class="chapter-glyph">${(s.id === "linear" ? ["|A|", "A", "r", "λ", "Q"] : ["ƒ", "∂", "f′", "∫", "∑", "→", "∇"])[i % (s.id === "linear" ? 5 : 7)]}</span><span class="pill" title="${attr(questionCountDescription(questions))}">${questionCounts(questions).total} 题</span></div><a href="${href}" class="chapter-title"><span>CHAPTER ${String(i + 1).padStart(2, "0")}</span><h3>${esc(c.name.replace(/^第\d+章\s*/, ""))}</h3></a><p class="chapter-description">${children.length} 个小节 · 已练 ${done} 题</p><div class="progress-bar"><span style="width:${eligible.length ? (done / eligible.length) * 100 : 0}%"></span></div><a class="chapter-link" href="${href}">进入章节 ${icon("arrow", 15)}</a></section>`;
+            return `<section class="card chapter-card chapter-color-${i % 4}"><div class="chapter-card-head"><span class="chapter-glyph">${glyph}</span><span class="pill" title="${attr(questionCountDescription(questions))}">${questionCounts(questions).total} 题</span></div><a href="${href}" class="chapter-title"><span>${label}</span><h3>${esc(c.name.replace(/^第\d+章\s*/, ""))}</h3></a><p class="chapter-description">${progress}</p><div class="progress-bar"><span style="width:${eligible.length ? (done / eligible.length) * 100 : 0}%"></span></div><a class="chapter-link" href="${href}">进入章节 ${icon("arrow", 15)}</a></section>`;
           }),
       )
       .join("")}</div>`;

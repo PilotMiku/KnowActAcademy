@@ -156,6 +156,7 @@ dialog:has([data-practice-subject], [data-action="choose-practice-again"]) .dial
 .course-tab.active { background:var(--blue-light); color:var(--accent); }
 .course-tab > svg { margin-left:auto; color:var(--accent); flex:none; }
 .course-symbol { flex:none; display:grid; place-items:center; width:42px; height:42px; border-radius:12px; background:var(--accent-light); color:var(--accent); font:italic 26px Georgia,serif; }
+.course-tab[href="#/?subject=xigai"] .course-symbol { font-family:inherit; font-style:normal; }
 .course-tab.active .course-symbol { background:var(--primary-fill); color:white; }
 .course-tab[href="#/cet"] .course-symbol { background:var(--green-light); color:var(--green); font-size:22px; }
 .knowledge-entry .course-symbol { background:#f0ebff; color:#7044c7; }
@@ -243,10 +244,13 @@ dialog:has([data-practice-subject], [data-action="choose-practice-again"]) .dial
 .preparation-scope-group:not(:has(details[open])) { content-visibility:auto; contain-intrinsic-block-size:auto 110px; }
 .preparation-scope-children label,.exam-chapter-group label { content-visibility:auto; contain-intrinsic-block-size:auto 44px; }
 .preparation-scope-group:last-child { border:0; }
-.preparation-scope-group label { display:flex; flex-wrap:wrap; gap:8px; align-items:center; min-height:44px; padding:10px; }
-.preparation-scope-group label > span:first-of-type { flex:1; min-width:0; }
+.preparation-scope-group label {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto;
+  gap:4px 8px; align-items:center; min-height:44px; padding:10px;
+}
+.preparation-scope-group label > span:first-of-type { min-width:0; text-wrap:pretty; }
 .preparation-scope-group label small { white-space:nowrap; font-size:12px; }
-.preparation-scope-group .scope-selection { flex-basis:100%; padding-left:24px; font-size:12px; color:var(--muted); }
+.preparation-scope-group .scope-selection { grid-column:2/-1; font-size:12px; color:var(--muted); }
 .preparation-scope-group details > summary { padding:10px 12px; min-height:44px; font-size:13px; color:var(--blue); cursor:pointer; }
 .preparation-scope-group details > summary span { margin-left:8px; color:var(--muted); }
 .preparation-scope-children { border-left:2px solid var(--line); margin-left:16px; }

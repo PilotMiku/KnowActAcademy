@@ -24,13 +24,12 @@ def make_source(root):
 
 
 class CoursePackTests(unittest.TestCase):
-    def test_math_bank_keeps_revision_history_without_packs(self):
+    def test_xigai_preserves_math_bank_and_revision_history(self):
         base_bank = json.loads((ROOT / 'dist/data/bank.json').read_text(encoding='utf-8'))
         base_len = len(base_bank['questions'])
         base_rev = base_bank['revision']
         base_subjects = len(base_bank['subjects'])
 
-        self.assertEqual(load_packs(ROOT), [])
 
         merged, summary = compose_bank(base_bank, ROOT)
         self.assertEqual(len(base_bank['questions']), base_len)
@@ -39,7 +38,7 @@ class CoursePackTests(unittest.TestCase):
 
         self.assertEqual(merged['sourceRevision'], base_rev)
         self.assertEqual(len(merged['questionAliases']), 760)
-        self.assertEqual(len(merged['questions']), base_len - 760)
+        self.assertEqual(len(merged['questions']), base_len - 760 + 1245)
         self.assertIn(base_rev, merged['previousRevisions'])
         self.assertIn('pdf-0d8d35058b36c009', merged['previousRevisions'])
         self.assertEqual(sum(bool(q.get('alsoInChapters')) for q in merged['questions']), 16)
@@ -48,7 +47,14 @@ class CoursePackTests(unittest.TestCase):
         self.assertEqual(merged['revision'], compose_bank(base_bank, ROOT)[0]['revision'])
         self.assertEqual(len(merged['subjects']), base_subjects + len(summary))
         self.assertIn('pdf-ec14562e87420e87', merged['previousRevisions'])
-        self.assertEqual(summary, [])
+        self.assertIn('pdf-50b8636661ba5579', merged['previousRevisions'])
+        self.assertEqual([(p['id'], p['questions']) for p in summary], [('xigai', 1245)])
+        questions = [q for q in merged['questions'] if q['subjectId'] == 'xigai']
+        self.assertEqual(len({q['chapterId'] for q in questions}), 18)
+        self.assertEqual(sum(q['type'] == 'multiple' for q in questions), 491)
+        for q in questions:
+            self.assertEqual(isinstance(q['answer'], list), q['type'] == 'multiple')
+            self.assertTrue(q['analysis'])
 
     def test_duplicate_removal_rejects_changed_content_and_invalid_targets(self):
         bank = json.loads((ROOT / 'dist/data/bank.json').read_text(encoding='utf-8'))
