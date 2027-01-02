@@ -193,7 +193,8 @@ for (const [engine, options] of engines) {
     const daily = page.locator('.daily-tasks');
     const courses = page.locator('.course-tabs .course-tab');
     const courseColor = () => page.locator('.course-tabs').evaluate(el => getComputedStyle(el).backgroundColor);
-    assert.equal(await courses.count(), 5);
+    assert.deepEqual(await courses.evaluateAll(links => links.map(link => link.hash)),
+      ['#/?subject=calculus', '#/?subject=linear', '#/cet', '#/knowledge']);
     assert.equal(await courses.evaluateAll(links => new Set(links.map(link => link.offsetTop)).size), 1);
     assert.match(await page.evaluate(() => getComputedStyle(document.body,'::before').backgroundImage), /glass-sky/);
     await assertDropAction(page, daily.locator('.drop-action'));
@@ -401,9 +402,14 @@ for (const [engine, options] of engines) {
     for (const width of [1401,1321,1101,1024,768,390,320]) {
       await page.setViewportSize({ width,height:width === 320 ? 568 : 900 });
       assert.equal(await root.evaluate(el => el.scrollWidth), width);
-      const rows = await courses.evaluateAll(links => new Set(links.map(link => link.offsetTop)).size);
-      assert.equal(rows, width >= 1200 ? 1 : width > 900 ? 2 : 3);
-      if (width <= 900) assert.ok((await courses.last().boundingBox()).width >= (await courses.first().boundingBox()).width * 2);
+      const grid = await courses.evaluateAll(links => ({
+        rows: new Set(links.map(link => link.offsetTop)).size,
+        columns: new Set(links.map(link => link.offsetLeft)).size,
+        widths: links.map(link => link.offsetWidth),
+      }));
+      assert.equal(grid.rows, width > 900 ? 1 : 2);
+      assert.equal(grid.columns, width > 900 ? 4 : 2);
+      assert.ok(Math.max(...grid.widths) - Math.min(...grid.widths) <= 1, 'Equal-width course tabs');
       const header = await toolbar.boundingBox();
       assert.ok(header.x >= 8 && header.y >= 8 && header.x + header.width <= width - 8);
       if (engine === chromium && width === 390) await assertCurvedRefraction(page, toolbar);
